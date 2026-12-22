@@ -1,0 +1,21 @@
+{
+  "chosen": "hybrid",
+  "feature_acc": 0.9966887417218543,
+  "hybrid_acc": 1.0,
+  "feature_acc_hard": 0.5,
+  "hybrid_acc_hard": 1.0,
+  "train_n": 1004,
+  "test_n": 302,
+  "feature_dim": 524,
+  "hidden_dim": 32,
+  "hidden_extract_s": 31.88,
+  "route_ms": 0.294,
+  "router_path": "runs\\metal_16k\\router.pt",
+  "router_bytes": 74569,
+  "elapsed_s": 51.3,
+  "cortex_fingerprint": {
+    "checkpoint_sha256": "9ccb5a81e314582152def9ac11abdd6d3d719d9ac2f2a2698d720cd0d9b578c8",
+    "tokenizer_sha256": "dadd4e5a473a2df782ec92e82b011013e531da120a3acbd59209a97006452110"
+  },
+  "errors": []
+}

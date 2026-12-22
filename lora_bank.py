@@ -16,6 +16,22 @@ import torch.nn as nn
 from train_cortex import load_checkpoint
 
 
+def _get_submodule(blk, name):
+    if "." in name:
+        parent_name, attr = name.split(".", 1)
+        parent = getattr(blk, parent_name, None)
+        return getattr(parent, attr, None) if parent is not None else None
+    return getattr(blk, name, None)
+
+
+def _set_submodule(blk, name, value):
+    if "." in name:
+        parent_name, attr = name.split(".", 1)
+        setattr(getattr(blk, parent_name), attr, value)
+    else:
+        setattr(blk, name, value)
+
+
 class LoRAExpertLinear(nn.Module):
     def __init__(self, base, experts):
         super().__init__()
@@ -68,9 +84,17 @@ class LoRABankModel:
                 key = (int(rec["layer"]), str(rec["name"]))
                 layers[key] = (rec["A"].float(), rec["B"].float(), scale)
             parsed[name] = layers
+        # Wrap every module named by any adapter (supports v1 and v2 blocks:
+        # qkv / proj / o_proj / fc1 / fc2 / mlp.fc1 / mlp.fc2 / ...).
+        self._linears = []
         for i, blk in enumerate(self.model.blocks):
-            for lname in ("qkv", "proj", "fc1", "fc2"):
-                base = getattr(blk, lname, None)
+            names = set()
+            for layers in parsed.values():
+                for (layer_idx, lname) in layers:
+                    if int(layer_idx) == i:
+                        names.add(str(lname))
+            for lname in sorted(names):
+                base = _get_submodule(blk, lname)
                 if base is None or isinstance(base, LoRAExpertLinear):
                     continue
                 experts = {}
@@ -78,7 +102,9 @@ class LoRABankModel:
                     if name == "base" or name not in parsed:
                         continue
                     experts[name] = parsed[name].get((i, lname))
-                setattr(blk, lname, LoRAExpertLinear(base, experts))
+                wrapped = LoRAExpertLinear(base, experts)
+                _set_submodule(blk, lname, wrapped)
+                self._linears.append(wrapped)
         self.set_expert("base")
 
     @classmethod
@@ -89,9 +115,6 @@ class LoRABankModel:
     def set_expert(self, name):
         if name not in self.adapters:
             raise KeyError(name)
-        for blk in self.model.blocks:
-            for lname in ("qkv", "proj", "fc1", "fc2"):
-                m = getattr(blk, lname, None)
-                if isinstance(m, LoRAExpertLinear):
-                    m.active = None if name == "base" else name
+        for m in getattr(self, "_linears", []):
+            m.active = None if name == "base" else name
         self.active = name
