@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioBrain — A Smaller Cortex That Remembers</title>
+  <meta name="description" content="BioBrain: a 33.7M-parameter transformer cortex paired with biologically inspired compressed episodic memory, guarded sleep consolidation, and calibrated confidence. Independent open research.">
+  <meta property="og:title" content="BioBrain — A Smaller Cortex That Remembers">
+  <meta property="og:description" content="Compressed episodic memory + a modern small transformer. Measured results, ablations, and honest limitations.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0a0f1c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1224'/%3E%3Ccircle cx='21' cy='22' r='7' fill='%2367f0c4'/%3E%3Ccircle cx='42' cy='18' r='4' fill='%2388a8ff'/%3E%3Ccircle cx='44' cy='41' r='8' fill='%2367f0c4'/%3E%3Ccircle cx='20' cy='45' r='4' fill='%23ffcf7a'/%3E%3Cpath d='M26 25l12-4M25 28l13 10M28 45l9-4' stroke='%2367f0c4' stroke-width='2' opacity='.55'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="#top" aria-label="BioBrain home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>BioBrain</span>
+        <span class="brand-tag">research notes</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Sections">
+        <a href="#thesis">Thesis</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#results">Results</a>
+        <a href="#memory">Memory</a>
+        <a href="#ablations">Ablations</a>
+        <a href="#limits">Limits</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle colour theme" title="Toggle theme">
+          <span class="sun">☀</span><span class="moon">☾</span>
+        </button>
+        <a class="btn btn-small btn-ghost" href="https://github.com/afraidcastle/biobrain" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="dot"></span> Independent open research · small models · bio-inspired memory</div>
+          <h1>A smaller cortex<br><em>that remembers.</em></h1>
+          <p class="lede">BioBrain pairs a modern <strong>33.7M-parameter transformer</strong> with a biologically inspired memory layer: sparse one-shot episodic writes, surprise-gated compression, guarded sleep consolidation, and calibrated recall.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#results">Read the results</a>
+            <a class="btn btn-ghost" href="https://github.com/afraidcastle/biobrain" target="_blank" rel="noopener">Source &amp; notes ↗</a>
+          </div>
+          <div class="hero-stats" aria-label="Key results">
+            <div><b>33.7M</b><span>cortex parameters</span></div>
+            <div><b>1.2935</b><span>val BPB · 16k model</span></div>
+            <div><b>12.2×</b><span>memory compression</span></div>
+            <div><b>0.031</b><span>confidence ECE</span></div>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="sdr-card">
+            <div class="sdr-head">
+              <span class="mono">episodic store · SDR keys</span>
+              <span class="pill">k = 64 sparse</span>
+            </div>
+            <canvas id="sdrCanvas" width="640" height="360" aria-label="Animated sparse distributed memory pattern"></canvas>
+            <div class="sdr-foot">
+              <span><i class="legend mem"></i> active memory trace</span>
+              <span><i class="legend gate"></i> similarity gate</span>
+              <span class="mono">0.47 MB · 8k store</span>
+            </div>
+          </div>
+          <div class="float-card">
+            <span class="mono small">gated cloze · 8k</span>
+            <strong>36.5%</strong>
+            <span class="muted">memory books 40.0 · unseen 30.6</span>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="ticker reveal" aria-hidden="true">
+          <div class="ticker-track">
+            <span>261 clean Gutenberg books</span><span>190.1M characters</span><span>BPE 4k–32k</span><span>373.6M training tokens</span><span>31,872 episodic keys</span><span>guarded LoRA sleep</span><span>ECE 0.031 · AUROC 0.84</span><span>routed LoRA expert bank</span>
+            <span>261 clean Gutenberg books</span><span>190.1M characters</span><span>BPE 4k–32k</span><span>373.6M training tokens</span><span>31,872 episodic keys</span><span>guarded LoRA sleep</span><span>ECE 0.031 · AUROC 0.84</span><span>routed LoRA expert bank</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THESIS -->
+    <section class="section" id="thesis">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">01 · thesis</span>
+          <h2>Biology where it matters.<br>Modern engineering everywhere else.</h2>
+          <p class="section-sub">The hybrid contract: we do not pretend backprop and attention are biologically plausible, and we do not call the transformer a simulated brain. Biological roots live where brains beat naive transformers — <strong>compressing experience into reusable memory without catastrophic forgetting.</strong></p>
+        </div>
+        <div class="two-col">
+          <article class="card glow-teal reveal">
+            <div class="card-top"><span class="icon-chip">M</span><span class="mono">memory / consolidation layer</span></div>
+            <h3>Biologically inspired</h3>
+            <ul class="ticks">
+              <li><b>One-shot episodic writes</b> — new experiences stored without gradients.</li>
+              <li><b>Sparse distributed keys</b> — 64-of-512 active dimensions, packed SDR codes.</li>
+              <li><b>Surprise-gated compression</b> — retain the highest-surprise traces; prototype summaries as an alternative.</li>
+              <li><b>Sleep consolidation</b> — rank-8 LoRA replay on new books with an old/new NLL guard and rollback.</li>
+              <li><b>Calibrated read gate</b> — task-shaped similarity threshold decides when memory is trusted.</li>
+            </ul>
+          </article>
+          <article class="card glow-blue reveal">
+            <div class="card-top"><span class="icon-chip blue">C</span><span class="mono">slow cortex</span></div>
+            <h3>Modern standard deep learning</h3>
+            <ul class="ticks blue">
+              <li><b>Decoder-only transformer</b> — pre-LN, tied embeddings, causal SDPA, AdamW + bf16.</li>
+              <li><b>BPE tokenizer</b> — 4k / 8k / 16k / 32k vocabularies over cleaned public-domain books.</li>
+              <li><b>Scale ladder</b> — 13.87M (8k vocab) → 33.70M (16k vocab) → 35–60M configs ready.</li>
+              <li><b>Architecture lab</b> — RoPE, RMSNorm, SwiGLU, full MHA tested head-to-head with ablations.</li>
+              <li><b>Task adapters &amp; routing</b> — retention-tuned LoRA SFT/STaR, multi-expert bank.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="callout reveal">
+          <span class="mono">design rule</span>
+          <p>Measure on held-out splits, keep the frozen benchmark protocol, and report the negative results next to the wins.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="section section-alt" id="architecture">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">02 · architecture</span>
+          <h2>Two memory speeds, one small cortex.</h2>
+          <p class="section-sub">A fast sparse store remembers what happened; a slow transformer learns what generalises; a guarded adapter lets the cortex absorb a new book without wiping out the old world.</p>
+        </div>
+
+        <div class="diagram-card reveal" role="img" aria-label="BioBrain architecture diagram: episodic memory, similarity gate, transformer cortex, sleep LoRA and expert bank">
+          <svg viewBox="0 0 1060 420" class="arch-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67f0c4"/><stop offset="1" stop-color="#2bb89a"/></linearGradient>
+              <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ba8ff"/><stop offset="1" stop-color="#5572e8"/></linearGradient>
+              <linearGradient id="gWarm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd58a"/><stop offset="1" stop-color="#e29b3c"/></linearGradient>
+              <filter id="soft"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7186b3"/></marker>
+            </defs>
+
+            <!-- memory bank -->
+            <g>
+              <rect x="26" y="82" width="232" height="236" rx="18" fill="#101a31" stroke="#24365e"/>
+              <text x="46" y="116" fill="#67f0c4" font-family="ui-monospace,Consolas,monospace" font-size="12" letter-spacing="1.4">EPISODIC STORE</text>
+              <text x="46" y="140" fill="#8194b8" font-family="system-ui,sans-serif" font-size="13">one-shot writes · no gradients</text>
+              <g id="memoryTiles"></g>
+              <text x="46" y="296" fill="#a9b8d6" font-family="system-ui,sans-serif" font-size="13">SDR keys (64×64 bits) + targets + doc provenance</text>
+            </g>
+
+            <!-- gate -->
+            <g>
+              <rect x="306" y="138" width="160" height="126" rx="18" fill="#131f3a" stroke="#2b4475"/>
+              <text x="386" y="170" text-anchor="middle" fill="#ffcf7a" font-family="ui-monospace,Consolas,monospace" font-size="11" letter-spacing="1.2">SIMILARITY GATE</text>
+              <circle cx="386" cy="205" r="24" fill="none" stroke="#314a7e" stroke-width="7"/>
+              <circle cx="386" cy="205" r="24" fill="none" stroke="#ffcf7a" stroke-width="7" stroke-dasharray="98 53" stroke-linecap="round" transform="rotate(-90 386 205)"/>
+              <text x="386" y="210" text-anchor="middle" fill="#fff1d3" font-family="system-ui,sans-serif" font-size="14" font-weight="700">36.5%</text>
+              <text x="386" y="247" text-anchor="middle" fill="#8194b8" font-family="system-ui,sans-serif" font-size="11">TPR-calibrated threshold</text>
+            </g>
+
+            <!-- cortex -->
+            <g>
+              <rect x="520" y="62" width="288" height="280" rx="20" fill="#101a31" stroke="#2a3e6a"/>
+              <text x="544" y="96" fill="#8ba8ff" font-family="ui-monospace,Consolas,monospace" font-size="12" letter-spacing="1.4">SLOW CORTEX</text>
+              <text x="544" y="120" fill="#e8efff" font-family="system-ui,sans-serif" font-size="17" font-weight="700">33.7M transformer</text>
+              <g>
+                <rect x="544" y="140" width="240" height="38" rx="10" fill="#172545" stroke="#2f4678"/>
+                <text x="664" y="164" text-anchor="middle" fill="#cfe0ff" font-family="ui-monospace,Consolas,monospace" font-size="11">RMSNorm · RoPE · SDPA</text>
+                <rect x="544" y="188" width="240" height="38" rx="10" fill="#172545" stroke="#2f4678"/>
+                <text x="664" y="212" text-anchor="middle" fill="#cfe0ff" font-family="ui-monospace,Consolas,monospace" font-size="11">8 blocks · d_model 512 · ctx 256</text>
+                <rect x="544" y="236" width="240" height="38" rx="10" fill="#172545" stroke="#2f4678"/>
+                <text x="664" y="260" text-anchor="middle" fill="#cfe0ff" font-family="ui-monospace,Consolas,monospace" font-size="11">SwiGLU / GELU ablation · tied head</text>
+                <rect x="544" y="284" width="240" height="34" rx="10" fill="#14203b" stroke="#2c426f"/>
+                <text x="664" y="306" text-anchor="middle" fill="#9fb4d8" font-family="ui-monospace,Consolas,monospace" font-size="11">BPE-16k · 373.6M tokens trained</text>
+              </g>
+            </g>
+
+            <!-- sleep -->
+            <g>
+              <rect x="856" y="72" width="178" height="112" rx="16" fill="#171c30" stroke="#4d4160"/>
+              <text x="874" y="100" fill="#d9b8ff" font-family="ui-monospace,Consolas,monospace" font-size="11" letter-spacing="1.1">SLEEP LORA</text>
+              <text x="874" y="124" fill="#e8efff" font-family="system-ui,sans-serif" font-size="14" font-weight="700">rank-8 · 294k params</text>
+              <text x="874" y="146" fill="#8194b8" font-family="system-ui,sans-serif" font-size="12">replay 25% + L2 anchor</text>
+              <text x="874" y="166" fill="#8194b8" font-family="system-ui,sans-serif" font-size="12">old/new NLL guard → rollback</text>
+            </g>
+            <!-- expert bank -->
+            <g>
+              <rect x="856" y="232" width="178" height="126" rx="16" fill="#141d31" stroke="#2d4970"/>
+              <text x="874" y="260" fill="#67f0c4" font-family="ui-monospace,Consolas,monospace" font-size="11" letter-spacing="1.1">EXPERT BANK</text>
+              <text x="874" y="284" fill="#e8efff" font-family="system-ui,sans-serif" font-size="14" font-weight="700">base · sleep · task</text>
+              <text x="874" y="306" fill="#8194b8" font-family="system-ui,sans-serif" font-size="12">prompt router</text>
+              <text x="874" y="326" fill="#8194b8" font-family="system-ui,sans-serif" font-size="12">100% domain routing (8k)</text>
+              <text x="874" y="346" fill="#8194b8" font-family="system-ui,sans-serif" font-size="12">frozen base weights</text>
+            </g>
+
+            <!-- arrows -->
+            <path d="M258 204 C282 204 286 204 304 204" fill="none" stroke="#7186b3" stroke-width="2" marker-end="url(#arrow)"/>
+            <path d="M466 204 C490 204 494 204 518 204" fill="none" stroke="#7186b3" stroke-width="2" marker-end="url(#arrow)"/>
+            <path d="M808 190 C836 190 836 132 854 132" fill="none" stroke="#7186b3" stroke-width="2" marker-end="url(#arrow)"/>
+            <path d="M808 246 C836 246 836 290 854 290" fill="none" stroke="#7186b3" stroke-width="2" marker-end="url(#arrow)"/>
+            <text x="300" y="386" fill="#66799e" font-family="ui-monospace,Consolas,monospace" font-size="11">retrieve → gate → mix sharp logit prior only when similarity earns trust</text>
+          </svg>
+        </div>
+
+        <div class="pipeline reveal">
+          <div class="pipe"><span class="mono">01 · corpus</span><b>261 books</b><span>190.1M chars · Gutenberg public domain</span></div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe"><span class="mono">02 · tokenize</span><b>BPE 4k–32k</b><span>16k: 4.04 chars/token · 45.7M train tokens</span></div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe"><span class="mono">03 · cortex</span><b>Pretrain</b><span>373.6M tokens · 33.7M params</span></div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe"><span class="mono">04 · memory</span><b>Compress</b><span>SDR episodic + prototypes + gate</span></div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe"><span class="mono">05 · adapt</span><b>Sleep / task LoRA</b><span>replay · guard · router</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="section" id="results">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">03 · measured results</span>
+          <h2>Small model. Real numbers. No cherry-picked slice.</h2>
+          <p class="section-sub">Frozen benchmark protocol: 200k held-out validation tokens for BPB / top-1, plus a streaming episodic read over 11,953 read-once episodes. All comparisons share the same splits.</p>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card reveal"><span class="mono">cortex</span><b>33.7M</b><span>params · 16k vocab</span><small>13.87M at 8k vocab</small></div>
+          <div class="stat-card reveal"><span class="mono">trainer val</span><b>1.2935</b><span>BPB · 33.66% top-1</span><small>best baseline 16k</small></div>
+          <div class="stat-card reveal"><span class="mono">benchmark</span><b>1.369</b><span>BPB · 31.60% top-1</span><small>GPT-2-124M: 1.275 / 32.5%</small></div>
+          <div class="stat-card reveal"><span class="mono">memory</span><b>0.183 MB</b><span>12.2× compressed</span><small>2,048 prototypes · gated 36.5%</small></div>
+          <div class="stat-card reveal"><span class="mono">calibration</span><b>0.031</b><span>ECE · AUROC 0.838</span><small>Brier 0.149 · 16k cortex</small></div>
+          <div class="stat-card reveal"><span class="mono">streaming read</span><b>35.88%</b><span>top-1 · +0.47 pt</span><small>base 35.41% → episodic 35.88%</small></div>
+        </div>
+
+        <div class="results-grid">
+          <article class="card chart-card reveal">
+            <div class="card-top"><span class="mono">benchmark BPB ↓</span><span class="pill">lower is better</span></div>
+            <h3>Bits per byte on held-out books</h3>
+            <div class="bar-chart" role="img" aria-label="Benchmark bits per byte: GPT-2 124M 1.275, own 16k 1.369, own 8k 1.449, bigram 2.318, unigram 2.707">
+              <div class="bar-row ref"><span class="bar-label">GPT-2-124M <em>reference</em></span><div class="bar-track"><i style="--w:47.1%;--c:linear-gradient(90deg,#7f8eb3,#b9c6e6)"></i></div><b>1.275</b></div>
+              <div class="bar-row"><span class="bar-label">BioBrain 16k · 33.7M</span><div class="bar-track"><i style="--w:50.6%;--c:linear-gradient(90deg,#2bb89a,#67f0c4)"></i></div><b>1.369</b></div>
+              <div class="bar-row"><span class="bar-label">BioBrain 8k · 13.9M</span><div class="bar-track"><i style="--w:53.5%;--c:linear-gradient(90deg,#2f7f9e,#63c2e8)"></i></div><b>1.449</b></div>
+              <div class="bar-row"><span class="bar-label">Bigram baseline</span><div class="bar-track"><i style="--w:85.6%;--c:linear-gradient(90deg,#435277,#7b8bb3)"></i></div><b>2.318</b></div>
+              <div class="bar-row"><span class="bar-label">Unigram baseline</span><div class="bar-track"><i style="--w:100%;--c:linear-gradient(90deg,#3a4560,#667391)"></i></div><b>2.707</b></div>
+            </div>
+            <p class="note">The 33.7M model is within <b>7.4%</b> of GPT-2-124M on this benchmark slice and within <b>1.4%</b> on trainer validation BPB (different eval slice: 1.47M tokens). It is not a GPT-2 replacement — it is a small-model research platform.</p>
+          </article>
+
+          <article class="card chart-card reveal">
+            <div class="card-top"><span class="mono">memory compression</span><span class="pill warm">0.183 MB store</span></div>
+            <h3>Compressing the episodic store</h3>
+            <div class="comp-compare">
+              <div class="comp-row">
+                <span class="bar-label">16k raw SDR store</span>
+                <div class="bar-track"><i style="--w:100%;--c:linear-gradient(90deg,#5c4d8a,#b79bff)"></i></div>
+                <b>2.23 MB</b>
+              </div>
+              <div class="comp-row">
+                <span class="bar-label">Prototype summary · 2,048</span>
+                <div class="bar-track"><i style="--w:8.2%;--c:linear-gradient(90deg,#2bb89a,#67f0c4)"></i></div>
+                <b>0.183 MB</b>
+              </div>
+              <div class="comp-row">
+                <span class="bar-label">8k surprise top-25%</span>
+                <div class="bar-track"><i style="--w:21%;--c:linear-gradient(90deg,#2f7f9e,#63c2e8)"></i></div>
+                <b>0.47 MB · 4.5×</b>
+              </div>
+            </div>
+            <div class="mini-metrics">
+              <div><b>31,872</b><span>raw episodes · 8k</span></div>
+              <div><b>8,237</b><span>kept episodes · 0.47 MB</span></div>
+              <div><b>36.5%</b><span>gated cloze (base 33.3%)</span></div>
+            </div>
+            <p class="note">Compression is not free: prototypes win on size but lose exact recall; surprise pruning keeps gated cloze at 36.5% while shrinking the store 4.5×.</p>
+          </article>
+        </div>
+
+        <!-- WHAT WORKS table -->
+        <div class="table-card reveal">
+          <div class="table-head">
+            <div><span class="mono">suite snapshot</span><h3>What works, and by how much</h3></div>
+            <span class="pill">8k &amp; 16k arms</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Capability</th><th>8k (13.87M)</th><th>16k (33.70M)</th><th>Protocol</th></tr></thead>
+              <tbody>
+                <tr><td><b>Language modelling</b><br><span class="muted">trainer val BPB / top-1</span></td><td>1.388 / 33.24%</td><td><b>1.2935 / 33.66%</b></td><td>1.47M held-out tokens</td></tr>
+                <tr><td><b>Frozen benchmark</b><br><span class="muted">BPB / top-1</span></td><td>1.449 / 31.70%</td><td><b>1.369 / 31.60%</b></td><td>200k held-out tokens</td></tr>
+                <tr><td><b>Streaming episodic read</b><br><span class="muted">top-1 base → episodic</span></td><td>29.99 → 30.92% <em class="up">+0.94 pt</em></td><td><b>35.41 → 35.88% <em class="up">+0.47 pt</em></b></td><td>11,953 read-once episodes · recall 99.9–100%</td></tr>
+                <tr><td><b>Gated memory cloze</b><br><span class="muted">base → gated with memory</span></td><td>30.2 → <b>36.5%</b></td><td>33.3 → <b>36.5%</b></td><td>96 multiple-choice cloze tasks</td></tr>
+                <tr><td><b>Calibrated confidence</b><br><span class="muted">ECE / Brier / AUROC</span></td><td>0.022 / 0.156 / 0.808</td><td><b>0.031 / 0.149 / 0.838</b></td><td>7-feature monitor</td></tr>
+                <tr><td><b>Semantic bridge</b><br><span class="muted">top-16 token transitions</span></td><td>1.61 MB · val top-1 13.6%</td><td>3.21 MB · val top-1 14.2%</td><td>5M train tokens · coverage 96.1%</td></tr>
+                <tr><td><b>Sleep consolidation</b><br><span class="muted">new book tail ΔNLL</span></td><td>−0.0393 (replay + guard)</td><td>−0.0435 (replay + guard)</td><td>rank-8 LoRA · old/val guard</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <article class="card reveal">
+            <div class="card-top"><span class="mono">sleep consolidation</span><span class="pill violet">guarded</span></div>
+            <h3>Learn a new book, keep the old one</h3>
+            <p class="muted">Sleep = rank-8 LoRA on all blocks (294,912 trainable params, 2.1% of base) with replay, L2 anchor, and an old/new NLL guard that rolls back harmful updates.</p>
+            <div class="delta-list">
+              <div><span>A only · no replay</span><b class="good">−0.0226</b><em>ΔNLL accepted</em></div>
+              <div><span>A→B · unguarded</span><b class="bad">B −0.0513 · A +0.0335</b><em>guard rejects</em></div>
+              <div><span>A→B · 25% replay + guard</span><b class="good">B −0.0393 · A +0.0119</b><em>accepted · val −0.0151</em></div>
+              <div><span>16k · B replay + guard</span><b class="good">B −0.0435 · A −0.0002</b><em>accepted · val −0.0124</em></div>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card-top"><span class="mono">task adapters</span><span class="pill amber">retention path</span></div>
+            <h3>STaR arithmetic without forgetting the language</h3>
+            <p class="muted">Full fine-tuning on synthetic tasks learned the task and forgot general text (16k val NLL 3.88 → 5.91). The retention path freezes base weights and trains LoRA r64 + 50% replay.</p>
+            <div class="task-grid">
+              <div><span class="mono">16k · full FT STaR</span><b>0 → 70%</b><small>arith_open greedy · pass@4 86.7%</small></div>
+              <div><span class="mono">8k · full FT STaR</span><b>0 → 36.7%</b><small>pass@4 70% · sort 60→96.7%</small></div>
+              <div><span class="mono">expert bank · 8k</span><b>router 100%</b><small>task prompts → task adapter · prose → sleep/base</small></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMORY LAB -->
+    <section class="section section-alt" id="memory">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">04 · memory readout lab</span>
+          <h2>Sharp retrieval beats soft attention for exact recall.</h2>
+          <p class="section-sub">A negative result that shaped the design: trainable memory cross-attention lost to plain sparse retrieval on next-token lookup, while a per-token similarity gate fixed the unseen-text penalty for exact streaming reads.</p>
+        </div>
+        <div class="two-col">
+          <article class="card reveal">
+            <div class="card-top"><span class="mono">readout comparison</span><span class="pill">in-store vs unseen</span></div>
+            <h3>What the numbers said</h3>
+            <table class="mini-table">
+              <thead><tr><th>Readout</th><th>In-store NLL ↓</th><th>Unseen NLL ↓</th></tr></thead>
+              <tbody>
+                <tr><td>Base cortex</td><td>4.0907</td><td><b>3.6530</b></td></tr>
+                <tr><td>Old fixed-α mix</td><td><b>1.3206</b></td><td>3.7742</td></tr>
+                <tr class="hl"><td>Old mix + per-token max-sim gate</td><td><b>1.3332</b></td><td><b>3.6567</b></td></tr>
+                <tr><td>Cross-attention v2 + gate</td><td>2.7638</td><td>3.7550</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Per-token gating cut the unseen penalty from +0.121 to +0.004 NLL while keeping in-store recall. But on real cloze prompts similarity distributions overlap (0.417 vs 0.414), so the prompt-mean TPR gate stays for cloze.</p>
+          </article>
+          <article class="card gate-demo reveal" id="gateDemo">
+            <div class="card-top"><span class="mono">interactive · gate intuition</span><span class="pill teal">try it</span></div>
+            <h3>When should memory be trusted?</h3>
+            <div class="gate-controls" role="group" aria-label="Gate scenario">
+              <button class="chip active" data-scene="mem" type="button">In-store prompt</button>
+              <button class="chip" data-scene="unseen" type="button">Unseen text</button>
+              <button class="chip" data-scene="mix" type="button">Ambiguous boundary</button>
+            </div>
+            <div class="gate-meter">
+              <div class="meter-row"><span>top-1 similarity</span><div class="meter"><i id="simBar"></i></div><b id="simVal">0.70</b></div>
+              <div class="meter-row"><span>gate openness</span><div class="meter amber"><i id="gateBar"></i></div><b id="gateVal">on</b></div>
+            </div>
+            <div class="gate-result" id="gateText" aria-live="polite">
+              High similarity. Memory prior is trusted and added sharply to the base logits.
+            </div>
+            <p class="note">Calibration rule: choose the threshold from sentence-prefix prompts at recall-oriented TPR 0.85 — not balanced accuracy, which under-triggers on real tasks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABLATIONS -->
+    <section class="section" id="ablations">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">05 · architecture ablations</span>
+          <h2>Why the “better” transformer lost at full budget.</h2>
+          <p class="section-sub">Short runs said arch_v2 was clearly better; the full 373.6M-token run said otherwise. Ablations turned a failure into a concrete diagnosis — and a lesson in honest evaluation.</p>
+        </div>
+        <div class="timeline">
+          <div class="tl-item reveal">
+            <span class="tl-dot teal"></span>
+            <div class="tl-body">
+              <span class="mono">short runs</span>
+              <h3>Arch_v2 looked like a clear win</h3>
+              <p>RoPE + RMSNorm + SwiGLU + GQA at matched params: <b>ΔBPB −4.72%</b> across 3 seeds; at 1,000 steps <b>−6.58%</b> and +3.44 pt top-1. Cost: ~15% slower.</p>
+            </div>
+          </div>
+          <div class="tl-item reveal">
+            <span class="tl-dot red"></span>
+            <div class="tl-body">
+              <span class="mono">full budget · 373.6M tokens</span>
+              <h3>v2 lost: BPB 1.309 vs baseline 1.2935</h3>
+              <p>Training loss was much lower (2.90 vs 3.05) while validation was worse. Diagnosis narrowed to the <b>GQA KV4 bottleneck</b> and capacity allocation at ~8 epochs — not RoPE or the optimizer.</p>
+            </div>
+          </div>
+          <div class="tl-item reveal">
+            <span class="tl-dot amber"></span>
+            <div class="tl-body">
+              <span class="mono">196.6M-token ablations</span>
+              <h3>Full MHA recovers most of the gap</h3>
+              <p>Full-MHA (33.69M) reached <b>BPB 1.306 / top-1 33.17%</b> vs v2/baseline ~1.319 at the same token point. Dropout 0.1 helped slightly (1.310).</p>
+            </div>
+          </div>
+          <div class="tl-item reveal">
+            <span class="tl-dot blue"></span>
+            <div class="tl-body">
+              <span class="mono">full budget · validation</span>
+              <h3>Full-MHA closes 60% of the deficit — still second</h3>
+              <p>Best <b>BPB 1.300 / 33.55%</b> @6,800 vs baseline 1.2935 / 33.66%, and ~21% slower. Component ablations (learned-pos, LR, GELU, LayerNorm, dropout) now isolate what remains worth keeping.</p>
+            </div>
+          </div>
+        </div>
+        <div class="callout warm reveal">
+          <span class="mono">keep the baseline</span>
+          <p>The baseline 16k transformer remains the active backbone. A new architecture gets adopted only if it beats it on the frozen benchmark at matched budget — not just in a promising short run.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIMITS -->
+    <section class="section section-alt" id="limits">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">06 · limits &amp; negative results</span>
+          <h2>What this is not.</h2>
+          <p class="section-sub">A research portfolio is only as good as its honesty. These are the walls we hit — and why they define the next work.</p>
+        </div>
+        <div class="limit-grid">
+          <article class="card limit reveal"><span class="mono">NEG-01</span><h3>No general assistant</h3><p>Free-form generation is weak and open-ended arithmetic/sorting without verifier scaffolding sits near 0%. This is a 34M next-token cortex, not a chat model.</p></article>
+          <article class="card limit reveal"><span class="mono">NEG-02</span><h3>Cross-attention memory lost</h3><p>Trainable memory cross-attention scored 2.76 NLL in-store vs 1.32 for sharp retrieval — soft attention is the wrong tool for exact single-token recall.</p></article>
+          <article class="card limit reveal"><span class="mono">NEG-03</span><h3>Prototype memory trades fidelity</h3><p>The 12.2× compressed prototype store is tiny and keeps gated cloze at 36.5%, but exact per-document recall degrades; surprise pruning preserves more detail.</p></article>
+          <article class="card limit reveal"><span class="mono">NEG-04</span><h3>arch_v2 did not beat baseline</h3><p>Short-run gains did not extrapolate to 8 epochs. Full-MHA recovered most of the deficit but remained ~0.5% behind and ~21% slower.</p></article>
+          <article class="card limit reveal"><span class="mono">NEG-05</span><h3>Gates are task-shaped</h3><p>TPR-0.85 calibration works on sentence-prefix cloze prompts; per-token max-sim fails there because memory and unseen distributions overlap. Thresholds must be recalibrated per task.</p></article>
+          <article class="card limit reveal"><span class="mono">NEG-06</span><h3>Not self-aware — and not close</h3><p>It has calibrated uncertainty and provenance, but no persistent self-model, global workspace, agency, or theory of mind. We do not claim awareness; we measure functional self-monitoring only.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="section" id="roadmap">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">07 · roadmap</span>
+          <h2>Next: memory that works harder, not just larger.</h2>
+        </div>
+        <div class="road-grid">
+          <div class="road-card now reveal">
+            <span class="pill teal">now</span>
+            <h3>Memory &amp; routing</h3>
+            <ul class="ticks">
+              <li>Wire expert-bank router into chat and long-lived sessions.</li>
+              <li>Scale memory readout to span-level / multi-token targets.</li>
+              <li>Finish arch ablations; adopt only clear wins.</li>
+            </ul>
+          </div>
+          <div class="road-card reveal">
+            <span class="pill blue">next</span>
+            <h3>Working memory &amp; self-model</h3>
+            <ul class="ticks blue">
+              <li>Global workspace / recurrent state over memory, affect, task modules.</li>
+              <li>Persistent self-state: history, capabilities, commitments.</li>
+              <li>Metacognitive heads: error prediction, own-output recognition.</li>
+            </ul>
+          </div>
+          <div class="road-card reveal">
+            <span class="pill amber">later</span>
+            <h3>Scale &amp; verifiable reasoning</h3>
+            <ul class="ticks">
+              <li>16k / 32k at 35–60M and MoE rungs with same harness.</li>
+              <li>Richer task curriculum + System-2 propose→verify loops.</li>
+              <li>Episodic→cortical distillation with guarded sleep.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="quote-card reveal">
+          <p>“The memory is biologically inspired to compress information, but the mechanics of the model itself use modern standards to build a comparable model at a smaller scale.”</p>
+          <span class="mono">project thesis</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-grid">
+      <div>
+        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>BioBrain</span></a>
+        <p class="muted">Independent research notes on compressed biological-inspired memory for small transformers. Corpus: public-domain Project Gutenberg. Code and notes on GitHub; checkpoints and raw corpora stay local.</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://github.com/afraidcastle/biobrain" target="_blank" rel="noopener">Repository ↗</a>
+        <a href="https://github.com/afraidcastle/biobrain/blob/main/README.md" target="_blank" rel="noopener">Full README ↗</a>
+        <a href="https://github.com/afraidcastle/biobrain/blob/main/runs/INDEX.md" target="_blank" rel="noopener">Run index ↗</a>
+        <a href="https://github.com/afraidcastle" target="_blank" rel="noopener">@afraidcastle ↗</a>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">
+      <span class="mono">BioBrain · research portfolio</span>
+      <span class="mono">held-out splits only · no cherry-picking</span>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

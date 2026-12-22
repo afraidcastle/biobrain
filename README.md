@@ -13,7 +13,8 @@ transformer "a simulated brain". Biological roots live where brains outperform n
 compressing experience into reusable memory without catastrophic forgetting.
 
 **Folder map:** `PROJECT_INDEX.md` (layout, active entry points, common commands). Checkpoint/run index:
-`runs/INDEX.md`. Rental bundles: `dist/`. Superseded checkpoints: `_archive/superseded_runs/`.
+`runs/INDEX.md`. Rental bundles: `dist/`. Superseded checkpoints: `_archive/superseded_runs/`. Static portfolio
+site: `docs/` (GitHub Pages-ready; publish from `main` → `/docs`).
 
 ---
 

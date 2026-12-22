@@ -13,6 +13,7 @@ Root: `C:\Users\User\OneDrive\Desktop\Experiment`
 | `ROADMAP.md`, `HANDOFF.md`, `HANDOFF_PROMPT.txt` | Older planning/handoff notes |
 | `RENTAL_RUNBOOK.md`, `requirements-rental.txt` | Remote GPU setup/run instructions and deps |
 | `dist/` | Portable rental bundles (`corpus_v2_8k.tgz`, `corpus_v2_16k.tgz`, `corpus_v2_16k_v2.tgz`) |
+| `docs/` | Static portfolio website for GitHub Pages (`index.html`, `style.css`, `app.js`, `.nojekyll`) — publish from branch `main`, folder `/docs` |
 | `configs/` | Training configs: active 8k (`rental_8k.json`), 16k baseline (`rental_16k_35m_vram.json`), arch_v2, ablations (`abl_16k_v2_fullkv.json`, `abl_16k_v2_fullkv_full.json`, `abl_16k_v2_dropout.json`), 16k/32k 35M/60M scale rungs |
 | `runs/` | Model checkpoints and LoRA adapters — see `runs/INDEX.md` |
 | `corpus_v2/` | Cleaned corpus + BPE tokenizers and token bins: `v2_4k/`, `v2_8k/`, `v2_16k/`, `v2_32k/`, `bpe_*.json`, `val.txt`, `meta.json`, `tokenizer_stats.json` |
