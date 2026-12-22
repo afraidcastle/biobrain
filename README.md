@@ -434,10 +434,12 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    exploit retrieved memory), context-aligned SDR keys, span-level readout; corrected 10× cloze is still null
    (`158/280` gated = base, p=1.0), while the learned bridge improves stored-prefix readout (NLL −1.84 vs −1.49
    gate-only, 0 unseen-val harm).
-   *Started:* bridge + metal stack wired into `chat.py`; first episodic→cortical LoRA distillation
-   (`distill_memory_lora.py`) was rejected by its val-retention guard (val NLL +0.069; heldout stored
-   prompts: base .467 / memory teacher .850 / distilled .408). Negative first result — next: more
-   teacher examples, lower-LR/replay schedule, and heldout-generalization checks.
+   *Started:* bridge + metal stack wired into `chat.py`; v1 distillation rejected by retention guard
+   (val +0.069, heldout .467 base / .850 teacher / .408 distilled). **v2** (bigger teacher pool 181 rows,
+   50% train.bin replay, lr 1e-4, 80 steps) passed the guard (val +0.0084) and improved heldout slightly
+   (.467→.475), but memory-active prompts (n=51) showed **no gain** (.0588 base = .0588 distilled vs .961
+   teacher) — adapter saved as `runs/metal_16k/memory_distill_lora_v2.pt` but not wired; next needs stronger
+   capacity/longer fit or different distillation target.
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage

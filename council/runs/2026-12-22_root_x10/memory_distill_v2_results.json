@@ -1,0 +1,45 @@
+{
+  "train_prompts": 360,
+  "teacher_rows": 181,
+  "eval_prompts": 120,
+  "steps": 80,
+  "batch": 8,
+  "lora_params": 526336,
+  "val_before": {
+    "n": 19921,
+    "nll": 3.8465198360110113,
+    "top1": 0.32262436624667434
+  },
+  "val_after": {
+    "n": 19921,
+    "nll": 3.854887441748399,
+    "top1": 0.32121881431655036
+  },
+  "val_delta_nll": 0.0084,
+  "accepted": true,
+  "kl_first": 4.3847,
+  "kl_last": 3.1551,
+  "replay_first": 3.0469,
+  "replay_last": 2.8508,
+  "eval_heldout": {
+    "n": 120,
+    "base_top1": 0.4667,
+    "teacher_memory_top1": 0.85,
+    "distilled_no_memory_top1": 0.475
+  },
+  "eval_teacher_active": {
+    "n": 51,
+    "base_top1": 0.0588,
+    "teacher_memory_top1": 0.9608,
+    "distilled_no_memory_top1": 0.0588
+  },
+  "eval_train_rows": {
+    "n": 150,
+    "base_top1": 0.0333,
+    "teacher_memory_top1": 0.9933,
+    "distilled_no_memory_top1": 0.12
+  },
+  "lora_saved": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\runs\\metal_16k\\memory_distill_lora_v2.pt",
+  "elapsed_s": 85.6,
+  "errors": []
+}
