@@ -170,6 +170,13 @@ Protocol v2: BPB (bits/byte) primary; 200k val tokens; n-gram baselines fit on 5
   gated cloze: surprise-50 **36.5%**, span64 34.4%, span32 35.4%, span16 35.4%, raw (2.23 MB) 33.3%.
   Active store stays surprise-50 (best cloze); `cortex_v2/episodic_memory_16k_span64.pt` saved as optional
   contiguous-span channel (`span_prune_results.json`, `window_prune_results.json`).
+- **Dual-channel episodic memory (P48)**: `OwnBrain(..., exact_memory_path=...)` loads optional second channel;
+  `generate_text` checks exact matches first and copies them, falling back to the gated surprise-50 gist mix;
+  `read_tokens` writes both channels; gated cloze path stays on primary (unchanged 36.5%). Chat wires
+  `episodic_memory_16k_sleepraw.pt` (31,868 eps, 2.235 MB) as exact verbatim channel alongside active compressed
+  store (1.135 MB): stored-prefix 16-token continuation **0.31 → 1.00 exact**, random 16-token recall
+  **top-1 .127 → .295, exact 1/64 → 16/64**; optional span64 exact channel gives .188 / 8/64 (total 2.27 MB vs 3.37 MB).
+  Primary gist store still highest cloze; dual_raw chosen for chat verbatim recall (`dual_memory_results.json`).
 
 ### Migrated brain layer for `rental_8k` (`migrate_cortex.py --tag 8k`)
 - **Episodic store**: raw `cortex_v2/episodic_memory_8k.pt` = 31,872 SDR episodes / 4 stream books, 2.14 MB;

@@ -52,6 +52,8 @@ OWN_GATE_RAW = Path("cortex_v2/memory_gate_16k.json")
 OWN_GATE_COMPRESSED = Path("cortex_v2/memory_gate_16k_compressed.json")
 OWN_GATE = OWN_GATE_COMPRESSED if OWN_GATE_COMPRESSED.exists() else OWN_GATE_RAW
 OWN_TASK_LORA = Path("runs/ret_lora64_replay_16k_gelu/star_lora.pt")
+# optional verbatim/span exact-recall channel alongside the gist store
+OWN_EXACT = Path("cortex_v2/episodic_memory_16k_sleepraw.pt")
 # fallback to the 8k arm if the 16k GELU artifacts are unavailable
 if not OWN_CKPT.exists():
     OWN_CKPT = Path("runs/rental_8k/best.pt")
@@ -551,7 +553,8 @@ def main():
                 except Exception:
                     pass
             ob = OwnBrain(cortex, memory_path=OWN_MEM, semantic_path=OWN_SEM,
-                          gate_threshold=gate_thr)
+                          gate_threshold=gate_thr,
+                          exact_memory_path=OWN_EXACT if OWN_EXACT.exists() else None)
             if ConfidenceMonitor is not None and OWN_CONF.exists():
                 try:
                     own_mon = ConfidenceMonitor.load(OWN_CONF)
@@ -632,9 +635,11 @@ def main():
             else:
                 print("[pretrained] GPT-2 cortex not loaded (use /cortex ... or /mind)")
             if ob is not None:
+                exact_txt = (f" | exact={len(ob.exact_memory)} ({Path(ob.exact_memory_path).name})"
+                             if ob.exact_memory is not None else "")
                 print(f"[own] {ob.cortex.name} params={ob.cortex.model.num_params()/1e6:.2f}M "
                       f"episodes={ob.episodes} docs={len(ob.docs)} active={own_active} "
-                      f"store={ob.memory_path}")
+                      f"store={ob.memory_path}{exact_txt}")
             else:
                 print(f"[own] not loaded | active={own_active} | "
                       f"ckpt={'ok' if OWN_CKPT.exists() else 'missing'} "
@@ -844,6 +849,9 @@ def main():
                           f"V={c.V} ctx={c.ctx} tokenizer {c.tok_path.name} | active={own_active}")
                     print(f"  [own] episodes={b.episodes} docs={len(b.docs)} | alpha={b.alpha} "
                           f"k={b.k} temp={b.temp} key={b.memory.key_mode} | store={b.memory_path}")
+                    if b.exact_memory is not None:
+                        print(f"  [own] exact/verbatim channel: {len(b.exact_memory)} episodes | "
+                              f"store={b.exact_memory_path} | sim_thresh={b.exact_sim_thresh}")
                     print(f"  [own] semantic bridge: "
                           f"{'loaded (V=%d, k=%d)' % (b.bridge.V, b.bridge.k) if b.bridge is not None else 'not loaded'}"
                           f" | calibrated confidence: {'loaded' if own_mon is not None else 'none'}"

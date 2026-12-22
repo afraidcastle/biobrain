@@ -125,7 +125,8 @@ class OwnBrain:
 
     def __init__(self, cortex: OwnCortex, memory_path=None, max_items=50000,
                  alpha=0.2, k=16, temp=0.08, key_mode="sdr", sdr_k=64,
-                 semantic_path=None, gate_threshold=0.65):
+                 semantic_path=None, gate_threshold=0.65,
+                 exact_memory_path=None, exact_sim_thresh=0.97):
         self.cortex = cortex
         self.alpha = float(alpha)
         self.k = int(k)
@@ -147,6 +148,9 @@ class OwnBrain:
                 self.bridge = None
         self.memory_path = Path(memory_path) if memory_path else None
         self.loaded_from_disk = False
+        self.exact_memory = None
+        self.exact_memory_path = None
+        self.exact_sim_thresh = float(exact_sim_thresh)
         if self.memory_path and self.memory_path.exists():
             try:
                 _kind = torch.load(self.memory_path, map_location="cpu", weights_only=False).get("kind")
@@ -171,6 +175,36 @@ class OwnBrain:
                     except Exception:
                         self.next_doc_id = len(self.docs)
                 self.loaded_from_disk = True
+
+        # Optional second episodic channel for verbatim / span recall
+        # (e.g. raw or span-window store) while `self.memory` stays the
+        # surprise-pruned gist channel used by gated mixed readout.
+        if exact_memory_path is not None:
+            ep = Path(exact_memory_path)
+            if ep.exists():
+                try:
+                    em = EpisodicMemory.load(ep, cortex.device,
+                                             key_mode=self.key_mode, sdr_k=self.sdr_k)
+                    if em.keys.shape[1] == cortex.d and len(em) > 0:
+                        self.exact_memory = em
+                        self.exact_memory_path = str(ep)
+                except Exception:
+                    self.exact_memory = None
+                    self.exact_memory_path = None
+
+    def _exact_memory_match(self, h):
+        """Return one-hot exact episodic target if the exact channel confirms a match."""
+        if self.exact_memory is None or len(self.exact_memory) == 0:
+            return None
+        try:
+            mp, ex = self.exact_memory.query_probs(
+                h[-1:], self.cortex.V, k=self.k, temp=self.temp,
+                exact_thresh=self.exact_sim_thresh)
+            if bool(ex[0]):
+                return mp[0]
+        except Exception:
+            return None
+        return None
 
     @property
     def episodes(self):
@@ -246,8 +280,10 @@ class OwnBrain:
             lse = torch.logsumexp(logits, dim=-1)
             lp = logits.gather(1, tgt[:, None]).squeeze(1) - lse
             p = torch.exp(lp).clamp(0, 1)
-            self.memory.write(h, tgt, 1.0 - p,
-                              doc_ids=torch.full((tgt.numel(),), int(doc_id), dtype=torch.long))
+            batch_docs = torch.full((tgt.numel(),), int(doc_id), dtype=torch.long)
+            self.memory.write(h, tgt, 1.0 - p, doc_ids=batch_docs)
+            if self.exact_memory is not None:
+                self.exact_memory.write(h, tgt, 1.0 - p, doc_ids=batch_docs)
             nll += float(-lp.sum())
             surp_sum += float((1.0 - p).sum())
             ok += int((logits.argmax(-1) == tgt).sum())
@@ -331,7 +367,11 @@ class OwnBrain:
         for _ in range(int(tokens)):
             h, logits = c.hidden_logits(cur[-c.max_ctx:])
             step_logits = logits[-1]
-            if use_memory and len(self.memory) > 0:
+            exact_p = self._exact_memory_match(h) if (use_memory and self.exact_memory is not None) else None
+            if exact_p is not None:
+                # verbatim span channel overrides cortical guess
+                step_logits = torch.log(exact_p.clamp_min(1e-12))
+            elif use_memory and len(self.memory) > 0:
                 gate_val = self.memory_gate_value(h)
                 if self.gate_threshold is None or gate_val >= self.gate_threshold:
                     p_b = torch.softmax(step_logits, dim=-1)

@@ -1,0 +1,38 @@
+{
+  "surprise50_only_len100": {
+    "top1": 0.312,
+    "exact": false
+  },
+  "dual_raw_len100": {
+    "top1": 1.0,
+    "exact": true
+  },
+  "dual_span64_len100": {
+    "top1": 0.312,
+    "exact": false
+  },
+  "surprise50_only_len248": {
+    "top1": 0.812,
+    "exact": false
+  },
+  "dual_raw_len248": {
+    "top1": 0.812,
+    "exact": false
+  },
+  "dual_span64_len248": {
+    "top1": 0.812,
+    "exact": false
+  },
+  "surprise50_only_random": {
+    "top1": 0.127,
+    "exact": "1/64"
+  },
+  "dual_raw_random": {
+    "top1": 0.295,
+    "exact": "16/64"
+  },
+  "dual_span64_random": {
+    "top1": 0.188,
+    "exact": "8/64"
+  }
+}
