@@ -1,0 +1,118 @@
+{
+  "pct": 85.0,
+  "snap_threshold": 0.6315,
+  "train_assoc_quantiles": {
+    "50": 0.5906,
+    "75": 0.6187,
+    "85": 0.6315,
+    "90": 0.644,
+    "95": 0.6616
+  },
+  "results": {
+    "indist": {
+      "cortisol": {
+        "n": 96,
+        "mode": "cortisol",
+        "snap_threshold": 0.6315,
+        "accuracy": 0.4479,
+        "nll": 2.3927,
+        "mean_focus_gain": 0.7316,
+        "daydream_frac": 0.5,
+        "snaps": 12,
+        "snap_accuracy": 0.1667,
+        "nonsnap_accuracy": 0.4881,
+        "mean_stress": 0.9418,
+        "max_stress": 1.0,
+        "end_stress": 0.652,
+        "first_half_acc": 0.375,
+        "second_half_acc": 0.5208,
+        "hp_state": {
+          "state": "daydream",
+          "daydream_left": 13,
+          "focus_lock": 0,
+          "snaps": 12,
+          "daydreams": 13,
+          "pivots": 0
+        }
+      },
+      "mixed": {
+        "n": 96,
+        "mode": "mixed",
+        "snap_threshold": 0.6315,
+        "accuracy": 0.4583,
+        "nll": 2.3229,
+        "mean_focus_gain": 1.0062,
+        "daydream_frac": 0.0,
+        "snaps": 1,
+        "snap_accuracy": 0.0,
+        "nonsnap_accuracy": 0.4632,
+        "mean_stress": 0.0651,
+        "max_stress": 0.6,
+        "end_stress": 0.0,
+        "first_half_acc": 0.4167,
+        "second_half_acc": 0.5,
+        "hp_state": {
+          "state": "focused",
+          "daydream_left": 0,
+          "focus_lock": 0,
+          "snaps": 1,
+          "daydreams": 1,
+          "pivots": 0
+        }
+      }
+    },
+    "paraphrase": {
+      "cortisol": {
+        "n": 96,
+        "mode": "cortisol",
+        "snap_threshold": 0.6315,
+        "accuracy": 0.2917,
+        "nll": 3.7577,
+        "mean_focus_gain": 0.6543,
+        "daydream_frac": 0.5938,
+        "snaps": 10,
+        "snap_accuracy": 0.4,
+        "nonsnap_accuracy": 0.2791,
+        "mean_stress": 0.9703,
+        "max_stress": 1.0,
+        "end_stress": 1.0,
+        "first_half_acc": 0.3125,
+        "second_half_acc": 0.2708,
+        "hp_state": {
+          "state": "focused",
+          "daydream_left": 0,
+          "focus_lock": 2,
+          "snaps": 10,
+          "daydreams": 11,
+          "pivots": 0
+        }
+      },
+      "mixed": {
+        "n": 96,
+        "mode": "mixed",
+        "snap_threshold": 0.6315,
+        "accuracy": 0.3021,
+        "nll": 3.7496,
+        "mean_focus_gain": 0.884,
+        "daydream_frac": 0.2396,
+        "snaps": 3,
+        "snap_accuracy": 0.3333,
+        "nonsnap_accuracy": 0.3011,
+        "mean_stress": 0.2552,
+        "max_stress": 1.0,
+        "end_stress": 0.0,
+        "first_half_acc": 0.3125,
+        "second_half_acc": 0.2917,
+        "hp_state": {
+          "state": "focused",
+          "daydream_left": 0,
+          "focus_lock": 0,
+          "snaps": 3,
+          "daydreams": 3,
+          "pivots": 0
+        }
+      }
+    }
+  },
+  "elapsed_s": 43.4
+}

@@ -502,6 +502,12 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    fixed-focus .4583 vs cortisol-only .4062; paraphrase **.3021** = baseline (cortisol-only .2917); daydream down
    to **12.5% / 39.6%**; stress ends 0. Coupling rescues cortisol damage but does not beat the fixed baseline yet;
    snaps still 0 (threshold .80 > assoc .588).
+   **Calibrated snap threshold** (`calibrated_snap_eval.py`; 85th percentile of training association = **.6315**):
+   cortisol-only in-dist **.4479** (vs .4062 with fixed .80; 12 snaps, daydream 50%, stress ends .652) but paraphrase
+   .2917; mixed in-dist **.4583 = fixed baseline** (NLL 2.3229, daydream 0%, 1 snap), paraphrase **.3021 = baseline**
+   (NLL 3.7496, daydream 24%, 3 snaps), stress ends 0. Calibrated snaps make snapping fire and rescue the
+   cortisol-only and mixed controllers to baseline, but do not beat fixed focus; snap accuracy is weak/small-n
+   (0/1 in-dist, 1/3 paraphrase).
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage
