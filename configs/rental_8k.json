@@ -1,0 +1,29 @@
+{
+  "name": "rental_8k",
+  "data_dir": "corpus_v2/v2_8k",
+  "vocab_size": 8192,
+  "d_model": 384,
+  "n_layers": 6,
+  "n_heads": 6,
+  "d_ff": 1536,
+  "ctx": 256,
+  "dropout": 0.0,
+  "train": {
+    "batch_size": 16,
+    "grad_accum": 4,
+    "lr": 0.0006,
+    "min_lr": 0.00006,
+    "warmup_frac": 0.03,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "grad_clip": 1.0,
+    "max_steps": 9000,
+    "eval_interval": 250,
+    "eval_batches": 30,
+    "log_interval": 25,
+    "seed": 1337,
+    "bf16": true
+  },
+  "out_dir": "runs/rental_8k"
+}

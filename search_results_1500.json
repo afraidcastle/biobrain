@@ -1,0 +1,22 @@
+{
+ "books": 2,
+ "eval_book": 2,
+ "positions": 1500,
+ "k": 5,
+ "episodes": 22250,
+ "base_greedy": 0.1693,
+ "mix_greedy_alpha0.2": 0.18,
+ "oracle_topk_hit": 0.378,
+ "sample_p_mix_T0.8": 0.0903,
+ "search_top1_by_lam": {
+  "0.0": 0.18,
+  "0.05": 0.1833,
+  "0.1": 0.1833,
+  "0.15": 0.1833,
+  "0.2": 0.184,
+  "0.3": 0.1833
+ },
+ "episodic_only_greedy": 0.1527,
+ "candidate_mean_pmix_of_true": 0.06365,
+ "seconds": 11.8
+}

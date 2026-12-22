@@ -1,0 +1,2210 @@
+[
+ {
+  "id": "cloze-pg1023-000",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.625,
+  "prompt_max": 0.765625,
+  "prompt_mean": 0.6887019276618958,
+  "base_pick": 3,
+  "mem_pick": 1,
+  "base_scores": [
+   -10.279,
+   -11.214,
+   -9.229,
+   -8.031
+  ],
+  "mem_scores": [
+   -10.502,
+   -7.341,
+   -9.452,
+   -8.254
+  ]
+ },
+ {
+  "id": "cloze-pg1023-001",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.5625,
+  "prompt_max": 0.84375,
+  "prompt_mean": 0.7005208134651184,
+  "base_pick": 3,
+  "mem_pick": 3,
+  "base_scores": [
+   -13.238,
+   -15.516,
+   -8.223,
+   -6.39
+  ],
+  "mem_scores": [
+   -13.461,
+   -15.74,
+   -8.039,
+   -5.538
+  ]
+ },
+ {
+  "id": "cloze-pg1023-002",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.53125,
+  "prompt_max": 1.0,
+  "prompt_mean": 0.7311580777168274,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -7.438,
+   -11.76,
+   -10.823,
+   -8.929
+  ],
+  "mem_scores": [
+   -7.371,
+   -11.983,
+   -11.047,
+   -9.152
+  ]
+ },
+ {
+  "id": "cloze-pg1023-003",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.515625,
+  "prompt_max": 0.828125,
+  "prompt_mean": 0.638671875,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -4.337,
+   -8.581,
+   -6.093,
+   -9.33
+  ],
+  "mem_scores": [
+   -4.367,
+   -8.805,
+   -6.286,
+   -9.553
+  ]
+ },
+ {
+  "id": "cloze-pg1023-004",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 0,
+  "prompt_last": 0.46875,
+  "prompt_max": 0.75,
+  "prompt_mean": 0.6590909361839294,
+  "base_pick": 3,
+  "mem_pick": 2,
+  "base_scores": [
+   -7.31,
+   -10.19,
+   -4.548,
+   -4.495
+  ],
+  "mem_scores": [
+   -7.533,
+   -8.05,
+   -4.49,
+   -4.718
+  ]
+ },
+ {
+  "id": "cloze-pg1023-005",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.484375,
+  "prompt_max": 0.796875,
+  "prompt_mean": 0.676682710647583,
+  "base_pick": 3,
+  "mem_pick": 3,
+  "base_scores": [
+   -10.825,
+   -8.321,
+   -6.292,
+   -5.981
+  ],
+  "mem_scores": [
+   -8.951,
+   -8.544,
+   -6.515,
+   -6.204
+  ]
+ },
+ {
+  "id": "cloze-pg1023-006",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.453125,
+  "prompt_max": 0.84375,
+  "prompt_mean": 0.69921875,
+  "base_pick": 1,
+  "mem_pick": 1,
+  "base_scores": [
+   -10.144,
+   -7.13,
+   -10.749,
+   -13.854
+  ],
+  "mem_scores": [
+   -10.367,
+   -7.353,
+   -10.972,
+   -14.077
+  ]
+ },
+ {
+  "id": "cloze-pg1023-007",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.484375,
+  "prompt_max": 0.78125,
+  "prompt_mean": 0.6611328125,
+  "base_pick": 3,
+  "mem_pick": 3,
+  "base_scores": [
+   -8.158,
+   -12.382,
+   -10.882,
+   -5.406
+  ],
+  "mem_scores": [
+   -8.381,
+   -12.605,
+   -11.105,
+   -5.629
+  ]
+ },
+ {
+  "id": "cloze-pg1023-008",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.53125,
+  "prompt_max": 1.0,
+  "prompt_mean": 0.6860795617103577,
+  "base_pick": 3,
+  "mem_pick": 3,
+  "base_scores": [
+   -10.414,
+   -7.854,
+   -8.335,
+   -6.012
+  ],
+  "mem_scores": [
+   -10.637,
+   -8.077,
+   -8.558,
+   -6.235
+  ]
+ },
+ {
+  "id": "cloze-pg1023-009",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.640625,
+  "prompt_max": 1.0,
+  "prompt_mean": 0.6664870381355286,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -4.084,
+   -6.71,
+   -10.718,
+   -12.595
+  ],
+  "mem_scores": [
+   -3.52,
+   -6.933,
+   -10.942,
+   -12.818
+  ]
+ },
+ {
+  "id": "cloze-pg1023-010",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.78125,
+  "prompt_max": 0.859375,
+  "prompt_mean": 0.7398896813392639,
+  "base_pick": 3,
+  "mem_pick": 3,
+  "base_scores": [
+   -9.809,
+   -9.113,
+   -15.914,
+   -6.951
+  ],
+  "mem_scores": [
+   -10.032,
+   -9.336,
+   -16.137,
+   -7.174
+  ]
+ },
+ {
+  "id": "cloze-pg1023-011",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.515625,
+  "prompt_max": 1.0,
+  "prompt_mean": 0.7250000238418579,
+  "base_pick": 1,
+  "mem_pick": 1,
+  "base_scores": [
+   -16.034,
+   -5.663,
+   -9.729,
+   -8.618
+  ],
+  "mem_scores": [
+   -16.257,
+   -5.886,
+   -9.952,
+   -8.841
+  ]
+ },
+ {
+  "id": "cloze-pg1023-012",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.515625,
+  "prompt_max": 0.703125,
+  "prompt_mean": 0.609375,
+  "base_pick": 3,
+  "mem_pick": 3,
+  "base_scores": [
+   -13.176,
+   -8.141,
+   -8.431,
+   -6.624
+  ],
+  "mem_scores": [
+   -13.4,
+   -7.964,
+   -8.351,
+   -6.802
+  ]
+ },
+ {
+  "id": "cloze-pg1023-013",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.546875,
+  "prompt_max": 0.859375,
+  "prompt_mean": 0.74609375,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -6.382,
+   -9.452,
+   -7.99,
+   -6.716
+  ],
+  "mem_scores": [
+   -6.579,
+   -9.675,
+   -8.214,
+   -6.939
+  ]
+ },
+ {
+  "id": "cloze-pg1023-014",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.46875,
+  "prompt_max": 1.0,
+  "prompt_mean": 0.6672794222831726,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -5.704,
+   -9.967,
+   -6.7,
+   -8.249
+  ],
+  "mem_scores": [
+   -5.878,
+   -10.19,
+   -6.873,
+   -8.472
+  ]
+ },
+ {
+  "id": "cloze-pg1257-015",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.625,
+  "prompt_max": 0.71875,
+  "prompt_mean": 0.6164773106575012,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -6.492,
+   -9.111,
+   -6.72,
+   -9.869
+  ],
+  "mem_scores": [
+   -5.481,
+   -9.334,
+   -6.943,
+   -10.092
+  ]
+ },
+ {
+  "id": "cloze-pg1257-016",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.484375,
+  "prompt_max": 0.734375,
+  "prompt_mean": 0.5864583849906921,
+  "base_pick": 3,
+  "mem_pick": 1,
+  "base_scores": [
+   -12.147,
+   -7.099,
+   -10.469,
+   -6.679
+  ],
+  "mem_scores": [
+   -12.37,
+   -6.386,
+   -10.692,
+   -6.902
+  ]
+ },
+ {
+  "id": "cloze-pg1257-017",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.453125,
+  "prompt_max": 0.671875,
+  "prompt_mean": 0.587890625,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -5.225,
+   -8.831,
+   -8.927,
+   -5.692
+  ],
+  "mem_scores": [
+   -4.825,
+   -9.054,
+   -9.15,
+   -5.915
+  ]
+ },
+ {
+  "id": "cloze-pg1257-018",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.484375,
+  "prompt_max": 0.734375,
+  "prompt_mean": 0.6495535969734192,
+  "base_pick": 0,
+  "mem_pick": 3,
+  "base_scores": [
+   -8.07,
+   -12.389,
+   -8.329,
+   -9.807
+  ],
+  "mem_scores": [
+   -8.293,
+   -12.613,
+   -8.552,
+   -7.749
+  ]
+ },
+ {
+  "id": "cloze-pg1257-019",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.46875,
+  "prompt_max": 0.765625,
+  "prompt_mean": 0.6142857074737549,
+  "base_pick": 2,
+  "mem_pick": 2,
+  "base_scores": [
+   -6.756,
+   -7.361,
+   -5.117,
+   -8.226
+  ],
+  "mem_scores": [
+   -6.852,
+   -7.584,
+   -5.34,
+   -8.45
+  ]
+ },
+ {
+  "id": "cloze-pg1257-020",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 1,
+  "prompt_last": 0.84375,
+  "prompt_max": 1.0,
+  "prompt_mean": 0.8199013471603394,
+  "base_pick": 3,
+  "mem_pick": 2,
+  "base_scores": [
+   -7.527,
+   -6.03,
+   -7.444,
+   -5.997
+  ],
+  "mem_scores": [
+   -5.993,
+   -6.253,
+   -1.777,
+   -6.22
+  ]
+ },
+ {
+  "id": "cloze-pg1257-021",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.53125,
+  "prompt_max": 0.8125,
+  "prompt_mean": 0.6959134936332703,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -8.02,
+   -8.313,
+   -9.929,
+   -8.221
+  ],
+  "mem_scores": [
+   -8.243,
+   -8.536,
+   -10.153,
+   -8.444
+  ]
+ },
+ {
+  "id": "cloze-pg1257-022",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.546875,
+  "prompt_max": 0.796875,
+  "prompt_mean": 0.6991071701049805,
+  "base_pick": 3,
+  "mem_pick": 3,
+  "base_scores": [
+   -7.308,
+   -10.021,
+   -9.248,
+   -6.986
+  ],
+  "mem_scores": [
+   -7.531,
+   -10.244,
+   -9.471,
+   -5.923
+  ]
+ },
+ {
+  "id": "cloze-pg1257-023",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.46875,
+  "prompt_max": 0.859375,
+  "prompt_mean": 0.7229729890823364,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -6.327,
+   -13.126,
+   -8.718,
+   -6.457
+  ],
+  "mem_scores": [
+   -6.55,
+   -13.349,
+   -8.941,
+   -6.681
+  ]
+ },
+ {
+  "id": "cloze-pg1257-024",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.515625,
+  "prompt_max": 0.765625,
+  "prompt_mean": 0.6812500357627869,
+  "base_pick": 1,
+  "mem_pick": 1,
+  "base_scores": [
+   -9.425,
+   -9.125,
+   -11.722,
+   -13.853
+  ],
+  "mem_scores": [
+   -9.648,
+   -9.348,
+   -11.945,
+   -14.076
+  ]
+ },
+ {
+  "id": "cloze-pg1257-025",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.515625,
+  "prompt_max": 0.84375,
+  "prompt_mean": 0.6953125,
+  "base_pick": 3,
+  "mem_pick": 3,
+  "base_scores": [
+   -10.104,
+   -12.461,
+   -9.225,
+   -9.127
+  ],
+  "mem_scores": [
+   -10.327,
+   -12.684,
+   -9.448,
+   -9.35
+  ]
+ },
+ {
+  "id": "cloze-pg1257-026",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.453125,
+  "prompt_max": 0.765625,
+  "prompt_mean": 0.614062488079071,
+  "base_pick": 1,
+  "mem_pick": 2,
+  "base_scores": [
+   -12.301,
+   -7.054,
+   -7.539,
+   -8.489
+  ],
+  "mem_scores": [
+   -12.525,
+   -7.278,
+   -7.15,
+   -8.712
+  ]
+ },
+ {
+  "id": "cloze-pg1257-027",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.46875,
+  "prompt_max": 0.734375,
+  "prompt_mean": 0.624131977558136,
+  "base_pick": 1,
+  "mem_pick": 1,
+  "base_scores": [
+   -6.446,
+   -5.332,
+   -7.296,
+   -12.501
+  ],
+  "mem_scores": [
+   -6.312,
+   -5.556,
+   -7.52,
+   -12.724
+  ]
+ },
+ {
+  "id": "cloze-pg1257-028",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.5,
+  "prompt_max": 0.875,
+  "prompt_mean": 0.7261513471603394,
+  "base_pick": 2,
+  "mem_pick": 2,
+  "base_scores": [
+   -6.97,
+   -5.884,
+   -5.038,
+   -8.551
+  ],
+  "mem_scores": [
+   -7.096,
+   -6.075,
+   -5.078,
+   -8.774
+  ]
+ },
+ {
+  "id": "cloze-pg1257-029",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.53125,
+  "prompt_max": 0.84375,
+  "prompt_mean": 0.6770833134651184,
+  "base_pick": 2,
+  "mem_pick": 2,
+  "base_scores": [
+   -6.622,
+   -11.417,
+   -5.805,
+   -13.032
+  ],
+  "mem_scores": [
+   -6.846,
+   -11.64,
+   -6.028,
+   -13.255
+  ]
+ },
+ {
+  "id": "cloze-pg145-030",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.484375,
+  "prompt_max": 1.0,
+  "prompt_mean": 0.8324652910232544,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -4.774,
+   -8.254,
+   -7.303,
+   -8.31
+  ],
+  "mem_scores": [
+   -4.997,
+   -8.477,
+   -7.527,
+   -8.533
+  ]
+ },
+ {
+  "id": "cloze-pg145-031",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.46875,
+  "prompt_max": 0.765625,
+  "prompt_mean": 0.640625,
+  "base_pick": 1,
+  "mem_pick": 2,
+  "base_scores": [
+   -7.722,
+   -7.491,
+   -8.943,
+   -7.673
+  ],
+  "mem_scores": [
+   -7.945,
+   -7.715,
+   -6.756,
+   -7.647
+  ]
+ },
+ {
+  "id": "cloze-pg145-032",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.78125,
+  "prompt_max": 0.890625,
+  "prompt_mean": 0.7281250357627869,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -8.139,
+   -16.563,
+   -10.862,
+   -10.29
+  ],
+  "mem_scores": [
+   -8.362,
+   -16.786,
+   -11.085,
+   -10.514
+  ]
+ },
+ {
+  "id": "cloze-pg145-033",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.59375,
+  "prompt_max": 1.0,
+  "prompt_mean": 0.778124988079071,
+  "base_pick": 3,
+  "mem_pick": 3,
+  "base_scores": [
+   -8.51,
+   -7.545,
+   -7.631,
+   -5.713
+  ],
+  "mem_scores": [
+   -8.324,
+   -7.653,
+   -7.854,
+   -4.787
+  ]
+ },
+ {
+  "id": "cloze-pg145-034",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.5625,
+  "prompt_max": 0.734375,
+  "prompt_mean": 0.6510416865348816,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -3.722,
+   -6.246,
+   -6.505,
+   -8.325
+  ],
+  "mem_scores": [
+   -3.945,
+   -6.469,
+   -6.116,
+   -7.512
+  ]
+ },
+ {
+  "id": "cloze-pg145-035",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 1,
+  "prompt_last": 0.4375,
+  "prompt_max": 0.8125,
+  "prompt_mean": 0.6957720518112183,
+  "base_pick": 2,
+  "mem_pick": 0,
+  "base_scores": [
+   -8.949,
+   -8.36,
+   -7.996,
+   -8.7
+  ],
+  "mem_scores": [
+   -6.651,
+   -8.583,
+   -8.219,
+   -8.923
+  ]
+ },
+ {
+  "id": "cloze-pg145-036",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.46875,
+  "prompt_max": 1.0,
+  "prompt_mean": 0.8125,
+  "base_pick": 3,
+  "mem_pick": 3,
+  "base_scores": [
+   -6.997,
+   -6.641,
+   -9.482,
+   -5.567
+  ],
+  "mem_scores": [
+   -7.22,
+   -6.864,
+   -9.705,
+   -5.043
+  ]
+ },
+ {
+  "id": "cloze-pg145-037",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.5,
+  "prompt_max": 0.84375,
+  "prompt_mean": 0.7131696939468384,
+  "base_pick": 1,
+  "mem_pick": 1,
+  "base_scores": [
+   -7.01,
+   -5.772,
+   -9.427,
+   -6.407
+  ],
+  "mem_scores": [
+   -6.48,
+   -5.996,
+   -9.65,
+   -6.631
+  ]
+ },
+ {
+  "id": "cloze-pg145-038",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.484375,
+  "prompt_max": 0.859375,
+  "prompt_mean": 0.683238685131073,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -6.947,
+   -8.504,
+   -9.492,
+   -7.119
+  ],
+  "mem_scores": [
+   -7.171,
+   -8.727,
+   -9.715,
+   -7.342
+  ]
+ },
+ {
+  "id": "cloze-pg145-039",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.5625,
+  "prompt_max": 0.84375,
+  "prompt_mean": 0.708984375,
+  "base_pick": 3,
+  "mem_pick": 3,
+  "base_scores": [
+   -10.493,
+   -9.561,
+   -6.831,
+   -6.306
+  ],
+  "mem_scores": [
+   -10.716,
+   -9.784,
+   -7.012,
+   -6.118
+  ]
+ },
+ {
+  "id": "cloze-pg145-040",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.53125,
+  "prompt_max": 0.90625,
+  "prompt_mean": 0.7925347089767456,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -4.347,
+   -14.096,
+   -6.819,
+   -4.637
+  ],
+  "mem_scores": [
+   -4.466,
+   -14.319,
+   -7.042,
+   -4.638
+  ]
+ },
+ {
+  "id": "cloze-pg145-041",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.484375,
+  "prompt_max": 1.0,
+  "prompt_mean": 0.7483108043670654,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -6.793,
+   -9.412,
+   -8.823,
+   -9.191
+  ],
+  "mem_scores": [
+   -7.016,
+   -9.635,
+   -9.046,
+   -9.414
+  ]
+ },
+ {
+  "id": "cloze-pg145-042",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.515625,
+  "prompt_max": 1.0,
+  "prompt_mean": 0.7494792342185974,
+  "base_pick": 2,
+  "mem_pick": 2,
+  "base_scores": [
+   -9.456,
+   -8.028,
+   -6.673,
+   -8.961
+  ],
+  "mem_scores": [
+   -7.945,
+   -8.251,
+   -6.896,
+   -9.184
+  ]
+ },
+ {
+  "id": "cloze-pg145-043",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.515625,
+  "prompt_max": 1.0,
+  "prompt_mean": 0.7365451455116272,
+  "base_pick": 2,
+  "mem_pick": 2,
+  "base_scores": [
+   -8.052,
+   -10.982,
+   -7.822,
+   -8.762
+  ],
+  "mem_scores": [
+   -7.869,
+   -11.205,
+   -7.032,
+   -8.985
+  ]
+ },
+ {
+  "id": "cloze-pg145-044",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.515625,
+  "prompt_max": 1.0,
+  "prompt_mean": 0.6935096383094788,
+  "base_pick": 2,
+  "mem_pick": 2,
+  "base_scores": [
+   -8.783,
+   -8.961,
+   -6.375,
+   -10.517
+  ],
+  "mem_scores": [
+   -9.006,
+   -9.184,
+   -6.598,
+   -10.74
+  ]
+ },
+ {
+  "id": "cloze-pg16328-045",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.546875,
+  "prompt_max": 0.765625,
+  "prompt_mean": 0.5875000357627869,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -8.017,
+   -14.115,
+   -9.379,
+   -11.347
+  ],
+  "mem_scores": [
+   -8.24,
+   -14.338,
+   -8.345,
+   -11.57
+  ]
+ },
+ {
+  "id": "cloze-pg16328-046",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.609375,
+  "prompt_max": 0.875,
+  "prompt_mean": 0.7294408082962036,
+  "base_pick": 1,
+  "mem_pick": 1,
+  "base_scores": [
+   -8.802,
+   -4.081,
+   -11.223,
+   -7.587
+  ],
+  "mem_scores": [
+   -9.025,
+   -4.248,
+   -11.446,
+   -7.81
+  ]
+ },
+ {
+  "id": "cloze-pg16328-047",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.53125,
+  "prompt_max": 0.90625,
+  "prompt_mean": 0.7243589758872986,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -6.914,
+   -12.977,
+   -11.576,
+   -10.646
+  ],
+  "mem_scores": [
+   -7.098,
+   -13.2,
+   -11.799,
+   -10.87
+  ]
+ },
+ {
+  "id": "cloze-pg16328-048",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.75,
+  "prompt_max": 0.796875,
+  "prompt_mean": 0.6147321462631226,
+  "base_pick": 1,
+  "mem_pick": 1,
+  "base_scores": [
+   -6.439,
+   -5.872,
+   -9.134,
+   -8.153
+  ],
+  "mem_scores": [
+   -6.662,
+   -6.095,
+   -9.357,
+   -8.376
+  ]
+ },
+ {
+  "id": "cloze-pg16328-049",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 1,
+  "prompt_last": 0.546875,
+  "prompt_max": 0.796875,
+  "prompt_mean": 0.6629464626312256,
+  "base_pick": 0,
+  "mem_pick": 3,
+  "base_scores": [
+   -7.641,
+   -12.752,
+   -9.48,
+   -8.281
+  ],
+  "mem_scores": [
+   -7.864,
+   -12.975,
+   -7.838,
+   -6.931
+  ]
+ },
+ {
+  "id": "cloze-pg16328-050",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.5,
+  "prompt_max": 0.796875,
+  "prompt_mean": 0.59375,
+  "base_pick": 3,
+  "mem_pick": 3,
+  "base_scores": [
+   -10.323,
+   -11.385,
+   -10.89,
+   -6.959
+  ],
+  "mem_scores": [
+   -9.124,
+   -8.836,
+   -11.113,
+   -7.182
+  ]
+ },
+ {
+  "id": "cloze-pg16328-051",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.59375,
+  "prompt_max": 0.765625,
+  "prompt_mean": 0.6540178656578064,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -6.147,
+   -12.163,
+   -8.773,
+   -9.421
+  ],
+  "mem_scores": [
+   -6.331,
+   -12.386,
+   -8.211,
+   -9.644
+  ]
+ },
+ {
+  "id": "cloze-pg16328-052",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.640625,
+  "prompt_max": 0.796875,
+  "prompt_mean": 0.6791666746139526,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -8.697,
+   -10.268,
+   -8.794,
+   -8.759
+  ],
+  "mem_scores": [
+   -8.351,
+   -10.491,
+   -9.017,
+   -8.862
+  ]
+ },
+ {
+  "id": "cloze-pg16328-053",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 1,
+  "prompt_last": 0.578125,
+  "prompt_max": 0.765625,
+  "prompt_mean": 0.64453125,
+  "base_pick": 0,
+  "mem_pick": 3,
+  "base_scores": [
+   -8.199,
+   -9.973,
+   -10.579,
+   -12.948
+  ],
+  "mem_scores": [
+   -8.422,
+   -8.188,
+   -9.01,
+   -7.607
+  ]
+ },
+ {
+  "id": "cloze-pg16328-054",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.5625,
+  "prompt_max": 0.796875,
+  "prompt_mean": 0.6037946939468384,
+  "base_pick": 1,
+  "mem_pick": 1,
+  "base_scores": [
+   -7.785,
+   -4.961,
+   -11.766,
+   -7.095
+  ],
+  "mem_scores": [
+   -8.008,
+   -5.021,
+   -11.989,
+   -7.318
+  ]
+ },
+ {
+  "id": "cloze-pg16328-055",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.5625,
+  "prompt_max": 0.84375,
+  "prompt_mean": 0.6805555820465088,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -6.155,
+   -8.832,
+   -10.295,
+   -6.632
+  ],
+  "mem_scores": [
+   -6.378,
+   -7.649,
+   -10.518,
+   -6.575
+  ]
+ },
+ {
+  "id": "cloze-pg16328-056",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 1,
+  "prompt_last": 0.828125,
+  "prompt_max": 0.84375,
+  "prompt_mean": 0.6953125,
+  "base_pick": 2,
+  "mem_pick": 0,
+  "base_scores": [
+   -8.067,
+   -11.47,
+   -6.575,
+   -10.745
+  ],
+  "mem_scores": [
+   -5.979,
+   -11.693,
+   -6.799,
+   -10.968
+  ]
+ },
+ {
+  "id": "cloze-pg16328-057",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.515625,
+  "prompt_max": 0.78125,
+  "prompt_mean": 0.6590909361839294,
+  "base_pick": 1,
+  "mem_pick": 1,
+  "base_scores": [
+   -10.225,
+   -8.108,
+   -9.463,
+   -15.631
+  ],
+  "mem_scores": [
+   -10.448,
+   -8.331,
+   -9.687,
+   -15.854
+  ]
+ },
+ {
+  "id": "cloze-pg16328-058",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.625,
+  "prompt_max": 0.84375,
+  "prompt_mean": 0.731249988079071,
+  "base_pick": 1,
+  "mem_pick": 1,
+  "base_scores": [
+   -13.374,
+   -6.175,
+   -13.766,
+   -7.105
+  ],
+  "mem_scores": [
+   -13.597,
+   -5.351,
+   -13.989,
+   -7.328
+  ]
+ },
+ {
+  "id": "cloze-pg16328-059",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 1,
+  "prompt_last": 0.671875,
+  "prompt_max": 0.71875,
+  "prompt_mean": 0.64453125,
+  "base_pick": 3,
+  "mem_pick": 0,
+  "base_scores": [
+   -8.725,
+   -10.228,
+   -8.541,
+   -7.513
+  ],
+  "mem_scores": [
+   -4.63,
+   -9.496,
+   -6.757,
+   -7.736
+  ]
+ },
+ {
+  "id": "cloze-pg1661-060",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.640625,
+  "prompt_max": 1.0,
+  "prompt_mean": 0.6802083849906921,
+  "base_pick": 1,
+  "mem_pick": 1,
+  "base_scores": [
+   -8.859,
+   -7.499,
+   -9.585,
+   -12.522
+  ],
+  "mem_scores": [
+   -9.082,
+   -7.722,
+   -9.808,
+   -12.745
+  ]
+ },
+ {
+  "id": "cloze-pg1661-061",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.6875,
+  "prompt_max": 0.78125,
+  "prompt_mean": 0.588098406791687,
+  "base_pick": 2,
+  "mem_pick": 2,
+  "base_scores": [
+   -7.226,
+   -7.699,
+   -6.826,
+   -9.548
+  ],
+  "mem_scores": [
+   -7.317,
+   -7.922,
+   -7.049,
+   -9.772
+  ]
+ },
+ {
+  "id": "cloze-pg1661-062",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.5625,
+  "prompt_max": 0.640625,
+  "prompt_mean": 0.600694477558136,
+  "base_pick": 3,
+  "mem_pick": 3,
+  "base_scores": [
+   -8.226,
+   -9.458,
+   -8.742,
+   -6.751
+  ],
+  "mem_scores": [
+   -8.449,
+   -9.681,
+   -8.965,
+   -6.975
+  ]
+ },
+ {
+  "id": "cloze-pg2147-063",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.5625,
+  "prompt_max": 0.765625,
+  "prompt_mean": 0.5579636693000793,
+  "base_pick": 3,
+  "mem_pick": 3,
+  "base_scores": [
+   -8.74,
+   -8.154,
+   -7.976,
+   -7.671
+  ],
+  "mem_scores": [
+   -8.963,
+   -8.377,
+   -8.199,
+   -7.894
+  ]
+ },
+ {
+  "id": "cloze-pg2147-064",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.59375,
+  "prompt_max": 0.71875,
+  "prompt_mean": 0.6145833730697632,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -6.56,
+   -9.558,
+   -9.938,
+   -9.856
+  ],
+  "mem_scores": [
+   -6.767,
+   -9.781,
+   -10.161,
+   -10.079
+  ]
+ },
+ {
+  "id": "cloze-pg2147-065",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.5,
+  "prompt_max": 0.65625,
+  "prompt_mean": 0.556640625,
+  "base_pick": 2,
+  "mem_pick": 2,
+  "base_scores": [
+   -10.581,
+   -10.62,
+   -4.736,
+   -6.443
+  ],
+  "mem_scores": [
+   -10.804,
+   -10.843,
+   -4.921,
+   -6.142
+  ]
+ },
+ {
+  "id": "cloze-pg2465-066",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 0,
+  "prompt_last": 0.578125,
+  "prompt_max": 0.734375,
+  "prompt_mean": 0.5920138955116272,
+  "base_pick": 3,
+  "mem_pick": 2,
+  "base_scores": [
+   -9.908,
+   -10.797,
+   -9.18,
+   -9.162
+  ],
+  "mem_scores": [
+   -10.131,
+   -11.02,
+   -8.198,
+   -9.385
+  ]
+ },
+ {
+  "id": "cloze-pg2465-067",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.546875,
+  "prompt_max": 0.796875,
+  "prompt_mean": 0.5953947305679321,
+  "base_pick": 1,
+  "mem_pick": 1,
+  "base_scores": [
+   -9.808,
+   -9.079,
+   -9.245,
+   -10.578
+  ],
+  "mem_scores": [
+   -10.032,
+   -9.302,
+   -9.468,
+   -10.802
+  ]
+ },
+ {
+  "id": "cloze-pg2465-068",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.703125,
+  "prompt_max": 0.828125,
+  "prompt_mean": 0.6218750476837158,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -7.646,
+   -8.861,
+   -10.888,
+   -12.174
+  ],
+  "mem_scores": [
+   -7.869,
+   -9.084,
+   -11.111,
+   -12.397
+  ]
+ },
+ {
+  "id": "cloze-pg3296-069",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.5625,
+  "prompt_max": 0.734375,
+  "prompt_mean": 0.572265625,
+  "base_pick": 3,
+  "mem_pick": 3,
+  "base_scores": [
+   -10.885,
+   -7.511,
+   -6.558,
+   -6.541
+  ],
+  "mem_scores": [
+   -11.108,
+   -7.734,
+   -6.781,
+   -6.764
+  ]
+ },
+ {
+  "id": "cloze-pg3296-070",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.5,
+  "prompt_max": 0.796875,
+  "prompt_mean": 0.6218750476837158,
+  "base_pick": 2,
+  "mem_pick": 2,
+  "base_scores": [
+   -13.293,
+   -10.529,
+   -5.768,
+   -13.952
+  ],
+  "mem_scores": [
+   -13.516,
+   -10.752,
+   -5.946,
+   -14.175
+  ]
+ },
+ {
+  "id": "cloze-pg3296-071",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.421875,
+  "prompt_max": 0.796875,
+  "prompt_mean": 0.639756977558136,
+  "base_pick": 1,
+  "mem_pick": 1,
+  "base_scores": [
+   -10.774,
+   -4.621,
+   -9.509,
+   -7.621
+  ],
+  "mem_scores": [
+   -10.997,
+   -4.844,
+   -9.732,
+   -7.844
+  ]
+ },
+ {
+  "id": "cloze-pg5122-072",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.46875,
+  "prompt_max": 0.75,
+  "prompt_mean": 0.5866477489471436,
+  "base_pick": 2,
+  "mem_pick": 2,
+  "base_scores": [
+   -8.129,
+   -9.59,
+   -6.251,
+   -6.804
+  ],
+  "mem_scores": [
+   -8.352,
+   -9.813,
+   -6.454,
+   -7.027
+  ]
+ },
+ {
+  "id": "cloze-pg5122-073",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.46875,
+  "prompt_max": 0.71875,
+  "prompt_mean": 0.5769675970077515,
+  "base_pick": 2,
+  "mem_pick": 2,
+  "base_scores": [
+   -8.54,
+   -7.204,
+   -6.323,
+   -8.576
+  ],
+  "mem_scores": [
+   -8.763,
+   -7.427,
+   -6.546,
+   -8.799
+  ]
+ },
+ {
+  "id": "cloze-pg5122-074",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.53125,
+  "prompt_max": 0.71875,
+  "prompt_mean": 0.5894097089767456,
+  "base_pick": 3,
+  "mem_pick": 3,
+  "base_scores": [
+   -10.463,
+   -8.912,
+   -11.967,
+   -8.529
+  ],
+  "mem_scores": [
+   -10.686,
+   -9.135,
+   -12.19,
+   -8.265
+  ]
+ },
+ {
+  "id": "cloze-pg59892-075",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.46875,
+  "prompt_max": 0.78125,
+  "prompt_mean": 0.577343761920929,
+  "base_pick": 2,
+  "mem_pick": 2,
+  "base_scores": [
+   -7.129,
+   -5.791,
+   -4.765,
+   -11.752
+  ],
+  "mem_scores": [
+   -7.352,
+   -5.945,
+   -4.988,
+   -11.976
+  ]
+ },
+ {
+  "id": "cloze-pg59892-076",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.515625,
+  "prompt_max": 0.6875,
+  "prompt_mean": 0.5739583373069763,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -4.242,
+   -8.962,
+   -6.193,
+   -9.658
+  ],
+  "mem_scores": [
+   -4.465,
+   -9.185,
+   -6.416,
+   -9.881
+  ]
+ },
+ {
+  "id": "cloze-pg59892-077",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.546875,
+  "prompt_max": 0.65625,
+  "prompt_mean": 0.565625011920929,
+  "base_pick": 1,
+  "mem_pick": 1,
+  "base_scores": [
+   -8.179,
+   -6.97,
+   -8.437,
+   -7.3
+  ],
+  "mem_scores": [
+   -8.402,
+   -5.685,
+   -8.66,
+   -7.523
+  ]
+ },
+ {
+  "id": "cloze-pg78025-078",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.578125,
+  "prompt_max": 0.6875,
+  "prompt_mean": 0.559374988079071,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -5.932,
+   -6.835,
+   -8.581,
+   -7.762
+  ],
+  "mem_scores": [
+   -6.148,
+   -7.058,
+   -8.804,
+   -7.135
+  ]
+ },
+ {
+  "id": "cloze-pg78025-079",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 0,
+  "prompt_last": 0.59375,
+  "prompt_max": 1.0,
+  "prompt_mean": 0.6852678656578064,
+  "base_pick": 2,
+  "mem_pick": 0,
+  "base_scores": [
+   -8.825,
+   -9.149,
+   -7.393,
+   -7.625
+  ],
+  "mem_scores": [
+   -6.379,
+   -9.373,
+   -7.616,
+   -7.848
+  ]
+ },
+ {
+  "id": "cloze-pg78025-080",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.546875,
+  "prompt_max": 0.71875,
+  "prompt_mean": 0.5837053656578064,
+  "base_pick": 2,
+  "mem_pick": 2,
+  "base_scores": [
+   -10.15,
+   -7.174,
+   -6.138,
+   -7.222
+  ],
+  "mem_scores": [
+   -10.374,
+   -7.397,
+   -6.358,
+   -7.445
+  ]
+ },
+ {
+  "id": "cloze-pg78032-081",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.453125,
+  "prompt_max": 0.734375,
+  "prompt_mean": 0.6541666984558105,
+  "base_pick": 1,
+  "mem_pick": 1,
+  "base_scores": [
+   -8.558,
+   -6.871,
+   -7.808,
+   -10.528
+  ],
+  "mem_scores": [
+   -7.434,
+   -7.094,
+   -8.031,
+   -10.751
+  ]
+ },
+ {
+  "id": "cloze-pg78032-082",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.5,
+  "prompt_max": 0.640625,
+  "prompt_mean": 0.5798611044883728,
+  "base_pick": 1,
+  "mem_pick": 1,
+  "base_scores": [
+   -7.391,
+   -5.105,
+   -7.883,
+   -10.823
+  ],
+  "mem_scores": [
+   -7.614,
+   -5.329,
+   -8.106,
+   -11.046
+  ]
+ },
+ {
+  "id": "cloze-pg78032-083",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.59375,
+  "prompt_max": 0.75,
+  "prompt_mean": 0.5609756112098694,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -8.238,
+   -11.899,
+   -11.95,
+   -14.777
+  ],
+  "mem_scores": [
+   -8.462,
+   -12.122,
+   -12.174,
+   -15.0
+  ]
+ },
+ {
+  "id": "cloze-pg78047-084",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.5625,
+  "prompt_max": 0.71875,
+  "prompt_mean": 0.5611979365348816,
+  "base_pick": 2,
+  "mem_pick": 2,
+  "base_scores": [
+   -4.815,
+   -5.053,
+   -4.772,
+   -7.276
+  ],
+  "mem_scores": [
+   -5.032,
+   -5.255,
+   -4.996,
+   -6.137
+  ]
+ },
+ {
+  "id": "cloze-pg78047-085",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 0,
+  "prompt_last": 0.609375,
+  "prompt_max": 0.796875,
+  "prompt_mean": 0.5692349076271057,
+  "base_pick": 3,
+  "mem_pick": 0,
+  "base_scores": [
+   -7.735,
+   -11.494,
+   -9.566,
+   -6.585
+  ],
+  "mem_scores": [
+   -5.244,
+   -11.717,
+   -9.789,
+   -6.778
+  ]
+ },
+ {
+  "id": "cloze-pg78047-086",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.546875,
+  "prompt_max": 0.6875,
+  "prompt_mean": 0.5738636255264282,
+  "base_pick": 1,
+  "mem_pick": 1,
+  "base_scores": [
+   -8.815,
+   -6.783,
+   -8.801,
+   -8.263
+  ],
+  "mem_scores": [
+   -9.038,
+   -7.006,
+   -9.024,
+   -8.03
+  ]
+ },
+ {
+  "id": "cloze-pg78053-087",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.65625,
+  "prompt_max": 0.703125,
+  "prompt_mean": 0.55224609375,
+  "base_pick": 1,
+  "mem_pick": 1,
+  "base_scores": [
+   -9.241,
+   -7.788,
+   -12.193,
+   -8.201
+  ],
+  "mem_scores": [
+   -9.464,
+   -7.191,
+   -12.416,
+   -8.424
+  ]
+ },
+ {
+  "id": "cloze-pg78053-088",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.421875,
+  "prompt_max": 0.734375,
+  "prompt_mean": 0.5472756624221802,
+  "base_pick": 2,
+  "mem_pick": 2,
+  "base_scores": [
+   -6.579,
+   -8.123,
+   -5.617,
+   -8.499
+  ],
+  "mem_scores": [
+   -6.802,
+   -8.346,
+   -5.84,
+   -8.722
+  ]
+ },
+ {
+  "id": "cloze-pg78053-089",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.578125,
+  "prompt_max": 0.75,
+  "prompt_mean": 0.5763221383094788,
+  "base_pick": 3,
+  "mem_pick": 3,
+  "base_scores": [
+   -9.016,
+   -7.899,
+   -9.038,
+   -7.319
+  ],
+  "mem_scores": [
+   -9.239,
+   -8.123,
+   -9.261,
+   -7.542
+  ]
+ },
+ {
+  "id": "cloze-pg78075-090",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.40625,
+  "prompt_max": 0.75,
+  "prompt_mean": 0.563058078289032,
+  "base_pick": 1,
+  "mem_pick": 1,
+  "base_scores": [
+   -12.66,
+   -9.792,
+   -16.458,
+   -10.391
+  ],
+  "mem_scores": [
+   -12.883,
+   -10.016,
+   -16.681,
+   -10.615
+  ]
+ },
+ {
+  "id": "cloze-pg78075-091",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.578125,
+  "prompt_max": 0.65625,
+  "prompt_mean": 0.578125,
+  "base_pick": 2,
+  "mem_pick": 2,
+  "base_scores": [
+   -12.905,
+   -12.336,
+   -9.719,
+   -10.928
+  ],
+  "mem_scores": [
+   -13.128,
+   -12.559,
+   -9.942,
+   -11.152
+  ]
+ },
+ {
+  "id": "cloze-pg78075-092",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.734375,
+  "prompt_max": 0.8125,
+  "prompt_mean": 0.621651828289032,
+  "base_pick": 2,
+  "mem_pick": 2,
+  "base_scores": [
+   -9.52,
+   -19.402,
+   -6.453,
+   -11.302
+  ],
+  "mem_scores": [
+   -9.743,
+   -19.626,
+   -6.666,
+   -11.525
+  ]
+ },
+ {
+  "id": "cloze-pg78091-093",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.484375,
+  "prompt_max": 1.0,
+  "prompt_mean": 0.582589328289032,
+  "base_pick": 1,
+  "mem_pick": 1,
+  "base_scores": [
+   -8.134,
+   -5.522,
+   -8.648,
+   -10.21
+  ],
+  "mem_scores": [
+   -8.357,
+   -5.745,
+   -6.725,
+   -10.433
+  ]
+ },
+ {
+  "id": "cloze-pg78091-094",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "prompt_last": 0.59375,
+  "prompt_max": 1.0,
+  "prompt_mean": 0.583203136920929,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -7.257,
+   -12.419,
+   -11.24,
+   -15.515
+  ],
+  "mem_scores": [
+   -7.48,
+   -12.642,
+   -11.463,
+   -15.738
+  ]
+ },
+ {
+  "id": "cloze-pg78091-095",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "prompt_last": 0.578125,
+  "prompt_max": 0.65625,
+  "prompt_mean": 0.5885416865348816,
+  "base_pick": 0,
+  "mem_pick": 0,
+  "base_scores": [
+   -4.853,
+   -5.764,
+   -7.741,
+   -9.271
+  ],
+  "mem_scores": [
+   -4.523,
+   -5.987,
+   -7.964,
+   -9.494
+  ]
+ }
+]

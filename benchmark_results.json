@@ -1,0 +1,115 @@
+{
+ "protocol": {
+  "version": 1,
+  "seed": 0,
+  "vocab_size": 500,
+  "pretrain_docs": 100,
+  "stream_doc_filter": "kept>=15000 and kept/token>=0.65 and >=100 sents",
+  "read_frac": 0.9,
+  "max_read_tokens": 12000,
+  "memory_max_items": 50000,
+  "test_sents": 200,
+  "recall_sents": 100,
+  "alpha": 0.2,
+  "k": 16,
+  "temp": 0.08,
+  "recall_mode": {
+   "k": 1,
+   "temp": 0.01,
+   "alpha": 0.8,
+   "exact_thresh": 2.0
+  },
+  "sleep": {
+   "steps": 60,
+   "lr": 3e-05,
+   "batch": 8,
+   "old_ratio": 4,
+   "surprise_frac": 0.4,
+   "tol": 0.005
+  },
+  "old_val_sents": 600,
+  "base_ckpt": "live_base.pt"
+ },
+ "device": "cuda",
+ "old_knowledge": {
+  "before": 0.16568,
+  "tokens": 8317,
+  "sents": 600
+ },
+ "books": [
+  {
+   "book": 1,
+   "read_tokens": 12017,
+   "test_tokens": 1932,
+   "test_sents": 200,
+   "base_test_pre": 0.1517,
+   "base_test": 0.1517,
+   "episodic_test": 0.1563,
+   "episodic_adv_pt": 0.466,
+   "recall_base": 0.1624,
+   "recall_episodic": 0.9292,
+   "mean_surprise": 0.9381,
+   "episodes": 11092,
+   "drives": {
+    "curiosity": 0.681,
+    "social": 0.5,
+    "boredom": 0.0,
+    "knowledge": 0.503
+   },
+   "seconds": 0.8
+  },
+  {
+   "book": 2,
+   "read_tokens": 12003,
+   "test_tokens": 1624,
+   "test_sents": 125,
+   "base_test_pre": 0.1693,
+   "base_test": 0.1693,
+   "episodic_test": 0.1804,
+   "episodic_adv_pt": 1.108,
+   "recall_base": 0.1869,
+   "recall_episodic": 0.9161,
+   "mean_surprise": 0.9295,
+   "episodes": 22250,
+   "drives": {
+    "curiosity": 0.86,
+    "social": 0.5,
+    "boredom": 0.0,
+    "knowledge": 0.507
+   },
+   "seconds": 0.6
+  }
+ ],
+ "sleep": {
+  "skipped": false,
+  "steps": 60,
+  "lr": 3e-05,
+  "new_blocks": 63,
+  "old_blocks": 252,
+  "old_base_before": 0.16568474209450523,
+  "old_base_after": 0.16568474209450523,
+  "new_base_before": 0.1597300337457818,
+  "new_base_after": 0.1597300337457818,
+  "raw_old_after": 0.1584706023806661,
+  "raw_new_after": 0.1577615298087739,
+  "new_with_memory": 0.16676040494938132,
+  "accepted": false,
+  "seconds": 7.7,
+  "old_delta_pt": 0.0,
+  "new_delta_pt": 0.0
+ },
+ "summary": {
+  "books": 2,
+  "base_test_mean": 0.1605,
+  "episodic_test_mean": 0.1683,
+  "episodic_adv_pt_mean": 0.787,
+  "recall_base_mean": 0.1746,
+  "recall_episodic_mean": 0.9226,
+  "total_seconds": 19.5,
+  "sleep": {
+   "old_delta_pt": 0.0,
+   "new_delta_pt": 0.0,
+   "accepted": false
+  }
+ }
+}

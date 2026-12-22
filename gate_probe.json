@@ -1,0 +1,866 @@
+[
+ {
+  "id": "cloze-pg1023-000",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.625,
+  "mean_sim": 0.625,
+  "margin": 0.0625
+ },
+ {
+  "id": "cloze-pg1023-001",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.5625,
+  "mean_sim": 0.5625,
+  "margin": 0.015625
+ },
+ {
+  "id": "cloze-pg1023-002",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.53125,
+  "mean_sim": 0.53125,
+  "margin": 0.046875
+ },
+ {
+  "id": "cloze-pg1023-003",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.75,
+  "mean_sim": 0.625,
+  "margin": 0.328125
+ },
+ {
+  "id": "cloze-pg1023-004",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 0,
+  "max_sim": 0.46875,
+  "mean_sim": 0.4479166865348816,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg1023-005",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.484375,
+  "mean_sim": 0.4296875,
+  "margin": 0.015625
+ },
+ {
+  "id": "cloze-pg1023-006",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.453125,
+  "mean_sim": 0.453125,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg1023-007",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.5625,
+  "mean_sim": 0.5234375,
+  "margin": 0.046875
+ },
+ {
+  "id": "cloze-pg1023-008",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.53125,
+  "mean_sim": 0.4921875,
+  "margin": 0.078125
+ },
+ {
+  "id": "cloze-pg1023-009",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.640625,
+  "mean_sim": 0.59375,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg1023-010",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.78125,
+  "mean_sim": 0.6953125,
+  "margin": 0.09375
+ },
+ {
+  "id": "cloze-pg1023-011",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.515625,
+  "mean_sim": 0.515625,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg1023-012",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.515625,
+  "mean_sim": 0.4791666865348816,
+  "margin": 0.015625
+ },
+ {
+  "id": "cloze-pg1023-013",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.59375,
+  "mean_sim": 0.5416666865348816,
+  "margin": 0.15625
+ },
+ {
+  "id": "cloze-pg1023-014",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.53125,
+  "mean_sim": 0.5,
+  "margin": 0.046875
+ },
+ {
+  "id": "cloze-pg1257-015",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.625,
+  "mean_sim": 0.625,
+  "margin": 0.09375
+ },
+ {
+  "id": "cloze-pg1257-016",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.484375,
+  "mean_sim": 0.484375,
+  "margin": 0.046875
+ },
+ {
+  "id": "cloze-pg1257-017",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.53125,
+  "mean_sim": 0.4635416865348816,
+  "margin": 0.078125
+ },
+ {
+  "id": "cloze-pg1257-018",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.484375,
+  "mean_sim": 0.484375,
+  "margin": 0.015625
+ },
+ {
+  "id": "cloze-pg1257-019",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.46875,
+  "mean_sim": 0.4114583432674408,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg1257-020",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 1,
+  "max_sim": 0.859375,
+  "mean_sim": 0.8515625,
+  "margin": 0.421875
+ },
+ {
+  "id": "cloze-pg1257-021",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.53125,
+  "mean_sim": 0.4765625,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg1257-022",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.546875,
+  "mean_sim": 0.546875,
+  "margin": 0.09375
+ },
+ {
+  "id": "cloze-pg1257-023",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.46875,
+  "mean_sim": 0.46875,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg1257-024",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.515625,
+  "mean_sim": 0.515625,
+  "margin": 0.015625
+ },
+ {
+  "id": "cloze-pg1257-025",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.515625,
+  "mean_sim": 0.515625,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg1257-026",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.453125,
+  "mean_sim": 0.4375,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg1257-027",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.546875,
+  "mean_sim": 0.4739583432674408,
+  "margin": 0.09375
+ },
+ {
+  "id": "cloze-pg1257-028",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.5,
+  "mean_sim": 0.453125,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg1257-029",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.53125,
+  "mean_sim": 0.5,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg145-030",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.484375,
+  "mean_sim": 0.4375,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg145-031",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.46875,
+  "mean_sim": 0.4296875,
+  "margin": 0.015625
+ },
+ {
+  "id": "cloze-pg145-032",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.78125,
+  "mean_sim": 0.59375,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg145-033",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.71875,
+  "mean_sim": 0.6205357313156128,
+  "margin": 0.234375
+ },
+ {
+  "id": "cloze-pg145-034",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.734375,
+  "mean_sim": 0.6145833730697632,
+  "margin": 0.109375
+ },
+ {
+  "id": "cloze-pg145-035",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 1,
+  "max_sim": 0.53125,
+  "mean_sim": 0.453125,
+  "margin": 0.046875
+ },
+ {
+  "id": "cloze-pg145-036",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.46875,
+  "mean_sim": 0.46875,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg145-037",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.5,
+  "mean_sim": 0.46875,
+  "margin": 0.0625
+ },
+ {
+  "id": "cloze-pg145-038",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.484375,
+  "mean_sim": 0.4765625,
+  "margin": 0.015625
+ },
+ {
+  "id": "cloze-pg145-039",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.59375,
+  "mean_sim": 0.5625,
+  "margin": 0.109375
+ },
+ {
+  "id": "cloze-pg145-040",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.59375,
+  "mean_sim": 0.5416666865348816,
+  "margin": 0.0625
+ },
+ {
+  "id": "cloze-pg145-041",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.515625,
+  "mean_sim": 0.5,
+  "margin": 0.0625
+ },
+ {
+  "id": "cloze-pg145-042",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.515625,
+  "mean_sim": 0.515625,
+  "margin": 0.0625
+ },
+ {
+  "id": "cloze-pg145-043",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.578125,
+  "mean_sim": 0.5572916865348816,
+  "margin": 0.09375
+ },
+ {
+  "id": "cloze-pg145-044",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.515625,
+  "mean_sim": 0.515625,
+  "margin": 0.0
+ },
+ {
+  "id": "cloze-pg16328-045",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.546875,
+  "mean_sim": 0.546875,
+  "margin": 0.015625
+ },
+ {
+  "id": "cloze-pg16328-046",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.640625,
+  "mean_sim": 0.53515625,
+  "margin": 0.09375
+ },
+ {
+  "id": "cloze-pg16328-047",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.53125,
+  "mean_sim": 0.53125,
+  "margin": 0.015625
+ },
+ {
+  "id": "cloze-pg16328-048",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.75,
+  "mean_sim": 0.5729166865348816,
+  "margin": 0.046875
+ },
+ {
+  "id": "cloze-pg16328-049",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 1,
+  "max_sim": 0.640625,
+  "mean_sim": 0.578125,
+  "margin": 0.1875
+ },
+ {
+  "id": "cloze-pg16328-050",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.609375,
+  "mean_sim": 0.5260416865348816,
+  "margin": 0.046875
+ },
+ {
+  "id": "cloze-pg16328-051",
+  "mem": true,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.59375,
+  "mean_sim": 0.5234375,
+  "margin": 0.046875
+ },
+ {
+  "id": "cloze-pg16328-052",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.640625,
+  "mean_sim": 0.546875,
+  "margin": 0.09375
+ },
+ {
+  "id": "cloze-pg16328-053",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 1,
+  "max_sim": 0.578125,
+  "mean_sim": 0.5625,
+  "margin": 0.078125
+ },
+ {
+  "id": "cloze-pg16328-054",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.5625,
+  "mean_sim": 0.5625,
+  "margin": 0.046875
+ },
+ {
+  "id": "cloze-pg16328-055",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.578125,
+  "mean_sim": 0.5703125,
+  "margin": 0.046875
+ },
+ {
+  "id": "cloze-pg16328-056",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 1,
+  "max_sim": 0.828125,
+  "mean_sim": 0.628125011920929,
+  "margin": 0.140625
+ },
+ {
+  "id": "cloze-pg16328-057",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.515625,
+  "mean_sim": 0.515625,
+  "margin": 0.015625
+ },
+ {
+  "id": "cloze-pg16328-058",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.625,
+  "mean_sim": 0.515625,
+  "margin": 0.015625
+ },
+ {
+  "id": "cloze-pg16328-059",
+  "mem": true,
+  "base_ok": 0,
+  "mem_ok": 1,
+  "max_sim": 0.734375,
+  "mean_sim": 0.68359375,
+  "margin": 0.09375
+ },
+ {
+  "id": "cloze-pg1661-060",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.640625,
+  "mean_sim": 0.640625,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg1661-061",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.6875,
+  "mean_sim": 0.6015625,
+  "margin": 0.125
+ },
+ {
+  "id": "cloze-pg1661-062",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.5625,
+  "mean_sim": 0.515625,
+  "margin": 0.015625
+ },
+ {
+  "id": "cloze-pg2147-063",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.5625,
+  "mean_sim": 0.5,
+  "margin": 0.109375
+ },
+ {
+  "id": "cloze-pg2147-064",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.59375,
+  "mean_sim": 0.59375,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg2147-065",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.5,
+  "mean_sim": 0.4921875,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg2465-066",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 0,
+  "max_sim": 0.578125,
+  "mean_sim": 0.578125,
+  "margin": 0.046875
+ },
+ {
+  "id": "cloze-pg2465-067",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.546875,
+  "mean_sim": 0.5390625,
+  "margin": 0.09375
+ },
+ {
+  "id": "cloze-pg2465-068",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.703125,
+  "mean_sim": 0.703125,
+  "margin": 0.015625
+ },
+ {
+  "id": "cloze-pg3296-069",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.5625,
+  "mean_sim": 0.46875,
+  "margin": 0.0
+ },
+ {
+  "id": "cloze-pg3296-070",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.5,
+  "mean_sim": 0.5,
+  "margin": 0.015625
+ },
+ {
+  "id": "cloze-pg3296-071",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.421875,
+  "mean_sim": 0.421875,
+  "margin": 0.0
+ },
+ {
+  "id": "cloze-pg5122-072",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.46875,
+  "mean_sim": 0.4609375,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg5122-073",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.5,
+  "mean_sim": 0.484375,
+  "margin": 0.078125
+ },
+ {
+  "id": "cloze-pg5122-074",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.53125,
+  "mean_sim": 0.53125,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg59892-075",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.46875,
+  "mean_sim": 0.46875,
+  "margin": 0.0
+ },
+ {
+  "id": "cloze-pg59892-076",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.515625,
+  "mean_sim": 0.4479166865348816,
+  "margin": 0.015625
+ },
+ {
+  "id": "cloze-pg59892-077",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.546875,
+  "mean_sim": 0.50390625,
+  "margin": 0.0625
+ },
+ {
+  "id": "cloze-pg78025-078",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.578125,
+  "mean_sim": 0.453125,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg78025-079",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 0,
+  "max_sim": 0.59375,
+  "mean_sim": 0.4765625,
+  "margin": 0.015625
+ },
+ {
+  "id": "cloze-pg78025-080",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.546875,
+  "mean_sim": 0.484375,
+  "margin": 0.046875
+ },
+ {
+  "id": "cloze-pg78032-081",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.484375,
+  "mean_sim": 0.45703125,
+  "margin": 0.015625
+ },
+ {
+  "id": "cloze-pg78032-082",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.5,
+  "mean_sim": 0.4765625,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg78032-083",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.59375,
+  "mean_sim": 0.59375,
+  "margin": 0.046875
+ },
+ {
+  "id": "cloze-pg78047-084",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.640625,
+  "mean_sim": 0.53515625,
+  "margin": 0.015625
+ },
+ {
+  "id": "cloze-pg78047-085",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 0,
+  "max_sim": 0.609375,
+  "mean_sim": 0.5,
+  "margin": 0.0625
+ },
+ {
+  "id": "cloze-pg78047-086",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.546875,
+  "mean_sim": 0.5078125,
+  "margin": 0.046875
+ },
+ {
+  "id": "cloze-pg78053-087",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.65625,
+  "mean_sim": 0.5390625,
+  "margin": 0.125
+ },
+ {
+  "id": "cloze-pg78053-088",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.421875,
+  "mean_sim": 0.4140625,
+  "margin": 0.03125
+ },
+ {
+  "id": "cloze-pg78053-089",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.578125,
+  "mean_sim": 0.546875,
+  "margin": 0.015625
+ },
+ {
+  "id": "cloze-pg78075-090",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.5625,
+  "mean_sim": 0.4791666865348816,
+  "margin": 0.109375
+ },
+ {
+  "id": "cloze-pg78075-091",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.578125,
+  "mean_sim": 0.5,
+  "margin": 0.046875
+ },
+ {
+  "id": "cloze-pg78075-092",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.734375,
+  "mean_sim": 0.578125,
+  "margin": 0.125
+ },
+ {
+  "id": "cloze-pg78091-093",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.484375,
+  "mean_sim": 0.4765625,
+  "margin": 0.046875
+ },
+ {
+  "id": "cloze-pg78091-094",
+  "mem": false,
+  "base_ok": 1,
+  "mem_ok": 1,
+  "max_sim": 0.59375,
+  "mean_sim": 0.453125,
+  "margin": 0.015625
+ },
+ {
+  "id": "cloze-pg78091-095",
+  "mem": false,
+  "base_ok": 0,
+  "mem_ok": 0,
+  "max_sim": 0.578125,
+  "mean_sim": 0.484375,
+  "margin": 0.015625
+ }
+]

@@ -1,0 +1,372 @@
+# BioBrain — design thesis & current state
+
+**Thesis (the hybrid contract).**
+> The **cortex** is a conventional, efficient modern transformer trained with standard deep learning.
+> The **memory / consolidation layer** is biologically inspired **compression**: fast one-shot
+> episodic writing, sparse distributed codes, surprise-gated encoding, sleep-like consolidation
+> into a slow cortex, and confidence-gated retrieval.
+> Goal: a **smaller** modern cortex plus compact memory/consolidation that is **comparable to a
+> larger plain language model** on held-out knowledge and tasks — and keep proving it by ablation.
+
+We do **not** try to make backprop/attention biologically plausible, and we do **not** call the
+transformer "a simulated brain". Biological roots live where brains outperform naive transformers:
+compressing experience into reusable memory without catastrophic forgetting.
+
+**Folder map:** `PROJECT_INDEX.md` (layout, active entry points, common commands). Checkpoint/run index:
+`runs/INDEX.md`. Rental bundles: `dist/`. Superseded checkpoints: `_archive/superseded_runs/`.
+
+---
+
+## 1. What is biologically inspired vs. modern-standard
+
+| Layer | Implementation | Label | Scales by |
+|---|---|---|---|
+| Slow cortex | decoder-only transformer, pre-LN, tied embeddings, SDPA, learned positions, GELU MLP, BPE-8192, ctx 256, 13.87M params (`train_cortex.py`, `runs/rental_8k/best.pt`) | **modern standard DL** (bio only as loose inspiration) | more data/tokens, tokenizer 16k–32k, 35–60M+ params, ctx 512–1024, task SFT / rejection sampling |
+| Fast episodic memory | SDR sparse keys (`k=64`, packed) + target tokens + doc provenance, one-shot writes (no gradients) (`live.py` `EpisodicMemory`, `cortex_v2.py` `OwnBrain`). **Active compressed store**: 8,237 episodes / 4 books = **0.47 MB** (surprise top-25% per doc, compact v3); raw 31,872 episodes = 2.14 MB kept for ablation | **biologically inspired** (hippocampal fast memory, sparse codes, salience-gated retention) | more episodes, gated reads, summarised spans, ANN index |
+| Semantic bridge | top-16 next-token transitions per BPE token from 5M train tokens (`cortex_v2.TokenBridgeStore`, 1.61 MB) | loosely inspired (semantic memory); implementation is standard statistics | sparse transition/prototype store for 16k–32k vocab |
+| Sleep / consolidation | own-cortex LoRA sleep implemented (`sleep_cortex.py`): rank-8 LoRA on all 6 blocks' qkv/proj/fc1/fc2 = 294,912 params, replay + L2 anchor + old/new NLL guard with rollback; accepted adapter `runs/rental_8k/sleep_lora.pt`. GPT-2 arm LoRA sleep (`lora_sleep.py`, `sleep_pretrained.py`) remains | **biologically inspired** (systems consolidation, replay, forgetting guard) | more steps/books, richer replay, adapter into chat, scale ladder |
+| Confidence / executive | calibrated 7-feature self-monitor (`confidence.py`, `confidence_model_8k.json`), global workspace (`workspace.py`), affect/drives (`affect.py`), self-talk (`two_halves.py`), propose→verify→select (`verifier.py`) | **biologically inspired** cognitive architecture, conventional implementation | gated memory reads, better verifiers, thinking-task training |
+| Old core | Hebbian/Oja SNN hippocampus + Broca GRU (`bio_brain.py`, `continual.py`, `cortex.py`), word-500 arm | most biologically literal, separate arm | kept as historical/control arm, not the scale-up target |
+
+---
+
+## 2. Current measured state (2026-12-22)
+
+### Data & tokenizers (`corpus_v2/`, `tokenize_v2.py`)
+- 269 raw Gutenberg books → **261 clean books** (boilerplate stripped, 0 duplicate hashes; 190.1M chars):
+  **train 232 (167.8M) / val 13 (8.2M) / stream 16 (14.1M)** whole-book splits.
+- Byte-level BPE: **8k** vocab 8192, 3.705 chars/token, **49.22M train tokens** (2.35M val, 4.03M stream), round-trip exact;
+  **4k** vocab 4096, 3.364 chars/token, 54.05M train tokens; **16k** vocab 16384, **4.036 chars/token**, 45.72M train tokens
+  (2.18M val, 3.73M stream); **32k** vocab 32768, **4.244 chars/token**, 43.32M train tokens (2.08M val, 3.53M stream).
+  Token `.bin` streams in `corpus_v2/v2_{4k,8k,16k,32k}/` (`tokenize_v2.py --vocabs 16384 32768`, 16k/32k done).
+
+### Frozen benchmark v2 (`benchmark_v2.py`, `benchmark_v2_results.json`)
+Protocol v2: BPB (bits/byte) primary; 200k val tokens; n-gram baselines fit on 5M train tokens; GPT-2 124M zero-shot reference on 300k bytes; streaming read 12k / test 1.5k with SDR memory (k=64, α=0.2, k=16, temp=0.08).
+
+| Model / baseline | BPB | top-1 | Notes |
+|---|---|---|---|
+| Unigram (8k) | 2.707 | 6.36% | reference-only baseline |
+| Bigram (8k) | 2.318 | 11.76% | 5M tokens fit |
+| GPT-2 124M zero-shot | **1.275** | 32.5% | 9× more params; own tokenizer |
+| **Own `rental_8k` (13.87M)** trainer val | **1.388** | 33.24% | fixed random windows, nll 3.5645 |
+| Own `rental_8k` benchmark slice | **1.449** | 31.70% | 200k contiguous tokens, nll 3.7222 |
+| **Own `rental_16k_35m` (33.70M)** trainer val | **1.293** | 33.66% | 373.6M tokens, nll 3.6186 |
+| Own `rental_16k_35m` benchmark slice | **1.369** | 31.60% | 200k contiguous tokens, nll 3.8300 |
+
+- `rental_8k`: d=384, 6 layers, 6 heads, d_ff 1536, ctx 256, V=8192, 13,870,848 params;
+  trained **147.456M tokens (9,000 steps, ~3 epochs)** in **682.9 s = 215,915 tok/s** on a rented
+  RTX 4090 48 GB (Vast.ai, $0.356/hr → **≈ $0.07 GPU cost**). Config `configs/rental_8k.json`;
+  checkpoint `runs/rental_8k/best.pt` (159 MB incl. optimizer); logs `runs/rental_8k/train_log.jsonl`.
+- Monotone val curve: BPB 2.097 @250 → 1.454 @4250 → 1.394 @8000 → **1.388 @9000**.
+- Honest read: 8k (13.87M) is close to GPT-2-124M on top-1 and ~9–14% worse on the fair cross-tokenizer BPB metric;
+  at **16k / 33.70M**, trainer val is **BPB 1.293 / top-1 33.66%** vs GPT-2-124M zero-shot 1.275 / 32.5% (3.7× fewer params;
+  BPB +0.018, top-1 +1.16 pt). GPT-2 is also a 2019 model; we are not claiming Qwen/DeepSeek parity.
+
+### Scale run 1 — 16k / 33.70M (`configs/rental_16k_35m_vram.json`, `runs/rental_16k_35m_vram/`)
+- Arch: d=512, 8 layers, 8 heads, d_ff 2048, ctx 256, V=16384, **33.70M params**; trained **373.555M tokens**
+  (7,600 steps, batch 192 × accum 1, lr 5e-4 cosine) in **1,143.4 s = 326,704 tok/s** on RTX 4090 **24 GB**.
+  bf16 autocast + fp32 master weights/optimizer; batch 192 measured at **20.5 GB VRAM, 98–99% util, ~346 W**
+  (batch 256 OOM; 16×4 baseline used only 2.8 GB / 70% util at 255k tok/s — batch 192 gave +28% throughput).
+  GPU cost ≈ $0.11 at $0.356/hr. Val BPB: 1.501@2k → 1.350@2.8k → 1.329@3.6k → **1.293@7.6k** (top-1 33.66%).
+- Brain layer 16k (`migrate_cortex.py --tag 16k`, `compress_memory.py --tag 16k`): raw SDR store 31,872 eps / 2.23 MB
+  (pg1023 streaming eval base 32.84% / 3.9162 → episodic 33.04% / 3.8068, dNLL −0.1094, recall 99.9%);
+  **compressed active = proto_2048, 2,048 prototypes / 0.183 MB (12.2×), gated cloze 36.5%** (mem 40.0, unseen 30.6, used 83)
+  — **prototype k-means flips positive at 16k** (raw gated 35.4%; surprise_25 33.3%). Semantic bridge 3.21 MB / val top-1 14.21%
+  / 96.1% coverage; confidence ECE 0.0313, Brier 0.1492, AUROC 0.8379, acc 35.5%. Benchmark streaming: base 35.41% → episodic
+  **35.88%** (dNLL −0.0461), recall 99.9%.
+- Thinking eval 16k (`think_results_16k.json`): cloze base **33.3%** (8k: 30.2%) → gated **36.5%** (mem 40.0, unseen 30.6);
+  order_perm 15.0%, sort_numbers 66.7%, arith_mcq 16.7%, open generation 0%.
+- Sleep 16k (`sleep_cortex_results_16k.json`, adapter `runs/rental_16k_35m_vram/sleep_lora.pt`): A-only rejected (dNLL −0.0071
+  below min_gain; rolled back); B replay guarded accepted: B tail **−0.0435**, A tail −0.0002, val **−0.0124**; no-replay
+  unguarded forgot A +0.0337 and val +0.0455.
+- Task SFT/STaR 16k (`task_sft_results_16k.json`, checkpoints `runs/task_sft_16k/`): arith_open greedy **0% → 33.3% SFT → 70.0%
+  STaR** (pass@4 86.7%, sample 55.0%; STaR accepted 432/1600 = 27.0%); sort_numbers 66.7% → **100% SFT** → 86.7% STaR;
+  arith_mcq 16.7% → 33.3% → 23.3%; val retention NLL 3.8795 → 5.7292 → 5.9058 (same general-text forgetting tradeoff).
+
+### Migrated brain layer for `rental_8k` (`migrate_cortex.py --tag 8k`)
+- **Episodic store**: raw `cortex_v2/episodic_memory_8k.pt` = 31,872 SDR episodes / 4 stream books, 2.14 MB;
+  active compressed `cortex_v2/episodic_memory_8k_compressed.pt` = **8,237 episodes (top 25% surprise per doc), 0.47 MB**
+  (compact v3: int16 vals/doc ids, uint8 surprise; 4.5× smaller). Raw migration streaming eval: base 29.41% / 3.9098 →
+  episodic 30.78% / 3.8184 (+1.37 pt, dNLL −0.0914), sharp recall 100%. Benchmark-v2 streaming (12k read): 29.99% → 30.92%
+  (+0.94 pt) but dNLL +0.0635 at fixed α=0.2 (protocol v2 left ungated).
+- **Memory compression** (`compress_memory.py` → `memory_compression_results.json`, `cortex_v2/compressed/`): evaluated
+  on cloze_mc n=96 with each store's sentence-prefix TPR-85% gate: raw 2.14 MB → gated **34.4%** (38.3 mem / 27.8 unseen);
+  compact 1.73 MB → 34.4%; **surprise_25 0.47 MB → 36.5% (40.0 mem / 30.6 unseen, 4.5× smaller, chosen active)**;
+  surprise_50 0.88 MB → 36.5%; surprise_10 0.25 MB → 34.4%; surprise_5 0.18 MB → 32.3%. Prototype k-means stores
+  (proto_512..4096: 0.04–0.30 MB) were a **negative result** — low self-recall (20–35%) and no consistent gain.
+  Dropping low-surprise episodes reduces interference (ungated raw 32.3% → surprise_25 35.4%). After the sleep LoRA
+  adapter is active, `reencode_memory.py` re-reads the 4 stream books through the adapted cortex (7,936 eps / 0.457 MB,
+  `memory_reencode_results.json`; pre-sleep store archived as `episodic_memory_8k_compressed_base.pt`), restoring live
+  gated cloze from 35.4% to **36.5%** with the adapter active (gate recalibrated 0.5303; docs preserved: 4).
+- **Semantic bridge** `cortex_v2/semantic_store_8k.pt`: 1.61 MB, 5M tokens, val top-1 13.57%, 97.6% token coverage.
+- **Confidence** `cortex_v2/confidence_model_8k.json`: 4,080 positions, **ECE 0.0222 / Brier 0.1559 / AUROC 0.8082**.
+- **Memory gate** (`cortex_v2/memory_gate_8k_compressed.json` / `memory_gate_8k.json`): read gate on mean nearest-neighbour
+  similarity over ≤64 hidden states, calibrated by `migrate_cortex.py` / `compress_memory.py` on independent
+  **sentence-prefix prompts** (stream vs val) with a recall-oriented rule: threshold = 15th percentile of in-store prompt
+  scores (TPR≈85%). Active re-encoded compressed store: **threshold 0.5303** (adapter-aligned); pre-sleep base store gate ~0.525;
+  raw store: 0.601. Live `OwnBrain`/chat/`verifier` use gated memory reads; `benchmark_v2` streaming protocol is left ungated (frozen v2).
+- Migration runtime ~9 s locally. `cortex_v2/migration_meta_8k.json` holds all metrics + runtime self-test;
+  `migrate_cortex.py` now auto-calibrates the memory gate for future checkpoints; `compress_memory.py` compresses and
+  picks the active store.
+
+### Chat wiring (`chat.py`)
+- `/own` arm is **active by default** when `runs/rental_8k/best.pt` + an episodic store exist (`episodic_memory_8k_compressed.pt` preferred, raw fallback; `--no-own` disables):
+  normal free-form chat and `/ask` use the own cortex; `/own off` returns to hippocampus+Broca / GPT-2 arms.
+- Commands: `/own [status|on|off|read <N|path> [max_tokens]|recall <cue>|gen <prompt>|ask <question>|sem <token_id> [k]|sleep [N|path] [steps]]`; `OwnCortex` auto-loads sibling `sleep_lora.pt`.
+- `/ask` prints sources/URLs, top-1 prob, entropy, best sim, **calibrated P(correct)**; `/save`, `/own read`, exit persist the store.
+- Caveat: 13.9M-cortex generation is locally fluent English but not globally coherent; `/ask` answers are not yet reliable.
+
+### Thinking evaluation v1 (`tasks_v1.py`, `verifier.py`, `think_eval.py`, `think_results.json`)
+236 verifiable tasks from held-out stream books + synthetic (cloze MCQ/open, sentence ordering, number sorting, arithmetic MCQ/open).
+
+| Task | Base | + SDR memory (raw→compressed, gated) | Chance |
+|---|---|---|---|
+| Cloze MCQ (96) | 30.2% | 34.4% → **36.5%** | 25% |
+| — books in memory (60) | 30.0% | 38.3% → **40.0%** | 25% |
+| — unseen books (36) | 30.6% | 27.8% → **30.6%** (no penalty) | 25% |
+| Sentence ordering, 24 permutations (20) | **10.0%** | — | 4.2% |
+| Sort 4 numbers (30) | **60.0%** | — | 25% |
+| Arithmetic MCQ (30) | 36.7% | — | 25% |
+| Open cloze / arithmetic generation, greedy / pass@8 (K=8) | 0% greedy; pass@8 0–3.3% | — | — |
+
+Read: memory helps **only when the text is actually in the store**; the sentence-prefix gate + surprise-25% compressed
+store lifts gated cloze to **36.5%** (base 30.2%, +6.3 pt; memory books 40.0% = +10 pt; unseen 30.6% = base, zero
+penalty) at **0.47 MB** (4.5× smaller than raw). Likelihood-as-critic search works on ordering/sorting; symbolic/open
+generation is at the floor for a 13.9M next-token cortex — no test-time thinking gain yet.
+With the sleep LoRA adapter auto-loaded (`think_eval.py` default), the pre-sleep store scored 35.4% gated (the adapter
+shifted memory keys); after **re-encoding the store under the adapted cortex** (`reencode_memory.py`, 7,936 eps / 0.457 MB,
+gate 0.5303) the live system is back at **36.5% gated** (base 30.2%; mem books 38.3, unseen 33.3; `--no-lora` base-model
+ablation 36.5% with mem 40.0 / unseen 30.6).
+
+### Own-cortex sleep consolidation (`sleep_cortex.py`, `sleep_cortex_results.json`)
+Held-out stream books **A=pg1661, B=pg2147**; train on first 6,000 tokens of a book, evaluate the held-out next 1,020 tokens; retention = previous-book tail + 2,048-token val slice. Rank-8 LoRA (alpha 16, 294,912 params ≈ 2.1% of base) on `qkv/proj/fc1/fc2` of all 6 blocks; lr 1e-4, 40 steps, batch 4, L2 anchor 1e-3; guard accepts iff new-tail `dNLL ≤ −0.01` and retention `dNLL ≤ +0.02` (rollback otherwise).
+
+Base: A tail nll 3.5790 / top1 31.57%; B tail 4.2452 / 25.29%; val 3.7181 / 33.14%.
+
+| Mode | New-tail dNLL (dtop1) | Old retention | Guard result |
+|---|---|---|---|
+| A, no replay | **−0.0226** (+0.49 pt) | val +0.0119 | accepted |
+| A → B, no replay, unguarded | B **−0.0513** (+0.19 pt) | A tail **+0.0335**, val +0.0198 | would fail; shows forgetting |
+| A → B, no replay, guarded | B −0.0513 | A tail +0.0335 | **rejected, rolled back** |
+| A → B, replay 25% (A_train+val) + guard | B **−0.0393** (+0.29 pt) | A tail +0.0119, val **−0.0151** | **accepted**, adapter saved |
+
+Findings: replay cuts forgetting of A by ~3× (+0.0335 → +0.0119) while keeping a real new-book gain (−0.0393) and even improving general val (−0.0151); the guard blocks unreplayed sleep that would hurt old memory; saved adapter (`runs/rental_8k/sleep_lora.pt`, 1.2 MB) reloads and reproduces B tail nll 4.2021 vs base 4.2452 (A 3.5683 vs 3.5790).
+
+**Multi-cycle sleep** (`sleep_cycles.py`, `sleep_cycles_results.json`): books **pg2465 → pg3296 → pg5122** sequentially from a fresh base + zero LoRA, replay 25% from a growing buffer of previous books + val, guard on new tail and every previously slept book's tail + val. Guarded replay accepted 2/3 — cycle 2 was **rolled back** (new tail −0.0666 but pg2465 tail +0.0348 > tol 0.02). Final vs base: **val −0.0262, pg2465 −0.0115, pg5122 −0.0438, pg3296 +0.0056**; adapter `runs/rental_8k/sleep_lora_multicycle.pt` (reload verified). Unguarded no-replay ablation final: val **+0.0247**, pg2465 **+0.0182**, pg3296 −0.0255, pg5122 −0.0421 — old books/val drift negative without replay/guard. Active chat adapter remains `runs/rental_8k/sleep_lora.pt`; multi-cycle adapter saved separately.
+
+**Wired live**: `OwnCortex` auto-loads a sibling `sleep_lora.pt` (base params 13.87M + LoRA 294,912 shown separately); `/own status` displays `lora: loaded (<path>; <mode>)`. `/own sleep [book N | path] [steps]` (default book 4, 40 steps) trains on the first 6,000 tokens, replay 25% val, lr 1e-4, guard (−0.01 new / +0.02 val), saves on accept (previous adapter backed up to `sleep_lora_prev.pt`), rolls back on reject. Verified in chat: `/own sleep 6 40` on pg2465 → new-tail nll 3.5900 → 3.5396 (**−0.0504**), top1 32.2 → 32.3%, val 3.7149 → 3.6889 (**−0.0260**), accepted & saved. Fast-memory keys were encoded by the pre-sleep cortex; `reencode_memory.py` now rebuilds the compressed store under the adapted cortex and recovers live gated cloze to 36.5% (see above). Still to do: longer multi-cycle runs at scale, richer replay buffers, and choosing/switching adapters deliberately.
+
+### Task SFT + rejection sampling (STaR) (`task_sft.py`, `task_sft_results.json`)
+Full fine-tune of a copy of the base cortex (no sleep adapter; base `best.pt` untouched) on fresh synthetic word-arithmetic
+and number-sorting tasks, response-only loss: **300 steps, batch 32, lr 2e-4** (~8.5 s on the 3050), then one **STaR** round
+from 200 fresh prompts × K=8 samples at T=0.8, keeping verifier-correct samples (**190/1600 = 11.9% accepted**), 120 steps
+lr 5e-5 on accepted + 60% synthetic replay. Evaluated on the frozen `think_tasks_v1` held-out suite:
+
+| Task | Base | SFT | STaR |
+|---|---|---|---|
+| arith_open greedy | 0.0% | 3.3% | **36.7%** |
+| arith_open pass@4 | 3.3% | 33.3% | **70.0%** |
+| arith_open sample acc | 0.8% | 10.8% | **30.8%** |
+| sort_numbers (MCQ) | 60.0% | **100%** | 96.7% |
+| arith_mcq | 36.7% | 20.0% | 33.3% |
+| val retention NLL (2040 tok) | 3.7181 | 4.4378 | 4.5538 |
+
+Read: verifier-filtered self-training is the big unlock (**+33.4 pt greedy arith over SFT, +36.7 pt over base**; sorting
+solved by SFT); cost: general val NLL regresses 3.72 → 4.55 (task fine-tune forgets general language) — fixed by the
+retention path below. Checkpoints: `runs/task_sft/sft.pt`, `runs/task_sft/star.pt`.
+
+### Retention fix for task SFT/STaR (`retention_sft.py`, `retention_*_8k.json`, `retention_lora64_replay_16k.json`)
+Full fine-tune without retention forgot general text badly (8k val NLL 3.718 → 4.554, +0.836; 16k 3.880 → 5.906, +2.026).
+Evaluated modes/knobs on the same frozen suite (8k unless noted; val NLL = 2,040-token retention slice, base 8k 3.7181/33.14%,
+base 16k 3.8795/31.23%):
+
+| Variant | Val NLL SFT → STaR | STaR arith greedy / pass@4 | Sort | Arith MCQ |
+|---|---|---|---|---|
+| Full FT, no replay (old) | 4.438 → 4.554 (+0.836) | 36.7% / 70.0% | 96.7% | 33.3% |
+| Full + replay 30% | 3.886 → 3.894 (+0.176) | 23.3% / 46.7% | 96.7% | 33.3% |
+| Full + replay 50% | 3.848 → 3.849 (+0.131) | 26.7% / 50.0% | 93.3% | 46.7% |
+| Full + replay 50% + KL 0.2 | 3.830 → **3.834 (+0.116)** | 20.0% / 56.7% | 100% | 36.7% |
+| LoRA r16 only | 3.844 → 3.865 (+0.146) | 10.0% / 23.3% | 83.3% | 36.7% |
+| LoRA r32 + replay 50% | 3.727 → 3.733 (+0.015) | 10.0% / 20.0% | 90.0% | 43.3% |
+| **LoRA r64 + replay 50% (8k)** | 3.739 → **3.744 (+0.026)** | 20.0% / **56.7%** | 90.0% | 36.7% |
+| **LoRA r64 + replay 50% (16k)** | 3.915 → **3.917 (+0.037)** | **36.7% / 60.0%** | 86.7% | 26.7% |
+| Full FT no replay (16k, old) | 5.729 → 5.906 (+2.026) | 70.0% / 86.7% | 86.7% | 23.3% |
+
+**Fix**: task SFT/STaR on **LoRA rank-64 adapters (alpha 128) with 50% corpus replay** (`--steps 450 --lr 5e-4`,
+`--star-steps 150 --star-lr 1e-4`). Forgetting drops **~54× at 16k** (+2.026 → +0.037 NLL, top-1 31.23 → 31.81%),
+while keeping strong task gains (16k STaR arith greedy **36.7% / pass@4 60%**, sort 86.7%; 8k 20% / 56.7%). Full + replay
+50% remains the option if you want higher 8k greedy (26.7%) at +0.13 NLL drift; KL 0.2 adds a bit more retention.
+Adapters saved separately (`runs/ret_lora64_replay_16k/{sft_lora.pt,star_lora.pt}`, `runs/ret_lora64_replay_8k/*`);
+base weights unchanged. Future task SFT should use `retention_sft.py`, not full-FT `task_sft.py`.
+
+### Architecture roadmap — biology × metal (prototype in progress)
+Rule: biology where it buys compression, adaptivity and continual learning (sparse codes, one-shot memory, gating, replay,
+sleep); modern GPU "metal" mechanics everywhere throughput/reliability matter (tensor cores, bf16/fp8, FlashAttention, MoE /
+batched GEMMs, KV caches). Avoid unstructured sparsity/spiking that fights tensor cores.
+
+Priority order:
+1. **Backbone v2 (metal)**: RoPE instead of learned positions (context 512→1024), RMSNorm, SwiGLU, GQA, FlashAttention/fused
+   SDPA, paged/quantized KV cache, torch.compile/Triton kernels. Target 35M and 60M rungs; cheap to ablate at 8k.
+2. **Memory as an attention module, not a logit blend**: retrieval cross-attention layer in the middle of the stack
+   (top-k compressed memory spans → memory tokens/keys, per-layer gated cross-attention), **learned gate** MLP on
+   max-sim/margin/entropy/agreement, hybrid exact-salient + prototype store, auto re-encode after sleep. Should improve
+   multi-token/open QA, not just single-token cloze.
+3. **Sparse conditional compute (GPU-native)**: top-2-of-4/8 MoE FFN with shared expert + load balancing at 60M+; first,
+   a **LoRA expert bank + router** (sleep/task/domain adapters selected by context) — retention by construction.
+4. **Working memory + consolidation**: linear-attention/gated recurrent state or memory-token bank for >256 context;
+   distill episodic retrieval successes into LoRA sleep adapters (episodic→cortical consolidation) with replay/guard.
+5. **System-2 control loop**: propose→verify→select wired into generation, STaR on verifiable tasks with retention
+   (LoRA r64 + 50% replay), scratchpad traces; optional meta-learned routing/plasticity.
+Not doing: fine-grained spiking, unstructured pruning, averaging independent runs, more memory compression before the
+attention-level read path, 60M training without retention and memory re-encoding.
+
+Prototype status (local 8k, RTX 3050, <3 min runs):
+- **Backbone v2 — verified gain + speed-optimized** (`arch_v2.py`, `proto_arch_v2.py`, `verify_arch_v2.py`,
+  `verify_arch_v2_ms_opt.json`, `verify_arch_v2_long_opt.json`): parameter-matched 13.88M block (RMSNorm+RoPE+SwiGLU+GQA,
+  n_kv_heads=3, d_ff=1168) vs 13.87M baseline, same data order/optimizer/LR, BF16, fixed 64×256-token val windows:
+  * **Multi-seed (3 seeds × 300 steps / 1.23M tokens)**: 3/3 wins; paired ΔBPB **−0.1033 ± 0.0012 (−4.72% ± 0.06%)**,
+    top-1 **+3.79 ± 0.31 pt**; baseline BPB 2.188–2.194 vs v2 2.083–2.091.
+  * **Longer run (seed 1337, 1,000 steps / 4.10M tokens)**: baseline BPB **1.9626** / top-1 17.61% vs v2 **1.8334** /
+    top-1 21.05% → **ΔBPB −0.1292 (−6.58%), top-1 +3.44 pt**; v2 ahead at every eval (200/400/600/800/1000:
+    2.124 vs 2.212, 1.973 vs 2.103, 1.888 vs 2.024, 1.842 vs 1.973, 1.833 vs 1.963); gain grows with tokens.
+  * **Speed**: after optimization (native `F.rms_norm`, GQA SDPA `enable_gqa=True`, fused qkv + SwiGLU gate/up GEMMs)
+    v2 does **60.0k vs 70.4k tok/s baseline (−14.8%)**, improved from −30% before. `torch.compile` unavailable locally
+    (no Triton on Windows); fused kernels would close the rest. All local runs <3 min on the 3050.
+  * **Trainer integration**: `train_cortex.py` now has `build_model(cfg)` / `load_checkpoint` selecting
+    `arch_v2.CortexLMv2` when `cfg["arch"] == "v2"`; full-budget config ready: **`configs/rental_16k_35m_v2.json`**
+    (33.76M params, d512 L8 H8 KV4 d_ff1552, V=16384, ctx256, batch192×1, 7,600 steps = 373.6M tokens, lr 5e-4,
+    output `runs/rental_16k_35m_v2`).
+  * **Ablations (P36, positive) at 16k/33.7M, 196.6M tokens (4.3 epochs), batch160×4800 steps**:
+    | Variant | Params | Val NLL | BPB | Top-1 | Notes |
+    |---|---|---|---|---|---|
+    | baseline (matched tokens) | 33.70M | ~3.65 | ~1.319 | ~32.4% | from full-run log @step4000 |
+    | v2 GQA4 (matched tokens) | 33.76M | ~3.66 | ~1.319 | ~32.4% | from full-run log @step4000 |
+    | **v2 full-MHA (KV8, d_ff1376)** | 33.69M | **3.6544** | **1.306** | **33.17%** | clears baseline/v2 by ~0.013 BPB |
+    | v2 + dropout 0.1 | 33.76M | 3.6641 | 1.310 | 32.87% | helps slightly, still below full-MHA |
+    **Finding: GQA KV4 was the main long-run bottleneck; full-MHA with RoPE/RMSNorm/SwiGLU beats v2 at matched
+    params, but still does not beat the baseline at full budget.**
+    Full-budget validation `abl_16k_v2_fullkv_full` (33.69M, batch192×7600 = 373.6M tokens, 1,444 s = **258.6k tok/s**):
+    best **NLL 3.6381 / BPB 1.300 / top-1 33.55% @step 6800** (final 3.6451 / 1.303 / 33.53%) vs baseline
+    **3.6186 / 1.2935 / 33.66%**. Benchmark: **BPB 1.372 / top-1 31.52%** vs baseline 1.369 / 31.60%; streaming
+    episodic **35.61%** vs 35.88%. Full-MHA recovered ~60% of v2's deficit (+0.016 → +0.0065 BPB) and is much closer than
+    v2, but still trails baseline and is ~21% slower. **Do not adopt arch_v2 as-is; baseline 16k remains active.**
+    Next if revisited: full-MHA + dropout/LR/weight-decay ablations; otherwise stop arch_v2 work and focus on memory
+    readout, LoRA expert bank, and self-model/working-memory. Artifacts `runs/abl_16k_v2_fullkv/`,
+    `runs/abl_16k_v2_dropout/`, `runs/abl_16k_v2_fullkv_full/`, `benchmark_v2_results_16k_v2_fullkv.json`.
+- **Memory cross-attention — negative on single-token lookup, keep sharp retrieval** (`proto_mem_attn.py`,
+  `mem_attn_proto_results.json`): 589,906-param trainable gated cross-attention readout (query=hidden, keys=retrieved
+  SDR episode keys, values=target token embeddings, learned gate on max-sim/margin/mean-sim, residual to lm_head) over
+  the 31,872-episode SDR store; 5,520 train positions (75% in-store blocks + 25% unseen val blocks), 400 steps. Held-out
+  eval on 1,500 in-store book positions (aligned blocks, max_sim=1.0) and 1,500 unseen val positions:
+  | Readout | In-store NLL / top-1 | Unseen-val NLL / top-1 | Gate mean (mem / unseen) |
+  |---|---|---|---|
+  | base cortex | 4.5748 / 26.33% | 3.8190 / 32.07% | — |
+  | old SDR logit mix (k=8, T=.08, α=.2) | **1.3490 / 74.53%** | 3.9239 / 31.00% | — |
+  | memory cross-attn (learned gate) | 2.9292 / 52.67% | 6.6242 / 18.73% | 0.989 / 0.954 |
+  Read: when the episode matches exactly (sim=1.0), direct sparse retrieval + sharp softmax is already near-lossless
+  (NLL 1.35 vs base 4.57); soft cross-attention learns a worse copy and its gate fails to suppress on unseen text
+  (hurts val badly). Do not wire cross-attention yet. Next: **span-level/multi-token retrieval evaluation** (where logit
+  mixing genuinely fails), explicit gate supervision/thresholding on max-sim, and initialize from direct-retrieval
+  distributions (distillation) instead of random projections.
+- **Memory readout v2 — per-token gate is the win** (`proto_mem_attn_v2.py`, `mem_attn_v2_proto_results.json`):
+  explicit similarity gate `sigmoid((top_sim − 0.80)/0.05)`, cross-attn trained on in-store blocks only (sim=1.0);
+  compares base, old fixed-α mix, old mix with the per-token gate, and gated cross-attn:
+  | Readout | In-store NLL / top-1 | Unseen NLL / top-1 | Gate mean mem / unseen |
+  |---|---|---|---|
+  | base | 4.0907 / 26.80% | 3.6530 / 32.00% | — |
+  | old mix (fixed α=.2) | **1.3206 / 77.67%** | 3.7742 / 31.47% | — |
+  | **old mix + per-token max-sim gate** | 1.3332 / 76.87% | **3.6567 / 31.87% (+0.004 vs base)** | — |
+  | cross-attn v2 + per-token gate | 2.7638 / 56.60% | 3.7550 / 31.27% | 0.982 / 0.071 |
+  Finding: **per-token max-sim gating of sharp retrieval removes the unseen penalty almost completely**
+  (unseen +0.121 → +0.004 NLL) while preserving in-store recall; cross-attention still loses to sharp retrieval on exact
+  single-token lookup and its soft gate leaks on unseen (0.071). Action: adopt per-token similarity gating for memory
+  reads in `OwnBrain`/verifier; keep cross-attn for span-level/multi-token targets (not wired).
+- **LoRA expert bank + router — positive** (`lora_bank.py`, `proto_lora_bank.py`, `lora_bank_proto_results.json`):
+  multi-expert wrapper over the frozen 8k cortex (supports different adapter ranks: base / sleep r8 / task r64),
+  switching in place without changing base weights; 12-feature prompt router (tiny MLP, task vs prose) trained on
+  synthetic task prompts + val prose. Frozen-suite eval:
+  | Expert | Val NLL / top-1 | Book A/B tails | Arith MCQ | Sort | Arith greedy / pass@4 |
+  |---|---|---|---|---|---|
+  | base | 3.6918 / 32.8% | 3.5790 / 4.2452 | 36.7% | 60.0% | 0.0% / 6.7% |
+  | sleep (r8) | **3.6780 / 33.1%** | **3.5683 / 4.2021** | 43.3% | 63.3% | 0.0% / 3.3% |
+  | task (r64+replay) | 3.7223 / 31.8% | 3.5993 / 4.2522 | 36.7% | **90.0%** | **20.0% / 53.3%** |
+  Router: **task-prompt acc 100%, prose acc 100%**. Routed bank: task→task expert (sort 90%, arith 20%/53.3%), prose→sleep
+  expert (val NLL 3.6780, book tails 3.5683/4.2021) — best-of-both with **retention by construction**. (Feature router is
+  easy on this split; next: hidden-state router for ambiguous prompts, and wire bank into chat.)
+- **Memory cloze gate finding (P33 follow-up)**: per-token max-sim does not separate memory vs unseen cloze prompts
+  (max-sim mean 0.417 vs 0.414, q10/50/90 nearly identical), so the prompt-mean TPR gate stays for cloze; per-token gating
+  only helps exact-streaming lookup (block sim 1.0 vs 0.6). Don't swap gates blindly; evaluate per task.
+- **Data lessons**: store covers only first ~8k tokens/book (31 aligned 256-blocks); unaligned/out-of-store sampling
+  gives max-sim ~0.57; aligned in-store blocks give exact sim=1.0. Always check retrieval max-sim when debugging memory.
+
+Next prototype steps: (a) extend `arch_v2` to ctx 512 and train longer at 35M with retained task/memory harness;
+(b) memory cross-attn v2 with span targets + gate supervision; (c) LoRA expert-bank router; (d) MoE at 60M rung.
+
+---
+
+## 3. Evidence rules — what counts as "comparable at smaller scale"
+
+Every scale-up or bio-claim must be judged on the same frozen ruler:
+
+1. **Primary metric**: BPB on held-out `corpus_v2/val.txt` (cross-tokenizer fair), plus top-1 where candidates match;
+   task accuracy on `think_eval.py`; streaming gain/recall on held-out stream books.
+2. **Always report cost & size**: params, unique/seen tokens, GPU-hours/cost, checkpoint bytes, memory bytes.
+3. **Mandatory ablations** before claiming the memory layer helps:
+   - memory ON vs OFF;
+   - **gated** retrieval (max_sim / calibrated confidence) vs ungated mix — must remove the unseen-book penalty;
+   - SDR keys (`k=64`) vs dense keys; surprise-gated writes vs uniform writes;
+   - compressed/prototype episodes vs raw token episodes (memory bytes vs accuracy);
+   - sleep consolidation ON vs OFF: **new-book gain vs old-book retention** (no catastrophic forgetting);
+   - memory scaling: accuracy gain per MB / per episode, and vs simply enlarging the cortex by the same cost.
+4. **Comparisons to larger plain models**: GPT-2-124M reference (BPB 1.275) and, when relevant, a same-corpus
+   larger own transformer (35M / 60M ladder); report parameter ratio, data ratio, and memory bytes.
+5. **No cherry-picking**: report both the trainer's fixed-window val and benchmark-v2 val slice (we currently report
+   1.388 and 1.449); report failures (e.g. unseen-memory −8.4 pt, open generation 0%).
+
+**Explicit non-claims**: cortex is not bio-plausible; no AGI claim; no general reasoning claim at 13.9M;
+no parity with Qwen/DeepSeek.
+
+---
+
+## 4. Current gaps & next steps (priority order)
+
+1. ~~Gate memory reads~~ **done** plus ~~re-encode memory after sleep~~ **done**: prompt-mean similarity gate with sentence-prefix TPR-85% calibration; active adapter-aligned compressed store 7,936 eps / 0.457 MB gate 0.5303, live gated cloze 36.5% (base 30.2%; mem 38.3, unseen 33.3). Refinement: learned feature gate, model-versioned memory auto-refresh in chat when `/own sleep` accepts.
+2. ~~Compress the memory store~~ **done (v1)**: compact v3 dtype serialization + surprise top-25%-per-doc pruning → 0.47 MB; prototype k-means negative. Next: summary/chunk prototypes with better clustering + hybrid prototype+salient-exact store; evaluate recall/QA fidelity, not only cloze.
+3. ~~Own-cortex sleep~~ **done (v1 + wired)** plus **multi-cycle**: rank-8 LoRA (294,912 params) + replay + L2 anchor + old/new guard with rollback; single-cycle A→B replay adapter `runs/rental_8k/sleep_lora.pt`; 3-book guarded replay (`sleep_cycles.py`) accepted 2/3, final val −0.0262 / pg2465 −0.0115 / pg5122 −0.0438 / pg3296 +0.0056; unguarded no-replay forgot (val +0.0247, pg2465 +0.0182). Live `/own sleep [N|path] [steps]` + auto-load verified. Next: longer cycles, auto re-encode memory after `/own sleep`, choose/switch adapters.
+4. ~~Task SFT / STaR~~ **done (v1 + retention fixed)**: synthetic arithmetic+sorting SFT + one STaR round; old full FT reached arith_open greedy **0% → 36.7%** (8k) / **70%** (16k) but forgot general text (+0.84 / +2.03 val NLL). **Retention fix (`retention_sft.py`)**: LoRA rank-64 + 50% corpus replay → 8k val NLL **+0.026** (STaR greedy 20%, pass@4 56.7%), 16k val NLL **+0.037** (~54× less forgetting; STaR greedy **36.7%**, pass@4 **60%**, sort 86.7%). Next: richer task SFT at scale using the retention path; optional routing/gating of task adapter vs base; retention-regularised multi-task data.
+5. **Scale ladder** **run 1 done: 16k / 33.70M** — 373.6M tokens at 326.7k tok/s (1,143 s) with batch 192 filling 20.5/24 GB VRAM,
+   98–99% util; trainer val **BPB 1.293** (benchmark 1.369), gated cloze 36.5% (base 33.3%), proto_2048 active 0.183 MB,
+   STaR arith_open greedy **70%**, sleep replay accepted. Next: 60M / 32k rungs (`configs/rental_16k_60m.json`,
+   `rental_32k_35m.json`, `rental_32k_60m.json`) when a GPU is available; each needs the same post-run suite
+   (`benchmark_v2`, `migrate_cortex`, `compress_memory`, `think_eval`, `sleep_cortex`, `task_sft` — pass `--tag`, `--checkpoint`,
+   and tag-specific `--out`/`--adapter-out`/`--out-dir` so 8k artifacts are not overwritten).
+6. Keep the legacy word-500 hippocampus/Broca arm as a control, not the scale-up target.
+
+---
+
+## 5. Reproduce (python3.13, project root)
+
+```bash
+# local checks
+python3.13 corpus_v2.py --clean-only          # rebuild clean corpus splits from data/gutenberg_raw
+python3.13 tokenize_v2.py --vocabs 4096 8192  # BPE + uint16 token bins
+python3.13 benchmark_v2.py --tag 8k --baselines --gpt2
+python3.13 benchmark_v2.py --tag 8k --checkpoint runs/rental_8k/best.pt
+python3.13 migrate_cortex.py --checkpoint runs/rental_8k/best.pt --tag 8k --semantic-tokens 5000000
+python3.13 compress_memory.py --tag 8k        # surprise pruning/prototypes -> compressed active store + gate
+python3.13 sleep_cortex.py --tag 8k --book-a 4 --book-b 5   # own-cortex LoRA sleep + replay + guard experiment
+python3.13 sleep_cycles.py --tag 8k --books 6 7 8          # multi-book / multi-cycle sleep (+ unguarded ablation)
+python3.13 reencode_memory.py --tag 8k                     # rebuild compressed store under adapted cortex + recalibrate gate
+python3.13 task_sft.py --steps 300 --star-steps 120        # baseline synthetic task SFT + STaR (no retention)
+python3.13 retention_sft.py --mode lora --lora-rank 64 --lora-alpha 128 --replay-frac 0.5 --replay-ctx 96 --steps 450 --lr 5e-4 --star-steps 150 --star-lr 1e-4 --out retention_lora64_replay_8k.json --out-dir runs/ret_lora64_replay_8k
+python3.13 retention_sft.py --checkpoint runs/rental_16k_35m_vram/best.pt --tag 16k --mode lora --lora-rank 64 --lora-alpha 128 --replay-frac 0.5 --replay-ctx 96 --steps 450 --lr 5e-4 --star-steps 150 --star-lr 1e-4 --out retention_lora64_replay_16k.json --out-dir runs/ret_lora64_replay_16k
+python3.13 tasks_v1.py && python3.13 think_eval.py --tag 8k --samples 8
+python3.13 chat.py                             # own cortex active; /own status, /own ask, /own off ...
+# rented GPU (see RENTAL_RUNBOOK.md for upload list / commands / budget cap)
+python train_cortex.py --config configs/rental_8k.json
+```
+
+Key files: `corpus_v2.py`, `tokenize_v2.py`, `train_cortex.py` (`configs/`), `benchmark_v2.py`,
+`cortex_v2.py`, `migrate_cortex.py`, `lora_sleep.py`, `verifier.py`, `tasks_v1.py`, `think_eval.py`,
+`live.py`, `confidence.py`, `chat.py`, `RENTAL_RUNBOOK.md`, `lab_log.jsonl`, `lab_state.json`.
+See `bio-brain-project` skill for module map, invariants and hard-won gotchas.

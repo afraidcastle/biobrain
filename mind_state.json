@@ -1,0 +1,77 @@
+{
+ "version": 1,
+ "workspace": {
+  "capacity": 5,
+  "decay": 0.85,
+  "threshold": 0.08,
+  "max_age": 12,
+  "cycle": 10,
+  "slots": [
+   {
+    "key": "cat",
+    "kind": "percept",
+    "salience": 0.765,
+    "age": 1,
+    "source": "input"
+   },
+   {
+    "key": "love",
+    "kind": "thought",
+    "salience": 0.73828125,
+    "age": 0,
+    "source": "spread"
+   },
+   {
+    "key": "sleep",
+    "kind": "percept",
+    "salience": 0.5527124999999999,
+    "age": 3,
+    "source": "input"
+   },
+   {
+    "key": "lie",
+    "kind": "thought",
+    "salience": 0.3800042373046875,
+    "age": 4,
+    "source": "spread"
+   },
+   {
+    "key": "and",
+    "kind": "recall",
+    "salience": 0.3535136435031891,
+    "age": 2,
+    "source": "memory:sleep"
+   }
+  ]
+ },
+ "affect": {
+  "valence": -0.20082208760190767,
+  "arousal": 0.5533986351935648
+ },
+ "drives": {
+  "curiosity": 0.05,
+  "social": 0.44,
+  "boredom": 0.0,
+  "knowledge": 0.598
+ },
+ "seen": {
+  "cat": 2,
+  "tweet": 1,
+  "idea": 1,
+  "ask": 1,
+  "bored": 1,
+  "lie": 1,
+  "sleep": 1,
+  "love": 1
+ },
+ "recent": [
+  "ask",
+  "bored",
+  "lie",
+  "love"
+ ],
+ "temp": 0.18,
+ "refractory": 0.5,
+ "abstain_threshold": 0.05,
+ "abstain_events": 3
+}

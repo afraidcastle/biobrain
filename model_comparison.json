@@ -1,0 +1,24 @@
+{
+ "protocol": "benchmark v1 test sentences books 1-2, identical sampled positions, closed V=500 candidate set, teacher-forced word-level top-1",
+ "n_positions": 300,
+ "ours_transformer_3.3M": {
+  "top1": 0.15,
+  "top5": 0.3367
+ },
+ "unigram": 0.05,
+ "bigram": 0.1233,
+ "trigram": 0.16,
+ "gpt2": {
+  "n": 300,
+  "top1": 0.15333333333333332,
+  "top5": 0.32,
+  "mean_target_logp": -5.612165997823079
+ },
+ "gpt2_untrained_random_init": {
+  "n": 50,
+  "top1": 0.0,
+  "top5": 0.0,
+  "mean_target_logp": -10.975141525268555
+ },
+ "seconds": 179.4
+}

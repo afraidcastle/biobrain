@@ -1,0 +1,51 @@
+{
+ "protocol": {
+  "name": "arch_v2_proto_v1",
+  "tag": "8k",
+  "steps": 60,
+  "batch": 16,
+  "ctx": 256,
+  "lr": 0.0006,
+  "warmup": 40,
+  "seed": 1337,
+  "eval_windows": 16,
+  "bpt": 3.705,
+  "built": "2026-12-22T13:34:28"
+ },
+ "models": {
+  "baseline": {
+   "params": 13870848,
+   "train": {
+    "sec": 3.65,
+    "tok_per_s": 67359.0,
+    "tokens": 245760,
+    "first_loss": 9.058029174804688,
+    "last_loss": 7.026184043884277
+   },
+   "val": {
+    "n": 4096,
+    "nll": 6.356656074523926,
+    "top1": 0.10791015625,
+    "bpb": 2.4752270432799928
+   },
+   "seconds_total": 4.5
+  },
+  "v2_rope_swiglu_gqa": {
+   "params": 13878144,
+   "train": {
+    "sec": 3.88,
+    "tok_per_s": 63371.0,
+    "tokens": 245760,
+    "first_loss": 9.058517456054688,
+    "last_loss": 7.035125560760498
+   },
+   "val": {
+    "n": 4096,
+    "nll": 6.291745185852051,
+    "top1": 0.12646484375,
+    "bpb": 2.449951303148654
+   },
+   "seconds_total": 4.0
+  }
+ }
+}

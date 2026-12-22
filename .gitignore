@@ -1,0 +1,34 @@
+# Large artifacts: keep locally, not in git
+*.pt
+*.pth
+*.tgz
+*.bin
+runs/*
+!runs/INDEX.md
+data/
+_archive/
+dist/
+cortex_v2/*.pt
+cortex_v2/**/*.pt
+
+# Corpora (regenerate with corpus_v2.py / tokenize_v2.py)
+corpus_v2/*
+!corpus_v2/bpe_4k.json
+!corpus_v2/bpe_8k.json
+!corpus_v2/bpe_16k.json
+!corpus_v2/bpe_32k.json
+!corpus_v2/meta.json
+!corpus_v2/tokenizer_stats.json
+corpus.txt
+corpus_big.txt
+corpus_fables.txt
+
+# Python / OS noise
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Local config overrides / secrets
+.env
+*.pem

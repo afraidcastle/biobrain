@@ -1,0 +1,237 @@
+{
+ "version": 1,
+ "built": "2026-12-22T11:16:46",
+ "checkpoint": "runs/rental_8k/best.pt",
+ "tag": "8k",
+ "cortex": {
+  "name": "rental_8k",
+  "vocab_size": 8192,
+  "d_model": 384,
+  "ctx": 256,
+  "params": 13870848,
+  "tokenizer": "bpe_8k.json"
+ },
+ "artifacts": {
+  "episodic_memory": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\cortex_v2\\episodic_memory_8k.pt",
+  "episodes": 31872,
+  "docs": 4,
+  "semantic_store": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\cortex_v2\\semantic_store_8k.pt",
+  "semantic_val_top1_20k": 0.1357,
+  "confidence_model": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\cortex_v2\\confidence_model_8k.json"
+ },
+ "episodic_eval": {
+  "n": 1020,
+  "base_top1": 0.29411764705882354,
+  "base_nll": 3.909754315544577,
+  "episodic_top1": 0.307843137254902,
+  "episodic_nll": 3.818373317344516,
+  "episodic_gain_pt": 1.3725490196078431,
+  "nll_delta": -0.09138099820006128,
+  "recall_top1": 1.0
+ },
+ "confidence": {
+  "positions": 4080,
+  "n_train": 2448,
+  "n_test": 1632,
+  "accuracy": 0.337,
+  "ece": 0.0222,
+  "ece_bins": [
+   {
+    "lo": 0.0,
+    "hi": 0.067,
+    "n": 3,
+    "conf_mean": 0.0647,
+    "acc": 0.0,
+    "gap": -0.0647
+   },
+   {
+    "lo": 0.067,
+    "hi": 0.133,
+    "n": 280,
+    "conf_mean": 0.104,
+    "acc": 0.075,
+    "gap": -0.029
+   },
+   {
+    "lo": 0.133,
+    "hi": 0.2,
+    "n": 366,
+    "conf_mean": 0.1681,
+    "acc": 0.1803,
+    "gap": 0.0122
+   },
+   {
+    "lo": 0.2,
+    "hi": 0.267,
+    "n": 264,
+    "conf_mean": 0.2326,
+    "acc": 0.2121,
+    "gap": -0.0205
+   },
+   {
+    "lo": 0.267,
+    "hi": 0.333,
+    "n": 173,
+    "conf_mean": 0.2985,
+    "acc": 0.3353,
+    "gap": 0.0368
+   },
+   {
+    "lo": 0.333,
+    "hi": 0.4,
+    "n": 113,
+    "conf_mean": 0.3639,
+    "acc": 0.3274,
+    "gap": -0.0364
+   },
+   {
+    "lo": 0.4,
+    "hi": 0.467,
+    "n": 67,
+    "conf_mean": 0.4346,
+    "acc": 0.4478,
+    "gap": 0.0131
+   },
+   {
+    "lo": 0.467,
+    "hi": 0.533,
+    "n": 47,
+    "conf_mean": 0.5014,
+    "acc": 0.5319,
+    "gap": 0.0305
+   },
+   {
+    "lo": 0.533,
+    "hi": 0.6,
+    "n": 43,
+    "conf_mean": 0.5701,
+    "acc": 0.6047,
+    "gap": 0.0346
+   },
+   {
+    "lo": 0.6,
+    "hi": 0.667,
+    "n": 37,
+    "conf_mean": 0.6322,
+    "acc": 0.6486,
+    "gap": 0.0165
+   },
+   {
+    "lo": 0.667,
+    "hi": 0.733,
+    "n": 30,
+    "conf_mean": 0.6996,
+    "acc": 0.7333,
+    "gap": 0.0337
+   },
+   {
+    "lo": 0.733,
+    "hi": 0.8,
+    "n": 33,
+    "conf_mean": 0.7677,
+    "acc": 0.7576,
+    "gap": -0.0102
+   },
+   {
+    "lo": 0.8,
+    "hi": 0.867,
+    "n": 43,
+    "conf_mean": 0.838,
+    "acc": 0.8372,
+    "gap": -0.0008
+   },
+   {
+    "lo": 0.867,
+    "hi": 0.933,
+    "n": 67,
+    "conf_mean": 0.9024,
+    "acc": 0.8955,
+    "gap": -0.0069
+   },
+   {
+    "lo": 0.933,
+    "hi": 1.0,
+    "n": 66,
+    "conf_mean": 0.9503,
+    "acc": 0.9697,
+    "gap": 0.0194
+   }
+  ],
+  "brier": 0.1559,
+  "auroc": 0.8082,
+  "abstention": [
+   {
+    "thr": 0.05,
+    "coverage": 1.0,
+    "n": 1632,
+    "acc_answered": 0.337
+   },
+   {
+    "thr": 0.1,
+    "coverage": 0.9234,
+    "n": 1507,
+    "acc_answered": 0.3616
+   },
+   {
+    "thr": 0.15,
+    "coverage": 0.7763,
+    "n": 1267,
+    "acc_answered": 0.4081
+   },
+   {
+    "thr": 0.2,
+    "coverage": 0.6023,
+    "n": 983,
+    "acc_answered": 0.471
+   },
+   {
+    "thr": 0.25,
+    "coverage": 0.4786,
+    "n": 781,
+    "acc_answered": 0.5403
+   },
+   {
+    "thr": 0.3,
+    "coverage": 0.3854,
+    "n": 629,
+    "acc_answered": 0.6057
+   },
+   {
+    "thr": 0.4,
+    "coverage": 0.2653,
+    "n": 433,
+    "acc_answered": 0.7206
+   },
+   {
+    "thr": 0.5,
+    "coverage": 0.2114,
+    "n": 345,
+    "acc_answered": 0.7768
+   }
+  ],
+  "model_path": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\cortex_v2\\confidence_model_8k.json"
+ },
+ "self_test": {
+  "reload_episodes": 31872,
+  "reload_docs": 4,
+  "reload_loaded_from_disk": true,
+  "recall_cue": "BLEAK HOUS",
+  "recall_text": "E\n\nby\n\nCHARLES DICKENS\n\nCON",
+  "recall_mean_sim": 1.0,
+  "generate": "} (continued by Wyntang Power)\n\nSeven } Potto, Idah",
+  "ask_sources": [
+   [
+    "corpus_v2",
+    "Middlemarch",
+    0.75
+   ],
+   [
+    "corpus_v2",
+    "The three musketeers",
+    0.7344
+   ]
+  ],
+  "ask_answer": "\u201cMust I, if these, idealists, were all the one I could be\n conscious of at a"
+ },
+ "seconds": 8.9
+}

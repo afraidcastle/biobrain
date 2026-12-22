@@ -1,0 +1,346 @@
+{
+ "project": "bio-brain",
+ "created": "2026-12-22T04:03:16+08:00",
+ "updated": "2026-12-22T15:19:52+08:00",
+ "cadence": "30m",
+ "working_dir": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment",
+ "kit_entry": "live.py",
+ "base_checkpoints": [
+  "live_base.pt",
+  "predict_transformer.pt"
+ ],
+ "python": "python3.13",
+ "current_item": null,
+ "next_item": null,
+ "queue_exhausted": true,
+ "items": {
+  "A": {
+   "title": "benchmark.py frozen streaming protocol (100 pretrain / 25 stream books)",
+   "status": "done",
+   "note": "Implemented; acceptance `python3.13 benchmark.py --books 2` passes (22 s wall, ~10 s GPU). Frozen PROTO v1: seed 0, vocab 500, 12k read tok/book, 200 test sents, 100 recall sents, memory cap 50k episodes, sleep 60 steps lr 3e-5. Smoke: old-val base 16.57%, base 16.05% / base+episodic 16.83% (+0.79 pt), recall 17.5->92.3%, sleep rolled back. Keep runs <=4 books; 14-book trial exceeded cap and OOMed before the memory cap was added.",
+   "last_attempt": "2026-12-22T04:37:31+08:00"
+  },
+  "B": {
+   "title": "persistent EpisodicMemory save/load wired into chat.py (/read, /recall, /sleep)",
+   "status": "done",
+   "note": "live.py: EpisodicMemory.save/load (fp16 keys, meta) + nearest(); LiveLearner.recall(cue_ids, steps=24, sim_thresh=0.99) verbatim continuation; load_live_vocab (live_vocab.json {version, vocab}, accepts list too); load_live_base. chat.py: EpisodicChat (lazy live_base load, max_items 50000) wired to /read <book index N | path> [max_tokens] (default 4000), /recall <cue>, /sleep /save /exit persist episodic_memory.pt, /stats shows episodes. Verified: file read 259 tok -> 239 episodes; fresh process loaded 239 episodes and recalled 'she in with one' -> 'child and appeared to remember her better days with a' (10 words, sim 1.000); unseen cue -> 0 words; /read 105 400 -> 626 episodes; /sleep replayed=64 probe 1.0->1.0 accepted. Also fixed pre-existing predict.py think() IndexError (/predict) and chat.py /stats NameError (speech_concepts).",
+   "last_attempt": "2026-12-22T05:14:20+08:00"
+  },
+  "C": {
+   "title": "learned memory gate replacing fixed alpha=0.2 in LiveLearner._mix",
+   "status": "done",
+   "note": "live.py: EpisodicMemory.query_probs(return_maxsim=True) now returns {'max_sim','sim_margin'}; MemoryGate (7 features max_sim, sim_margin, base_entropy, base_margin, mem_top1, mem_entropy, agree; alpha = lo + (hi-lo)*sigmoid(w.f+b); fit by CE or smooth top-1 margin, optional alpha floor/ceiling and feature subset); LiveLearner(gate=...) opt-in, default path unchanged (benchmark v1 book-1 reproduced on CPU: base 15.17%, episodic 15.63%, +0.47 pt, recall 0.1624->0.9553). gate_eval.py: cross-book 2-fold on benchmark v1 books 1-2 (3556 held-out positions), 10 pre-specified variants, selection on train fold only. RESULT: gate ties fixed alpha=0.2 - eval mean fixed0.2 16.83% vs gate 16.85% (+0.025 pt; b1->b2 18.17/18.17, b2->b1 15.53/15.48, base 16.05%); best scalar 16.79%; all selected gates sit at alpha 0.200-0.206 (they recover the fixed dose). Diagnostics: oracle per-position alpha 21.77% (ceiling) but features barely separate helpful vs harmful positions; only the sharpest max_sim quartile prefers alpha=0.3 (+0.68 pt on that quartile). Wiring check: LiveLearner._mix on saved positions == offline gate top-1 (18.17%, matches=true). Files: live.py, gate_eval.py, gate_results.json, memory_gate.json (pooled gate, opt-in), gate_positions.pt (saved positions for offline CPU analysis).",
+   "last_attempt": "2026-12-22T05:51:40+08:00"
+  },
+  "D": {
+   "title": "layer-selective sleep consolidation + semantic consolidation into neocortex",
+   "status": "done",
+   "note": "Implemented + bounded test passed. live.LiveLearner.sleep(adapt_blocks=None|k, semantic=None): adapt_blocks=k keeps lower transformer blocks + token/pos embeddings frozen and adapts only the top k blocks, ln_f and the tied output head (tok.weight) - k=1 trains 918528/3320576 params (27.7%), k=2 51.4%; default None = whole model (benchmark v1 defaults bit-identical: book1 base 15.17%, episodic 15.63% (+0.47 pt), 11092 episodes). semantic_store.SemanticStore: quantile selection (top/bottom 25% of surprise) -> co-occurrence C (window 4), PPMI->SVD->top-k 64-bit codes, directed transition table T; predicts (1-lam)*T[ctx] + lam*K[ctx]@T over the semantic-code context graph; save/load semantic_store.pt (3.1 MB); sleep(semantic=store) distils and evaluates inside the sleep record. RESULT (book 1, old-val 16.57%): sleep 60 steps lr 3e-5: all raw old -0.57 pt / new -0.11 pt rejected; top1 old -0.34 / new -0.21 accepted; top2 old -0.48 / new +0.21 accepted. Sleep 120 steps lr 1e-4: all old -1.34 / new -1.56 rejected; top1 old -1.18 / new -0.57 rejected; top2 old -1.58 / new -0.88 rejected. Layer-selective sleep forgets monotonically less (|old delta| top1 < top2 < all at both doses) but sleep is still neutral-to-negative on new-book base -> guard rejects at the stronger dose. Semantic store held-out top-1 (context = previous token, 1932 pairs): unigram 5.0%, bigram over ALL read tokens 11.1%, store raw 12.0%, context-smoothed 12.1% (lam 0.2-0.5), output-space smoothing 11.4% (hurts). Files: live.py, semantic_store.py, sleep_eval.py, sleep_results.json, semantic_store.pt (+ CPU probes _d_probe.py, _sem_variants.py).",
+   "last_attempt": "2026-12-22T06:22:49+08:00"
+  },
+  "E": {
+   "title": "BPE/subword vocab upgrade (only if time permits)",
+   "status": "done",
+   "note": "bpe_vocab.py: pure-Python byte-level BPE (GPT-2-style pre-tokeniser, leading space part of the word; 256 bytes + EOS slot 256 + 1536 merges -> vocab 1793, 0% OOV, exact round-trip; trained 5.8 s CPU on 30 M chars of pretrain books 0-59 -> bpe_vocab.json). bpe_eval.py: stats + bounded equal-wall-clock tiny-transformer comparison (d=128, 2 layers, 4 heads, ctx 128, batch 64, lr 3e-4; pretrain books 0-19 = 139,169 sents / 1.56M word tokens / 3.16M BPE tokens; val = held-out last 10% of stream books 101-102; 40 s wall train per model). STATS (198,599 stream words): V=500 word vocab drops 38.5% of tokens = 56.0% of chars; BPE 1.75 tok/word, 2.51 chars/tok. WORD-500 tiny (0.48M params, 17 epochs, 3513 steps): bpc 2.061 on vocab-word chars, top-1 16.1%, top-5 34.8%. BPE-1793 tiny (0.64M params, 8 epochs, 2930 steps): bpc 2.192 on the SAME chars (+0.13 bpc worse), token top-1 10.1%, word-first top-1 8.8%, full-coverage bpc_all 2.945 over all words incl. the 38.5% OOV the word model never sees. CONCLUSION: BPE closes the OOV hole but at this tiny budget does not beat the word model on shared characters (fewer epochs at equal wall clock because text is 1.75-2x more tokens). live_base.pt (word-level, tied 501-word embeddings) untouched and not BPE-compatible -> a real BPE base would need a fresh train (out of the 3-min budget). Files: bpe_vocab.py, bpe_eval.py, bpe_vocab.json, bpe_results.json, bpe_tiny.pt, bpe_word_tiny.pt. (A sign-accounting bug in eval_bpe - chars counted per subword piece - was found and fixed; corrected numbers reported.)",
+   "last_attempt": "2026-12-22T06:29:40+08:00"
+  },
+  "W1": {
+   "title": "sleep consolidation tuning (anchors, old_weight, select, early_stop; target +0.5 new/<=0.3 old)",
+   "status": "done",
+   "note": "target NOT met; best accepted 8-book day adapt2 old_weight0.45 lr7e-5 300 steps seed1234: new +0.33 / old -0.22; pure-new ceiling +0.4; defaults bit-identical",
+   "last_attempt": "2026-12-22T08:30:55+08:00"
+  },
+  "W2": {
+   "title": "multi-book SemanticStore + p_semantic third term in _mix",
+   "status": "done",
+   "note": "4b: b=0.05 +0.07 pt (noise); 8b no gain -> default off; stores semantic_store_mb*.pt saved",
+   "last_attempt": "2026-12-22T08:30:55+08:00"
+  },
+  "W3": {
+   "title": "max_sim-quartile gate rule (alpha 0.3 when max_sim>t)",
+   "status": "done",
+   "note": "cross-book mean +0.035 pt; not wired",
+   "last_attempt": "2026-12-22T08:30:55+08:00"
+  },
+  "W4": {
+   "title": "confidence/self-monitor + abstention",
+   "status": "done",
+   "note": "CV ECE 0.0227 AUROC 0.697; abstention top50% 24.07%; wired mind.py+chat.py",
+   "last_attempt": "2026-12-22T08:30:55+08:00"
+  },
+  "W5": {
+   "title": "inference-time one-step lookahead search",
+   "status": "done",
+   "note": "cloze 1500 pos: mix greedy 18.00 -> lookahead 18.40 (+0.40 pt); /search in chat",
+   "last_attempt": "2026-12-22T08:30:55+08:00"
+  },
+  "W6": {
+   "title": "cognitive state persistence (Mind + Affect) + chat wiring",
+   "status": "done",
+   "note": "mind_state.json / affect_state.json save/load/round-trip verified in mind.py and chat.py",
+   "last_attempt": "2026-12-22T08:30:55+08:00"
+  },
+  "W7": {
+   "title": "full-coverage BPE base (optional)",
+   "status": "skipped",
+   "note": "needs ~17 min GPU",
+   "last_attempt": "2026-12-22T08:30:55+08:00"
+  },
+  "P1": {
+   "title": "pretrained cortex wrapper (GPT-2 124M) + episodic layer",
+   "status": "done",
+   "note": "book100 +1.34 pt / -0.143 nll, book101 +0.67 pt / -0.081 nll, recall 100%; ~15 s per book",
+   "last_attempt": "2026-12-22T08:52:04+08:00"
+  },
+  "P2": {
+   "title": "wire pretrained GPT-2 cortex into chat.py + mind.py",
+   "status": "done",
+   "note": "/cortex commands + persistent episodic_memory_gpt2.pt; mind.py GPT-2 word prior (166/178), CLI --cortex/--no-cortex; tested",
+   "last_attempt": "2026-12-22T09:01:59+08:00"
+  },
+  "P3": {
+   "title": "F1 sleep consolidation on GPT-2 (LoRA + prototype arm)",
+   "status": "done",
+   "note": "ACCEPTED: new +2.17 pt / -0.268 nll, old +0.67 pt / -0.434 nll (old_ratio .25, 100 steps, 31 s); pure-new old top1 -0.76; prototypes 17x compression no gain; fp32 training required",
+   "last_attempt": "2026-12-22T09:10:26+08:00"
+  },
+  "P4": {
+   "title": "F2 memory scale probe (alpha sweep, adaptive gate, quantization)",
+   "status": "done",
+   "note": "alpha .3 best top1 +2.01 pt; fp16 keys 2x smaller same gain recall 98.6%; int8 4x smaller recall 71%; raw-sim gate no gain",
+   "last_attempt": "2026-12-22T09:10:26+08:00"
+  },
+  "P5": {
+   "title": "F3 provenance-aware roam -> GPT-2 store + grounded /ask",
+   "status": "done",
+   "note": "doc_ids in EpisodicMemory; 6 OA docs -> 1368 episodes with provenance; /ask cites top sources + confidence + grounded answer; EOS suppression fix",
+   "last_attempt": "2026-12-22T09:33:41+08:00"
+  },
+  "P6": {
+   "title": "F1b LoRA adapters persistence + /cortex sleep",
+   "status": "done",
+   "note": "lora_sleep.py + PersistentPretrainedBrain.sleep_lora + chat /cortex sleep; scratch books +0.25 NLL/old -0.27 accepted, reload lora works; paper-store sleep accepted small (-0.014)",
+   "last_attempt": "2026-12-22T09:33:41+08:00"
+  },
+  "P7": {
+   "title": "bio-roots probes #1-#5 (SDR keys, TCM keys, surprise replay, affect/drive gating, GPT-2-space Mind)",
+   "status": "done",
+   "note": "SDR keys best (+1.54-1.81 pt vs dense +1.34, 65x margin, 16x smaller); TCM top1 +1.81; surprise replay neutral; affect uneasy best (+2.93pt new/+1.42 old, confounded); drive reading distinct books; GPT-2-space mind productive but no fluency win",
+   "last_attempt": "2026-12-22T09:46:08+08:00"
+  },
+  "P8": {
+   "title": "SDR keys wired into EpisodicMemory (default on GPT-2 store) + migration",
+   "status": "done",
+   "note": "key_mode dense|sdr, k=64; packed uint8 disk; dense->SDR auto-migration; store 2.14->0.17 MB; book100 +1.67 pt / -0.206 nll / recall 99.9%",
+   "last_attempt": "2026-12-22T09:50:23+08:00"
+  },
+  "P9": {
+   "title": "2x2 lr x old_ratio sleep ablation",
+   "status": "done",
+   "note": "lr main dNew -0.023 / dOld -0.026; replay main dNew +0.021 / dOld -0.037; interaction small; uneasy win mostly lr+replay combo; top-1 single-seed noisy",
+   "last_attempt": "2026-12-22T09:50:23+08:00"
+  },
+  "P10": {
+   "title": "two hemispheres of one brain: Left language / Right memory+affect, callosum + callosotomy experiments",
+   "status": "done",
+   "note": "bandwidth curve: cut 0 -> bw2 +0.67 -> bw4 +1.20 -> bw8 +1.61 -> bw16 +1.67 pt (NLL -0.206); recall 53.4% -> 84.1% (a.2) -> 98.4% (a.8); QA citations 2/2 intact vs none cut; self-talk rudimentary",
+   "last_attempt": "2026-12-22T09:57:34+08:00"
+  },
+  "P11": {
+   "title": "self-talk loop wired into model (SelfTalkLoop + chat /selftalk)",
+   "status": "done",
+   "note": "Right memory/affect note -> Left reply -> Right appraisal/fresh source -> remember selftalk docs; source rotation; saved to episodic store; example 3 exchanges; GPT-2 small quality caveat",
+   "last_attempt": "2026-12-22T10:02:20+08:00"
+  },
+  "P12": {
+   "title": "corpus_v2 clean/expanded Gutenberg corpus (261 books, 190M chars)",
+   "status": "done",
+   "note": "boilerplate stripped; train 232/val 13/stream 16; raw cache kept",
+   "last_attempt": "2026-12-22T10:26:02+08:00"
+  },
+  "P13": {
+   "title": "BPE 4k/8k tokenizers + uint16 token datasets",
+   "status": "done",
+   "note": "4k 54.05M train tok @3.364 ch/tok; 8k 49.22M @3.705; roundtrip exact",
+   "last_attempt": "2026-12-22T10:26:02+08:00"
+  },
+  "P14": {
+   "title": "rental-ready own transformer trainer + benchmark v2 + runbook",
+   "status": "done",
+   "note": "13.87M rental config runs at 33.3k tok/s on 3050 (~74 min; est 10-20 min 4090); baselines: bigram BPB 2.318, GPT-2 1.275; tiny model smoke OK",
+   "last_attempt": "2026-12-22T10:26:02+08:00"
+  },
+  "P15": {
+   "title": "P1 migration: OwnCortex/OwnBrain + TokenBridgeStore + migrate_cortex.py",
+   "status": "done",
+   "note": "tested on tiny_local_4k: 31748 SDR eps/4 docs, semantic val top1 13.28%, confidence ECE .0117/AUROC .653; runbook has post-rental migrate command",
+   "last_attempt": "2026-12-22T10:30:46+08:00"
+  },
+  "P16": {
+   "title": "Stage 2 rental training (rental_8k) + benchmark_v2 + migration 8k",
+   "status": "done",
+   "note": "13.87M params, 147.5M tokens in 11.4 min on Vast RTX 4090 ($0.356/hr, ~$0.07); val top1 33.24% / BPB 1.388 (train eval) & 31.70% / 1.449 (bench v2); migration: 31872 SDR eps, streaming +1.37 pt / -0.091 NLL / 100% recall, sem top1 13.57%, conf ECE .0222 / AUROC .8082",
+   "last_attempt": "2026-12-22T11:17:14+08:00"
+  },
+  "P17": {
+   "title": "chat.py /own wiring (own cortex active by default, /ask routing, persistence, calibrated confidence)",
+   "status": "done",
+   "note": "normal chat + /ask use rental_8k by default; /own status/on/off/read/recall/gen/ask/sem; saves store; --no-own for old arm; verified end-to-end",
+   "last_attempt": "2026-12-22T11:23:03+08:00"
+  },
+  "P18": {
+   "title": "thinking eval v1 (tasks_v1/verifier/think_eval) + propose-verify loop",
+   "status": "done",
+   "note": "cloze memory books +8.3 pt with SDR memory, unseen -8.4 pt (needs gate); order_perm 10% vs 4.2% chance; sort_numbers 60% vs 25%; arith_mcq 36.7%; open generation/arith at floor; no test-time gain yet at 13.9M",
+   "last_attempt": "2026-12-22T11:36:38+08:00"
+  },
+  "P19": {
+   "title": "design thesis README + ROADMAP current-thesis banner",
+   "status": "done",
+   "note": "README.md: hybrid contract, bio vs standard table, current numbers, ablation/evidence rules, non-claims, next steps, reproduce commands; ROADMAP banner marks old backlog historical",
+   "last_attempt": "2026-12-22T11:43:35+08:00"
+  },
+  "P20": {
+   "title": "memory-read gate (prompt-mean similarity) implemented + calibrated + wired",
+   "status": "done",
+   "note": "threshold 0.662 on short stream-vs-val fragments (bal acc .944); gated cloze overall 33.3% vs 32.3% ungated / 30.2% base; memory books 36.7% (base 30.0); unseen 27.8% (was 22.2 ungated, base 30.6); chat /own shows gate",
+   "last_attempt": "2026-12-22T11:52:30+08:00"
+  },
+  "P21": {
+   "title": "memory compression v1: compact dtypes + surprise-25% pruning (0.47MB) + prototype eval (negative) + active compressed store",
+   "status": "done",
+   "note": "active compressed store 8237 eps/0.47MB (4.5x smaller), gated cloze 36.5% (base 30.2; mem books 40.0, unseen 30.6 = base), gate .5247; prototypes negative; chat/think_eval prefer compressed",
+   "last_attempt": "2026-12-22T12:02:38+08:00"
+  },
+  "P22": {
+   "title": "own-cortex sleep: LoRA + replay + retention guard + sequential A->B test",
+   "status": "done",
+   "note": "rank-8 LoRA 294,912 params; A accepted (-0.0226); B replay+guard accepted (B -0.0393, A +0.0119 retained, val -0.0151); unguarded noreplay forgets A +0.0335 and is rejected by guard; adapter saved runs/rental_8k/sleep_lora.pt",
+   "last_attempt": "2026-12-22T12:07:52+08:00"
+  },
+  "P23": {
+   "title": "/own sleep command + LoRA adapter auto-load in OwnCortex/chat",
+   "status": "done",
+   "note": "/own status shows lora; /own sleep 6 40 pg2465 accepted (new-tail -0.0504, val -0.0260) and saved; think_eval adapter live 35.4% gated vs no-lora 36.5% -> re-encode memory next",
+   "last_attempt": "2026-12-22T12:12:20+08:00"
+  },
+  "P24": {
+   "title": "re-encode episodic memory under sleep-adapted cortex + gate recalibration",
+   "status": "done",
+   "note": "7936 eps / 0.457MB, docs 4, gate .5303; gated cloze restored 35.4->36.5 live; base store archived",
+   "last_attempt": "2026-12-22T12:20:32+08:00"
+  },
+  "P25": {
+   "title": "multi-book / multi-cycle sleep (guarded replay + unguarded ablation)",
+   "status": "done",
+   "note": "books pg2465->pg3296->pg5122; guarded accepted 2/3 (cycle2 rollback); final val -0.0262, pg2465 -0.0115, pg5122 -0.0438, pg3296 +0.0056; unguarded val +0.0247, pg2465 +0.0182",
+   "last_attempt": "2026-12-22T12:20:32+08:00"
+  },
+  "P26": {
+   "title": "task SFT + STaR rejection sampling (arith_open, sort_numbers)",
+   "status": "done",
+   "note": "arith_open greedy 0% -> 3.3% SFT -> 36.7% STaR (pass@4 70%); sort 60->100->96.7%; STaR accepted 190/1600 (11.9%); val NLL 3.718->4.554 forgetting tradeoff",
+   "last_attempt": "2026-12-22T12:20:32+08:00"
+  },
+  "P27": {
+   "title": "scaling ladder prep: BPE 16k/32k + 35M/60M configs",
+   "status": "done",
+   "note": "bpe_16k 4.036 c/t 45.72M tok; bpe_32k 4.244 c/t 43.32M tok; configs 33.70M/59.83M/35.80M/60.48M with 370M/639M token budgets; 35-60M training needs rented GPU",
+   "last_attempt": "2026-12-22T12:24:33+08:00"
+  },
+  "P28": {
+   "title": "scale run 1: 16k/33.70M trained (VRAM-filled batch192) + benchmark/migrate/compress/think/sleep/task_sft",
+   "status": "done",
+   "note": "373.6M tok in 1143s=326.7k tok/s, 20.5GB VRAM 99% util; trainer val BPB 1.293/top1 33.66%; benchmark 1.369/31.60; gated cloze 36.5 (base 33.3); proto_2048 active 0.183MB; STaR arith_open greedy 70%; sleep replay accepted",
+   "last_attempt": "2026-12-22T12:57:17+08:00"
+  },
+  "P29": {
+   "title": "retention fix for task SFT/STaR (LoRA r64 + 50% replay)",
+   "status": "done",
+   "note": "8k val +0.026 NLL (STaR greedy 20/pass4 56.7); 16k val +0.037 (~54x less forgetting; STaR greedy 36.7/pass4 60); old full FT +0.836/+2.026; adapters runs/ret_lora64_replay_{8k,16k}",
+   "last_attempt": "2026-12-22T13:12:19+08:00"
+  },
+  "P30": {
+   "title": "biology × metal architecture roadmap + prototypes (arch_v2, memory cross-attention)",
+   "status": "done",
+   "note": "arch_v2 13.88M val BPB 2.041 vs baseline 2.147 (−4.9%, top1 17.76 vs 14.09) short run; unoptimized 28% slower on 3050. mem cross-attn negative vs old logit mix on exact single-token lookup (in-store old 1.349 vs attn 2.929 vs base 4.575; unseen attn hurts 6.62 vs 3.82, gate failed). Keep sharp retrieval; next span-level memory + gate supervision.",
+   "last_attempt": "2026-12-22T13:22:43+08:00"
+  },
+  "P31": {
+   "title": "arch_v2 verified: multi-seed + long paired runs",
+   "status": "done",
+   "note": "3/3 seeds BPB -0.1011 +/-0.0027 (-4.61%), top1 +3.77pt; 1000-step seed baseline 1.9626 -> v2 1.8346 (-0.128, -6.52%), top1 17.61->20.95; v2 ahead every eval; unoptimized -30% tok/s",
+   "last_attempt": "2026-12-22T13:31:03+08:00"
+  },
+  "P32": {
+   "title": "arch_v2 speed optimization + re-verification + trainer integration + 16k/35M v2 config/bundle",
+   "status": "done",
+   "note": "speed -14.8% vs baseline (was -30%) via F.rms_norm/enable_gqa/fused qkv+SwiGLU; opt multi-seed BPB -0.1033±0.0012 (-4.72%), long -0.1292 (-6.58%); trainer arch=v2; config 33.76M/373.6M ready; smoke+bundle corpus_v2_16k_v2.tgz; needs GPU instance",
+   "last_attempt": "2026-12-22T13:40:00+08:00"
+  },
+  "P33": {
+   "title": "memory readout v2: per-token max-sim gated sharp retrieval vs gated cross-attn",
+   "status": "done",
+   "note": "in-store old mix 1.321 -> gated 1.333; unseen old mix 3.774 -> gated 3.657 (base 3.653); cross-attn v2 2.764 in-store, 3.755 unseen; per-token gate fixes unseen penalty, cross-attn still loses on exact next-token",
+   "last_attempt": "2026-12-22T13:52:31+08:00"
+  },
+  "P34": {
+   "title": "LoRA expert bank + router prototype (base/sleep/task)",
+   "status": "done",
+   "note": "router 100/100; routed task expert sort90/greedy20/pass4 53.3; sleep expert val 3.678/top1 33.1/book tails 3.568/4.202; base untouched. Per-token gate not useful for cloze (0.417 vs 0.414 overlap) -> keep prompt gate",
+   "last_attempt": "2026-12-22T13:56:10+08:00"
+  },
+  "P35": {
+   "title": "full-budget arch_v2 16k/35M run + benchmark (negative at scale)",
+   "status": "done",
+   "note": "v2 best BPB 1.309/top1 33.28 vs baseline 1.2935/33.66; bench 1.378/31.37 vs 1.369/31.60; streaming epi 34.81 vs 35.88; train loss lower (2.90 vs 3.05) -> overfit/capacity or lr mismatch; 266.7k vs 327.6k tok/s",
+   "last_attempt": "2026-12-22T14:18:55+08:00"
+  },
+  "P36": {
+   "title": "arch_v2 ablations: full-MHA vs GQA4 vs dropout (196.6M tokens)",
+   "status": "done",
+   "note": "full-MHA BPB1.306/top1 33.17 vs dropout1.310/32.87 vs baseline/v2~1.319/32.4 at matched tokens; GQA KV4 was bottleneck. Full-budget full-MHA validation launched.",
+   "last_attempt": "2026-12-22T14:50:56+08:00"
+  },
+  "P37": {
+   "title": "full-budget full-MHA validation: narrows v2 gap, still trails baseline",
+   "status": "done",
+   "note": "best BPB 1.300/top1 33.55 @6800 vs baseline 1.2935/33.66; bench 1.372/31.52 vs 1.369/31.60; streaming epi 35.61 vs 35.88; 258.6k vs 327.6k tok/s; GQA4 was main v2 bottleneck",
+   "last_attempt": "2026-12-22T15:19:52+08:00"
+  }
+ },
+ "last_tick": "2026-12-22T08:30:55+08:00",
+ "last_run": "2026-12-22T08:30:55+08:00",
+ "done": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "W1",
+  "W2",
+  "W3",
+  "W4",
+  "W5",
+  "W6"
+ ],
+ "gpu_cap_minutes_per_tick": 3,
+ "gpu_minutes_used": 8.45,
+ "notes": [
+  "Seeded 2026-12-22 04:03 by Auto Worker when creating the 30-minute auto job (bio-brain-nightly).",
+  "Tick 1 (04:32): item A done. Reference model: live_base.pt (pretrained 2 epochs on books 0-99, val top-1 17.1%).",
+  "benchmark.py is the comparison harness for B/C/D: run `python3.13 benchmark.py --books 2 [--no-sleep]` (~10 s GPU) before/after a change; keep <=4 books. GPU minutes this tick ~2.9 because a 14-book trial OOMed and was cut; remaining ticks should stay well under 3 min.",
+  "Tick 2 (05:07): item B done. Episodic store lives in episodic_memory.pt (912 episodes after tests, ~0.5 KB/episode fp16); vocab cache live_vocab.json ({version, vocab}); keys are hidden states of live_base.pt so if the base is ever retrained the store must be discarded. /read default cap 4000 tokens.",
+  "WARNING duplicate/parallel worker: at 05:08:59 a second tick wrote lab_tick.lock and created chat_memory.py, and briefly patched chat.py with argparse flags referencing undefined DEFAULT_MAX_ITEMS/DEFAULT_READ_TOKENS (NameError) - reverted by 05:10:44. chat_memory.py remains as an unreferenced parallel module (smoke-tested OK against the new live.py primitives). Confirm with the cron manager that only ONE overnight job exists and add a tick lock check before editing files.",
+  "Auto-worker tick ed2010749134 (05:08-05:16) collided with default-profile job fa6c2ee7f313: both bio-brain cron jobs fire every 30 min at the same time on this folder. Auto-worker tick yielded, reverted its own chat.py argparse patch, used 0 GPU s and independently verified episodic_memory.pt (912 episodes load, fp16 keys, self-query 9/10, cos 1.0000). Disable one of the two jobs before 05:38.",
+  "Tick 3 (05:44-05:51): item C done. Memory gate = learned per-position alpha over 7 diagnostics in live.MemoryGate; opt-in LiveLearner(gate=...), default fixed alpha=0.2 untouched. Result: learned gate ties fixed 0.2 (+0.025 pt mean, no regression) - the chosen variants sit at alpha~0.20 and the features are nearly identical for helpful vs harmful positions. Gate ceiling (per-position alpha oracle) 21.77% vs fixed 16.70% shows the information is in finer features (e.g. sharpest max_sim quartile prefers alpha 0.3, +0.68 pt), not in the current 7. gate_eval.py reruns in 33 s GPU / 13 s of it reading; positions saved to gate_positions.pt so feature experiments need no GPU. Note: EpisodicMemory.query_probs chunked matmul makes per-batch test_book() queries differ from a single-shot query by ~1-2 positions/1624 (~0.1 pt) - numerics only, not a bug in the mix.",
+  "Next tick: item D - layer-selective sleep (freeze lower transformer blocks, adapt only top block / head, opt-in flag) + semantic-consolidation step into the neocortex store; bounded sleep run reporting old-base delta, new-base delta, accepted/rolled-back, and whether semantic consolidation moved a measurable number.",
+  "Tick 4 (06:17-06:22, auto-worker ed2010749134): item D done. Sleep is now opt-in layer-selective (adapt_blocks=k -> top k blocks + ln_f + tied head) and can distil selected episodes into semantic_store.SemanticStore (quantile-selected high-surprise/high-confidence episodes -> C, PPMI->SVD->top-k codes, T; context-space smoothing). Result: layer-selective cuts forgetting monotonically (all > top2 > top1) but sleep stays neutral-to-negative on new-book base; semantic store top-1 12.0% raw / 12.1% smoothed vs bigram-all 11.1% and unigram 5.0% on the held-out last 10% of book 1. sleep_eval.py --books 1 runs 2 doses x 3 variants in ~46 s GPU (all bounded, < 1 min each run).",
+  "Item E note for the next tick: BPE/subword vocab is the only unchecked roadmap item. Things left open from D if E is skipped: semantic store is distilled from 1 book only (5546/11092 selected) - distill across more books and/or try blending p_semantic into LiveLearner._mix as a third term (not done: no measurable gain yet).",
+  "GPU seconds this tick 94 (3 bounded runs: 19.8 + 28.8 + 45.7 s); temperature 45-65 C; live_base.pt untouched (mtime 03:38).",
+  "Tick 5 (06:23-06:29, default-profile job): item E done. BPE built (bpe_vocab.py, vocab 1793 = 256 bytes + 1 EOS slot + 1536 merges, trains in ~6 s CPU on 30 M chars -> bpe_vocab.json; `--show \"text\"` prints subword splits, round-trip exact). Measured on stream books 101-102: V=500 word vocab drops 38.5% of tokens / 56.0% of chars; BPE 1.75 tok/word, 2.51 chars/tok. Equal 40 s budget tiny transformers (0.48M word vs 0.64M BPE, pretrain books 0-19): word-500 bpc 2.061 on vocab-word chars (top-1 16.1%) vs BPE 2.192 on the same chars (+0.13 bpc) but BPE covers 100% of text at bpc_all 2.945. So BPE = coverage, not accuracy, at this scale; live_base.pt left untouched (word-level, incompatible). Queued follow-ups (all items A-E now done): (1) if a BPE base is ever wanted it needs a fresh >=15-epoch train (~17 min GPU) - do not attempt in a tick; (2) semantic store distilled across more books + blend p_semantic as a third term in LiveLearner._mix; (3) sharper max_sim-quartile gate (alpha 0.3 when max_sim > 0.962).",
+  "Tick 9 (06:54, auto-worker ed2010749134): noop. Checked ROADMAP.md/lab_state.json: all items A-E are [x]/done, queue_exhausted=true, no unchecked item, no lab_tick.lock. Started no GPU work. Suggested follow-ups are recorded in last log entry 'next' - promote one to a new roadmap item only if the user wants the lab to continue.",
+  "Weak-spot pass (2026-12-22T08:30:55+08:00): W1 sleep tuning (target not met; best accepted new +0.33/old -0.22; pure-new ceiling +0.4), W2 multi-book SemanticStore third term (b=0.05 +0.07 pt 4b, no gain 8b -> default off), W3 quartile gate (+0.035 pt cross-book -> not wired), W4 confidence/abstention (ECE 0.0227/AUROC 0.697; top50% 24.07%) wired into mind/chat, W5 lookahead search (+0.40 pt over mix greedy) + /search, W6 state persistence finished+verified in chat.py/mind.py/affect.py; W7 BPE base skipped. New files: gate_quartile_eval.py, confidence.py, confidence_eval.py, search.py, confidence_model.json, confidence_results.json, gate_quartile_results.json, search_results*.json, semantic_store_mb*.pt, benchmark_sem_*.json, sleep_sweep.py/results."
+ ],
+ "last_tick_by": "default chat session (weak-spot follow-up pass)"
+}

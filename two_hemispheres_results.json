@@ -1,0 +1,120 @@
+{
+ "cross_transfer": {
+  "base_left_alone": {
+   "n": 1494,
+   "top1": 0.285140562248996,
+   "nll": 4.090765609639077
+  },
+  "by_bandwidth": {
+   "0": {
+    "gain_pt": 0.0,
+    "nll_delta": 0.0,
+    "top1": 0.285140562248996,
+    "nll": 4.090765609639077
+   },
+   "2": {
+    "gain_pt": 0.6693440428380187,
+    "nll_delta": -0.15266620681946536,
+    "top1": 0.2918340026773762,
+    "nll": 3.9380994028196117
+   },
+   "4": {
+    "gain_pt": 1.2048192771084338,
+    "nll_delta": -0.18480840680430052,
+    "top1": 0.2971887550200803,
+    "nll": 3.9059572028347764
+   },
+   "8": {
+    "gain_pt": 1.6064257028112447,
+    "nll_delta": -0.19916478250240546,
+    "top1": 0.30120481927710846,
+    "nll": 3.8916008271366715
+   },
+   "16": {
+    "gain_pt": 1.6733601070950468,
+    "nll_delta": -0.20612949029189676,
+    "top1": 0.30187416331994643,
+    "nll": 3.8846361193471806
+   }
+  }
+ },
+ "recall": {
+  "n": 1020,
+  "cut_left_alone": 0.5343137254901961,
+  "intact_right_recall_alpha0.2": 0.8411764705882353,
+  "intact_sharp_alpha0.8": 0.984313725490196
+ },
+ "qa": {
+  "what is sparse distributed memory?": {
+   "cut": {
+    "answer": "There are two types of sparse memory:\n\nSparse Memory with no contiguous blocks\n\nSparse Memory with contiguous blocks with no memory.\n\nSparse Memory",
+    "sources": 0,
+    "grounding_overlap": 0.429
+   },
+   "intact": {
+    "answer": "Nerve-which is a potential task without which recollection could not implement the model.. The higher frequency of rehearsal, (which is the first of the many tasks despite the many \"",
+    "sources": [
+     [
+      "europepmc",
+      "Sparse distributed memory: understanding the speed and robustness of expert memory.",
+      0.5938
+     ],
+     [
+      "openalex",
+      "Sparse distributed memory and related models",
+      0.5938
+     ],
+     [
+      "openalex",
+      "Attention Approximates Sparse Distributed Memory",
+      0.5312
+     ]
+    ],
+    "grounding_overlap": 0.438,
+    "source_hit": true,
+    "temperature_scale": 1.015
+   }
+  },
+  "what are active dendrites in local processors?": {
+   "cut": {
+    "answer": "In what sense do dendrites have active state when they are located in a state of active state?\n\nIn what sense do dendrites have active states when",
+    "sources": 0,
+    "grounding_overlap": 0.4
+   },
+   "intact": {
+    "answer": "dendrites are a subset of representations of neurons in the cortex of a human being. They are linearly summed and passed through a global error-correcting function, or ER",
+    "sources": [
+     [
+      "europepmc",
+      "Local processors: Active dendrites and artificial intelligence.",
+      0.75
+     ],
+     [
+      "arxiv",
+      "Engineering a Distributed-Memory Triangle Counting Algorithm",
+      0.5469
+     ],
+     [
+      "arxiv",
+      "Rank-Order N-of-M Codes for Sparse Distributed Memory: Disentangling Representation and Learning Effects in Noise Robustness Against Contemporary Neuromorphic Architectures",
+      0.5
+     ]
+    ],
+    "grounding_overlap": 0.688,
+    "source_hit": true,
+    "temperature_scale": 1.015
+   }
+  }
+ },
+ "self_talk": [
+  "[R] I have read book 100; 11953 episodes in memory.",
+  "[L] How did you.\nL: I read that.\nL: And I remember the book with a trick, you know, and I",
+  "[R] that reminds me of book 100 (sim 0.6094)"
+ ],
+ "callosum": {
+  "intact": true,
+  "sent_l2r": 0,
+  "sent_r2l": 28
+ },
+ "seconds": 10.7
+}

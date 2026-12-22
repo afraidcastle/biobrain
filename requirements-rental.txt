@@ -1,0 +1,6 @@
+torch>=2.4
+numpy>=1.26
+# optional: only needed to re-train tokenizers (not for training/benchmarking)
+tokenizers>=0.15
+# optional: only needed for the GPT-2 reference line in benchmark_v2.py --gpt2
+transformers>=4.40

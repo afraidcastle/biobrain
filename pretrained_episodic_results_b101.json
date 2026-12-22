@@ -1,0 +1,38 @@
+{
+ "model": "gpt2",
+ "cortex_dim": 768,
+ "vocab": 50257,
+ "book_index": 101,
+ "read_tokens": 12000,
+ "test_tokens": 1500,
+ "block": 256,
+ "alpha": 0.2,
+ "k": 16,
+ "temp": 0.08,
+ "before_reading": {
+  "n": 1494,
+  "base_top1": 0.3072289156626506,
+  "base_nll": 4.599289491952184
+ },
+ "read": {
+  "n": 11953,
+  "base_top1": 0.3048607044256672,
+  "base_nll": 4.426368556999615,
+  "mean_surprise": 0.8131340088768902,
+  "episodes": 11953
+ },
+ "after_reading": {
+  "n": 1494,
+  "base_top1": 0.3072289156626506,
+  "base_nll": 4.599289491952184,
+  "episodic_top1": 0.3139223560910308,
+  "episodic_nll": 4.518099661013847,
+  "top1_gain_pt": 0.669,
+  "nll_delta": -0.0812
+ },
+ "recall": {
+  "n": 1020,
+  "recall_top1": 1.0
+ },
+ "seconds": 13.8
+}

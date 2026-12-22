@@ -1,0 +1,1858 @@
+{
+ "version": 2,
+ "built": "2026-12-22T10:19:16",
+ "cleaning": {
+  "raw_files": 269,
+  "no_markers": 0,
+  "short": 6,
+  "non_english": 2,
+  "dupes": 0,
+  "kept": 261
+ },
+ "split": {
+  "docs_total": 261,
+  "train": 232,
+  "val": 13,
+  "stream": 16
+ },
+ "chars": {
+  "train": 167776833,
+  "val": 8175916,
+  "stream": 14137221
+ },
+ "train_ids": [
+  78117,
+  78013,
+  3207,
+  110,
+  730,
+  78016,
+  84,
+  78092,
+  5200,
+  78099,
+  40521,
+  78105,
+  78011,
+  1441,
+  78055,
+  7164,
+  219,
+  3600,
+  2680,
+  135,
+  1448,
+  78046,
+  78116,
+  58866,
+  8800,
+  831,
+  205,
+  78228,
+  4363,
+  67173,
+  2591,
+  78102,
+  35,
+  394,
+  1080,
+  829,
+  46,
+  2641,
+  78109,
+  146,
+  78061,
+  236,
+  2413,
+  16,
+  65238,
+  64317,
+  70114,
+  78087,
+  78057,
+  2600,
+  244,
+  8492,
+  78005,
+  1232,
+  78084,
+  1342,
+  175,
+  78124,
+  74,
+  70008,
+  78114,
+  778,
+  158,
+  70652,
+  78066,
+  10,
+  67979,
+  5230,
+  78060,
+  174,
+  78090,
+  78094,
+  1399,
+  2226,
+  159,
+  78031,
+  78112,
+  68957,
+  58820,
+  12342,
+  5197,
+  78078,
+  2981,
+  863,
+  157,
+  18857,
+  78095,
+  4517,
+  245,
+  78017,
+  78082,
+  1228,
+  37106,
+  78065,
+  34901,
+  78010,
+  78019,
+  105,
+  139,
+  78127,
+  78051,
+  6593,
+  7370,
+  78126,
+  78077,
+  78020,
+  49297,
+  2852,
+  78028,
+  78033,
+  768,
+  161,
+  78043,
+  164,
+  78035,
+  2542,
+  6761,
+  41445,
+  57342,
+  36034,
+  514,
+  98,
+  69608,
+  2554,
+  1260,
+  78110,
+  78039,
+  76,
+  1400,
+  78088,
+  27827,
+  851,
+  78004,
+  4300,
+  70175,
+  766,
+  16389,
+  209,
+  78067,
+  57669,
+  103,
+  66446,
+  844,
+  69087,
+  408,
+  1695,
+  2097,
+  204,
+  1998,
+  63469,
+  4085,
+  78062,
+  78048,
+  131,
+  78106,
+  78029,
+  1155,
+  583,
+  68283,
+  78040,
+  100,
+  75201,
+  284,
+  37683,
+  1952,
+  59828,
+  61168,
+  1184,
+  25344,
+  108,
+  2148,
+  155,
+  18637,
+  4276,
+  78012,
+  55,
+  834,
+  78104,
+  1513,
+  1727,
+  128,
+  2160,
+  78108,
+  78119,
+  1450,
+  78024,
+  78107,
+  200,
+  78085,
+  1497,
+  78111,
+  70854,
+  203,
+  78044,
+  78022,
+  11,
+  78076,
+  78045,
+  78121,
+  47715,
+  78122,
+  558,
+  2701,
+  78115,
+  71046,
+  67160,
+  78009,
+  345,
+  28054,
+  41,
+  57641,
+  7166,
+  601,
+  541,
+  120,
+  42,
+  43,
+  2814,
+  49008,
+  113,
+  19942,
+  78086,
+  78015,
+  69700,
+  132,
+  78014,
+  996,
+  3300,
+  6133,
+  20203,
+  60,
+  564
+ ],
+ "val_ids": [
+  3253,
+  45,
+  61262,
+  708,
+  36,
+  1259,
+  78103,
+  78120,
+  223,
+  393,
+  10007,
+  23,
+  78118
+ ],
+ "stream_ids": [
+  145,
+  2147,
+  78075,
+  2465,
+  78091,
+  3296,
+  78047,
+  78053,
+  78032,
+  1257,
+  1661,
+  1023,
+  78025,
+  16328,
+  5122,
+  59892
+ ],
+ "books": [
+  {
+   "id": 3253,
+   "title": "The Papers and Writings of Abraham Lincoln, Complete",
+   "chars": 3127108,
+   "sha1": "5ce4fe6d799b32c5"
+  },
+  {
+   "id": 45,
+   "title": "Anne of Green Gables",
+   "chars": 560191,
+   "sha1": "cdb1e23a55f26b1a"
+  },
+  {
+   "id": 61262,
+   "title": "Poirot Investigates",
+   "chars": 296487,
+   "sha1": "3140b17bef592d26"
+  },
+  {
+   "id": 708,
+   "title": "The Princess and the Goblin",
+   "chars": 273483,
+   "sha1": "53426d7d7a8aff32"
+  },
+  {
+   "id": 36,
+   "title": "The war of the worlds",
+   "chars": 337271,
+   "sha1": "9e3c047638a06f25"
+  },
+  {
+   "id": 1259,
+   "title": "Twenty years after",
+   "chars": 1367894,
+   "sha1": "58b20c50a2591ca9"
+  },
+  {
+   "id": 78103,
+   "title": "The trouble at Pinelands",
+   "chars": 420314,
+   "sha1": "c9b8917e0f7e671f"
+  },
+  {
+   "id": 78120,
+   "title": "The marvellous land of Snergs",
+   "chars": 298951,
+   "sha1": "a2a82273605306ee"
+  },
+  {
+   "id": 223,
+   "title": "The wisdom of Father Brown",
+   "chars": 399427,
+   "sha1": "a4ac7d95a79964bf"
+  },
+  {
+   "id": 393,
+   "title": "The Blue Lagoon: A Romance",
+   "chars": 353370,
+   "sha1": "631db12302b3d38b"
+  },
+  {
+   "id": 10007,
+   "title": "Carmilla",
+   "chars": 155777,
+   "sha1": "d8ac494b07279e52"
+  },
+  {
+   "id": 23,
+   "title": "Narrative of the Life of Frederick Douglass, an American Slave",
+   "chars": 223883,
+   "sha1": "a119bd333da16e55"
+  },
+  {
+   "id": 78118,
+   "title": "Barry Locke, half-back",
+   "chars": 361760,
+   "sha1": "1cfd06cc41f39aea"
+  },
+  {
+   "id": 145,
+   "title": "Middlemarch",
+   "chars": 1779455,
+   "sha1": "b1bbe135ee3187fd"
+  },
+  {
+   "id": 2147,
+   "title": "The Works of Edgar Allan Poe \u2014 Volume 1",
+   "chars": 527603,
+   "sha1": "d332931a455baa7a"
+  },
+  {
+   "id": 78075,
+   "title": "The eclipse of Russia",
+   "chars": 909234,
+   "sha1": "4f2b8a951d15406a"
+  },
+  {
+   "id": 2465,
+   "title": "Carmen",
+   "chars": 128860,
+   "sha1": "4b941ddfb15a1204"
+  },
+  {
+   "id": 78091,
+   "title": "Records of Captain Clapperton's last expedition to Africa, Vol. 1 (of 2)",
+   "chars": 346998,
+   "sha1": "c0b0cc8dea532c51"
+  },
+  {
+   "id": 3296,
+   "title": "The Confessions of St. Augustine",
+   "chars": 602721,
+   "sha1": "fa677241d5cb6f82"
+  },
+  {
+   "id": 78047,
+   "title": "The dogaressas of Venice (the wives of the doges)",
+   "chars": 575984,
+   "sha1": "f23e02bb0086a33c"
+  },
+  {
+   "id": 78053,
+   "title": "Field Artillery Training. 1914",
+   "chars": 686015,
+   "sha1": "b673497c59ad7dd2"
+  },
+  {
+   "id": 78032,
+   "title": "Twelve years in the army",
+   "chars": 138950,
+   "sha1": "d65e4710d673f56d"
+  },
+  {
+   "id": 1257,
+   "title": "The three musketeers",
+   "chars": 1297498,
+   "sha1": "7f0c5fe372af2eed"
+  },
+  {
+   "id": 1661,
+   "title": "The Adventures of Sherlock Holmes",
+   "chars": 561853,
+   "sha1": "6ac24d1d55ddb34e"
+  },
+  {
+   "id": 1023,
+   "title": "Bleak House",
+   "chars": 1938462,
+   "sha1": "21e4c9d8a59e3f81"
+  },
+  {
+   "id": 78025,
+   "title": "Main currents in American thought",
+   "chars": 3362957,
+   "sha1": "5f8f305276f5bb1a"
+  },
+  {
+   "id": 16328,
+   "title": "Beowulf: An Anglo-Saxon Epic Poem",
+   "chars": 242862,
+   "sha1": "ffba04c40f331e75"
+  },
+  {
+   "id": 5122,
+   "title": "The Trail of the Lonesome Pine",
+   "chars": 532909,
+   "sha1": "c8ea060f86948214"
+  },
+  {
+   "id": 59892,
+   "title": "Changeling, and Other Stories",
+   "chars": 504860,
+   "sha1": "6ae1b5eeeb302dc9"
+  },
+  {
+   "id": 78117,
+   "title": "Democracy\u2014false or true?",
+   "chars": 322522,
+   "sha1": "f363913bc701b73f"
+  },
+  {
+   "id": 78013,
+   "title": "Arrian on coursing",
+   "chars": 702347,
+   "sha1": "eab84f2ba2f8247e"
+  },
+  {
+   "id": 3207,
+   "title": "Leviathan",
+   "chars": 1208924,
+   "sha1": "adaa19320decf6ed"
+  },
+  {
+   "id": 110,
+   "title": "Tess of the d'Urbervilles: A Pure Woman",
+   "chars": 840473,
+   "sha1": "8eee4aeff952419c"
+  },
+  {
+   "id": 730,
+   "title": "Oliver Twist",
+   "chars": 892341,
+   "sha1": "7a48819eb5aae5c1"
+  },
+  {
+   "id": 78016,
+   "title": "Herman Melville",
+   "chars": 721230,
+   "sha1": "755c421126dc3704"
+  },
+  {
+   "id": 84,
+   "title": "Frankenstein; or, The modern Prometheus",
+   "chars": 419135,
+   "sha1": "7c3fc4a2df8125f8"
+  },
+  {
+   "id": 78092,
+   "title": "Records of Captain Clapperton's last expedition to Africa, Vol. 2 (of 2)",
+   "chars": 307683,
+   "sha1": "c88dd2e08a1c58b0"
+  },
+  {
+   "id": 5200,
+   "title": "Metamorphosis",
+   "chars": 118406,
+   "sha1": "f10f250909b3659a"
+  },
+  {
+   "id": 78099,
+   "title": "Household words, No. 2, April 6, 1850",
+   "chars": 134460,
+   "sha1": "fc480586964aa1be"
+  },
+  {
+   "id": 40521,
+   "title": "An Etymological Dictionary of the Scottish Language",
+   "chars": 1466200,
+   "sha1": "349abfdee5c4c76f"
+  },
+  {
+   "id": 78105,
+   "title": "Tales grotesque and curious",
+   "chars": 177076,
+   "sha1": "a9aaf319eb335dd2"
+  },
+  {
+   "id": 78011,
+   "title": "Three sevens",
+   "chars": 359766,
+   "sha1": "97b84817f186237c"
+  },
+  {
+   "id": 1441,
+   "title": "The Story of an African Farm",
+   "chars": 541247,
+   "sha1": "22f036c313f9d04f"
+  },
+  {
+   "id": 78055,
+   "title": "The white rain came",
+   "chars": 97957,
+   "sha1": "e2b687652790f17b"
+  },
+  {
+   "id": 7164,
+   "title": "Gitanjali",
+   "chars": 75405,
+   "sha1": "188602589041a883"
+  },
+  {
+   "id": 219,
+   "title": "Heart of Darkness",
+   "chars": 209875,
+   "sha1": "a717c86bbd1d387c"
+  },
+  {
+   "id": 3600,
+   "title": "Essays of Michel de Montaigne \u2014 Complete",
+   "chars": 2953535,
+   "sha1": "3118d04ee879d1ee"
+  },
+  {
+   "id": 2680,
+   "title": "Meditations",
+   "chars": 398062,
+   "sha1": "b6188763e3f5d708"
+  },
+  {
+   "id": 135,
+   "title": "Les Mis\u00e9rables",
+   "chars": 3224824,
+   "sha1": "ebcb305fcf852ba9"
+  },
+  {
+   "id": 1448,
+   "title": "Heidi",
+   "chars": 489775,
+   "sha1": "46eb535e5b77cf4d"
+  },
+  {
+   "id": 78046,
+   "title": "Joan and Co.",
+   "chars": 441159,
+   "sha1": "602e907df2e180a1"
+  },
+  {
+   "id": 78116,
+   "title": "The bar act",
+   "chars": 27744,
+   "sha1": "cb6577fa2f8a40f4"
+  },
+  {
+   "id": 58866,
+   "title": "The Murder on the Links",
+   "chars": 362913,
+   "sha1": "92b3eb86ca2dd30a"
+  },
+  {
+   "id": 8800,
+   "title": "The divine comedy",
+   "chars": 604254,
+   "sha1": "f6d8ace546c2881b"
+  },
+  {
+   "id": 831,
+   "title": "Four Arthurian Romances",
+   "chars": 1005656,
+   "sha1": "8f67b7c94b9bb0e0"
+  },
+  {
+   "id": 205,
+   "title": "Walden, and On The Duty Of Civil Disobedience",
+   "chars": 632990,
+   "sha1": "ab778a5aca615fd6"
+  },
+  {
+   "id": 78228,
+   "title": "Two happy years in Ceylon",
+   "chars": 1779562,
+   "sha1": "5a590836d91b370c"
+  },
+  {
+   "id": 4363,
+   "title": "Beyond Good and Evil",
+   "chars": 381758,
+   "sha1": "4ee91ecbf8d38bcd"
+  },
+  {
+   "id": 67173,
+   "title": "The Missing Will",
+   "chars": 17936,
+   "sha1": "3a70278f652e2179"
+  },
+  {
+   "id": 2591,
+   "title": "Grimms' Fairy Tales",
+   "chars": 520024,
+   "sha1": "e728c7b33bda0e54"
+  },
+  {
+   "id": 78102,
+   "title": "The wheel of earth",
+   "chars": 623905,
+   "sha1": "ac0c0279158f7bdb"
+  },
+  {
+   "id": 35,
+   "title": "The Time Machine",
+   "chars": 179639,
+   "sha1": "462ff61a02b949d2"
+  },
+  {
+   "id": 394,
+   "title": "Cranford",
+   "chars": 386884,
+   "sha1": "e434026c3d1b07ab"
+  },
+  {
+   "id": 1080,
+   "title": "A Modest Proposal",
+   "chars": 19492,
+   "sha1": "20adfe36911fd16b"
+  },
+  {
+   "id": 829,
+   "title": "Gulliver's Travels into Several Remote Nations of the World",
+   "chars": 582219,
+   "sha1": "9859de835d7c6439"
+  },
+  {
+   "id": 46,
+   "title": "A Christmas Carol in Prose; Being a Ghost Story of Christmas",
+   "chars": 158334,
+   "sha1": "5f4efe4596ffec0d"
+  },
+  {
+   "id": 2641,
+   "title": "A Room with a View",
+   "chars": 375034,
+   "sha1": "2c33571a186c22b2"
+  },
+  {
+   "id": 78109,
+   "title": "Grateful Peter's new year's gift",
+   "chars": 54811,
+   "sha1": "811ce91bb420adc8"
+  },
+  {
+   "id": 146,
+   "title": "A Little Princess",
+   "chars": 362217,
+   "sha1": "d52fb8f47c23f77e"
+  },
+  {
+   "id": 78061,
+   "title": "Household words, No. 26, September 21, 1850",
+   "chars": 111447,
+   "sha1": "f7c342b5203344a7"
+  },
+  {
+   "id": 236,
+   "title": "The Jungle Book",
+   "chars": 271652,
+   "sha1": "1548471a12ccede1"
+  },
+  {
+   "id": 2413,
+   "title": "Madame Bovary",
+   "chars": 651986,
+   "sha1": "c1adc84b15d5d3cc"
+  },
+  {
+   "id": 16,
+   "title": "Peter Pan",
+   "chars": 255463,
+   "sha1": "cbb71d7eb5b8e131"
+  },
+  {
+   "id": 65238,
+   "title": "The Secret of Chimneys",
+   "chars": 426674,
+   "sha1": "eba8412ccc927ca4"
+  },
+  {
+   "id": 64317,
+   "title": "The Great Gatsby",
+   "chars": 270041,
+   "sha1": "f3675bfe9f396434"
+  },
+  {
+   "id": 70114,
+   "title": "The Big Four",
+   "chars": 308696,
+   "sha1": "d3ad7ca8e3ca2457"
+  },
+  {
+   "id": 78087,
+   "title": "The black pearl",
+   "chars": 207606,
+   "sha1": "5de70b8a462a3b51"
+  },
+  {
+   "id": 78057,
+   "title": "The vidiot",
+   "chars": 19364,
+   "sha1": "1af63ea55bd4f9a2"
+  },
+  {
+   "id": 2600,
+   "title": "War and Peace",
+   "chars": 3204460,
+   "sha1": "bb53d4d9433c1dc4"
+  },
+  {
+   "id": 244,
+   "title": "A Study in Scarlet",
+   "chars": 239313,
+   "sha1": "a643636c3b9376db"
+  },
+  {
+   "id": 8492,
+   "title": "The King in Yellow",
+   "chars": 398769,
+   "sha1": "f45b52047ea72afa"
+  },
+  {
+   "id": 78005,
+   "title": "The Green Dolphin",
+   "chars": 362875,
+   "sha1": "3c19055433c2f580"
+  },
+  {
+   "id": 1232,
+   "title": "The Prince",
+   "chars": 282480,
+   "sha1": "5d2ef81b3a4d6025"
+  },
+  {
+   "id": 78084,
+   "title": "The mysterious Mr. Quin",
+   "chars": 448709,
+   "sha1": "f3c5ebef48564f71"
+  },
+  {
+   "id": 1342,
+   "title": "Pride and Prejudice",
+   "chars": 721387,
+   "sha1": "bdc580baf42d79d5"
+  },
+  {
+   "id": 175,
+   "title": "The Phantom of the Opera",
+   "chars": 470934,
+   "sha1": "97df10b26bbaaf7d"
+  },
+  {
+   "id": 78124,
+   "title": "1066 and all that",
+   "chars": 127179,
+   "sha1": "86384b19f9a21e22"
+  },
+  {
+   "id": 74,
+   "title": "The Adventures of Tom Sawyer, Complete",
+   "chars": 392395,
+   "sha1": "0974f909ccfaa033"
+  },
+  {
+   "id": 70008,
+   "title": "Unnatural death",
+   "chars": 470400,
+   "sha1": "b88bdb331679d305"
+  },
+  {
+   "id": 78114,
+   "title": "Miniatures of French history",
+   "chars": 344439,
+   "sha1": "4169f544f04cedab"
+  },
+  {
+   "id": 778,
+   "title": "Five Children and It",
+   "chars": 287861,
+   "sha1": "fc3818e0377b7e42"
+  },
+  {
+   "id": 158,
+   "title": "Emma",
+   "chars": 880128,
+   "sha1": "4fc0589429a53edf"
+  },
+  {
+   "id": 70652,
+   "title": "At the mountains of madness",
+   "chars": 242938,
+   "sha1": "b675d429070ee7c3"
+  },
+  {
+   "id": 78066,
+   "title": "How to write Little Blue Books",
+   "chars": 44494,
+   "sha1": "11b107fd72484a0f"
+  },
+  {
+   "id": 10,
+   "title": "The King James Version of the Bible",
+   "chars": 4332310,
+   "sha1": "189955fa6a3ddcaf"
+  },
+  {
+   "id": 67979,
+   "title": "The Blue Castle: a novel",
+   "chars": 388286,
+   "sha1": "11131f0006846035"
+  },
+  {
+   "id": 5230,
+   "title": "The Invisible Man: A Grotesque Romance",
+   "chars": 272696,
+   "sha1": "3542a28f215ce9ad"
+  },
+  {
+   "id": 78060,
+   "title": "A young man's story",
+   "chars": 31917,
+   "sha1": "bbb563ebd99fc4f7"
+  },
+  {
+   "id": 174,
+   "title": "The Picture of Dorian Gray",
+   "chars": 429196,
+   "sha1": "5331c48a2e950880"
+  },
+  {
+   "id": 78090,
+   "title": "Blackwood's Edinburgh magazine, volume 456, no. 10, October 1853",
+   "chars": 514287,
+   "sha1": "e0fc1eff36659366"
+  },
+  {
+   "id": 78094,
+   "title": "The haunting hand",
+   "chars": 328466,
+   "sha1": "d98d3d7ef4a45e09"
+  },
+  {
+   "id": 1399,
+   "title": "Anna Karenina",
+   "chars": 1964463,
+   "sha1": "b555a2744b8747c9"
+  },
+  {
+   "id": 2226,
+   "title": "Kim",
+   "chars": 577639,
+   "sha1": "b8fec45257fd7d6a"
+  },
+  {
+   "id": 159,
+   "title": "The island of Doctor Moreau",
+   "chars": 241052,
+   "sha1": "74091f991c9e277e"
+  },
+  {
+   "id": 78031,
+   "title": "How they loved him, Vol. 1 (of 3)",
+   "chars": 270249,
+   "sha1": "1d38382aec760a89"
+  },
+  {
+   "id": 78112,
+   "title": "Astronomy for beginners",
+   "chars": 80682,
+   "sha1": "cded5e3dd4740d68"
+  },
+  {
+   "id": 68957,
+   "title": "Weird Tales, Volume 1, Number 1, March 1923: The unique magazine",
+   "chars": 655097,
+   "sha1": "d7b3859be05fcf8e"
+  },
+  {
+   "id": 58820,
+   "title": "Whose Body? A Lord Peter Wimsey Novel",
+   "chars": 332722,
+   "sha1": "9d23fc764f15596f"
+  },
+  {
+   "id": 12342,
+   "title": "The Nuttall encyclop\u00e6dia",
+   "chars": 4786887,
+   "sha1": "66301dd73a624bea"
+  },
+  {
+   "id": 5197,
+   "title": "My Life \u2014 Volume 1",
+   "chars": 1251649,
+   "sha1": "944b234e6bd4c817"
+  },
+  {
+   "id": 78078,
+   "title": "The adventures of an ensign",
+   "chars": 303796,
+   "sha1": "959dd854f08c42ba"
+  },
+  {
+   "id": 2981,
+   "title": "The Memoirs of Jacques Casanova de Seingalt, 1725-1798. Complete",
+   "chars": 6686616,
+   "sha1": "739ba58a94133dd3"
+  },
+  {
+   "id": 863,
+   "title": "The Mysterious Affair at Styles",
+   "chars": 320726,
+   "sha1": "2effd3c9ffcfd4ad"
+  },
+  {
+   "id": 157,
+   "title": "Daddy-Long-Legs",
+   "chars": 202685,
+   "sha1": "6af9be14fa8dfbdd"
+  },
+  {
+   "id": 18857,
+   "title": "A Journey to the Centre of the Earth",
+   "chars": 486524,
+   "sha1": "41ca9b35c50e8890"
+  },
+  {
+   "id": 78095,
+   "title": "Great rivers of the world",
+   "chars": 575647,
+   "sha1": "b9fdcba754bbda47"
+  },
+  {
+   "id": 4517,
+   "title": "Ethan Frome",
+   "chars": 188390,
+   "sha1": "eeaf74b971fd1012"
+  },
+  {
+   "id": 245,
+   "title": "Life on the Mississippi",
+   "chars": 808109,
+   "sha1": "6b0072168c3fff0d"
+  },
+  {
+   "id": 78017,
+   "title": "The Swiss family Robinson",
+   "chars": 683681,
+   "sha1": "41255e31176e34b9"
+  },
+  {
+   "id": 78082,
+   "title": "The yellow book, an illustrated quarterly. Vol. 3, October, 1894",
+   "chars": 383591,
+   "sha1": "027feed4576b767b"
+  },
+  {
+   "id": 1228,
+   "title": "On the Origin of Species By Means of Natural Selection",
+   "chars": 932643,
+   "sha1": "6286c2c459bf453c"
+  },
+  {
+   "id": 37106,
+   "title": "Little Women; Or, Meg, Jo, Beth, and Amy",
+   "chars": 1053610,
+   "sha1": "8ff2221eee49dbfb"
+  },
+  {
+   "id": 78065,
+   "title": "The anatomy of revolution",
+   "chars": 585162,
+   "sha1": "481c62c4bd401cf3"
+  },
+  {
+   "id": 34901,
+   "title": "On Liberty",
+   "chars": 306240,
+   "sha1": "dd00b6b07ce92be8"
+  },
+  {
+   "id": 78010,
+   "title": "The unknown seven",
+   "chars": 445306,
+   "sha1": "ce5b8cf1e8ea6345"
+  },
+  {
+   "id": 78019,
+   "title": "An historical account of all the voyages round the world, performed by English navigators, vol. 3 of 4",
+   "chars": 643564,
+   "sha1": "08cf92b037d877a5"
+  },
+  {
+   "id": 105,
+   "title": "Persuasion",
+   "chars": 464718,
+   "sha1": "81691e6b36815564"
+  },
+  {
+   "id": 139,
+   "title": "The Lost World",
+   "chars": 419788,
+   "sha1": "c67b301ee5704e96"
+  },
+  {
+   "id": 78127,
+   "title": "The golden journey of Mr. Paradyne",
+   "chars": 53053,
+   "sha1": "0f6b362ffc8c3677"
+  },
+  {
+   "id": 78051,
+   "title": "Borrowed feathers",
+   "chars": 46628,
+   "sha1": "9ac92d7be2724e61"
+  },
+  {
+   "id": 6593,
+   "title": "History of Tom Jones, a Foundling",
+   "chars": 1957472,
+   "sha1": "60cf7a70eeaf93be"
+  },
+  {
+   "id": 7370,
+   "title": "Second Treatise of Government",
+   "chars": 313267,
+   "sha1": "e30e2821417d9995"
+  },
+  {
+   "id": 78126,
+   "title": "The weird of the wanderer",
+   "chars": 460225,
+   "sha1": "ac82971696eed072"
+  },
+  {
+   "id": 78077,
+   "title": "Cartels",
+   "chars": 482233,
+   "sha1": "d35e1fbf1c00d8a7"
+  },
+  {
+   "id": 78020,
+   "title": "The cruise of the Nona",
+   "chars": 615784,
+   "sha1": "b808889ecd3c0c44"
+  },
+  {
+   "id": 49297,
+   "title": "The Works of William Shakespeare [Cambridge Edition] [Vol. 5 of 9]",
+   "chars": 1325147,
+   "sha1": "993bb4b2a7a3a3cf"
+  },
+  {
+   "id": 2852,
+   "title": "The Hound of the Baskervilles",
+   "chars": 324146,
+   "sha1": "8e8d37c46e911470"
+  },
+  {
+   "id": 78028,
+   "title": "The loot of the Lazy A",
+   "chars": 187196,
+   "sha1": "1506bc1f79d95ac2"
+  },
+  {
+   "id": 78033,
+   "title": "The silent Baltic",
+   "chars": 52393,
+   "sha1": "27733b8654868650"
+  },
+  {
+   "id": 768,
+   "title": "Wuthering Heights",
+   "chars": 645457,
+   "sha1": "ddcd46e92ee3ba9e"
+  },
+  {
+   "id": 161,
+   "title": "Sense and Sensibility",
+   "chars": 670309,
+   "sha1": "b886a3b61ca95747"
+  },
+  {
+   "id": 78043,
+   "title": "Bushy",
+   "chars": 379067,
+   "sha1": "40dd4c94bda39b56"
+  },
+  {
+   "id": 164,
+   "title": "Twenty Thousand Leagues under the Sea",
+   "chars": 597621,
+   "sha1": "d1784f832e2e4feb"
+  },
+  {
+   "id": 78035,
+   "title": "The Old Lady flies",
+   "chars": 27834,
+   "sha1": "d74f31eee285245f"
+  },
+  {
+   "id": 2542,
+   "title": "A Doll's House : a play",
+   "chars": 142209,
+   "sha1": "b78c0a15d327f738"
+  },
+  {
+   "id": 6761,
+   "title": "The Adventures of Ferdinand Count Fathom \u2014 Complete",
+   "chars": 954600,
+   "sha1": "60712c9d1d88c201"
+  },
+  {
+   "id": 41445,
+   "title": "Frankenstein; or, The modern Prometheus",
+   "chars": 407449,
+   "sha1": "f9509be8fec6e76c"
+  },
+  {
+   "id": 57342,
+   "title": "The Lives and Opinions of Eminent Philosophers",
+   "chars": 1091310,
+   "sha1": "0c3a5c868f9f8a0b"
+  },
+  {
+   "id": 36034,
+   "title": "White nights, and other stories",
+   "chars": 649384,
+   "sha1": "f536b31ef0344e6f"
+  },
+  {
+   "id": 514,
+   "title": "Little Women",
+   "chars": 1006579,
+   "sha1": "058706f2faf1798d"
+  },
+  {
+   "id": 98,
+   "title": "A Tale of Two Cities",
+   "chars": 756960,
+   "sha1": "5cd261db9a1bcbbb"
+  },
+  {
+   "id": 69608,
+   "title": "Weird Tales, Volume 1, Number 4, June, 1923: The unique magazine",
+   "chars": 792145,
+   "sha1": "25cf13ff1225e4fc"
+  },
+  {
+   "id": 2554,
+   "title": "Crime and Punishment",
+   "chars": 1135522,
+   "sha1": "47632df5a42d323d"
+  },
+  {
+   "id": 1260,
+   "title": "Jane Eyre: An Autobiography",
+   "chars": 1022151,
+   "sha1": "282f5c41e0aa4930"
+  },
+  {
+   "id": 78110,
+   "title": "Verses",
+   "chars": 56944,
+   "sha1": "470a40e84097b059"
+  },
+  {
+   "id": 78039,
+   "title": "Boston",
+   "chars": 1651240,
+   "sha1": "2a99ddb688e8dc21"
+  },
+  {
+   "id": 76,
+   "title": "Adventures of Huckleberry Finn",
+   "chars": 570784,
+   "sha1": "d0765a0c1a515cf9"
+  },
+  {
+   "id": 1400,
+   "title": "Great Expectations",
+   "chars": 994337,
+   "sha1": "d1adeab3dde3a2be"
+  },
+  {
+   "id": 78088,
+   "title": "The hand of God",
+   "chars": 29685,
+   "sha1": "326f798e35bdef0b"
+  },
+  {
+   "id": 27827,
+   "title": "The Kama Sutra of Vatsyayana",
+   "chars": 329463,
+   "sha1": "d644b8e0f87e736a"
+  },
+  {
+   "id": 851,
+   "title": "Narrative of the Captivity and Restoration of Mrs. Mary Rowlandson",
+   "chars": 104453,
+   "sha1": "2005a99c80191561"
+  },
+  {
+   "id": 78004,
+   "title": "An historical account of all the voyages round the world, performed by English navigators, vol. 2 of 4",
+   "chars": 634472,
+   "sha1": "954fc990d9c43287"
+  },
+  {
+   "id": 4300,
+   "title": "Ulysses",
+   "chars": 1517030,
+   "sha1": "77b974cb2e9042b9"
+  },
+  {
+   "id": 70175,
+   "title": "The secret of Father Brown",
+   "chars": 349474,
+   "sha1": "0150c7ae681a8b4b"
+  },
+  {
+   "id": 766,
+   "title": "David Copperfield",
+   "chars": 1932906,
+   "sha1": "ff034d54a2646f7c"
+  },
+  {
+   "id": 16389,
+   "title": "The Enchanted April",
+   "chars": 439474,
+   "sha1": "7528f5d0224d2c55"
+  },
+  {
+   "id": 209,
+   "title": "The Turn of the Screw",
+   "chars": 228436,
+   "sha1": "348d4065eef969fb"
+  },
+  {
+   "id": 78067,
+   "title": "Joe Strong and his wings of steel",
+   "chars": 253201,
+   "sha1": "427a0fa949635d93"
+  },
+  {
+   "id": 57669,
+   "title": "The problem of Cell 13",
+   "chars": 439814,
+   "sha1": "33fc69710c0a9199"
+  },
+  {
+   "id": 103,
+   "title": "Around the World in Eighty Days",
+   "chars": 369026,
+   "sha1": "40d898c2497fc3d5"
+  },
+  {
+   "id": 66446,
+   "title": "The Plymouth Express Affair",
+   "chars": 27076,
+   "sha1": "e397c195fbb2be0b"
+  },
+  {
+   "id": 844,
+   "title": "The Importance of Being Earnest: A Trivial Comedy for Serious People",
+   "chars": 117275,
+   "sha1": "c670b3e982bc0cd0"
+  },
+  {
+   "id": 69087,
+   "title": "The murder of Roger Ackroyd",
+   "chars": 396635,
+   "sha1": "04660b50b539e677"
+  },
+  {
+   "id": 408,
+   "title": "The Souls of Black Folk",
+   "chars": 398760,
+   "sha1": "9ec83975e179385e"
+  },
+  {
+   "id": 1695,
+   "title": "The Man Who Was Thursday: A Nightmare",
+   "chars": 321938,
+   "sha1": "cfe03f2e9a225a69"
+  },
+  {
+   "id": 2097,
+   "title": "The Sign of the Four",
+   "chars": 232043,
+   "sha1": "ad3c3603aa1dbfa8"
+  },
+  {
+   "id": 204,
+   "title": "The innocence of Father Brown",
+   "chars": 440122,
+   "sha1": "2e629903090efb51"
+  },
+  {
+   "id": 1998,
+   "title": "Thus Spake Zarathustra: A Book for All and None",
+   "chars": 634975,
+   "sha1": "9414b1fb6af215de"
+  },
+  {
+   "id": 63469,
+   "title": "Washington Confidential",
+   "chars": 728286,
+   "sha1": "7105d7586dca6ce2"
+  },
+  {
+   "id": 4085,
+   "title": "The Adventures of Roderick Random",
+   "chars": 1072954,
+   "sha1": "4154942010b5f2e2"
+  },
+  {
+   "id": 78062,
+   "title": "The flower and the leaf",
+   "chars": 30102,
+   "sha1": "920f18bad77347b6"
+  },
+  {
+   "id": 78048,
+   "title": "Sandhills sketches",
+   "chars": 98310,
+   "sha1": "faabfc280f8c7169"
+  },
+  {
+   "id": 131,
+   "title": "The Pilgrim's Progress from this world to that which is to come",
+   "chars": 304959,
+   "sha1": "6497e44141019091"
+  },
+  {
+   "id": 78106,
+   "title": "Things near & far",
+   "chars": 257577,
+   "sha1": "7785103790ee9e08"
+  },
+  {
+   "id": 78029,
+   "title": "The dangerous game",
+   "chars": 402956,
+   "sha1": "7adfbffaf41f04e6"
+  },
+  {
+   "id": 1155,
+   "title": "The Secret Adversary",
+   "chars": 426447,
+   "sha1": "6ba37bb5790f1464"
+  },
+  {
+   "id": 583,
+   "title": "The Woman in White",
+   "chars": 1350259,
+   "sha1": "6bccae2adfb76f5a"
+  },
+  {
+   "id": 68283,
+   "title": "The call of Cthulhu",
+   "chars": 70516,
+   "sha1": "960f9bfe15dfc8b7"
+  },
+  {
+   "id": 78040,
+   "title": "Kate Mulhall",
+   "chars": 444732,
+   "sha1": "294bcecd3df13cac"
+  },
+  {
+   "id": 100,
+   "title": "The Complete Works of William Shakespeare",
+   "chars": 5344101,
+   "sha1": "2a2063a50e88ac2d"
+  },
+  {
+   "id": 75201,
+   "title": "A farewell to arms",
+   "chars": 467848,
+   "sha1": "eea27b551a18875d"
+  },
+  {
+   "id": 284,
+   "title": "The House of Mirth",
+   "chars": 729323,
+   "sha1": "fb8ca4839c86b094"
+  },
+  {
+   "id": 37683,
+   "title": "Chambers's Twentieth Century Dictionary (part 1 of 4: A-D)",
+   "chars": 2224607,
+   "sha1": "98376a838d4fd99d"
+  },
+  {
+   "id": 1952,
+   "title": "The Yellow Wallpaper",
+   "chars": 31496,
+   "sha1": "7c88bb17e7069b4f"
+  },
+  {
+   "id": 59828,
+   "title": "The String of Pearls; Or, The Barber of Fleet Street. A Domestic Romance.",
+   "chars": 2349467,
+   "sha1": "db8b672a9cb0bf1f"
+  },
+  {
+   "id": 61168,
+   "title": "The Man in the Brown Suit",
+   "chars": 411871,
+   "sha1": "a6253720bb219988"
+  },
+  {
+   "id": 1184,
+   "title": "The Count of Monte Cristo",
+   "chars": 2624065,
+   "sha1": "c0f268f4fc3e58ca"
+  },
+  {
+   "id": 25344,
+   "title": "The Scarlet Letter",
+   "chars": 487656,
+   "sha1": "8e01ab10a2f700e9"
+  },
+  {
+   "id": 108,
+   "title": "The Return of Sherlock Holmes",
+   "chars": 619593,
+   "sha1": "a0a66e6b22203262"
+  },
+  {
+   "id": 2148,
+   "title": "The Works of Edgar Allan Poe \u2014 Volume 2",
+   "chars": 556971,
+   "sha1": "5a5ac45c299e9b21"
+  },
+  {
+   "id": 155,
+   "title": "The Moonstone",
+   "chars": 1073296,
+   "sha1": "d6bb49fb91353e73"
+  },
+  {
+   "id": 18637,
+   "title": "The Constitution of the United States of America: Analysis and Interpretation",
+   "chars": 3653113,
+   "sha1": "1325c894be52f487"
+  },
+  {
+   "id": 4276,
+   "title": "North and South",
+   "chars": 988693,
+   "sha1": "c4b7d46bbd511f49"
+  },
+  {
+   "id": 78012,
+   "title": "Success",
+   "chars": 532697,
+   "sha1": "32c708240ccf3c50"
+  },
+  {
+   "id": 55,
+   "title": "The Wonderful Wizard of Oz",
+   "chars": 207695,
+   "sha1": "0caf36e703ca8cdb"
+  },
+  {
+   "id": 834,
+   "title": "The Memoirs of Sherlock Holmes",
+   "chars": 523926,
+   "sha1": "253c952671f0e64a"
+  },
+  {
+   "id": 78104,
+   "title": "An historical account of all the voyages round the world, performed by English navigators, vol. 4 of 4",
+   "chars": 645989,
+   "sha1": "e947ab1c899d827d"
+  },
+  {
+   "id": 1513,
+   "title": "Romeo and Juliet",
+   "chars": 142399,
+   "sha1": "9f513a9e13bfe7d4"
+  },
+  {
+   "id": 1727,
+   "title": "The Odyssey",
+   "chars": 678508,
+   "sha1": "2dbabdd0b04e9467"
+  },
+  {
+   "id": 128,
+   "title": "The Arabian Nights Entertainments",
+   "chars": 595090,
+   "sha1": "a4bee7fc87c91453"
+  },
+  {
+   "id": 2160,
+   "title": "The Expedition of Humphry Clinker",
+   "chars": 849845,
+   "sha1": "e58053b6d9559d14"
+  },
+  {
+   "id": 78108,
+   "title": "The bitter tea of General Yen",
+   "chars": 331491,
+   "sha1": "1fcd9ae6810cf5b6"
+  },
+  {
+   "id": 78119,
+   "title": "Humanism and America",
+   "chars": 567142,
+   "sha1": "7056300569e32b06"
+  },
+  {
+   "id": 1450,
+   "title": "Pollyanna",
+   "chars": 314177,
+   "sha1": "58ccc62609e0a6bc"
+  },
+  {
+   "id": 78024,
+   "title": "The woman of Andros",
+   "chars": 122209,
+   "sha1": "74e0760a1c551102"
+  },
+  {
+   "id": 78107,
+   "title": "Body-build and its inheritance",
+   "chars": 520272,
+   "sha1": "854c9de14dc0953a"
+  },
+  {
+   "id": 200,
+   "title": "The Project Gutenberg Encyclopedia, Volume 1 of 28",
+   "chars": 8054359,
+   "sha1": "50ffb8f90edcd54e"
+  },
+  {
+   "id": 78085,
+   "title": "The Catholic Church and history",
+   "chars": 122746,
+   "sha1": "403c2137e64959ba"
+  },
+  {
+   "id": 1497,
+   "title": "The Republic",
+   "chars": 1194387,
+   "sha1": "07602e6ba7304497"
+  },
+  {
+   "id": 78111,
+   "title": "How they loved him, Vol. 2 (of 3)",
+   "chars": 282254,
+   "sha1": "05d78a27c335880f"
+  },
+  {
+   "id": 70854,
+   "title": "The Countess of Pembroke's Arcadia",
+   "chars": 1925495,
+   "sha1": "15799adc2051fff5"
+  },
+  {
+   "id": 203,
+   "title": "Uncle Tom's Cabin",
+   "chars": 1005370,
+   "sha1": "035ced30d0e10872"
+  },
+  {
+   "id": 78044,
+   "title": "Claribel",
+   "chars": 150713,
+   "sha1": "72c47369681930aa"
+  },
+  {
+   "id": 78022,
+   "title": "Pr\u00e6raphaelite diaries and letters",
+   "chars": 430039,
+   "sha1": "451886111a2631b9"
+  },
+  {
+   "id": 11,
+   "title": "Alice's Adventures in Wonderland",
+   "chars": 144013,
+   "sha1": "4b37824e6a1e102d"
+  },
+  {
+   "id": 78076,
+   "title": "Robert Frost",
+   "chars": 144667,
+   "sha1": "3e17b93beae66107"
+  },
+  {
+   "id": 78045,
+   "title": "The happiness of Hazelbrook",
+   "chars": 88411,
+   "sha1": "5807296e70bab851"
+  },
+  {
+   "id": 78121,
+   "title": "The servant's behaviour book",
+   "chars": 102807,
+   "sha1": "edc30f586a970f8c"
+  },
+  {
+   "id": 47715,
+   "title": "The Works of William Shakespeare [Cambridge Edition] [Vol. 7 of 9]",
+   "chars": 1025224,
+   "sha1": "441c09123e273031"
+  },
+  {
+   "id": 78122,
+   "title": "The history of the Norman conquest of England, its causes and its results, Volume 3 (of 6)",
+   "chars": 1765137,
+   "sha1": "8ec8a9594d488856"
+  },
+  {
+   "id": 558,
+   "title": "The Thirty-Nine Steps",
+   "chars": 214610,
+   "sha1": "641ade830801e02e"
+  },
+  {
+   "id": 2701,
+   "title": "Moby Dick; Or, The Whale",
+   "chars": 1218200,
+   "sha1": "a220c97b0f026171"
+  },
+  {
+   "id": 78115,
+   "title": "The story of Nelson",
+   "chars": 122481,
+   "sha1": "c493d91a0a696d66"
+  },
+  {
+   "id": 71046,
+   "title": "Modern English biography, volume 2 (of 6), I-Q",
+   "chars": 4392072,
+   "sha1": "4862a3aaf56ea918"
+  },
+  {
+   "id": 67160,
+   "title": "The Hunter's Lodge Case",
+   "chars": 23863,
+   "sha1": "cb65c4081e553ea6"
+  },
+  {
+   "id": 78009,
+   "title": "A guide to the history of physical education",
+   "chars": 863428,
+   "sha1": "e49796d9ece6fd87"
+  },
+  {
+   "id": 345,
+   "title": "Dracula",
+   "chars": 840765,
+   "sha1": "c0f5da2955161c8e"
+  },
+  {
+   "id": 28054,
+   "title": "The Brothers Karamazov",
+   "chars": 1934662,
+   "sha1": "76329cd488f3e7fc"
+  },
+  {
+   "id": 41,
+   "title": "The Legend of Sleepy Hollow",
+   "chars": 69678,
+   "sha1": "d7a012df47c9c9fc"
+  },
+  {
+   "id": 57641,
+   "title": "One Woman: Being the Second Part of a Romance of Sussex",
+   "chars": 491119,
+   "sha1": "1f7e2ff61f3d4136"
+  },
+  {
+   "id": 7166,
+   "title": "The Home and the World",
+   "chars": 364873,
+   "sha1": "0695c9b39fa06399"
+  },
+  {
+   "id": 601,
+   "title": "The Monk: A Romance",
+   "chars": 786423,
+   "sha1": "35192f0f5e2ae3a6"
+  },
+  {
+   "id": 541,
+   "title": "The Age of Innocence",
+   "chars": 578222,
+   "sha1": "e8d383bfa4387289"
+  },
+  {
+   "id": 120,
+   "title": "Treasure Island",
+   "chars": 363162,
+   "sha1": "608ea3701a3049fe"
+  },
+  {
+   "id": 42,
+   "title": "The strange case of Dr. Jekyll and Mr. Hyde",
+   "chars": 139203,
+   "sha1": "47afcd9c0629d198"
+  },
+  {
+   "id": 43,
+   "title": "The strange case of Dr. Jekyll and Mr. Hyde",
+   "chars": 138786,
+   "sha1": "473376f896bd56e0"
+  },
+  {
+   "id": 2814,
+   "title": "Dubliners",
+   "chars": 369246,
+   "sha1": "6f0dbedd92738797"
+  },
+  {
+   "id": 49008,
+   "title": "The Works of William Shakespeare [Cambridge Edition] [Vol. 8 of 9]",
+   "chars": 1271881,
+   "sha1": "6702929d62ff8a56"
+  },
+  {
+   "id": 113,
+   "title": "The Secret Garden",
+   "chars": 428479,
+   "sha1": "8ce3f4469aeee5df"
+  },
+  {
+   "id": 19942,
+   "title": "Candide",
+   "chars": 202728,
+   "sha1": "ea2c0e3f4d0bc317"
+  },
+  {
+   "id": 78086,
+   "title": "A municipal feud",
+   "chars": 41531,
+   "sha1": "086a5c27b9bebe24"
+  },
+  {
+   "id": 78015,
+   "title": "Khartoum, and the Blue and White Niles, Vol. 2 (of 2)",
+   "chars": 245781,
+   "sha1": "953cde19b6dd5361"
+  },
+  {
+   "id": 69700,
+   "title": "The case-book of Sherlock Holmes",
+   "chars": 449097,
+   "sha1": "de5761f67fe930d2"
+  },
+  {
+   "id": 132,
+   "title": "The Art of War",
+   "chars": 312389,
+   "sha1": "be92e2fbef4456bb"
+  },
+  {
+   "id": 78014,
+   "title": "Khartoum, and the Blue and White Niles, Vol. 1 (of 2)",
+   "chars": 253291,
+   "sha1": "62db400aee24e199"
+  },
+  {
+   "id": 996,
+   "title": "Don Quixote",
+   "chars": 2296380,
+   "sha1": "a26311cfc5cab84f"
+  },
+  {
+   "id": 3300,
+   "title": "An Inquiry into the Nature and Causes of the Wealth of Nations",
+   "chars": 2246245,
+   "sha1": "897f1fca6d945a19"
+  },
+  {
+   "id": 6133,
+   "title": "The Extraordinary Adventures of Ars\u00e8ne Lupin, Gentleman-Burglar",
+   "chars": 309379,
+   "sha1": "1cdc1a3252d09530"
+  },
+  {
+   "id": 20203,
+   "title": "Autobiography of Benjamin Franklin",
+   "chars": 433489,
+   "sha1": "10f4ffd717a708ff"
+  },
+  {
+   "id": 60,
+   "title": "The Scarlet Pimpernel",
+   "chars": 485798,
+   "sha1": "b040f9c4d5ba9d66"
+  },
+  {
+   "id": 564,
+   "title": "The Mystery of Edwin Drood",
+   "chars": 539750,
+   "sha1": "540bce411a63f831"
+  }
+ ]
+}

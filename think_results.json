@@ -1,0 +1,3972 @@
+{
+ "protocol": {
+  "name": "think_eval_v1",
+  "tasks_file": "think_tasks_v1.jsonl",
+  "checkpoint": "runs/rental_8k/best.pt",
+  "tag": "8k",
+  "alpha": 0.2,
+  "k": 16,
+  "temp": 0.08,
+  "samples": 8,
+  "temperature": 0.8,
+  "top_k": 40,
+  "task_counts": {
+   "cloze_mc": 96,
+   "cloze_open": 30,
+   "order_perm": 20,
+   "sort_numbers": 30,
+   "arith_mcq": 30,
+   "arith_open": 30
+  },
+  "built": "2026-12-22T12:56:27"
+ },
+ "scoring": {
+  "cloze_mc": {
+   "base": {
+    "n": 96,
+    "accuracy": 0.3020833333333333,
+    "chance": 0.25,
+    "seconds": 1.91,
+    "acc_memory_book": 0.2833333333333333,
+    "n_memory_book": 60,
+    "acc_unseen_book": 0.3333333333333333,
+    "n_unseen_book": 36,
+    "tasks": [
+     {
+      "id": "cloze-pg1023-000",
+      "ok": 0,
+      "best": 3,
+      "answer": 0,
+      "gold_score": -10.3987,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "It is a deadened world, and its growth is sometimes unhealthy for want of air."
+      }
+     },
+     {
+      "id": "cloze-pg1023-001",
+      "ok": 0,
+      "best": 3,
+      "answer": 1,
+      "gold_score": -15.4505,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "** Another case, very clearly described by a dentist, occurred at the town of Columbus, in the United States of America, quite recently."
+      }
+     },
+     {
+      "id": "cloze-pg1023-002",
+      "ok": 0,
+      "best": 0,
+      "answer": 1,
+      "gold_score": -11.8046,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "The receiver in the cause has acquired a goodly sum of money by it but has acquired too a distrust of his own mother and a contempt for his own kind."
+      }
+     },
+     {
+      "id": "cloze-pg1023-003",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -4.3392,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "Vholes, with one or other of whom I think it must have originated."
+      }
+     },
+     {
+      "id": "cloze-pg1023-004",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -4.5304,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "My Lady Dedlock\u2019s place has been extremely dreary."
+      }
+     },
+     {
+      "id": "cloze-pg1023-005",
+      "ok": 0,
+      "best": 2,
+      "answer": 0,
+      "gold_score": -11.1236,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "There is much good in it; there are many good and true people in it; it has its appointed place."
+      }
+     },
+     {
+      "id": "cloze-pg1023-006",
+      "ok": 0,
+      "best": 1,
+      "answer": 2,
+      "gold_score": -10.8722,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "Fog creeping into the cabooses of collier-brigs; fog lying out on the yards and hovering in the rigging of great ships; fog drooping on the gunwales of barges and small boats."
+      }
+     },
+     {
+      "id": "cloze-pg1023-007",
+      "ok": 0,
+      "best": 3,
+      "answer": 0,
+      "gold_score": -8.1618,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "This scarecrow of a suit has, in course of time, become so complicated that no man alive knows what it means."
+      }
+     },
+     {
+      "id": "cloze-pg1023-008",
+      "ok": 0,
+      "best": 3,
+      "answer": 0,
+      "gold_score": -10.6045,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "The very solicitors\u2019 boys who have kept the wretched suitors at bay, by protesting time out of mind that Mr."
+      }
+     },
+     {
+      "id": "cloze-pg1023-009",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -4.0174,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "Every master in Chancery has had a reference out of it."
+      }
+     },
+     {
+      "id": "cloze-pg1023-010",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -6.9669,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "He is famous for it\u2014supposed never to have read anything else since he left school."
+      }
+     },
+     {
+      "id": "cloze-pg1023-011",
+      "ok": 0,
+      "best": 1,
+      "answer": 2,
+      "gold_score": -9.7539,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "\u201cSeveral members of the bar are still to be heard, I believe?\u201d says the Chancellor with a slight smile."
+      }
+     },
+     {
+      "id": "cloze-pg1023-012",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -6.7739,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "And when they will next come forth again, the fashionable intelligence\u2014which, like the fiend, is omniscient of the past and present, but not the future\u2014cannot yet undertake to say."
+      }
+     },
+     {
+      "id": "cloze-pg1023-013",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -6.7213,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "There is the registrar below the judge, in wig and gown; and there are two or three maces, or petty-bags, or privy purses, or whatever they may be, in legal court suits."
+      }
+     },
+     {
+      "id": "cloze-pg1023-014",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -5.6539,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "The fashionable intelligence says so for the comfort of the Parisians, and it knows all fashionable things."
+      }
+     },
+     {
+      "id": "cloze-pg1257-015",
+      "ok": 0,
+      "best": 0,
+      "answer": 1,
+      "gold_score": -9.2195,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "* We are well aware that this term, milady, is only properly used when followed by a family name."
+      }
+     },
+     {
+      "id": "cloze-pg1257-016",
+      "ok": 0,
+      "best": 3,
+      "answer": 0,
+      "gold_score": -12.4476,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "He causes a disturbance in your hostelry, which respectable people cannot put up with."
+      }
+     },
+     {
+      "id": "cloze-pg1257-017",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -5.3639,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "Never fear quarrels, but seek adventures."
+      }
+     },
+     {
+      "id": "cloze-pg1257-018",
+      "ok": 0,
+      "best": 0,
+      "answer": 1,
+      "gold_score": -12.6863,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "At court, provided you have ever the honor to go there,\u201d continued M."
+      }
+     },
+     {
+      "id": "cloze-pg1257-019",
+      "ok": 1,
+      "best": 2,
+      "answer": 2,
+      "gold_score": -5.2923,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "She was pale and fair, with long curls falling in profusion over her shoulders, had large, blue, languishing eyes, rosy lips, and hands of alabaster."
+      }
+     },
+     {
+      "id": "cloze-pg1257-020",
+      "ok": 0,
+      "best": 1,
+      "answer": 2,
+      "gold_score": -7.334,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "\u201cMy son,\u201d said the old Gascon gentleman, in that pure B\u00e9arn _patois_ of which Henry IV."
+      }
+     },
+     {
+      "id": "cloze-pg1257-021",
+      "ok": 0,
+      "best": 0,
+      "answer": 2,
+      "gold_score": -10.0739,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "It is by his courage, please observe, by his courage alone, that a gentleman can make his way nowadays."
+      }
+     },
+     {
+      "id": "cloze-pg1257-022",
+      "ok": 0,
+      "best": 3,
+      "answer": 2,
+      "gold_score": -8.9592,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "There were nobles, who made war against each other; there was the king, who made war against the cardinal; there was Spain, which made war against the king."
+      }
+     },
+     {
+      "id": "cloze-pg1257-023",
+      "ok": 0,
+      "best": 0,
+      "answer": 1,
+      "gold_score": -12.9225,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "could never rid himself, \u201cthis horse was born in the house of your father about thirteen years ago, and has remained in it ever since, which ought to make you love it."
+      }
+     },
+     {
+      "id": "cloze-pg1257-024",
+      "ok": 0,
+      "best": 1,
+      "answer": 3,
+      "gold_score": -13.5317,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "But at the same moment, his two auditors, accompanied by the host, fell upon D\u2019Artagnan with sticks, shovels and tongs."
+      }
+     },
+     {
+      "id": "cloze-pg1257-025",
+      "ok": 0,
+      "best": 3,
+      "answer": 1,
+      "gold_score": -12.847,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "His quiet manner and the ironical expression of his countenance redoubled the mirth of the persons with whom he had been talking, and who still remained at the window."
+      }
+     },
+     {
+      "id": "cloze-pg1257-026",
+      "ok": 0,
+      "best": 1,
+      "answer": 3,
+      "gold_score": -8.679,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "But if he annoys you, this young fool\u2014\u201d \u201cTo be sure he does."
+      }
+     },
+     {
+      "id": "cloze-pg1257-027",
+      "ok": 0,
+      "best": 1,
+      "answer": 0,
+      "gold_score": -6.3351,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "d\u2019Artagnan did not love his son, who was his only offspring, but M."
+      }
+     },
+     {
+      "id": "cloze-pg1257-028",
+      "ok": 0,
+      "best": 2,
+      "answer": 1,
+      "gold_score": -6.2716,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "As to the gentleman, he resumed his place at the window, and surveyed the crowd with a certain impatience, evidently annoyed by their remaining undispersed."
+      }
+     },
+     {
+      "id": "cloze-pg1257-029",
+      "ok": 0,
+      "best": 2,
+      "answer": 0,
+      "gold_score": -6.749,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "But, it is well known, what strikes the capricious mind of the poet is not always what affects the mass of readers."
+      }
+     },
+     {
+      "id": "cloze-pg145-030",
+      "ok": 0,
+      "best": 0,
+      "answer": 1,
+      "gold_score": -8.4363,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "\u201cHow very beautiful these gems are!\u201d said Dorothea, under a new current of feeling, as sudden as the gleam."
+      }
+     },
+     {
+      "id": "cloze-pg145-031",
+      "ok": 0,
+      "best": 1,
+      "answer": 0,
+      "gold_score": -8.0138,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "In fact, they are all yours, dear."
+      }
+     },
+     {
+      "id": "cloze-pg145-032",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -8.3236,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "\u201cYou _might_ wear that.\u201d \u201cNot for the world, not for the world."
+      }
+     },
+     {
+      "id": "cloze-pg145-033",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -5.7723,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "That child-pilgrimage was a fit beginning."
+      }
+     },
+     {
+      "id": "cloze-pg145-034",
+      "ok": 0,
+      "best": 0,
+      "answer": 2,
+      "gold_score": -6.5712,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "Young women of such birth, living in a quiet country-house, and attending a village church hardly larger than a parlor, naturally regarded frippery as the ambition of a huckster\u2019s daughter."
+      }
+     },
+     {
+      "id": "cloze-pg145-035",
+      "ok": 0,
+      "best": 2,
+      "answer": 0,
+      "gold_score": -9.064,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "Do you approve of that, Miss Brooke?\u201d \u201cA great mistake, Chettam,\u201d interposed Mr."
+      }
+     },
+     {
+      "id": "cloze-pg145-036",
+      "ok": 0,
+      "best": 3,
+      "answer": 2,
+      "gold_score": -9.5686,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "\u201cI am sure\u2014at least, I trust,\u201d thought Celia, \u201cthat the wearing of a necklace will not interfere with my prayers."
+      }
+     },
+     {
+      "id": "cloze-pg145-037",
+      "ok": 0,
+      "best": 1,
+      "answer": 3,
+      "gold_score": -6.7295,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "She was opening some ring-boxes, which disclosed a fine emerald with diamonds, and just then the sun passing beyond a cloud sent a bright gleam over the table."
+      }
+     },
+     {
+      "id": "cloze-pg145-038",
+      "ok": 0,
+      "best": 3,
+      "answer": 2,
+      "gold_score": -9.6559,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "But see, these agates are very pretty and quiet.\u201d \u201cYes!"
+      }
+     },
+     {
+      "id": "cloze-pg145-039",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -6.5676,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "Then there was well-bred economy, which in those days made show in dress the first item to be deducted from, when any margin was required for expenses more distinctive of rank."
+      }
+     },
+     {
+      "id": "cloze-pg145-040",
+      "ok": 0,
+      "best": 0,
+      "answer": 3,
+      "gold_score": -4.6948,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "She was regarded as an heiress; for not only had the sisters seven hundred a-year each from their parents, but if Dorothea married and had a son, that son would inherit Mr."
+      }
+     },
+     {
+      "id": "cloze-pg145-041",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -6.7781,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "\u201cWell, now, Sir Humphry Davy; I dined with him years ago at Cartwright\u2019s, and Wordsworth was there too\u2014the poet Wordsworth, you know."
+      }
+     },
+     {
+      "id": "cloze-pg145-042",
+      "ok": 1,
+      "best": 2,
+      "answer": 2,
+      "gold_score": -6.8888,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "\u201cBut take all the rest away, and the casket.\u201d She took up her pencil without removing the jewels, and still looking at them."
+      }
+     },
+     {
+      "id": "cloze-pg145-043",
+      "ok": 1,
+      "best": 2,
+      "answer": 2,
+      "gold_score": -7.7435,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "I was at Cambridge when Wordsworth was there, and I never met him\u2014and I dined with him twenty years afterwards at Cartwright\u2019s."
+      }
+     },
+     {
+      "id": "cloze-pg145-044",
+      "ok": 0,
+      "best": 2,
+      "answer": 3,
+      "gold_score": -10.6202,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "The world would go round with me, and I should not know how to walk.\u201d Celia had unclasped the necklace and drawn it off."
+      }
+     },
+     {
+      "id": "cloze-pg16328-045",
+      "ok": 0,
+      "best": 0,
+      "answer": 1,
+      "gold_score": -14.2082,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "~Hun~.--A Frisian warrior, probably general of the Hetwars."
+      }
+     },
+     {
+      "id": "cloze-pg16328-046",
+      "ok": 1,
+      "best": 1,
+      "answer": 1,
+      "gold_score": -4.2184,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "~Beowulf~.--Son of Scyld, the founder of the dynasty of Scyldings."
+      }
+     },
+     {
+      "id": "cloze-pg16328-047",
+      "ok": 0,
+      "best": 0,
+      "answer": 1,
+      "gold_score": -13.1016,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "~Yrmenlaf~.--Younger brother of \u00c6schere, the hero whose death grieved Hrothgar so deeply.--21_4."
+      }
+     },
+     {
+      "id": "cloze-pg16328-048",
+      "ok": 0,
+      "best": 0,
+      "answer": 1,
+      "gold_score": -6.4619,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "Known for her fierce and unwomanly disposition."
+      }
+     },
+     {
+      "id": "cloze-pg16328-049",
+      "ok": 0,
+      "best": 0,
+      "answer": 3,
+      "gold_score": -8.5627,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "~Fitela~.--Son and nephew of King Sigemund, whose praises are sung in XIV.--14_42; 14_53."
+      }
+     },
+     {
+      "id": "cloze-pg16328-050",
+      "ok": 0,
+      "best": 3,
+      "answer": 0,
+      "gold_score": -10.1666,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "Ongentheow disables him, and is thereupon slain by Eofor.--41_19; 41_29."
+      }
+     },
+     {
+      "id": "cloze-pg16328-051",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -6.1431,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "A heroic poem of the eighth century."
+      }
+     },
+     {
+      "id": "cloze-pg16328-052",
+      "ok": 0,
+      "best": 0,
+      "answer": 3,
+      "gold_score": -8.9093,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "While Beowulf is sleeping in a room somewhat apart [x] from the quarters of the other warriors, she seizes one of Hrothgar's favorite counsellors, and carries him off and devours him."
+      }
+     },
+     {
+      "id": "cloze-pg16328-053",
+      "ok": 0,
+      "best": 0,
+      "answer": 3,
+      "gold_score": -12.9966,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "He cannot brook the sounds of joyance that reach him down in his fen-dwelling near the hall."
+      }
+     },
+     {
+      "id": "cloze-pg16328-054",
+      "ok": 0,
+      "best": 1,
+      "answer": 2,
+      "gold_score": -11.9549,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "ERST-WORTHY.--Worthy for a long time past."
+      }
+     },
+     {
+      "id": "cloze-pg16328-055",
+      "ok": 0,
+      "best": 0,
+      "answer": 1,
+      "gold_score": -8.9542,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "_Approximately_, I repeat; for a very close reproduction of Anglo-Saxon verse would, to a large extent, be prose to a modern ear."
+      }
+     },
+     {
+      "id": "cloze-pg16328-056",
+      "ok": 0,
+      "best": 2,
+      "answer": 0,
+      "gold_score": -7.9533,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "Anacrusis gives further variety to the types used in the translation."
+      }
+     },
+     {
+      "id": "cloze-pg16328-057",
+      "ok": 0,
+      "best": 1,
+      "answer": 3,
+      "gold_score": -15.5093,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "Goes to the help of Hrothgar against the monster Grendel."
+      }
+     },
+     {
+      "id": "cloze-pg16328-058",
+      "ok": 0,
+      "best": 1,
+      "answer": 3,
+      "gold_score": -7.3166,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "HEATH & CO., PUBLISHERS BOSTON NEW YORK CHICAGO Entered according to Act of Congress, in the year 1892, by JNO: LESSLIE HALL, in the Office of the Librarian of Congress, at Washington."
+      }
+     },
+     {
+      "id": "cloze-pg16328-059",
+      "ok": 0,
+      "best": 3,
+      "answer": 0,
+      "gold_score": -8.6156,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "His struggle with a dragon is related in connection with Beowulf's deeds of prowess.--14_38; 14_47."
+      }
+     }
+    ]
+   },
+   "memory": {
+    "n": 96,
+    "accuracy": 0.3645833333333333,
+    "chance": 0.25,
+    "seconds": 2.22,
+    "memory_used_tasks": 82,
+    "gate_threshold": 0.5303,
+    "acc_memory_book": 0.38333333333333336,
+    "n_memory_book": 60,
+    "acc_unseen_book": 0.3333333333333333,
+    "n_unseen_book": 36,
+    "tasks": [
+     {
+      "id": "cloze-pg1023-000",
+      "ok": 0,
+      "best": 1,
+      "answer": 0,
+      "gold_score": -10.6219,
+      "gate": 0.595,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "It is a deadened world, and its growth is sometimes unhealthy for want of air."
+      }
+     },
+     {
+      "id": "cloze-pg1023-001",
+      "ok": 0,
+      "best": 3,
+      "answer": 1,
+      "gold_score": -15.6737,
+      "gate": 0.5556,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "** Another case, very clearly described by a dentist, occurred at the town of Columbus, in the United States of America, quite recently."
+      }
+     },
+     {
+      "id": "cloze-pg1023-002",
+      "ok": 0,
+      "best": 0,
+      "answer": 1,
+      "gold_score": -12.0277,
+      "gate": 0.5951,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "The receiver in the cause has acquired a goodly sum of money by it but has acquired too a distrust of his own mother and a contempt for his own kind."
+      }
+     },
+     {
+      "id": "cloze-pg1023-003",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -4.5624,
+      "gate": 0.5498,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "Vholes, with one or other of whom I think it must have originated."
+      }
+     },
+     {
+      "id": "cloze-pg1023-004",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -4.7536,
+      "gate": 0.5554,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "My Lady Dedlock\u2019s place has been extremely dreary."
+      }
+     },
+     {
+      "id": "cloze-pg1023-005",
+      "ok": 0,
+      "best": 2,
+      "answer": 0,
+      "gold_score": -11.3468,
+      "gate": 0.5697,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "There is much good in it; there are many good and true people in it; it has its appointed place."
+      }
+     },
+     {
+      "id": "cloze-pg1023-006",
+      "ok": 0,
+      "best": 1,
+      "answer": 2,
+      "gold_score": -11.0953,
+      "gate": 0.5712,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "Fog creeping into the cabooses of collier-brigs; fog lying out on the yards and hovering in the rigging of great ships; fog drooping on the gunwales of barges and small boats."
+      }
+     },
+     {
+      "id": "cloze-pg1023-007",
+      "ok": 0,
+      "best": 3,
+      "answer": 0,
+      "gold_score": -8.385,
+      "gate": 0.5459,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "This scarecrow of a suit has, in course of time, become so complicated that no man alive knows what it means."
+      }
+     },
+     {
+      "id": "cloze-pg1023-008",
+      "ok": 0,
+      "best": 3,
+      "answer": 0,
+      "gold_score": -10.8276,
+      "gate": 0.6151,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "The very solicitors\u2019 boys who have kept the wretched suitors at bay, by protesting time out of mind that Mr."
+      }
+     },
+     {
+      "id": "cloze-pg1023-009",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -4.2405,
+      "gate": 0.5964,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "Every master in Chancery has had a reference out of it."
+      }
+     },
+     {
+      "id": "cloze-pg1023-010",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -7.19,
+      "gate": 0.6222,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "He is famous for it\u2014supposed never to have read anything else since he left school."
+      }
+     },
+     {
+      "id": "cloze-pg1023-011",
+      "ok": 0,
+      "best": 1,
+      "answer": 2,
+      "gold_score": -9.977,
+      "gate": 0.5953,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "\u201cSeveral members of the bar are still to be heard, I believe?\u201d says the Chancellor with a slight smile."
+      }
+     },
+     {
+      "id": "cloze-pg1023-012",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -6.997,
+      "gate": 0.5369,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "And when they will next come forth again, the fashionable intelligence\u2014which, like the fiend, is omniscient of the past and present, but not the future\u2014cannot yet undertake to say."
+      }
+     },
+     {
+      "id": "cloze-pg1023-013",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -6.9444,
+      "gate": 0.5981,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "There is the registrar below the judge, in wig and gown; and there are two or three maces, or petty-bags, or privy purses, or whatever they may be, in legal court suits."
+      }
+     },
+     {
+      "id": "cloze-pg1023-014",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -5.8771,
+      "gate": 0.5983,
+      "meta": {
+       "book": "pg1023",
+       "title": "Bleak House",
+       "memory_book": true,
+       "sentence": "The fashionable intelligence says so for the comfort of the Parisians, and it knows all fashionable things."
+      }
+     },
+     {
+      "id": "cloze-pg1257-015",
+      "ok": 0,
+      "best": 0,
+      "answer": 1,
+      "gold_score": -9.4427,
+      "gate": 0.5717,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "* We are well aware that this term, milady, is only properly used when followed by a family name."
+      }
+     },
+     {
+      "id": "cloze-pg1257-016",
+      "ok": 0,
+      "best": 3,
+      "answer": 0,
+      "gold_score": -12.6708,
+      "gate": 0.5406,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "He causes a disturbance in your hostelry, which respectable people cannot put up with."
+      }
+     },
+     {
+      "id": "cloze-pg1257-017",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -5.587,
+      "gate": 0.5371,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "Never fear quarrels, but seek adventures."
+      }
+     },
+     {
+      "id": "cloze-pg1257-018",
+      "ok": 0,
+      "best": 0,
+      "answer": 1,
+      "gold_score": -12.9094,
+      "gate": 0.5446,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "At court, provided you have ever the honor to go there,\u201d continued M."
+      }
+     },
+     {
+      "id": "cloze-pg1257-019",
+      "ok": 1,
+      "best": 2,
+      "answer": 2,
+      "gold_score": -5.5155,
+      "gate": 0.5491,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "She was pale and fair, with long curls falling in profusion over her shoulders, had large, blue, languishing eyes, rosy lips, and hands of alabaster."
+      }
+     },
+     {
+      "id": "cloze-pg1257-020",
+      "ok": 1,
+      "best": 2,
+      "answer": 2,
+      "gold_score": -1.6573,
+      "gate": 0.7541,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "\u201cMy son,\u201d said the old Gascon gentleman, in that pure B\u00e9arn _patois_ of which Henry IV."
+      }
+     },
+     {
+      "id": "cloze-pg1257-021",
+      "ok": 0,
+      "best": 0,
+      "answer": 2,
+      "gold_score": -10.297,
+      "gate": 0.6274,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "It is by his courage, please observe, by his courage alone, that a gentleman can make his way nowadays."
+      }
+     },
+     {
+      "id": "cloze-pg1257-022",
+      "ok": 0,
+      "best": 3,
+      "answer": 2,
+      "gold_score": -9.1824,
+      "gate": 0.5857,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "There were nobles, who made war against each other; there was the king, who made war against the cardinal; there was Spain, which made war against the king."
+      }
+     },
+     {
+      "id": "cloze-pg1257-023",
+      "ok": 0,
+      "best": 0,
+      "answer": 1,
+      "gold_score": -13.1456,
+      "gate": 0.5861,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "could never rid himself, \u201cthis horse was born in the house of your father about thirteen years ago, and has remained in it ever since, which ought to make you love it."
+      }
+     },
+     {
+      "id": "cloze-pg1257-024",
+      "ok": 0,
+      "best": 1,
+      "answer": 3,
+      "gold_score": -13.7549,
+      "gate": 0.5792,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "But at the same moment, his two auditors, accompanied by the host, fell upon D\u2019Artagnan with sticks, shovels and tongs."
+      }
+     },
+     {
+      "id": "cloze-pg1257-025",
+      "ok": 0,
+      "best": 3,
+      "answer": 1,
+      "gold_score": -13.0701,
+      "gate": 0.5859,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "His quiet manner and the ironical expression of his countenance redoubled the mirth of the persons with whom he had been talking, and who still remained at the window."
+      }
+     },
+     {
+      "id": "cloze-pg1257-026",
+      "ok": 0,
+      "best": 1,
+      "answer": 3,
+      "gold_score": -8.9021,
+      "gate": 0.5453,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "But if he annoys you, this young fool\u2014\u201d \u201cTo be sure he does."
+      }
+     },
+     {
+      "id": "cloze-pg1257-027",
+      "ok": 0,
+      "best": 1,
+      "answer": 0,
+      "gold_score": -6.5583,
+      "gate": 0.5668,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "d\u2019Artagnan did not love his son, who was his only offspring, but M."
+      }
+     },
+     {
+      "id": "cloze-pg1257-028",
+      "ok": 0,
+      "best": 2,
+      "answer": 1,
+      "gold_score": -6.4947,
+      "gate": 0.5666,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "As to the gentleman, he resumed his place at the window, and surveyed the crowd with a certain impatience, evidently annoyed by their remaining undispersed."
+      }
+     },
+     {
+      "id": "cloze-pg1257-029",
+      "ok": 0,
+      "best": 2,
+      "answer": 0,
+      "gold_score": -6.9722,
+      "gate": 0.5616,
+      "meta": {
+       "book": "pg1257",
+       "title": "The three musketeers",
+       "memory_book": true,
+       "sentence": "But, it is well known, what strikes the capricious mind of the poet is not always what affects the mass of readers."
+      }
+     },
+     {
+      "id": "cloze-pg145-030",
+      "ok": 0,
+      "best": 0,
+      "answer": 1,
+      "gold_score": -8.6595,
+      "gate": 0.6016,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "\u201cHow very beautiful these gems are!\u201d said Dorothea, under a new current of feeling, as sudden as the gleam."
+      }
+     },
+     {
+      "id": "cloze-pg145-031",
+      "ok": 0,
+      "best": 3,
+      "answer": 0,
+      "gold_score": -8.2369,
+      "gate": 0.5642,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "In fact, they are all yours, dear."
+      }
+     },
+     {
+      "id": "cloze-pg145-032",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -8.5467,
+      "gate": 0.626,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "\u201cYou _might_ wear that.\u201d \u201cNot for the world, not for the world."
+      }
+     },
+     {
+      "id": "cloze-pg145-033",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -5.7042,
+      "gate": 0.6234,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "That child-pilgrimage was a fit beginning."
+      }
+     },
+     {
+      "id": "cloze-pg145-034",
+      "ok": 0,
+      "best": 0,
+      "answer": 2,
+      "gold_score": -6.7943,
+      "gate": 0.5794,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "Young women of such birth, living in a quiet country-house, and attending a village church hardly larger than a parlor, naturally regarded frippery as the ambition of a huckster\u2019s daughter."
+      }
+     },
+     {
+      "id": "cloze-pg145-035",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -7.8545,
+      "gate": 0.568,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "Do you approve of that, Miss Brooke?\u201d \u201cA great mistake, Chettam,\u201d interposed Mr."
+      }
+     },
+     {
+      "id": "cloze-pg145-036",
+      "ok": 0,
+      "best": 3,
+      "answer": 2,
+      "gold_score": -9.7917,
+      "gate": 0.6667,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "\u201cI am sure\u2014at least, I trust,\u201d thought Celia, \u201cthat the wearing of a necklace will not interfere with my prayers."
+      }
+     },
+     {
+      "id": "cloze-pg145-037",
+      "ok": 0,
+      "best": 1,
+      "answer": 3,
+      "gold_score": -6.5981,
+      "gate": 0.6049,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "She was opening some ring-boxes, which disclosed a fine emerald with diamonds, and just then the sun passing beyond a cloud sent a bright gleam over the table."
+      }
+     },
+     {
+      "id": "cloze-pg145-038",
+      "ok": 0,
+      "best": 3,
+      "answer": 2,
+      "gold_score": -9.879,
+      "gate": 0.6278,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "But see, these agates are very pretty and quiet.\u201d \u201cYes!"
+      }
+     },
+     {
+      "id": "cloze-pg145-039",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -6.7908,
+      "gate": 0.5848,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "Then there was well-bred economy, which in those days made show in dress the first item to be deducted from, when any margin was required for expenses more distinctive of rank."
+      }
+     },
+     {
+      "id": "cloze-pg145-040",
+      "ok": 0,
+      "best": 0,
+      "answer": 3,
+      "gold_score": -4.918,
+      "gate": 0.5981,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "She was regarded as an heiress; for not only had the sisters seven hundred a-year each from their parents, but if Dorothea married and had a son, that son would inherit Mr."
+      }
+     },
+     {
+      "id": "cloze-pg145-041",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -7.0012,
+      "gate": 0.5532,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "\u201cWell, now, Sir Humphry Davy; I dined with him years ago at Cartwright\u2019s, and Wordsworth was there too\u2014the poet Wordsworth, you know."
+      }
+     },
+     {
+      "id": "cloze-pg145-042",
+      "ok": 1,
+      "best": 2,
+      "answer": 2,
+      "gold_score": -7.1119,
+      "gate": 0.5995,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "\u201cBut take all the rest away, and the casket.\u201d She took up her pencil without removing the jewels, and still looking at them."
+      }
+     },
+     {
+      "id": "cloze-pg145-043",
+      "ok": 1,
+      "best": 2,
+      "answer": 2,
+      "gold_score": -7.9667,
+      "gate": 0.6007,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "I was at Cambridge when Wordsworth was there, and I never met him\u2014and I dined with him twenty years afterwards at Cartwright\u2019s."
+      }
+     },
+     {
+      "id": "cloze-pg145-044",
+      "ok": 0,
+      "best": 2,
+      "answer": 3,
+      "gold_score": -10.8434,
+      "gate": 0.607,
+      "meta": {
+       "book": "pg145",
+       "title": "Middlemarch",
+       "memory_book": true,
+       "sentence": "The world would go round with me, and I should not know how to walk.\u201d Celia had unclasped the necklace and drawn it off."
+      }
+     },
+     {
+      "id": "cloze-pg16328-045",
+      "ok": 0,
+      "best": 0,
+      "answer": 1,
+      "gold_score": -14.4313,
+      "gate": 0.5385,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "~Hun~.--A Frisian warrior, probably general of the Hetwars."
+      }
+     },
+     {
+      "id": "cloze-pg16328-046",
+      "ok": 1,
+      "best": 1,
+      "answer": 1,
+      "gold_score": -4.4415,
+      "gate": 0.6192,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "~Beowulf~.--Son of Scyld, the founder of the dynasty of Scyldings."
+      }
+     },
+     {
+      "id": "cloze-pg16328-047",
+      "ok": 0,
+      "best": 0,
+      "answer": 1,
+      "gold_score": -13.3248,
+      "gate": 0.6122,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "~Yrmenlaf~.--Younger brother of \u00c6schere, the hero whose death grieved Hrothgar so deeply.--21_4."
+      }
+     },
+     {
+      "id": "cloze-pg16328-048",
+      "ok": 0,
+      "best": 0,
+      "answer": 1,
+      "gold_score": -6.685,
+      "gate": 0.5728,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "Known for her fierce and unwomanly disposition."
+      }
+     },
+     {
+      "id": "cloze-pg16328-049",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -7.6225,
+      "gate": 0.5558,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "~Fitela~.--Son and nephew of King Sigemund, whose praises are sung in XIV.--14_42; 14_53."
+      }
+     },
+     {
+      "id": "cloze-pg16328-050",
+      "ok": 0,
+      "best": 3,
+      "answer": 0,
+      "gold_score": -10.3897,
+      "gate": 0.5566,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "Ongentheow disables him, and is thereupon slain by Eofor.--41_19; 41_29."
+      }
+     },
+     {
+      "id": "cloze-pg16328-051",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -6.3662,
+      "gate": 0.6004,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "A heroic poem of the eighth century."
+      }
+     },
+     {
+      "id": "cloze-pg16328-052",
+      "ok": 0,
+      "best": 0,
+      "answer": 3,
+      "gold_score": -9.1324,
+      "gate": 0.6354,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "While Beowulf is sleeping in a room somewhat apart [x] from the quarters of the other warriors, she seizes one of Hrothgar's favorite counsellors, and carries him off and devours him."
+      }
+     },
+     {
+      "id": "cloze-pg16328-053",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -7.546,
+      "gate": 0.5371,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "He cannot brook the sounds of joyance that reach him down in his fen-dwelling near the hall."
+      }
+     },
+     {
+      "id": "cloze-pg16328-054",
+      "ok": 0,
+      "best": 1,
+      "answer": 2,
+      "gold_score": -12.178,
+      "gate": 0.5592,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "ERST-WORTHY.--Worthy for a long time past."
+      }
+     },
+     {
+      "id": "cloze-pg16328-055",
+      "ok": 0,
+      "best": 0,
+      "answer": 1,
+      "gold_score": -7.6097,
+      "gate": 0.5408,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "_Approximately_, I repeat; for a very close reproduction of Anglo-Saxon verse would, to a large extent, be prose to a modern ear."
+      }
+     },
+     {
+      "id": "cloze-pg16328-056",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -5.4784,
+      "gate": 0.5577,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "Anacrusis gives further variety to the types used in the translation."
+      }
+     },
+     {
+      "id": "cloze-pg16328-057",
+      "ok": 0,
+      "best": 1,
+      "answer": 3,
+      "gold_score": -15.7324,
+      "gate": 0.6151,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "Goes to the help of Hrothgar against the monster Grendel."
+      }
+     },
+     {
+      "id": "cloze-pg16328-058",
+      "ok": 0,
+      "best": 1,
+      "answer": 3,
+      "gold_score": -7.5398,
+      "gate": 0.5652,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "HEATH & CO., PUBLISHERS BOSTON NEW YORK CHICAGO Entered according to Act of Congress, in the year 1892, by JNO: LESSLIE HALL, in the Office of the Librarian of Congress, at Washington."
+      }
+     },
+     {
+      "id": "cloze-pg16328-059",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -4.9778,
+      "gate": 0.5612,
+      "meta": {
+       "book": "pg16328",
+       "title": "Beowulf: An Anglo-Saxon Epic Poem",
+       "memory_book": true,
+       "sentence": "His struggle with a dragon is related in connection with Beowulf's deeds of prowess.--14_38; 14_47."
+      }
+     }
+    ],
+    "memory_book_only": {
+     "n": 60,
+     "accuracy": 0.38333333333333336,
+     "chance": 0.25,
+     "seconds": 1.27,
+     "memory_used_tasks": 60,
+     "gate_threshold": 0.5303,
+     "acc_memory_book": 0.38333333333333336,
+     "n_memory_book": 60,
+     "tasks": [
+      {
+       "id": "cloze-pg1023-000",
+       "ok": 0,
+       "best": 1,
+       "answer": 0,
+       "gold_score": -10.6219,
+       "gate": 0.595,
+       "meta": {
+        "book": "pg1023",
+        "title": "Bleak House",
+        "memory_book": true,
+        "sentence": "It is a deadened world, and its growth is sometimes unhealthy for want of air."
+       }
+      },
+      {
+       "id": "cloze-pg1023-001",
+       "ok": 0,
+       "best": 3,
+       "answer": 1,
+       "gold_score": -15.6737,
+       "gate": 0.5556,
+       "meta": {
+        "book": "pg1023",
+        "title": "Bleak House",
+        "memory_book": true,
+        "sentence": "** Another case, very clearly described by a dentist, occurred at the town of Columbus, in the United States of America, quite recently."
+       }
+      },
+      {
+       "id": "cloze-pg1023-002",
+       "ok": 0,
+       "best": 0,
+       "answer": 1,
+       "gold_score": -12.0277,
+       "gate": 0.5951,
+       "meta": {
+        "book": "pg1023",
+        "title": "Bleak House",
+        "memory_book": true,
+        "sentence": "The receiver in the cause has acquired a goodly sum of money by it but has acquired too a distrust of his own mother and a contempt for his own kind."
+       }
+      },
+      {
+       "id": "cloze-pg1023-003",
+       "ok": 1,
+       "best": 0,
+       "answer": 0,
+       "gold_score": -4.5624,
+       "gate": 0.5498,
+       "meta": {
+        "book": "pg1023",
+        "title": "Bleak House",
+        "memory_book": true,
+        "sentence": "Vholes, with one or other of whom I think it must have originated."
+       }
+      },
+      {
+       "id": "cloze-pg1023-004",
+       "ok": 1,
+       "best": 3,
+       "answer": 3,
+       "gold_score": -4.7536,
+       "gate": 0.5554,
+       "meta": {
+        "book": "pg1023",
+        "title": "Bleak House",
+        "memory_book": true,
+        "sentence": "My Lady Dedlock\u2019s place has been extremely dreary."
+       }
+      },
+      {
+       "id": "cloze-pg1023-005",
+       "ok": 0,
+       "best": 2,
+       "answer": 0,
+       "gold_score": -11.3468,
+       "gate": 0.5697,
+       "meta": {
+        "book": "pg1023",
+        "title": "Bleak House",
+        "memory_book": true,
+        "sentence": "There is much good in it; there are many good and true people in it; it has its appointed place."
+       }
+      },
+      {
+       "id": "cloze-pg1023-006",
+       "ok": 0,
+       "best": 1,
+       "answer": 2,
+       "gold_score": -11.0953,
+       "gate": 0.5712,
+       "meta": {
+        "book": "pg1023",
+        "title": "Bleak House",
+        "memory_book": true,
+        "sentence": "Fog creeping into the cabooses of collier-brigs; fog lying out on the yards and hovering in the rigging of great ships; fog drooping on the gunwales of barges and small boats."
+       }
+      },
+      {
+       "id": "cloze-pg1023-007",
+       "ok": 0,
+       "best": 3,
+       "answer": 0,
+       "gold_score": -8.385,
+       "gate": 0.5459,
+       "meta": {
+        "book": "pg1023",
+        "title": "Bleak House",
+        "memory_book": true,
+        "sentence": "This scarecrow of a suit has, in course of time, become so complicated that no man alive knows what it means."
+       }
+      },
+      {
+       "id": "cloze-pg1023-008",
+       "ok": 0,
+       "best": 3,
+       "answer": 0,
+       "gold_score": -10.8276,
+       "gate": 0.6151,
+       "meta": {
+        "book": "pg1023",
+        "title": "Bleak House",
+        "memory_book": true,
+        "sentence": "The very solicitors\u2019 boys who have kept the wretched suitors at bay, by protesting time out of mind that Mr."
+       }
+      },
+      {
+       "id": "cloze-pg1023-009",
+       "ok": 1,
+       "best": 0,
+       "answer": 0,
+       "gold_score": -4.2405,
+       "gate": 0.5964,
+       "meta": {
+        "book": "pg1023",
+        "title": "Bleak House",
+        "memory_book": true,
+        "sentence": "Every master in Chancery has had a reference out of it."
+       }
+      },
+      {
+       "id": "cloze-pg1023-010",
+       "ok": 1,
+       "best": 3,
+       "answer": 3,
+       "gold_score": -7.19,
+       "gate": 0.6222,
+       "meta": {
+        "book": "pg1023",
+        "title": "Bleak House",
+        "memory_book": true,
+        "sentence": "He is famous for it\u2014supposed never to have read anything else since he left school."
+       }
+      },
+      {
+       "id": "cloze-pg1023-011",
+       "ok": 0,
+       "best": 1,
+       "answer": 2,
+       "gold_score": -9.977,
+       "gate": 0.5953,
+       "meta": {
+        "book": "pg1023",
+        "title": "Bleak House",
+        "memory_book": true,
+        "sentence": "\u201cSeveral members of the bar are still to be heard, I believe?\u201d says the Chancellor with a slight smile."
+       }
+      },
+      {
+       "id": "cloze-pg1023-012",
+       "ok": 1,
+       "best": 3,
+       "answer": 3,
+       "gold_score": -6.997,
+       "gate": 0.5369,
+       "meta": {
+        "book": "pg1023",
+        "title": "Bleak House",
+        "memory_book": true,
+        "sentence": "And when they will next come forth again, the fashionable intelligence\u2014which, like the fiend, is omniscient of the past and present, but not the future\u2014cannot yet undertake to say."
+       }
+      },
+      {
+       "id": "cloze-pg1023-013",
+       "ok": 1,
+       "best": 0,
+       "answer": 0,
+       "gold_score": -6.9444,
+       "gate": 0.5981,
+       "meta": {
+        "book": "pg1023",
+        "title": "Bleak House",
+        "memory_book": true,
+        "sentence": "There is the registrar below the judge, in wig and gown; and there are two or three maces, or petty-bags, or privy purses, or whatever they may be, in legal court suits."
+       }
+      },
+      {
+       "id": "cloze-pg1023-014",
+       "ok": 1,
+       "best": 0,
+       "answer": 0,
+       "gold_score": -5.8771,
+       "gate": 0.5983,
+       "meta": {
+        "book": "pg1023",
+        "title": "Bleak House",
+        "memory_book": true,
+        "sentence": "The fashionable intelligence says so for the comfort of the Parisians, and it knows all fashionable things."
+       }
+      },
+      {
+       "id": "cloze-pg1257-015",
+       "ok": 0,
+       "best": 0,
+       "answer": 1,
+       "gold_score": -9.4427,
+       "gate": 0.5717,
+       "meta": {
+        "book": "pg1257",
+        "title": "The three musketeers",
+        "memory_book": true,
+        "sentence": "* We are well aware that this term, milady, is only properly used when followed by a family name."
+       }
+      },
+      {
+       "id": "cloze-pg1257-016",
+       "ok": 0,
+       "best": 3,
+       "answer": 0,
+       "gold_score": -12.6708,
+       "gate": 0.5406,
+       "meta": {
+        "book": "pg1257",
+        "title": "The three musketeers",
+        "memory_book": true,
+        "sentence": "He causes a disturbance in your hostelry, which respectable people cannot put up with."
+       }
+      },
+      {
+       "id": "cloze-pg1257-017",
+       "ok": 1,
+       "best": 0,
+       "answer": 0,
+       "gold_score": -5.587,
+       "gate": 0.5371,
+       "meta": {
+        "book": "pg1257",
+        "title": "The three musketeers",
+        "memory_book": true,
+        "sentence": "Never fear quarrels, but seek adventures."
+       }
+      },
+      {
+       "id": "cloze-pg1257-018",
+       "ok": 0,
+       "best": 0,
+       "answer": 1,
+       "gold_score": -12.9094,
+       "gate": 0.5446,
+       "meta": {
+        "book": "pg1257",
+        "title": "The three musketeers",
+        "memory_book": true,
+        "sentence": "At court, provided you have ever the honor to go there,\u201d continued M."
+       }
+      },
+      {
+       "id": "cloze-pg1257-019",
+       "ok": 1,
+       "best": 2,
+       "answer": 2,
+       "gold_score": -5.5155,
+       "gate": 0.5491,
+       "meta": {
+        "book": "pg1257",
+        "title": "The three musketeers",
+        "memory_book": true,
+        "sentence": "She was pale and fair, with long curls falling in profusion over her shoulders, had large, blue, languishing eyes, rosy lips, and hands of alabaster."
+       }
+      },
+      {
+       "id": "cloze-pg1257-020",
+       "ok": 1,
+       "best": 2,
+       "answer": 2,
+       "gold_score": -1.6573,
+       "gate": 0.7541,
+       "meta": {
+        "book": "pg1257",
+        "title": "The three musketeers",
+        "memory_book": true,
+        "sentence": "\u201cMy son,\u201d said the old Gascon gentleman, in that pure B\u00e9arn _patois_ of which Henry IV."
+       }
+      },
+      {
+       "id": "cloze-pg1257-021",
+       "ok": 0,
+       "best": 0,
+       "answer": 2,
+       "gold_score": -10.297,
+       "gate": 0.6274,
+       "meta": {
+        "book": "pg1257",
+        "title": "The three musketeers",
+        "memory_book": true,
+        "sentence": "It is by his courage, please observe, by his courage alone, that a gentleman can make his way nowadays."
+       }
+      },
+      {
+       "id": "cloze-pg1257-022",
+       "ok": 0,
+       "best": 3,
+       "answer": 2,
+       "gold_score": -9.1824,
+       "gate": 0.5857,
+       "meta": {
+        "book": "pg1257",
+        "title": "The three musketeers",
+        "memory_book": true,
+        "sentence": "There were nobles, who made war against each other; there was the king, who made war against the cardinal; there was Spain, which made war against the king."
+       }
+      },
+      {
+       "id": "cloze-pg1257-023",
+       "ok": 0,
+       "best": 0,
+       "answer": 1,
+       "gold_score": -13.1456,
+       "gate": 0.5861,
+       "meta": {
+        "book": "pg1257",
+        "title": "The three musketeers",
+        "memory_book": true,
+        "sentence": "could never rid himself, \u201cthis horse was born in the house of your father about thirteen years ago, and has remained in it ever since, which ought to make you love it."
+       }
+      },
+      {
+       "id": "cloze-pg1257-024",
+       "ok": 0,
+       "best": 1,
+       "answer": 3,
+       "gold_score": -13.7549,
+       "gate": 0.5792,
+       "meta": {
+        "book": "pg1257",
+        "title": "The three musketeers",
+        "memory_book": true,
+        "sentence": "But at the same moment, his two auditors, accompanied by the host, fell upon D\u2019Artagnan with sticks, shovels and tongs."
+       }
+      },
+      {
+       "id": "cloze-pg1257-025",
+       "ok": 0,
+       "best": 3,
+       "answer": 1,
+       "gold_score": -13.0701,
+       "gate": 0.5859,
+       "meta": {
+        "book": "pg1257",
+        "title": "The three musketeers",
+        "memory_book": true,
+        "sentence": "His quiet manner and the ironical expression of his countenance redoubled the mirth of the persons with whom he had been talking, and who still remained at the window."
+       }
+      },
+      {
+       "id": "cloze-pg1257-026",
+       "ok": 0,
+       "best": 1,
+       "answer": 3,
+       "gold_score": -8.9021,
+       "gate": 0.5453,
+       "meta": {
+        "book": "pg1257",
+        "title": "The three musketeers",
+        "memory_book": true,
+        "sentence": "But if he annoys you, this young fool\u2014\u201d \u201cTo be sure he does."
+       }
+      },
+      {
+       "id": "cloze-pg1257-027",
+       "ok": 0,
+       "best": 1,
+       "answer": 0,
+       "gold_score": -6.5583,
+       "gate": 0.5668,
+       "meta": {
+        "book": "pg1257",
+        "title": "The three musketeers",
+        "memory_book": true,
+        "sentence": "d\u2019Artagnan did not love his son, who was his only offspring, but M."
+       }
+      },
+      {
+       "id": "cloze-pg1257-028",
+       "ok": 0,
+       "best": 2,
+       "answer": 1,
+       "gold_score": -6.4947,
+       "gate": 0.5666,
+       "meta": {
+        "book": "pg1257",
+        "title": "The three musketeers",
+        "memory_book": true,
+        "sentence": "As to the gentleman, he resumed his place at the window, and surveyed the crowd with a certain impatience, evidently annoyed by their remaining undispersed."
+       }
+      },
+      {
+       "id": "cloze-pg1257-029",
+       "ok": 0,
+       "best": 2,
+       "answer": 0,
+       "gold_score": -6.9722,
+       "gate": 0.5616,
+       "meta": {
+        "book": "pg1257",
+        "title": "The three musketeers",
+        "memory_book": true,
+        "sentence": "But, it is well known, what strikes the capricious mind of the poet is not always what affects the mass of readers."
+       }
+      },
+      {
+       "id": "cloze-pg145-030",
+       "ok": 0,
+       "best": 0,
+       "answer": 1,
+       "gold_score": -8.6595,
+       "gate": 0.6016,
+       "meta": {
+        "book": "pg145",
+        "title": "Middlemarch",
+        "memory_book": true,
+        "sentence": "\u201cHow very beautiful these gems are!\u201d said Dorothea, under a new current of feeling, as sudden as the gleam."
+       }
+      },
+      {
+       "id": "cloze-pg145-031",
+       "ok": 0,
+       "best": 3,
+       "answer": 0,
+       "gold_score": -8.2369,
+       "gate": 0.5642,
+       "meta": {
+        "book": "pg145",
+        "title": "Middlemarch",
+        "memory_book": true,
+        "sentence": "In fact, they are all yours, dear."
+       }
+      },
+      {
+       "id": "cloze-pg145-032",
+       "ok": 1,
+       "best": 0,
+       "answer": 0,
+       "gold_score": -8.5467,
+       "gate": 0.626,
+       "meta": {
+        "book": "pg145",
+        "title": "Middlemarch",
+        "memory_book": true,
+        "sentence": "\u201cYou _might_ wear that.\u201d \u201cNot for the world, not for the world."
+       }
+      },
+      {
+       "id": "cloze-pg145-033",
+       "ok": 1,
+       "best": 3,
+       "answer": 3,
+       "gold_score": -5.7042,
+       "gate": 0.6234,
+       "meta": {
+        "book": "pg145",
+        "title": "Middlemarch",
+        "memory_book": true,
+        "sentence": "That child-pilgrimage was a fit beginning."
+       }
+      },
+      {
+       "id": "cloze-pg145-034",
+       "ok": 0,
+       "best": 0,
+       "answer": 2,
+       "gold_score": -6.7943,
+       "gate": 0.5794,
+       "meta": {
+        "book": "pg145",
+        "title": "Middlemarch",
+        "memory_book": true,
+        "sentence": "Young women of such birth, living in a quiet country-house, and attending a village church hardly larger than a parlor, naturally regarded frippery as the ambition of a huckster\u2019s daughter."
+       }
+      },
+      {
+       "id": "cloze-pg145-035",
+       "ok": 1,
+       "best": 0,
+       "answer": 0,
+       "gold_score": -7.8545,
+       "gate": 0.568,
+       "meta": {
+        "book": "pg145",
+        "title": "Middlemarch",
+        "memory_book": true,
+        "sentence": "Do you approve of that, Miss Brooke?\u201d \u201cA great mistake, Chettam,\u201d interposed Mr."
+       }
+      },
+      {
+       "id": "cloze-pg145-036",
+       "ok": 0,
+       "best": 3,
+       "answer": 2,
+       "gold_score": -9.7917,
+       "gate": 0.6667,
+       "meta": {
+        "book": "pg145",
+        "title": "Middlemarch",
+        "memory_book": true,
+        "sentence": "\u201cI am sure\u2014at least, I trust,\u201d thought Celia, \u201cthat the wearing of a necklace will not interfere with my prayers."
+       }
+      },
+      {
+       "id": "cloze-pg145-037",
+       "ok": 0,
+       "best": 1,
+       "answer": 3,
+       "gold_score": -6.5981,
+       "gate": 0.6049,
+       "meta": {
+        "book": "pg145",
+        "title": "Middlemarch",
+        "memory_book": true,
+        "sentence": "She was opening some ring-boxes, which disclosed a fine emerald with diamonds, and just then the sun passing beyond a cloud sent a bright gleam over the table."
+       }
+      },
+      {
+       "id": "cloze-pg145-038",
+       "ok": 0,
+       "best": 3,
+       "answer": 2,
+       "gold_score": -9.879,
+       "gate": 0.6278,
+       "meta": {
+        "book": "pg145",
+        "title": "Middlemarch",
+        "memory_book": true,
+        "sentence": "But see, these agates are very pretty and quiet.\u201d \u201cYes!"
+       }
+      },
+      {
+       "id": "cloze-pg145-039",
+       "ok": 1,
+       "best": 3,
+       "answer": 3,
+       "gold_score": -6.7908,
+       "gate": 0.5848,
+       "meta": {
+        "book": "pg145",
+        "title": "Middlemarch",
+        "memory_book": true,
+        "sentence": "Then there was well-bred economy, which in those days made show in dress the first item to be deducted from, when any margin was required for expenses more distinctive of rank."
+       }
+      },
+      {
+       "id": "cloze-pg145-040",
+       "ok": 0,
+       "best": 0,
+       "answer": 3,
+       "gold_score": -4.918,
+       "gate": 0.5981,
+       "meta": {
+        "book": "pg145",
+        "title": "Middlemarch",
+        "memory_book": true,
+        "sentence": "She was regarded as an heiress; for not only had the sisters seven hundred a-year each from their parents, but if Dorothea married and had a son, that son would inherit Mr."
+       }
+      },
+      {
+       "id": "cloze-pg145-041",
+       "ok": 1,
+       "best": 0,
+       "answer": 0,
+       "gold_score": -7.0012,
+       "gate": 0.5532,
+       "meta": {
+        "book": "pg145",
+        "title": "Middlemarch",
+        "memory_book": true,
+        "sentence": "\u201cWell, now, Sir Humphry Davy; I dined with him years ago at Cartwright\u2019s, and Wordsworth was there too\u2014the poet Wordsworth, you know."
+       }
+      },
+      {
+       "id": "cloze-pg145-042",
+       "ok": 1,
+       "best": 2,
+       "answer": 2,
+       "gold_score": -7.1119,
+       "gate": 0.5995,
+       "meta": {
+        "book": "pg145",
+        "title": "Middlemarch",
+        "memory_book": true,
+        "sentence": "\u201cBut take all the rest away, and the casket.\u201d She took up her pencil without removing the jewels, and still looking at them."
+       }
+      },
+      {
+       "id": "cloze-pg145-043",
+       "ok": 1,
+       "best": 2,
+       "answer": 2,
+       "gold_score": -7.9667,
+       "gate": 0.6007,
+       "meta": {
+        "book": "pg145",
+        "title": "Middlemarch",
+        "memory_book": true,
+        "sentence": "I was at Cambridge when Wordsworth was there, and I never met him\u2014and I dined with him twenty years afterwards at Cartwright\u2019s."
+       }
+      },
+      {
+       "id": "cloze-pg145-044",
+       "ok": 0,
+       "best": 2,
+       "answer": 3,
+       "gold_score": -10.8434,
+       "gate": 0.607,
+       "meta": {
+        "book": "pg145",
+        "title": "Middlemarch",
+        "memory_book": true,
+        "sentence": "The world would go round with me, and I should not know how to walk.\u201d Celia had unclasped the necklace and drawn it off."
+       }
+      },
+      {
+       "id": "cloze-pg16328-045",
+       "ok": 0,
+       "best": 0,
+       "answer": 1,
+       "gold_score": -14.4313,
+       "gate": 0.5385,
+       "meta": {
+        "book": "pg16328",
+        "title": "Beowulf: An Anglo-Saxon Epic Poem",
+        "memory_book": true,
+        "sentence": "~Hun~.--A Frisian warrior, probably general of the Hetwars."
+       }
+      },
+      {
+       "id": "cloze-pg16328-046",
+       "ok": 1,
+       "best": 1,
+       "answer": 1,
+       "gold_score": -4.4415,
+       "gate": 0.6192,
+       "meta": {
+        "book": "pg16328",
+        "title": "Beowulf: An Anglo-Saxon Epic Poem",
+        "memory_book": true,
+        "sentence": "~Beowulf~.--Son of Scyld, the founder of the dynasty of Scyldings."
+       }
+      },
+      {
+       "id": "cloze-pg16328-047",
+       "ok": 0,
+       "best": 0,
+       "answer": 1,
+       "gold_score": -13.3248,
+       "gate": 0.6122,
+       "meta": {
+        "book": "pg16328",
+        "title": "Beowulf: An Anglo-Saxon Epic Poem",
+        "memory_book": true,
+        "sentence": "~Yrmenlaf~.--Younger brother of \u00c6schere, the hero whose death grieved Hrothgar so deeply.--21_4."
+       }
+      },
+      {
+       "id": "cloze-pg16328-048",
+       "ok": 0,
+       "best": 0,
+       "answer": 1,
+       "gold_score": -6.685,
+       "gate": 0.5728,
+       "meta": {
+        "book": "pg16328",
+        "title": "Beowulf: An Anglo-Saxon Epic Poem",
+        "memory_book": true,
+        "sentence": "Known for her fierce and unwomanly disposition."
+       }
+      },
+      {
+       "id": "cloze-pg16328-049",
+       "ok": 1,
+       "best": 3,
+       "answer": 3,
+       "gold_score": -7.6225,
+       "gate": 0.5558,
+       "meta": {
+        "book": "pg16328",
+        "title": "Beowulf: An Anglo-Saxon Epic Poem",
+        "memory_book": true,
+        "sentence": "~Fitela~.--Son and nephew of King Sigemund, whose praises are sung in XIV.--14_42; 14_53."
+       }
+      },
+      {
+       "id": "cloze-pg16328-050",
+       "ok": 0,
+       "best": 3,
+       "answer": 0,
+       "gold_score": -10.3897,
+       "gate": 0.5566,
+       "meta": {
+        "book": "pg16328",
+        "title": "Beowulf: An Anglo-Saxon Epic Poem",
+        "memory_book": true,
+        "sentence": "Ongentheow disables him, and is thereupon slain by Eofor.--41_19; 41_29."
+       }
+      },
+      {
+       "id": "cloze-pg16328-051",
+       "ok": 1,
+       "best": 0,
+       "answer": 0,
+       "gold_score": -6.3662,
+       "gate": 0.6004,
+       "meta": {
+        "book": "pg16328",
+        "title": "Beowulf: An Anglo-Saxon Epic Poem",
+        "memory_book": true,
+        "sentence": "A heroic poem of the eighth century."
+       }
+      },
+      {
+       "id": "cloze-pg16328-052",
+       "ok": 0,
+       "best": 0,
+       "answer": 3,
+       "gold_score": -9.1324,
+       "gate": 0.6354,
+       "meta": {
+        "book": "pg16328",
+        "title": "Beowulf: An Anglo-Saxon Epic Poem",
+        "memory_book": true,
+        "sentence": "While Beowulf is sleeping in a room somewhat apart [x] from the quarters of the other warriors, she seizes one of Hrothgar's favorite counsellors, and carries him off and devours him."
+       }
+      },
+      {
+       "id": "cloze-pg16328-053",
+       "ok": 1,
+       "best": 3,
+       "answer": 3,
+       "gold_score": -7.546,
+       "gate": 0.5371,
+       "meta": {
+        "book": "pg16328",
+        "title": "Beowulf: An Anglo-Saxon Epic Poem",
+        "memory_book": true,
+        "sentence": "He cannot brook the sounds of joyance that reach him down in his fen-dwelling near the hall."
+       }
+      },
+      {
+       "id": "cloze-pg16328-054",
+       "ok": 0,
+       "best": 1,
+       "answer": 2,
+       "gold_score": -12.178,
+       "gate": 0.5592,
+       "meta": {
+        "book": "pg16328",
+        "title": "Beowulf: An Anglo-Saxon Epic Poem",
+        "memory_book": true,
+        "sentence": "ERST-WORTHY.--Worthy for a long time past."
+       }
+      },
+      {
+       "id": "cloze-pg16328-055",
+       "ok": 0,
+       "best": 0,
+       "answer": 1,
+       "gold_score": -7.6097,
+       "gate": 0.5408,
+       "meta": {
+        "book": "pg16328",
+        "title": "Beowulf: An Anglo-Saxon Epic Poem",
+        "memory_book": true,
+        "sentence": "_Approximately_, I repeat; for a very close reproduction of Anglo-Saxon verse would, to a large extent, be prose to a modern ear."
+       }
+      },
+      {
+       "id": "cloze-pg16328-056",
+       "ok": 1,
+       "best": 0,
+       "answer": 0,
+       "gold_score": -5.4784,
+       "gate": 0.5577,
+       "meta": {
+        "book": "pg16328",
+        "title": "Beowulf: An Anglo-Saxon Epic Poem",
+        "memory_book": true,
+        "sentence": "Anacrusis gives further variety to the types used in the translation."
+       }
+      },
+      {
+       "id": "cloze-pg16328-057",
+       "ok": 0,
+       "best": 1,
+       "answer": 3,
+       "gold_score": -15.7324,
+       "gate": 0.6151,
+       "meta": {
+        "book": "pg16328",
+        "title": "Beowulf: An Anglo-Saxon Epic Poem",
+        "memory_book": true,
+        "sentence": "Goes to the help of Hrothgar against the monster Grendel."
+       }
+      },
+      {
+       "id": "cloze-pg16328-058",
+       "ok": 0,
+       "best": 1,
+       "answer": 3,
+       "gold_score": -7.5398,
+       "gate": 0.5652,
+       "meta": {
+        "book": "pg16328",
+        "title": "Beowulf: An Anglo-Saxon Epic Poem",
+        "memory_book": true,
+        "sentence": "HEATH & CO., PUBLISHERS BOSTON NEW YORK CHICAGO Entered according to Act of Congress, in the year 1892, by JNO: LESSLIE HALL, in the Office of the Librarian of Congress, at Washington."
+       }
+      },
+      {
+       "id": "cloze-pg16328-059",
+       "ok": 1,
+       "best": 0,
+       "answer": 0,
+       "gold_score": -4.9778,
+       "gate": 0.5612,
+       "meta": {
+        "book": "pg16328",
+        "title": "Beowulf: An Anglo-Saxon Epic Poem",
+        "memory_book": true,
+        "sentence": "His struggle with a dragon is related in connection with Beowulf's deeds of prowess.--14_38; 14_47."
+       }
+      }
+     ]
+    }
+   }
+  },
+  "order_perm": {
+   "base": {
+    "n": 20,
+    "accuracy": 0.1,
+    "chance": 0.041666666666666664,
+    "seconds": 2.1,
+    "tasks": [
+     {
+      "id": "order-pg1661-00",
+      "ok": 0,
+      "best": 22,
+      "answer": 13,
+      "gold_score": -3.9997,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1661",
+       "title": "The Adventures of Sherlock Holmes",
+       "sentences": [
+        "To Sherlock Holmes she is always _the_ woman.",
+        "I have seldom heard him mention her under any other name.",
+        "In his eyes she eclipses and predominates the whole of her sex.",
+        "It was not that he felt any emotion akin to love for Irene Adler."
+       ]
+      }
+     },
+     {
+      "id": "order-pg1661-01",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -3.7405,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg1661",
+       "title": "The Adventures of Sherlock Holmes",
+       "sentences": [
+        "\u201cIt came by the last post,\u201d said he.",
+        "\u201cRead it aloud.\u201d The note was undated, and without either signature or address.",
+        "\u201cThere will call upon you to-night, at a quarter to eight o\u2019clock,\u201d it said, \u201ca gentleman who desires to consult you upon a matter of the very deepest moment.",
+        "This account of you we have from all quarters received."
+       ]
+      }
+     },
+     {
+      "id": "order-pg2147-02",
+      "ok": 0,
+      "best": 23,
+      "answer": 19,
+      "gold_score": -4.8096,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg2147",
+       "title": "The Works of Edgar Allan Poe \u2014 Volume 1",
+       "sentences": [
+        "And, to signify that peculiar musical quality of Poe\u2019s genius which inthralls every reader, Mr.",
+        "For \u201cThe Raven,\u201d first published in 1845, and, within a few months, read, recited and parodied wherever the English language was spoken, the half-starved poet received $10!",
+        "Less than a year later his brother poet, N.",
+        "What an atmosphere of beauty, music, color!"
+       ]
+      }
+     },
+     {
+      "id": "order-pg2147-03",
+      "ok": 0,
+      "best": 2,
+      "answer": 1,
+      "gold_score": -3.9108,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg2147",
+       "title": "The Works of Edgar Allan Poe \u2014 Volume 1",
+       "sentences": [
+        "As a scholar he was ambitious to excel.",
+        "He was remarkable for self-respect, without haughtiness.",
+        "He had a sensitive and tender heart and would do anything for a friend.",
+        "His nature was entirely free from selfishness.\u201d At the age of seventeen Poe entered the University of Virginia at Charlottesville."
+       ]
+      }
+     },
+     {
+      "id": "order-pg2465-04",
+      "ok": 0,
+      "best": 12,
+      "answer": 15,
+      "gold_score": -4.0568,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg2465",
+       "title": "Carmen",
+       "sentences": [
+        "His complexion, which may once have been fine, had been tanned by the sun till it was darker than his hair.",
+        "One of his hands grasped his horse\u2019s halter.",
+        "In the other he held a brass blunderbuss.",
+        "At the first blush, I confess, the blunderbuss, and the savage looks of the man who bore it, somewhat took me aback."
+       ]
+      }
+     },
+     {
+      "id": "order-pg2465-05",
+      "ok": 0,
+      "best": 23,
+      "answer": 6,
+      "gold_score": -3.5817,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg2465",
+       "title": "Carmen",
+       "sentences": [
+        "Without any answer, he looked me over from head to foot.",
+        "Then, as if the scrutiny had satisfied him, he looked as closely at my guide, who was just coming up.",
+        "I saw the guide turn pale, and pull up with an air of evident alarm.",
+        "\u201cAn unlucky meeting!\u201d thought I to myself."
+       ]
+      }
+     },
+     {
+      "id": "order-pg3296-06",
+      "ok": 0,
+      "best": 15,
+      "answer": 20,
+      "gold_score": -4.5618,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg3296",
+       "title": "The Confessions of St. Augustine",
+       "sentences": [
+        "for he that knoweth Thee not, may call on Thee as other than Thou art.",
+        "Or, is it rather, that we call on Thee that we may know Thee?",
+        "but how shall they call on Him in whom they have not believed?",
+        "or how shall they believe without a preacher?"
+       ]
+      }
+     },
+     {
+      "id": "order-pg3296-07",
+      "ok": 0,
+      "best": 9,
+      "answer": 16,
+      "gold_score": -4.5959,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg3296",
+       "title": "The Confessions of St. Augustine",
+       "sentences": [
+        "For if I go down into hell, Thou art there.",
+        "or whence canst Thou enter into me?",
+        "for whither can I go beyond heaven and earth, that thence my God should come into me, who hath said, I fill the heaven and the earth.",
+        "Do the heaven and earth then contain Thee, since Thou fillest them?"
+       ]
+      }
+     },
+     {
+      "id": "order-pg5122-08",
+      "ok": 0,
+      "best": 23,
+      "answer": 5,
+      "gold_score": -4.3227,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg5122",
+       "title": "The Trail of the Lonesome Pine",
+       "sentences": [
+        "Something blue was tied loosely about his throat.",
+        "She had never seen a man like that before.",
+        "His face was smooth and looked different, as did his throat and his hands.",
+        "Still, seen or not seen, flight was easy for her, so she could not forbear to look again."
+       ]
+      }
+     },
+     {
+      "id": "order-pg5122-09",
+      "ok": 0,
+      "best": 13,
+      "answer": 0,
+      "gold_score": -4.1846,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg5122",
+       "title": "The Trail of the Lonesome Pine",
+       "sentences": [
+        "Dropping his bridle rein he put one hand against it as though on the shoulder of a friend.",
+        "\u201cOld Man,\u201d he said, \u201cYou must be pretty lonesome up here, and I'm glad to meet you.\u201d For a while he sat against it--resting.",
+        "He had no particular purpose that day--no particular destination.",
+        "His saddle-bags were across the cantle of his cow-boy saddle."
+       ]
+      }
+     },
+     {
+      "id": "order-pg59892-10",
+      "ok": 0,
+      "best": 18,
+      "answer": 20,
+      "gold_score": -4.3976,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg59892",
+       "title": "Changeling, and Other Stories",
+       "sentences": [
+        "There were the jurymen, solemn as in church.",
+        "There the court stenographers, bald, active as ants.",
+        "There the men of the daily journals, more aloof, more judicial than the judge.",
+        "There the press of morbid spectators, leaning forward like runners on the mark."
+       ]
+      }
+     },
+     {
+      "id": "order-pg59892-11",
+      "ok": 0,
+      "best": 13,
+      "answer": 8,
+      "gold_score": -3.2571,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg59892",
+       "title": "Changeling, and Other Stories",
+       "sentences": [
+        "\"The prisoner in the dock?\" he said with a sense of puzzled wonder.",
+        "\"The prisoner in the dock?\" \"Well, don't mind the prisoner in the dock, then.",
+        "It was the woman Janssen you saw.\" \"I am sure of that.\" \"You were well acquainted with her appearance.",
+        "You couldn't have been mistaken?\" \"No, sir, I could not have been mistaken."
+       ]
+      }
+     },
+     {
+      "id": "order-pg78025-12",
+      "ok": 0,
+      "best": 12,
+      "answer": 2,
+      "gold_score": -4.2711,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg78025",
+       "title": "Main currents in American thought",
+       "sentences": [
+        "Sanctions of the oligarchy, of the theocracy.",
+        "Certain Mistakes: The Plymouth covenant-principle--stages in the nullification of the Separatist principle: the fellowship of the churches; statutes erecting a state church; the climax reached in the Cambridge Platform.",
+        "The adoption of a freehold tenure of land.",
+        "Doctrine of an ethical aristocracy and carnal liberty."
+       ]
+      }
+     },
+     {
+      "id": "order-pg78025-13",
+      "ok": 0,
+      "best": 4,
+      "answer": 8,
+      "gold_score": -4.3461,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg78025",
+       "title": "Main currents in American thought",
+       "sentences": [
+        "Rejection of natural rights, of hereditary aristocracy.",
+        "_The Way of the Congregational Churches Cleared._ Debate with Roger Williams--freedom to follow the law of God 27 II.",
+        "His leadership; conception of magistracy ennobled by Puritanism.",
+        "Struggle with the deputies; distrust of democracy."
+       ]
+      }
+     },
+     {
+      "id": "order-pg78032-14",
+      "ok": 0,
+      "best": 15,
+      "answer": 3,
+      "gold_score": -4.3273,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg78032",
+       "title": "Twelve years in the army",
+       "sentences": [
+        "This stung me a little, as my mind was now fully made up to join the army.",
+        "I soon tired of this work at Nairn.",
+        "A field-day at Fort-George would always whisper, honour and fame is all I want.",
+        "After staying at Nairn for two summers, I left and went to Inverness, my native town."
+       ]
+      }
+     },
+     {
+      "id": "order-pg78032-15",
+      "ok": 0,
+      "best": 18,
+      "answer": 3,
+      "gold_score": -3.647,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg78032",
+       "title": "Twelve years in the army",
+       "sentences": [
+        "I agreed, and was ready in a week from that time.",
+        "I kept my father and the rest of the family in the dark regarding this.",
+        "The day arrived, and my friend and I left for Edinburgh.",
+        "A few days after our arrival I went to visit the Castle."
+       ]
+      }
+     },
+     {
+      "id": "order-pg78053-16",
+      "ok": 1,
+      "best": 21,
+      "answer": 21,
+      "gold_score": -4.1055,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg78053",
+       "title": "Field Artillery Training. 1914",
+       "sentences": [
+        "Transcriber\u2019s Notes: Underscores \u201c_\u201d before and after a word or phrase indicate _italics_ in the original text.",
+        "Equal signs \u201c=\u201d before and after a word or phrase indicate =bold= in the original text.",
+        "Small capitals have been converted to SOLID capitals.",
+        "Illustrations have been moved so they do not break up paragraphs."
+       ]
+      }
+     },
+     {
+      "id": "order-pg78053-17",
+      "ok": 0,
+      "best": 2,
+      "answer": 15,
+      "gold_score": -5.2117,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg78053",
+       "title": "Field Artillery Training. 1914",
+       "sentences": [
+        "Teaching the recruit how to ride his horse over a fence 81 43.",
+        "Position of a driver standing to his horses and mounted 104 56.",
+        "Driving a pair of horses from the box 113 TRAINING THE YOUNG HORSE.",
+        "Teaching a horse to stand still without being held 123 77."
+       ]
+      }
+     },
+     {
+      "id": "order-pg78075-18",
+      "ok": 0,
+      "best": 9,
+      "answer": 7,
+      "gold_score": -4.0794,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg78075",
+       "title": "The eclipse of Russia",
+       "sentences": [
+        "You cannot give us any details.",
+        "Therefore we will not support him.",
+        "Let him resign and people may believe in his sincerity.\" \"He will resign after the loan is floated next spring,\" I said.",
+        "\"And if in the meanwhile you do not support him, you will then have reaction.\" Never shall I forget the explosion of laughter produced by my words."
+       ]
+      }
+     },
+     {
+      "id": "order-pg78075-19",
+      "ok": 0,
+      "best": 16,
+      "answer": 1,
+      "gold_score": -3.8743,
+      "gate": 0.0,
+      "meta": {
+       "book": "pg78075",
+       "title": "The eclipse of Russia",
+       "sentences": [
+        "After that I would have retired in favour of the Liberals.",
+        "But if in the meanwhile they are against me I shall be thwarted and they will not be benefited.",
+        "They are of the same clay as the men who made away with Alexander II.",
+        "on the day when he had signed the decree promulgating a constitution."
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "sort_numbers": {
+   "base": {
+    "n": 30,
+    "accuracy": 0.6333333333333333,
+    "chance": 0.25,
+    "seconds": 0.56,
+    "tasks": [
+     {
+      "id": "sort-000",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -2.7111,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        32,
+        71,
+        77,
+        93
+       ]
+      }
+     },
+     {
+      "id": "sort-001",
+      "ok": 0,
+      "best": 0,
+      "answer": 2,
+      "gold_score": -3.6446,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        15,
+        31,
+        64,
+        82
+       ]
+      }
+     },
+     {
+      "id": "sort-002",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -3.0513,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        76,
+        9,
+        2,
+        34
+       ]
+      }
+     },
+     {
+      "id": "sort-003",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -3.0348,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        36,
+        11,
+        40,
+        66
+       ]
+      }
+     },
+     {
+      "id": "sort-004",
+      "ok": 1,
+      "best": 2,
+      "answer": 2,
+      "gold_score": -3.5372,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        59,
+        79,
+        78,
+        8
+       ]
+      }
+     },
+     {
+      "id": "sort-005",
+      "ok": 0,
+      "best": 2,
+      "answer": 3,
+      "gold_score": -3.5138,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        22,
+        48,
+        17,
+        96
+       ]
+      }
+     },
+     {
+      "id": "sort-006",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -2.7705,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        48,
+        21,
+        33,
+        99
+       ]
+      }
+     },
+     {
+      "id": "sort-007",
+      "ok": 0,
+      "best": 3,
+      "answer": 0,
+      "gold_score": -4.469,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        50,
+        20,
+        23,
+        5
+       ]
+      }
+     },
+     {
+      "id": "sort-008",
+      "ok": 0,
+      "best": 3,
+      "answer": 2,
+      "gold_score": -4.3632,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        23,
+        29,
+        67,
+        6
+       ]
+      }
+     },
+     {
+      "id": "sort-009",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -3.1524,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        38,
+        73,
+        39,
+        95
+       ]
+      }
+     },
+     {
+      "id": "sort-010",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -2.7158,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        82,
+        89,
+        2,
+        43
+       ]
+      }
+     },
+     {
+      "id": "sort-011",
+      "ok": 0,
+      "best": 1,
+      "answer": 0,
+      "gold_score": -4.0259,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        12,
+        6,
+        30,
+        67
+       ]
+      }
+     },
+     {
+      "id": "sort-012",
+      "ok": 0,
+      "best": 3,
+      "answer": 1,
+      "gold_score": -2.5936,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        31,
+        38,
+        34,
+        41
+       ]
+      }
+     },
+     {
+      "id": "sort-013",
+      "ok": 0,
+      "best": 2,
+      "answer": 1,
+      "gold_score": -4.1161,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        20,
+        14,
+        22,
+        58
+       ]
+      }
+     },
+     {
+      "id": "sort-014",
+      "ok": 1,
+      "best": 1,
+      "answer": 1,
+      "gold_score": -3.963,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        12,
+        21,
+        88,
+        39
+       ]
+      }
+     },
+     {
+      "id": "sort-015",
+      "ok": 1,
+      "best": 2,
+      "answer": 2,
+      "gold_score": -3.1077,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        4,
+        52,
+        58,
+        72
+       ]
+      }
+     },
+     {
+      "id": "sort-016",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -4.0365,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        9,
+        26,
+        83,
+        57
+       ]
+      }
+     },
+     {
+      "id": "sort-017",
+      "ok": 1,
+      "best": 1,
+      "answer": 1,
+      "gold_score": -3.5725,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        23,
+        46,
+        28,
+        24
+       ]
+      }
+     },
+     {
+      "id": "sort-018",
+      "ok": 1,
+      "best": 1,
+      "answer": 1,
+      "gold_score": -3.2267,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        54,
+        26,
+        83,
+        68
+       ]
+      }
+     },
+     {
+      "id": "sort-019",
+      "ok": 0,
+      "best": 2,
+      "answer": 3,
+      "gold_score": -3.4218,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        4,
+        41,
+        77,
+        29
+       ]
+      }
+     },
+     {
+      "id": "sort-020",
+      "ok": 1,
+      "best": 2,
+      "answer": 2,
+      "gold_score": -3.8097,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        35,
+        69,
+        95,
+        8
+       ]
+      }
+     },
+     {
+      "id": "sort-021",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -2.8749,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        73,
+        25,
+        64,
+        70
+       ]
+      }
+     },
+     {
+      "id": "sort-022",
+      "ok": 0,
+      "best": 1,
+      "answer": 3,
+      "gold_score": -3.3067,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        17,
+        44,
+        92,
+        23
+       ]
+      }
+     },
+     {
+      "id": "sort-023",
+      "ok": 1,
+      "best": 1,
+      "answer": 1,
+      "gold_score": -3.2447,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        76,
+        13,
+        44,
+        39
+       ]
+      }
+     },
+     {
+      "id": "sort-024",
+      "ok": 1,
+      "best": 1,
+      "answer": 1,
+      "gold_score": -3.1039,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        49,
+        40,
+        94,
+        89
+       ]
+      }
+     },
+     {
+      "id": "sort-025",
+      "ok": 1,
+      "best": 2,
+      "answer": 2,
+      "gold_score": -2.7081,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        64,
+        19,
+        43,
+        96
+       ]
+      }
+     },
+     {
+      "id": "sort-026",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -3.1337,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        89,
+        9,
+        45,
+        33
+       ]
+      }
+     },
+     {
+      "id": "sort-027",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -2.8376,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        74,
+        84,
+        98,
+        88
+       ]
+      }
+     },
+     {
+      "id": "sort-028",
+      "ok": 0,
+      "best": 1,
+      "answer": 2,
+      "gold_score": -3.8586,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        22,
+        49,
+        21,
+        94
+       ]
+      }
+     },
+     {
+      "id": "sort-029",
+      "ok": 0,
+      "best": 0,
+      "answer": 2,
+      "gold_score": -3.8051,
+      "gate": 0.0,
+      "meta": {
+       "numbers": [
+        13,
+        43,
+        27,
+        25
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "arith_mcq": {
+   "base": {
+    "n": 30,
+    "accuracy": 0.43333333333333335,
+    "chance": 0.25,
+    "seconds": 0.47,
+    "tasks": [
+     {
+      "id": "arith-000",
+      "ok": 1,
+      "best": 1,
+      "answer": 1,
+      "gold_score": -4.8474,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-001",
+      "ok": 0,
+      "best": 0,
+      "answer": 2,
+      "gold_score": -9.1877,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-002",
+      "ok": 0,
+      "best": 0,
+      "answer": 1,
+      "gold_score": -10.2449,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-003",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -8.4284,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-004",
+      "ok": 1,
+      "best": 1,
+      "answer": 1,
+      "gold_score": -6.9492,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-005",
+      "ok": 0,
+      "best": 2,
+      "answer": 0,
+      "gold_score": -10.5821,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-006",
+      "ok": 1,
+      "best": 2,
+      "answer": 2,
+      "gold_score": -7.9479,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-007",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -8.5675,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-008",
+      "ok": 0,
+      "best": 3,
+      "answer": 2,
+      "gold_score": -8.7415,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-009",
+      "ok": 0,
+      "best": 1,
+      "answer": 0,
+      "gold_score": -8.2408,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-010",
+      "ok": 1,
+      "best": 2,
+      "answer": 2,
+      "gold_score": -8.411,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-011",
+      "ok": 0,
+      "best": 1,
+      "answer": 3,
+      "gold_score": -9.341,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-012",
+      "ok": 0,
+      "best": 3,
+      "answer": 2,
+      "gold_score": -7.1106,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-013",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -7.9797,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-014",
+      "ok": 0,
+      "best": 0,
+      "answer": 3,
+      "gold_score": -8.4828,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-015",
+      "ok": 0,
+      "best": 0,
+      "answer": 2,
+      "gold_score": -8.765,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-016",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -5.3995,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-017",
+      "ok": 0,
+      "best": 0,
+      "answer": 1,
+      "gold_score": -8.501,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-018",
+      "ok": 0,
+      "best": 2,
+      "answer": 0,
+      "gold_score": -8.8086,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-019",
+      "ok": 1,
+      "best": 0,
+      "answer": 0,
+      "gold_score": -7.7264,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-020",
+      "ok": 1,
+      "best": 2,
+      "answer": 2,
+      "gold_score": -5.3545,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-021",
+      "ok": 0,
+      "best": 1,
+      "answer": 0,
+      "gold_score": -8.0454,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-022",
+      "ok": 1,
+      "best": 2,
+      "answer": 2,
+      "gold_score": -8.4199,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-023",
+      "ok": 0,
+      "best": 2,
+      "answer": 3,
+      "gold_score": -8.8742,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-024",
+      "ok": 0,
+      "best": 1,
+      "answer": 0,
+      "gold_score": -10.2106,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-025",
+      "ok": 1,
+      "best": 3,
+      "answer": 3,
+      "gold_score": -7.5303,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-026",
+      "ok": 1,
+      "best": 2,
+      "answer": 2,
+      "gold_score": -8.3293,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-027",
+      "ok": 0,
+      "best": 0,
+      "answer": 3,
+      "gold_score": -8.9369,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-028",
+      "ok": 0,
+      "best": 2,
+      "answer": 1,
+      "gold_score": -8.2246,
+      "gate": 0.0,
+      "meta": {}
+     },
+     {
+      "id": "arith-029",
+      "ok": 0,
+      "best": 3,
+      "answer": 1,
+      "gold_score": -9.9643,
+      "gate": 0.0,
+      "meta": {}
+     }
+    ]
+   }
+  }
+ },
+ "generative": {
+  "cloze_open": {
+   "n": 30,
+   "greedy_acc": 0.0,
+   "sample_pass1": 0.0,
+   "pass_at_k": 0.0,
+   "majority_acc": 0.0,
+   "best_by_score_acc": 0.0,
+   "k": 8,
+   "seconds": 6.8,
+   "examples": [
+    {
+     "id": "cloze-pg145-036-open",
+     "prompt": "\u201cI am sure\u2014at least, I trust,\u201d ",
+     "answer_text": "thought",
+     "greedy": "igitously.",
+     "greedy_ok": false,
+     "majority": "mon",
+     "majority_ok": false,
+     "pass_at_k": false,
+     "best_by_score": "`I am sure",
+     "best_score_ok": false,
+     "samples": [
+      "\u03c0\u03c1\u03c5\u03c3",
+      "mon amiably",
+      "\u03c0\u1f70 \u03c4",
+      "ens the complete un",
+      "\u1f40\u03b3",
+      "ich.\n\n",
+      "`I am sure",
+      "igher. \u201c"
+     ]
+    },
+    {
+     "id": "cloze-pg1257-021-open",
+     "prompt": "It is by his courage, please observe, by his courage ",
+     "answer_text": "alone",
+     "greedy": "`A\nB",
+     "greedy_ok": false,
+     "majority": "may",
+     "majority_ok": false,
+     "pass_at_k": false,
+     "best_by_score": "ibnos,",
+     "best_score_ok": false,
+     "samples": [
+      " may be\nf",
+      "\u1f41._\n\n",
+      "q60 really.",
+      " may be\nal",
+      "ibnos,",
+      "\u03c0Have\nyou",
+      "ikons.\n",
+      "`AEK"
+     ]
+    },
+    {
+     "id": "cloze-pg16328-046-open",
+     "prompt": "~Beowulf~.--Son of Scyld, the founder of the ",
+     "answer_text": "dynasty",
+     "greedy": "q. v.",
+     "greedy_ok": false,
+     "majority": "q",
+     "majority_ok": false,
+     "pass_at_k": false,
+     "best_by_score": "q. v.",
+     "best_score_ok": false,
+     "samples": [
+      "-----\n\n",
+      "q.\n\n",
+      "q. v.",
+      "q First French;",
+      "q. v.",
+      "vernacax,",
+      "q. two\n",
+      "igs of\nthe"
+     ]
+    },
+    {
+     "id": "cloze-pg1257-029-open",
+     "prompt": "But, it is well known, what strikes the capricious mind of the ",
+     "answer_text": "poet",
+     "greedy": "zenith\nof",
+     "greedy_ok": false,
+     "majority": "ermine",
+     "majority_ok": false,
+     "pass_at_k": false,
+     "best_by_score": "irth\nof the",
+     "best_score_ok": false,
+     "samples": [
+      "ermine\npr",
+      "vernacherent",
+      "irth\nof the",
+      "icER\nof",
+      "ichesis,",
+      "\ufffdilus, the",
+      "ire\ndies",
+      "ilafo\n"
+     ]
+    },
+    {
+     "id": "cloze-pg145-031-open",
+     "prompt": "In fact, they are all yours, ",
+     "answer_text": "dear",
+     "greedy": "il,\nAnd",
+     "greedy_ok": false,
+     "majority": "sar",
+     "majority_ok": false,
+     "pass_at_k": false,
+     "best_by_score": "aziliac",
+     "best_score_ok": false,
+     "samples": [
+      "\u00e6sar begat",
+      "ibid the most",
+      "----Devereux",
+      "iliore so",
+      "aziliac",
+      "`how you sir",
+      " hood up great",
+      "`28_1"
+     ]
+    }
+   ]
+  },
+  "arith_open": {
+   "n": 30,
+   "greedy_acc": 0.0,
+   "sample_pass1": 0.0,
+   "pass_at_k": 0.0,
+   "majority_acc": 0.0,
+   "best_by_score_acc": 0.0,
+   "k": 8,
+   "seconds": 6.53,
+   "examples": [
+    {
+     "id": "arith-030-open",
+     "prompt": "A box has 10 red balls and 10 blue balls. How many balls are in the box? Answer: ",
+     "answer_text": "20",
+     "greedy": "\u201d\n\nThe",
+     "greedy_ok": false,
+     "majority": "",
+     "majority_ok": false,
+     "pass_at_k": false,
+     "best_by_score": ".\u201d\n\nThe",
+     "best_score_ok": false,
+     "samples": [
+      ".\u201d\n\nA",
+      ".\u201d\n\nI",
+      "\u201d\n\nBut",
+      "\u201d\n\n[",
+      "\u201d\n\nAnd",
+      "\u201d\n \u201d",
+      "\u201d\n \u201d",
+      ".\u201d\n\nThe"
+     ]
+    },
+    {
+     "id": "arith-031-open",
+     "prompt": "Leo has 5 stickers, gets 3 more, then gives 3 away. How many stickers now? Answer: ",
+     "answer_text": "5",
+     "greedy": ".\u201d\n\nThe",
+     "greedy_ok": false,
+     "majority": "",
+     "majority_ok": false,
+     "pass_at_k": false,
+     "best_by_score": "/ / ",
+     "best_score_ok": false,
+     "samples": [
+      "/\n /",
+      ".e. a",
+      "\u03c3\u03b9 \u03c3",
+      "/ / ",
+      "ix ix ",
+      ".\u201d\n\n(",
+      "ips. ips",
+      "\u2642\n"
+     ]
+    },
+    {
+     "id": "arith-032-open",
+     "prompt": "Nora has 16 apples. Nora eats 3 of them. How many apples are left? Answer: ",
+     "answer_text": "13",
+     "greedy": "q.\n\n",
+     "greedy_ok": false,
+     "majority": "2",
+     "majority_ok": false,
+     "pass_at_k": false,
+     "best_by_score": ".\u201d\n\nFootnote",
+     "best_score_ok": false,
+     "samples": [
+      ".\u201d\n\nFootnote",
+      "ix\n ix",
+      "q.\n\n",
+      "]\n\nThe",
+      "\u00e6scriber",
+      "\u03c0\u03b7\u03c3",
+      "q.\n2",
+      "/d.\n"
+     ]
+    },
+    {
+     "id": "arith-033-open",
+     "prompt": "Ivy has 5 coins and finds 7 more. How many coins does Ivy have now? Answer: ",
+     "answer_text": "12",
+     "greedy": "\u201d\n\n\u201c",
+     "greedy_ok": false,
+     "majority": "5",
+     "majority_ok": false,
+     "pass_at_k": false,
+     "best_by_score": "\u201d\n\nThe",
+     "best_score_ok": false,
+     "samples": [
+      "ilvous\n",
+      "ices\n ices",
+      ":\n\n\u2014",
+      "\u201d\n\nThe",
+      "ix\n5 b",
+      "\u201d\n\nA",
+      "\u201d\n\n[",
+      "------I can"
+     ]
+    },
+    {
+     "id": "arith-034-open",
+     "prompt": "A box has 1 red balls and 12 blue balls. How many balls are in the box? Answer: ",
+     "answer_text": "13",
+     "greedy": "\u201d\n\nThe",
+     "greedy_ok": false,
+     "majority": "",
+     "majority_ok": false,
+     "pass_at_k": false,
+     "best_by_score": ".\u201d\n\n\u201c",
+     "best_score_ok": false,
+     "samples": [
+      ".\u201d\n\nA",
+      ".\u201d\n\n\u201c",
+      "\u201d\n \u201d",
+      ".\u201d\n\nThe",
+      ".\u201d\n\nWhen",
+      "----? No idea",
+      "ix.\n\n",
+      "\u201d\n\nThe"
+     ]
+    }
+   ]
+  }
+ },
+ "seconds": 22.8
+}

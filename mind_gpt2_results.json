@@ -1,0 +1,167 @@
+{
+ "old_lexicon": 178,
+ "new_lexicon": 500,
+ "new_prior_single_token": 496,
+ "seeds": [
+  "love",
+  "light",
+  "water",
+  "fire",
+  "mother",
+  "house"
+ ],
+ "chains": {
+  "love": {
+   "old": [
+    "love",
+    "thought",
+    "(I don't know)"
+   ],
+   "gap2": [
+    "love",
+    "and",
+    "the",
+    "other",
+    "women",
+    "in",
+    "his",
+    "he",
+    "was",
+    "at",
+    "home"
+   ],
+   "old_nll": 3.8279104232788086,
+   "gap2_nll": 4.6988139152526855,
+   "old_unique": 3,
+   "gap2_unique": 11
+  },
+  "light": {
+   "old": [
+    "light",
+    "lock",
+    "cold",
+    "rain",
+    "blow",
+    "wind",
+    "(I don't know)"
+   ],
+   "gap2": [
+    "light",
+    "of",
+    "the",
+    "day",
+    "in",
+    "which",
+    "night",
+    "morning",
+    "is",
+    "that",
+    "time"
+   ],
+   "old_nll": 5.777197360992432,
+   "gap2_nll": 4.8279242515563965,
+   "old_unique": 7,
+   "gap2_unique": 11
+  },
+  "water": {
+   "old": [
+    "water",
+    "high",
+    "(I don't know)"
+   ],
+   "gap2": [
+    "water",
+    "and",
+    "the",
+    "other",
+    "others",
+    "are",
+    "still",
+    "in",
+    "the",
+    "were",
+    "they"
+   ],
+   "old_nll": 3.911759853363037,
+   "gap2_nll": 4.813223361968994,
+   "old_unique": 3,
+   "gap2_unique": 10
+  },
+  "fire": {
+   "old": [
+    "fire",
+    "house",
+    "sun",
+    "(I don't know)"
+   ],
+   "gap2": [
+    "fire",
+    "and",
+    "the",
+    "other",
+    "others",
+    "are",
+    "in",
+    "the",
+    "same",
+    "first",
+    "room"
+   ],
+   "old_nll": 5.104257583618164,
+   "gap2_nll": 4.485808849334717,
+   "old_unique": 4,
+   "gap2_unique": 10
+  },
+  "mother": {
+   "old": [
+    "mother",
+    "(I don't know)"
+   ],
+   "gap2": [
+    "mother",
+    "and",
+    "his",
+    "wife",
+    "of",
+    "father",
+    "for",
+    "in",
+    "the",
+    "world",
+    "that"
+   ],
+   "old_nll": 2.921712875366211,
+   "gap2_nll": 4.718787670135498,
+   "old_unique": 2,
+   "gap2_unique": 11
+  },
+  "house": {
+   "old": [
+    "house",
+    "fire",
+    "(I don't know)"
+   ],
+   "gap2": [
+    "house",
+    "and",
+    "the",
+    "other",
+    "others",
+    "were",
+    "also",
+    "are",
+    "not",
+    "found",
+    "on"
+   ],
+   "old_nll": 3.9349427223205566,
+   "gap2_nll": 4.669665813446045,
+   "old_unique": 3,
+   "gap2_unique": 11
+  }
+ },
+ "mean_nll_old": 4.246296803156535,
+ "mean_nll_gpt2space": 4.702370643615723,
+ "nll_improvement": -0.45607384045918753,
+ "seconds": 8.7
+}

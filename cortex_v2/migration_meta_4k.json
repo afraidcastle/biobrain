@@ -1,0 +1,175 @@
+{
+ "version": 1,
+ "built": "2026-12-22T11:51:56",
+ "checkpoint": "runs/tiny_local_4k/best.pt",
+ "tag": "4k",
+ "cortex": {
+  "name": "tiny_local_4k",
+  "vocab_size": 4096,
+  "d_model": 192,
+  "ctx": 128,
+  "params": 2140800,
+  "tokenizer": "bpe_4k.json"
+ },
+ "artifacts": {
+  "episodic_memory": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\cortex_v2\\episodic_memory_4k.pt",
+  "episodes": 31748,
+  "docs": 4,
+  "semantic_store": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\cortex_v2\\semantic_store_4k.pt",
+  "semantic_val_top1_20k": 0.1328,
+  "confidence_model": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\cortex_v2\\confidence_model_4k.json",
+  "memory_gate": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\cortex_v2\\memory_gate_4k.json",
+  "gate_threshold": 0.35
+ },
+ "episodic_eval": {
+  "n": 1016,
+  "base_top1": 0.09448818897637795,
+  "base_nll": 6.506376131313053,
+  "episodic_top1": 0.08464566929133858,
+  "episodic_nll": 6.614128653458723,
+  "episodic_gain_pt": -0.984251968503937,
+  "nll_delta": 0.10775252214566929,
+  "recall_top1": 0.734251968503937
+ },
+ "confidence": {
+  "positions": 4064,
+  "n_train": 2438,
+  "n_test": 1626,
+  "accuracy": 0.075,
+  "ece": 0.0117,
+  "ece_bins": [
+   {
+    "lo": 0.0,
+    "hi": 0.067,
+    "n": 665,
+    "conf_mean": 0.0558,
+    "acc": 0.0421,
+    "gap": -0.0137
+   },
+   {
+    "lo": 0.067,
+    "hi": 0.133,
+    "n": 768,
+    "conf_mean": 0.0835,
+    "acc": 0.0846,
+    "gap": 0.0012
+   },
+   {
+    "lo": 0.133,
+    "hi": 0.2,
+    "n": 124,
+    "conf_mean": 0.1605,
+    "acc": 0.1452,
+    "gap": -0.0154
+   },
+   {
+    "lo": 0.2,
+    "hi": 0.267,
+    "n": 41,
+    "conf_mean": 0.2291,
+    "acc": 0.1951,
+    "gap": -0.034
+   },
+   {
+    "lo": 0.267,
+    "hi": 0.333,
+    "n": 23,
+    "conf_mean": 0.2982,
+    "acc": 0.1304,
+    "gap": -0.1678
+   },
+   {
+    "lo": 0.333,
+    "hi": 0.4,
+    "n": 4,
+    "conf_mean": 0.3607,
+    "acc": 0.0,
+    "gap": -0.3607
+   },
+   {
+    "lo": 0.4,
+    "hi": 0.467,
+    "n": 1,
+    "conf_mean": 0.4337,
+    "acc": 0.0,
+    "gap": -0.4337
+   }
+  ],
+  "brier": 0.069,
+  "auroc": 0.6532,
+  "abstention": [
+   {
+    "thr": 0.05,
+    "coverage": 0.9016,
+    "n": 1466,
+    "acc_answered": 0.0798
+   },
+   {
+    "thr": 0.1,
+    "coverage": 0.1913,
+    "n": 311,
+    "acc_answered": 0.1383
+   },
+   {
+    "thr": 0.15,
+    "coverage": 0.0867,
+    "n": 141,
+    "acc_answered": 0.1277
+   },
+   {
+    "thr": 0.2,
+    "coverage": 0.0424,
+    "n": 69,
+    "acc_answered": 0.1594
+   },
+   {
+    "thr": 0.25,
+    "coverage": 0.0221,
+    "n": 36,
+    "acc_answered": 0.1111
+   },
+   {
+    "thr": 0.3,
+    "coverage": 0.0092,
+    "n": 15,
+    "acc_answered": 0.0
+   },
+   {
+    "thr": 0.4,
+    "coverage": 0.0006,
+    "n": 1,
+    "acc_answered": 0.0
+   },
+   {
+    "thr": 0.5,
+    "coverage": 0.0,
+    "n": 0,
+    "acc_answered": null
+   }
+  ],
+  "model_path": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\cortex_v2\\confidence_model_4k.json"
+ },
+ "self_test": {
+  "reload_episodes": 31748,
+  "reload_docs": 4,
+  "reload_loaded_from_disk": true,
+  "recall_cue": "BLEAK HO",
+  "recall_text": "USE\n\nby\n\nCHARLES DICKENS",
+  "recall_mean_sim": 1.0,
+  "generate": " in the certain,\nas in court he that Rhed. his furn on\nped into\ncon, to",
+  "ask_sources": [
+   [
+    "corpus_v2",
+    "Bleak House",
+    1.0
+   ],
+   [
+    "corpus_v2",
+    "Middlemarch",
+    0.9844
+   ]
+  ],
+  "ask_answer": ".\nwR N. This of the truth and\n a absoluteX to Dor of Mr\n\nthe notable"
+ },
+ "seconds": 24.8
+}

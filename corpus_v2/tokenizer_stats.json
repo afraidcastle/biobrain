@@ -1,0 +1,61 @@
+{
+ "corpus": {
+  "train_chars": 167777296,
+  "val_chars": 8175941,
+  "stream_books": 16
+ },
+ "4k": {
+  "vocab_size": 4096,
+  "tokenizer": "bpe_4k.json",
+  "val_sample_chars": 2000000,
+  "val_sample_tokens": 594528,
+  "chars_per_token": 3.364,
+  "bytes_per_token": 3.364,
+  "encode_seconds_per_Mchars": 0.75,
+  "roundtrip_exact": true,
+  "train_tokens": 54050769,
+  "val_tokens": 2575832,
+  "stream_tokens": 4424439,
+  "stream_books": 16
+ },
+ "8k": {
+  "vocab_size": 8192,
+  "tokenizer": "bpe_8k.json",
+  "val_sample_chars": 2000000,
+  "val_sample_tokens": 539741,
+  "chars_per_token": 3.705,
+  "bytes_per_token": 3.705,
+  "encode_seconds_per_Mchars": 0.46,
+  "roundtrip_exact": true,
+  "train_tokens": 49219644,
+  "val_tokens": 2349908,
+  "stream_tokens": 4026860,
+  "stream_books": 16
+ },
+ "16k": {
+  "vocab_size": 16384,
+  "tokenizer": "bpe_16k.json",
+  "val_sample_chars": 2000000,
+  "val_sample_tokens": 495490,
+  "chars_per_token": 4.036,
+  "bytes_per_token": 4.036,
+  "encode_seconds_per_Mchars": 0.73,
+  "roundtrip_exact": true,
+  "train_tokens": 45721156,
+  "val_tokens": 2184881,
+  "stream_tokens": 3734124
+ },
+ "32k": {
+  "vocab_size": 32768,
+  "tokenizer": "bpe_32k.json",
+  "val_sample_chars": 2000000,
+  "val_sample_tokens": 471279,
+  "chars_per_token": 4.244,
+  "bytes_per_token": 4.244,
+  "encode_seconds_per_Mchars": 0.47,
+  "roundtrip_exact": true,
+  "train_tokens": 43321261,
+  "val_tokens": 2078867,
+  "stream_tokens": 3530268
+ }
+}

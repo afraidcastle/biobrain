@@ -1,0 +1,262 @@
+{
+ "protocol": {
+  "version": 1,
+  "seed": 0,
+  "vocab_size": 500,
+  "pretrain_docs": 100,
+  "stream_doc_filter": "kept>=15000 and kept/token>=0.65 and >=100 sents",
+  "read_frac": 0.9,
+  "max_read_tokens": 12000,
+  "memory_max_items": 50000,
+  "test_sents": 200,
+  "recall_sents": 100,
+  "alpha": 0.2,
+  "k": 16,
+  "temp": 0.08,
+  "recall_mode": {
+   "k": 1,
+   "temp": 0.01,
+   "alpha": 0.8,
+   "exact_thresh": 2.0
+  },
+  "sleep": {
+   "steps": 60,
+   "lr": 3e-05,
+   "batch": 8,
+   "old_ratio": 4,
+   "surprise_frac": 0.4,
+   "tol": 0.005
+  },
+  "old_val_sents": 600,
+  "base_ckpt": "live_base.pt"
+ },
+ "device": "cuda",
+ "old_knowledge": {
+  "before": 0.16568,
+  "tokens": 8317,
+  "sents": 600
+ },
+ "books": [
+  {
+   "book": 1,
+   "read_tokens": 12017,
+   "test_tokens": 1932,
+   "test_sents": 200,
+   "base_test_pre": 0.1517,
+   "base_test": 0.1517,
+   "episodic_test": 0.1563,
+   "episodic_adv_pt": 0.466,
+   "recall_base": 0.1624,
+   "recall_episodic": 0.9292,
+   "mean_surprise": 0.9381,
+   "episodes": 11092,
+   "drives": {
+    "curiosity": 0.681,
+    "social": 0.5,
+    "boredom": 0.0,
+    "knowledge": 0.503
+   },
+   "seconds": 0.7
+  },
+  {
+   "book": 2,
+   "read_tokens": 12003,
+   "test_tokens": 1624,
+   "test_sents": 125,
+   "base_test_pre": 0.1693,
+   "base_test": 0.1693,
+   "episodic_test": 0.1804,
+   "episodic_adv_pt": 1.108,
+   "recall_base": 0.1869,
+   "recall_episodic": 0.9161,
+   "mean_surprise": 0.9295,
+   "episodes": 22250,
+   "drives": {
+    "curiosity": 0.86,
+    "social": 0.5,
+    "boredom": 0.0,
+    "knowledge": 0.507
+   },
+   "seconds": 0.5
+  },
+  {
+   "book": 3,
+   "read_tokens": 12011,
+   "test_tokens": 2273,
+   "test_sents": 200,
+   "base_test_pre": 0.1681,
+   "base_test": 0.1681,
+   "episodic_test": 0.1782,
+   "episodic_adv_pt": 1.012,
+   "recall_base": 0.1639,
+   "recall_episodic": 0.88,
+   "mean_surprise": 0.9382,
+   "episodes": 33321,
+   "drives": {
+    "curiosity": 1.0,
+    "social": 0.5,
+    "boredom": 0.0,
+    "knowledge": 0.511
+   },
+   "seconds": 0.8
+  },
+  {
+   "book": 4,
+   "read_tokens": 12011,
+   "test_tokens": 3149,
+   "test_sents": 200,
+   "base_test_pre": 0.1756,
+   "base_test": 0.1756,
+   "episodic_test": 0.1829,
+   "episodic_adv_pt": 0.73,
+   "recall_base": 0.1748,
+   "recall_episodic": 0.9123,
+   "mean_surprise": 0.9353,
+   "episodes": 44587,
+   "drives": {
+    "curiosity": 1.0,
+    "social": 0.5,
+    "boredom": 0.0,
+    "knowledge": 0.515
+   },
+   "seconds": 0.9
+  },
+  {
+   "book": 5,
+   "read_tokens": 12000,
+   "test_tokens": 1591,
+   "test_sents": 200,
+   "base_test_pre": 0.2181,
+   "base_test": 0.2181,
+   "episodic_test": 0.2256,
+   "episodic_adv_pt": 0.754,
+   "recall_base": 0.1761,
+   "recall_episodic": 0.8496,
+   "mean_surprise": 0.931,
+   "episodes": 50000,
+   "drives": {
+    "curiosity": 1.0,
+    "social": 0.5,
+    "boredom": 0.0,
+    "knowledge": 0.521
+   },
+   "seconds": 1.0
+  },
+  {
+   "book": 6,
+   "read_tokens": 12013,
+   "test_tokens": 1775,
+   "test_sents": 200,
+   "base_test_pre": 0.1944,
+   "base_test": 0.1944,
+   "episodic_test": 0.1977,
+   "episodic_adv_pt": 0.338,
+   "recall_base": 0.1902,
+   "recall_episodic": 0.843,
+   "mean_surprise": 0.9351,
+   "episodes": 50000,
+   "drives": {
+    "curiosity": 1.0,
+    "social": 0.5,
+    "boredom": 0.0,
+    "knowledge": 0.526
+   },
+   "seconds": 1.0
+  },
+  {
+   "book": 7,
+   "read_tokens": 12014,
+   "test_tokens": 3121,
+   "test_sents": 200,
+   "base_test_pre": 0.1458,
+   "base_test": 0.1458,
+   "episodic_test": 0.149,
+   "episodic_adv_pt": 0.32,
+   "recall_base": 0.2109,
+   "recall_episodic": 0.7935,
+   "mean_surprise": 0.9394,
+   "episodes": 50000,
+   "drives": {
+    "curiosity": 1.0,
+    "social": 0.5,
+    "boredom": 0.0,
+    "knowledge": 0.529
+   },
+   "seconds": 1.0
+  },
+  {
+   "book": 8,
+   "read_tokens": 12020,
+   "test_tokens": 2098,
+   "test_sents": 200,
+   "base_test_pre": 0.1358,
+   "base_test": 0.1358,
+   "episodic_test": 0.1444,
+   "episodic_adv_pt": 0.858,
+   "recall_base": 0.1395,
+   "recall_episodic": 0.8667,
+   "mean_surprise": 0.9412,
+   "episodes": 50000,
+   "drives": {
+    "curiosity": 1.0,
+    "social": 0.5,
+    "boredom": 0.0,
+    "knowledge": 0.531
+   },
+   "seconds": 1.0
+  }
+ ],
+ "sleep": null,
+ "semantic": {
+  "books_in_store": 8,
+  "store": {
+   "n_positions": 50000,
+   "n_selected": 25001,
+   "select_frac": 0.5,
+   "n_transitions": 50001,
+   "hi": 0.9953640699386597,
+   "lo": 0.9292317628860474,
+   "select_q": 0.25,
+   "code_size": 64,
+   "k": 8,
+   "dim": 48,
+   "lam": 0.25,
+   "window": 4
+  },
+  "store_eval_on_new": {
+   "n": 17563,
+   "lam": 0.25,
+   "mode": "ctx",
+   "top1_raw": 0.14553,
+   "top1_sem": 0.14502,
+   "top1_sem_sweep": {
+    "0.05": 0.14548,
+    "0.1": 0.14445,
+    "0.2": 0.14496,
+    "0.3": 0.14479,
+    "0.5": 0.14513
+   }
+  },
+  "n_test_tokens": 17563,
+  "test_base_all": 0.16711,
+  "test_episodic_all": 0.17275,
+  "test_episodic_plus_semantic": {
+   "0.03": 0.17218,
+   "0.05": 0.17229,
+   "0.08": 0.17275,
+   "0.1": 0.17264
+  },
+  "sem_lam": 0.25,
+  "seconds": 17.6
+ },
+ "summary": {
+  "books": 8,
+  "base_test_mean": 0.1699,
+  "episodic_test_mean": 0.1768,
+  "episodic_adv_pt_mean": 0.698,
+  "recall_base_mean": 0.1756,
+  "recall_episodic_mean": 0.8738,
+  "total_seconds": 35.0,
+  "sleep": "skipped"
+ }
+}

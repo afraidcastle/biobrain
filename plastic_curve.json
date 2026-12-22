@@ -1,0 +1,164 @@
+[
+ {
+  "epoch": 1,
+  "tokens_seen": 757426,
+  "val_top1": 0.142,
+  "phase": "wake"
+ },
+ {
+  "epoch": 2,
+  "tokens_seen": 1514852,
+  "val_top1": 0.148,
+  "phase": "wake"
+ },
+ {
+  "epoch": 3,
+  "tokens_seen": 2272278,
+  "val_top1": 0.153,
+  "phase": "wake"
+ },
+ {
+  "epoch": 4,
+  "tokens_seen": 3029704,
+  "val_top1": 0.155,
+  "phase": "wake"
+ },
+ {
+  "epoch": 5,
+  "tokens_seen": 3787130,
+  "val_top1": 0.158,
+  "phase": "wake"
+ },
+ {
+  "epoch": 6,
+  "tokens_seen": 4544556,
+  "val_top1": 0.16,
+  "phase": "wake"
+ },
+ {
+  "epoch": 7,
+  "tokens_seen": 5301982,
+  "val_top1": 0.161,
+  "phase": "wake"
+ },
+ {
+  "epoch": 8,
+  "tokens_seen": 6059408,
+  "val_top1": 0.161,
+  "phase": "wake"
+ },
+ {
+  "epoch": 9,
+  "tokens_seen": 6816834,
+  "val_top1": 0.162,
+  "phase": "wake"
+ },
+ {
+  "epoch": 10,
+  "tokens_seen": 7574260,
+  "val_top1": 0.163,
+  "phase": "wake"
+ },
+ {
+  "epoch": 11,
+  "tokens_seen": 8331686,
+  "val_top1": 0.163,
+  "phase": "wake"
+ },
+ {
+  "epoch": 12,
+  "tokens_seen": 9089112,
+  "val_top1": 0.162,
+  "phase": "wake"
+ },
+ {
+  "epoch": 13,
+  "tokens_seen": 9846538,
+  "val_top1": 0.164,
+  "phase": "wake"
+ },
+ {
+  "epoch": 14,
+  "tokens_seen": 10603964,
+  "val_top1": 0.164,
+  "phase": "wake"
+ },
+ {
+  "epoch": 15,
+  "tokens_seen": 11361390,
+  "val_top1": 0.164,
+  "phase": "wake"
+ },
+ {
+  "epoch": 16,
+  "tokens_seen": 12118816,
+  "val_top1": 0.164,
+  "phase": "wake"
+ },
+ {
+  "epoch": 17,
+  "tokens_seen": 12876242,
+  "val_top1": 0.165,
+  "phase": "wake"
+ },
+ {
+  "epoch": 18,
+  "tokens_seen": 13633668,
+  "val_top1": 0.164,
+  "phase": "wake"
+ },
+ {
+  "epoch": 19,
+  "tokens_seen": 14391094,
+  "val_top1": 0.164,
+  "phase": "wake"
+ },
+ {
+  "epoch": 20,
+  "tokens_seen": 15148520,
+  "val_top1": 0.165,
+  "phase": "wake"
+ },
+ {
+  "epoch": 21,
+  "tokens_seen": 15963240,
+  "loss": 3.8729,
+  "val_top1": 0.1651,
+  "phase": "wake"
+ },
+ {
+  "epoch": 22,
+  "tokens_seen": 16044712,
+  "loss": 3.8729,
+  "val_top1": 0.1641,
+  "phase": "sleep"
+ },
+ {
+  "epoch": 23,
+  "tokens_seen": 16859432,
+  "loss": 3.8603,
+  "val_top1": 0.1643,
+  "phase": "wake"
+ },
+ {
+  "epoch": 24,
+  "tokens_seen": 16940904,
+  "loss": 3.8603,
+  "val_top1": 0.1643,
+  "phase": "sleep_rollback"
+ },
+ {
+  "epoch": 25,
+  "tokens_seen": 17755624,
+  "loss": 3.8272,
+  "val_top1": 0.1664,
+  "phase": "wake"
+ },
+ {
+  "epoch": 26,
+  "tokens_seen": 17837096,
+  "loss": 3.8272,
+  "val_top1": 0.1664,
+  "phase": "sleep_rollback"
+ }
+]

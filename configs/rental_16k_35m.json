@@ -1,0 +1,31 @@
+{
+  "name": "rental_16k_35m",
+  "data_dir": "corpus_v2/v2_16k",
+  "vocab_size": 16384,
+  "d_model": 512,
+  "n_layers": 8,
+  "n_heads": 8,
+  "d_ff": 2048,
+  "ctx": 256,
+  "dropout": 0.0,
+  "train": {
+    "batch_size": 16,
+    "grad_accum": 4,
+    "lr": 0.0005,
+    "min_lr": 5e-05,
+    "warmup_frac": 0.03,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "grad_clip": 1.0,
+    "max_steps": 22600,
+    "eval_interval": 500,
+    "eval_batches": 30,
+    "log_interval": 25,
+    "seed": 1337,
+    "bf16": true
+  },
+  "out_dir": "runs/rental_16k_35m",
+  "estimated_params": 33702912,
+  "planned_tokens": 370278400
+}

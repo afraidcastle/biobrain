@@ -1,0 +1,73 @@
+{
+ "features": [
+  "max_sim",
+  "sim_margin",
+  "base_entropy",
+  "base_margin",
+  "mem_top1",
+  "mem_entropy",
+  "agree"
+ ],
+ "w": [
+  -0.048611,
+  0.095765,
+  -0.110123,
+  0.159529,
+  -0.209062,
+  0.170103,
+  -0.3701
+ ],
+ "b": 0.961757,
+ "alpha_max": 0.2,
+ "alpha_lo": 0.0,
+ "mean": [
+  0.930941,
+  0.013092,
+  0.655288,
+  0.094557,
+  0.233929,
+  0.366859,
+  0.389201
+ ],
+ "std": [
+  0.048688,
+  0.01728,
+  0.098802,
+  0.122274,
+  0.122876,
+  0.057892,
+  0.487638
+ ],
+ "trained_on": "benchmark v1 stream books 1-2 held-out last-10% positions (in-sample fit)",
+ "n_positions": 3556,
+ "metrics": {
+  "n": 3556,
+  "variant": "margin_lo0.0_hi0.2_all",
+  "objective": "margin",
+  "base": 0.1597,
+  "fixed_0.2": 0.167,
+  "gate_insample": 0.1665,
+  "gate_alpha_mean": 0.1426,
+  "w": [
+   -0.048611,
+   0.095765,
+   -0.110123,
+   0.159529,
+   -0.209062,
+   0.170103,
+   -0.3701
+  ],
+  "b": 0.961757,
+  "alpha_lo": 0.0,
+  "alpha_max": 0.2,
+  "feature_means": {
+   "max_sim": 0.9309,
+   "sim_margin": 0.0131,
+   "base_entropy": 0.6553,
+   "base_margin": 0.0946,
+   "mem_top1": 0.2339,
+   "mem_entropy": 0.3669,
+   "agree": 0.3892
+  }
+ }
+}

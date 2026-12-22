@@ -1,0 +1,49 @@
+{
+ "drives": {
+  "curiosity": 0.681,
+  "social": 0.5,
+  "boredom": 0.0,
+  "knowledge": 0.503
+ },
+ "report": [
+  {
+   "book": 1,
+   "read_tokens": 22513,
+   "test_tokens": 1598,
+   "base_test": 0.1533,
+   "episodic_test": 0.1615,
+   "recall_base": 0.1595,
+   "recall_episodic": 0.9141,
+   "mean_surprise": 0.9388,
+   "drives": {
+    "curiosity": 0.681,
+    "social": 0.5,
+    "boredom": 0.0,
+    "knowledge": 0.503
+   },
+   "episodes": 20784
+  },
+  {
+   "sleep": {
+    "skipped": false,
+    "steps": 20,
+    "lr": 3e-05,
+    "replay_priority": 1.4,
+    "surprise_frac": 0.8459,
+    "new_blocks": 126,
+    "old_blocks": 504,
+    "adapt_blocks": null,
+    "trainable_params": 3320576,
+    "old_base_before": 0.17072608971037023,
+    "old_base_after": 0.16901786913878813,
+    "new_base_before": 0.15331664580725907,
+    "new_base_after": 0.15143929912390489,
+    "raw_old_after": 0.16901786913878813,
+    "raw_new_after": 0.15143929912390489,
+    "new_with_memory": 0.155819774718398,
+    "accepted": true,
+    "semantic": null
+   }
+  }
+ ]
+}

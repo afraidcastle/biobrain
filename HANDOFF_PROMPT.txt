@@ -1,0 +1,10 @@
+Continue the BioBrain project as a fresh session. First cd to C:\Users\User\OneDrive\Desktop\Experiment, load the project skill with skill_view(name="bio-brain-project"), and read HANDOFF.md there — it contains the full current state, verified numbers, and the ordered list of weak spots to fix.
+
+Your task: fix the weak spots in priority order from HANDOFF.md:
+1. Sleep consolidation: make it beat episodic-only on new-book base top-1 (new +>=0.5 pt) with old-knowledge drop <=0.3 pt, measured with benchmark.py v1. Tune layer-selective adapt_blocks / multi-book days / old:new replay ratio / lr / Affect replay_priority; keep defaults unchanged for existing runs.
+2. SemanticStore across multiple books and p_semantic as a third term in LiveLearner._mix; evaluate with benchmark.py and report numbers.
+3. Learned memory gate: test the sharper max_sim-quartile rule (alpha 0.3 when max_sim > ~0.962) on gate_positions.pt (CPU only); wire opt-in only if it beats fixed alpha 0.2.
+4. Confidence/self-monitor + abstention: add confidence.py (entropy/margin + memory support), ECE evaluation, "I don't know" behaviour in chat.py/mind.py.
+5-7. Follow-ups as listed in HANDOFF.md (inference-time search, cognitive state persistence, optional BPE base only if user allows longer GPU run).
+
+Constraints: run scripts with python3.13 only (never inline `python3.13 -c`); keep each GPU run <=3 minutes; never delete/overwrite the existing checkpoints/data listed in HANDOFF.md; use benchmark.py as the frozen ruler; append results to lab_log.jsonl and update ROADMAP.md/lab_state.json and the bio-brain-project skill as items complete; report honestly including negative results. Start now and work autonomously until the weak spots are addressed, then summarize: what changed, measured numbers before/after, files, and what remains.

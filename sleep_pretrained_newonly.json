@@ -1,0 +1,60 @@
+{
+ "args": {
+  "new_book": 102,
+  "old_book": 101,
+  "read_tokens": 12000,
+  "test_tokens": 1200,
+  "block": 256,
+  "steps": 100,
+  "batch": 4,
+  "ctx": 256,
+  "lr": 0.0002,
+  "rank": 8,
+  "alpha": 16.0,
+  "anchor": 0.001,
+  "old_ratio": 0.0,
+  "min_gain": 0.005,
+  "tol": 0.02,
+  "seed": 0,
+  "proto": false,
+  "out": "sleep_pretrained_newonly.json"
+ },
+ "before": {
+  "new": {
+   "n": 1195,
+   "top1": 0.26276150627615064,
+   "nll": 4.371023725565507
+  },
+  "old": {
+   "n": 1195,
+   "top1": 0.28535564853556483,
+   "nll": 4.743523071799817
+  }
+ },
+ "after": {
+  "new": {
+   "n": 1195,
+   "top1": 0.28368200836820084,
+   "nll": 4.085204260917887
+  },
+  "old": {
+   "n": 1195,
+   "top1": 0.2778242677824268,
+   "nll": 4.416391489196522
+  }
+ },
+ "deltas": {
+  "new_nll": -0.28581946464762,
+  "old_nll": -0.327131582603295,
+  "new_top1_pt": 2.092050209205021,
+  "old_top1_pt": -0.7531380753138028
+ },
+ "accepted": true,
+ "sleep": {
+  "lora_params": 294912,
+  "first_loss": 4.14831018447876,
+  "last_loss": 3.728965139389038
+ },
+ "lora_layers": 12,
+ "seconds": 28.2
+}

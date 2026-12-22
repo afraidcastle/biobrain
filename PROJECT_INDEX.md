@@ -1,0 +1,48 @@
+# BioBrain Experiment — folder map
+
+Root: `C:\Users\User\OneDrive\Desktop\Experiment`
+
+**Important:** active scripts, data and artifact folders stay at their existing relative paths (`runs/`, `cortex_v2/`, `corpus_v2/`, `data/`, `configs/`) because code imports siblings and loads these paths directly. Do not move them without updating the scripts.
+
+## Top-level layout
+
+| Path | What lives there |
+|---|---|
+| `README.md`, `readme_copy.md` | Design thesis, measured results, runbook snippets, roadmap status (identical copy kept as `readme_copy.md`) |
+| `PROJECT_INDEX.md` | This folder map |
+| `ROADMAP.md`, `HANDOFF.md`, `HANDOFF_PROMPT.txt` | Older planning/handoff notes |
+| `RENTAL_RUNBOOK.md`, `requirements-rental.txt` | Remote GPU setup/run instructions and deps |
+| `dist/` | Portable rental bundles (`corpus_v2_8k.tgz`, `corpus_v2_16k.tgz`, `corpus_v2_16k_v2.tgz`) |
+| `configs/` | Training configs: active 8k (`rental_8k.json`), 16k baseline (`rental_16k_35m_vram.json`), arch_v2, ablations (`abl_16k_v2_fullkv.json`, `abl_16k_v2_fullkv_full.json`, `abl_16k_v2_dropout.json`), 16k/32k 35M/60M scale rungs |
+| `runs/` | Model checkpoints and LoRA adapters — see `runs/INDEX.md` |
+| `corpus_v2/` | Cleaned corpus + BPE tokenizers and token bins: `v2_4k/`, `v2_8k/`, `v2_16k/`, `v2_32k/`, `bpe_*.json`, `val.txt`, `meta.json`, `tokenizer_stats.json` |
+| `data/gutenberg_raw/` | Raw public-domain Gutenberg text downloaded by `corpus_v2.py` |
+| `cortex_v2/` | Active memory artifacts: SDR episodic stores, compressed/16k variants, semantic bridge stores, confidence models, gate JSONs |
+| `_archive/` | Historical demos, probes, old results, session logs, and `superseded_runs/` (moved old checkpoints: smoke, full-FT retention ablations) |
+| Top-level `.py` | Active code + experiment scripts. Entry points: `chat.py`, `benchmark_v2.py`, `train_cortex.py`, `migrate_cortex.py`, `compress_memory.py`, `think_eval.py`, `sleep_cortex.py`, `retention_sft.py`, `task_sft.py`, `lora_bank.py`, `proto_lora_bank.py`, `proto_mem_attn_v2.py`, `verify_arch_v2.py`, `arch_v2.py`, `cortex_v2.py`, `live.py`, `verifier.py`, `tasks_v1.py` |
+| Top-level `*_results*.json`, `lab_log.jsonl`, `lab_state.json` | Experiment logs/results; standard experiment scripts write outputs beside themselves by design |
+| Legacy root files (`predict*.pt`, `live_base.pt`, `bio_brain.pt`, `episodic_memory.pt`, `semantic_store*.pt`, `corpus_big.txt`, ...) | v1 / historical arms still referenced by old scripts and some fallbacks; kept in place intentionally |
+
+## Active artifacts quick reference
+
+- **8k cortex**: `runs/rental_8k/best.pt` (13.87M; trainer BPB 1.388 / benchmark 1.449); sleep adapter `runs/rental_8k/sleep_lora.pt`; task adapter `runs/ret_lora64_replay_8k/star_lora.pt`.
+- **16k cortex (best baseline)**: `runs/rental_16k_35m_vram/best.pt` (33.70M; trainer BPB 1.2935 / benchmark 1.369); sleep `runs/rental_16k_35m_vram/sleep_lora.pt`; task `runs/ret_lora64_replay_16k/star_lora.pt`.
+- **arch_v2 experiments**: `runs/rental_16k_35m_v2/` (GQA4 v2, lost at full budget), `runs/abl_16k_v2_fullkv/` (full-MHA ablation winner, BPB 1.306 @196.6M tokens), `runs/abl_16k_v2_dropout/`, `runs/abl_16k_v2_fullkv_full/` (full-budget validation: BPB 1.300 best / 1.372 benchmark, still behind baseline 1.2935 / 1.369).
+- **Active memory**: `cortex_v2/episodic_memory_8k_compressed.pt` + `memory_gate_8k_compressed.json` (8k chat default, 0.47 MB); 16k stores/gates in `cortex_v2/*_16k*`.
+- **Bundles**: upload from `dist/` (see `RENTAL_RUNBOOK.md`).
+- **Superseded runs**: `_archive/superseded_runs/` (smoke v2 and full-FT retention ablations; old full-FT `runs/task_sft*` still in `runs/` for reference).
+
+## Common commands
+
+```bash
+# 8k local chat
+python3.13 chat.py
+
+# 16k benchmark / memory migration / compression / thinking eval (use 16k checkpoint)
+python3.13 benchmark_v2.py --tag 16k --checkpoint runs/rental_16k_35m_vram/best.pt
+python3.13 think_eval.py --tag 8k --checkpoint runs/rental_8k/best.pt --samples 8
+python3.13 proto_lora_bank.py
+
+# Arch v2 ablation full-budget status (remote log)
+ssh brain-gpu 'grep "\\[eval\\]" /root/runs/abl_16k_v2_fullkv_full.log | tail'
+```

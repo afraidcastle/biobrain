@@ -1,0 +1,119 @@
+{
+ "stats": {
+  "stream_books": [
+   101,
+   102
+  ],
+  "stream_words": 198599,
+  "word_vocab_oov_rate": 0.38496669167518466,
+  "bpe_tokens_per_word": 1.7477983272826147,
+  "bpe_chars_per_token": 2.508261046178312,
+  "word_vocab_chars_per_token_covered": 3.138965983052929,
+  "bpe_vocab_size": 1793,
+  "word_vocab_size": 500,
+  "word_vocab_token_coverage": 0.6150333083248153,
+  "word_vocab_char_coverage": 0.4403735161862757,
+  "bpe_roundtrip_ok": true
+ },
+ "word500_tiny": {
+  "params": 477312,
+  "train": {
+   "epochs": 17,
+   "steps": 3513,
+   "losses": [
+    4.9327,
+    4.424,
+    4.2931,
+    4.228,
+    4.1874,
+    4.158,
+    4.1345,
+    4.1169,
+    4.1016,
+    4.0886,
+    4.0776,
+    4.0683,
+    4.0605,
+    4.0537,
+    4.0481,
+    4.0433,
+    4.04
+   ],
+   "train_seconds": 40.0,
+   "reused_checkpoint": "bpe_word_tiny.pt"
+  },
+  "eval": {
+   "top1": 0.1608633526359329,
+   "top5": 0.3478228171768068,
+   "words": 13297,
+   "bits": 84270.8485266984,
+   "chars": 40886,
+   "bpc": 2.0611174613975054
+  }
+ },
+ "bpe1793_tiny": {
+  "params": 642816,
+  "train": {
+   "epochs": 8,
+   "steps": 2930,
+   "losses": [
+    5.9235,
+    5.1709,
+    4.896,
+    4.7589,
+    4.6794,
+    4.6295,
+    4.5974,
+    4.582
+   ],
+   "train_seconds": 40.0,
+   "reused_checkpoint": "bpe_tiny.pt"
+  },
+  "eval": {
+   "token_top1": 0.10126935715973281,
+   "tokens_scored": 46559,
+   "wordfirst_top1": 0.0883261768128737,
+   "bits_vocabwords": 94246.09823786498,
+   "chars_vocabwords": 43000,
+   "bpc_vocabwords": 2.191769726461976,
+   "bpc_all": 2.9451144361655617,
+   "chars_all": 119128
+  }
+ },
+ "config": {
+  "pretrain_docs": 20,
+  "val_books": [
+   101,
+   102
+  ],
+  "budget_s": 40.0,
+  "tiny": {
+   "d_model": 128,
+   "n_layers": 2,
+   "n_heads": 4,
+   "d_ff": 512,
+   "dropout": 0.1,
+   "ctx": 128,
+   "batch": 64,
+   "lr": 0.0003,
+   "weight_decay": 0.01,
+   "warmup_frac": 0.05,
+   "grad_clip": 1.0,
+   "amp": true
+  },
+  "device": "cuda (train, 40 s per model) / cpu (eval_only re-eval)",
+  "bpe_vocab": "bpe_vocab.json",
+  "bpe_vocab_size": 1793
+ },
+ "compare": {
+  "bpc_vocabwords_word": 2.0611,
+  "bpc_vocabwords_bpe": 2.1918,
+  "bpc_delta_pt_bpe_minus_word": 13.07,
+  "bpc_all_bpe": 2.9451,
+  "word_top1": 0.1609,
+  "word_top5": 0.3478,
+  "bpe_token_top1": 0.1013,
+  "bpe_wordfirst_top1": 0.0883,
+  "bpe_chars_covered_vs_word": 1.0517
+ }
+}

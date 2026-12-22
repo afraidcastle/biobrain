@@ -1,0 +1,178 @@
+{
+ "protocol": {
+  "version": 2,
+  "seed": 42,
+  "val_tokens": 200000,
+  "baseline_tokens": 5000000,
+  "gpt2_bytes": 300000,
+  "stream_read": 12000,
+  "stream_test": 1500,
+  "sdr_k": 64,
+  "alpha": 0.2,
+  "k": 16,
+  "temp": 0.08,
+  "metrics": [
+   "bpb",
+   "nll",
+   "top1",
+   "episodic_gain_pt",
+   "recall_top1"
+  ]
+ },
+ "built": "2026-12-22T10:24:31",
+ "corpus": {
+  "version": 2,
+  "split": {
+   "docs_total": 261,
+   "train": 232,
+   "val": 13,
+   "stream": 16
+  },
+  "chars": {
+   "train": 167776833,
+   "val": 8175916,
+   "stream": 14137221
+  },
+  "cleaning": {
+   "raw_files": 269,
+   "no_markers": 0,
+   "short": 6,
+   "non_english": 2,
+   "dupes": 0,
+   "kept": 261
+  }
+ },
+ "baselines": {
+  "8k": {
+   "vocab_size": 8192,
+   "bytes_per_token": 3.705,
+   "fit_tokens": 5000000,
+   "val_tokens": 200000,
+   "unigram": {
+    "nll": 6.951867341154178,
+    "top1": 0.06363,
+    "bpb": 2.7069971762486036
+   },
+   "bigram": {
+    "nll": 5.953363025247617,
+    "top1": 0.11759,
+    "bpb": 2.318188208673807,
+    "seconds": 1.0
+   }
+  },
+  "4k": {
+   "vocab_size": 4096,
+   "bytes_per_token": 3.364,
+   "fit_tokens": 5000000,
+   "val_tokens": 200000,
+   "unigram": {
+    "nll": 6.732012220885126,
+    "top1": 0.057605,
+    "bpb": 2.8871107747547176
+   },
+   "bigram": {
+    "nll": 5.407397534378136,
+    "top1": 0.13228,
+    "bpb": 2.319032582331315,
+    "seconds": 0.6
+   }
+  }
+ },
+ "gpt2_reference": {
+  "model": "gpt2",
+  "chars": 300000,
+  "bytes": 300000,
+  "tokens": 68631,
+  "nll": 3.8621878250655,
+  "top1": 0.3249989071993705,
+  "bpb": 1.274697111263547,
+  "bytes_per_token": 4.37120251781265
+ },
+ "updated": "2026-12-22T12:51:56",
+ "models": {
+  "4k": {
+   "best.pt": {
+    "checkpoint": "runs/tiny_local_4k/best.pt",
+    "params": 2140800,
+    "val": {
+     "n_tokens": 200064,
+     "nll": 6.5488768203549865,
+     "top1": 0.08455294305822136,
+     "bpb": 2.8085707824372244
+    },
+    "stream": {
+     "book": "pg1023",
+     "read_tokens": 11906,
+     "episodes": 11906,
+     "test_tokens": 1488,
+     "base_top1": 0.09005376344086022,
+     "base_nll": 6.393551488076487,
+     "episodic_top1": 0.08266129032258064,
+     "episodic_nll": 6.465564891856204,
+     "episodic_gain_pt": -0.739247311827957,
+     "nll_delta": 0.0720134037797169,
+     "read_seconds": 0.29,
+     "test_seconds": 0.21,
+     "recall_top1": 0.734251968503937,
+     "recall_seconds": 0.01
+    }
+   }
+  },
+  "8k": {
+   "best.pt": {
+    "checkpoint": "runs/rental_8k/best.pt",
+    "params": 13870848,
+    "val": {
+     "n_tokens": 200192,
+     "nll": 3.7222341158810783,
+     "top1": 0.31698069852941174,
+     "bpb": 1.4494058569525903
+    },
+    "stream": {
+     "book": "pg1023",
+     "read_tokens": 11953,
+     "episodes": 11953,
+     "test_tokens": 1494,
+     "base_top1": 0.2998661311914324,
+     "base_nll": 3.4685744524321245,
+     "episodic_top1": 0.3092369477911647,
+     "episodic_nll": 3.5321051049902734,
+     "episodic_gain_pt": 0.9370816599732262,
+     "nll_delta": 0.06353065255814927,
+     "read_seconds": 0.86,
+     "test_seconds": 0.42,
+     "recall_top1": 1.0,
+     "recall_seconds": 0.04
+    }
+   }
+  },
+  "16k": {
+   "best.pt": {
+    "checkpoint": "runs/rental_16k_35m_vram/best.pt",
+    "params": 33702912,
+    "val": {
+     "n_tokens": 200192,
+     "nll": 3.8300314586790627,
+     "top1": 0.31596667199488493,
+     "bpb": 1.3690702160270087
+    },
+    "stream": {
+     "book": "pg1023",
+     "read_tokens": 11953,
+     "episodes": 11953,
+     "test_tokens": 1494,
+     "base_top1": 0.35408299866131193,
+     "base_nll": 3.341069886642926,
+     "episodic_top1": 0.35876840696117807,
+     "episodic_nll": 3.294989038183986,
+     "episodic_gain_pt": 0.4685408299866131,
+     "nll_delta": -0.04608084845893993,
+     "read_seconds": 0.49,
+     "test_seconds": 0.2,
+     "recall_top1": 0.9990196078431373,
+     "recall_seconds": 0.04
+    }
+   }
+  }
+ }
+}

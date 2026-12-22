@@ -1,0 +1,76 @@
+{
+ "protocol": {
+  "version": 2,
+  "seed": 42,
+  "val_tokens": 200000,
+  "baseline_tokens": 5000000,
+  "gpt2_bytes": 300000,
+  "stream_read": 12000,
+  "stream_test": 1500,
+  "sdr_k": 64,
+  "alpha": 0.2,
+  "k": 16,
+  "temp": 0.08,
+  "metrics": [
+   "bpb",
+   "nll",
+   "top1",
+   "episodic_gain_pt",
+   "recall_top1"
+  ]
+ },
+ "built": "2026-12-22T13:39:29",
+ "corpus": {
+  "version": 2,
+  "split": {
+   "docs_total": 261,
+   "train": 232,
+   "val": 13,
+   "stream": 16
+  },
+  "chars": {
+   "train": 167776833,
+   "val": 8175916,
+   "stream": 14137221
+  },
+  "cleaning": {
+   "raw_files": 269,
+   "no_markers": 0,
+   "short": 6,
+   "non_english": 2,
+   "dupes": 0,
+   "kept": 261
+  }
+ },
+ "models": {
+  "16k": {
+   "best.pt": {
+    "checkpoint": "runs/smoke_v2_16k/best.pt",
+    "params": 33759744,
+    "val": {
+     "n_tokens": 200192,
+     "nll": 8.693870915171436,
+     "top1": 0.06859414961636828,
+     "bpb": 3.107681976076964
+    },
+    "stream": {
+     "book": "pg1023",
+     "read_tokens": 498,
+     "episodes": 498,
+     "test_tokens": 199,
+     "base_top1": 0.10050251256281408,
+     "base_nll": 8.67834595339981,
+     "episodic_top1": 0.12562814070351758,
+     "episodic_nll": 7.57532903776696,
+     "episodic_gain_pt": 2.512562814070352,
+     "nll_delta": -1.1030169156328518,
+     "read_seconds": 0.16,
+     "test_seconds": 0.18,
+     "recall_top1": 0.642570281124498,
+     "recall_seconds": 0.02
+    }
+   }
+  }
+ },
+ "updated": "2026-12-22T13:39:37"
+}

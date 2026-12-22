@@ -1,0 +1,111 @@
+{
+ "protocol": {
+  "name": "retention_sft_v1",
+  "checkpoint": "runs/rental_8k/best.pt",
+  "tag": "8k",
+  "mode": "lora",
+  "steps": 300,
+  "batch": 32,
+  "lr": 0.0003,
+  "sort_prob": 0.2,
+  "replay_frac": 0.5,
+  "replay_ctx": 96,
+  "replay_weight": 1.0,
+  "kl_weight": 0.0,
+  "anchor": 0.0,
+  "star_steps": 120,
+  "star_lr": 0.0001,
+  "star_pool": 200,
+  "star_k": 8,
+  "seed": 7,
+  "lora_rank": 32,
+  "lora_alpha": 64.0,
+  "trainable_params": 1179648,
+  "built": "2026-12-22T13:07:07"
+ },
+ "base": {
+  "arith_mcq": {
+   "n": 30,
+   "acc": 0.3667
+  },
+  "sort_numbers": {
+   "n": 30,
+   "acc": 0.6
+  },
+  "arith_open": {
+   "n": 30,
+   "greedy": 0.0,
+   "pass_at_4": 0.0,
+   "sample_acc": 0.0
+  },
+  "val_retention": {
+   "n": 2040,
+   "nll": 3.7181,
+   "top1": 0.3314
+  }
+ },
+ "sft": {
+  "arith_mcq": {
+   "n": 30,
+   "acc": 0.4
+  },
+  "sort_numbers": {
+   "n": 30,
+   "acc": 0.9
+  },
+  "arith_open": {
+   "n": 30,
+   "greedy": 0.1,
+   "pass_at_4": 0.2667,
+   "sample_acc": 0.0917
+  },
+  "val_retention": {
+   "n": 2040,
+   "nll": 3.7273,
+   "top1": 0.3279
+  }
+ },
+ "star": {
+  "arith_mcq": {
+   "n": 30,
+   "acc": 0.4333
+  },
+  "sort_numbers": {
+   "n": 30,
+   "acc": 0.9
+  },
+  "arith_open": {
+   "n": 30,
+   "greedy": 0.1,
+   "pass_at_4": 0.2,
+   "sample_acc": 0.0583
+  },
+  "val_retention": {
+   "n": 2040,
+   "nll": 3.7326,
+   "top1": 0.3294
+  }
+ },
+ "sft_stats": {
+  "first_loss": 10.75,
+  "last_loss": 4.49375,
+  "sec": 12.2
+ },
+ "star_info": {
+  "pool": 200,
+  "k": 8,
+  "generated": 1600,
+  "accepted": 62,
+  "accept_rate": 0.0387
+ },
+ "star_stats": {
+  "first_loss": 4.625,
+  "last_loss": 4.4890625,
+  "sec": 4.8
+ },
+ "artifacts": {
+  "sft": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\runs\\ret_lora_replay_8k\\sft_lora.pt",
+  "star": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\runs\\ret_lora_replay_8k\\star_lora.pt"
+ },
+ "seconds": 65.2
+}

@@ -1,0 +1,44 @@
+{
+ "protocol": "held-out last-10% of stream books 100-101 (200 sents each), lowercase words, per-sentence teacher forcing, targets words 1..n-1",
+ "coverage_v500": {
+  "words": 0.6862539349422875,
+  "chars": 0.5503671548541523,
+  "raw_words": 4765,
+  "raw_chars": 24649
+ },
+ "filtered_stream": {
+  "n_sentences": 382,
+  "chars_scored": 12086,
+  "our_transformer_3.3M": {
+   "bpc": 1.514,
+   "nats_per_word": 4.416,
+   "ppl_word": 82.7
+  },
+  "gpt2": {
+   "bpc": 1.945,
+   "nats_per_word": 5.672,
+   "ppl_word": 290.7
+  },
+  "bpc_diff_ours_minus_gpt2": {
+   "mean": -0.431,
+   "ci95": [
+    -0.463,
+    -0.402
+   ]
+  }
+ },
+ "raw_stream_gpt2": {
+  "bpc": 1.817,
+  "chars_scored": 22741,
+  "nats_per_word": 6.561,
+  "sentences": 400
+ },
+ "raw_stream_gpt2_doc_context_1024": {
+  "bpb": 1.545,
+  "windows": 6,
+  "tokens": 5452,
+  "bytes": 24629
+ },
+ "note": "our V=500 word model cannot score the raw stream (OOV chars uncovered); see bpe_results.json bpc_all for the tiny BPE model on the same val books",
+ "seconds": 32.0
+}

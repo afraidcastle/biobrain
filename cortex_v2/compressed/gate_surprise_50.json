@@ -1,0 +1,16 @@
+{
+ "tag": "8k",
+ "store": "surprise_50",
+ "threshold": 0.595,
+ "calibration": {
+  "threshold": 0.595,
+  "balanced_acc": 0.77,
+  "mem_use_rate": 0.684,
+  "val_use_rate": 0.144
+ },
+ "method": "sentence-prefix prompts (stream vs val)",
+ "pos_n": 250,
+ "neg_n": 250,
+ "stream_median": 0.6176,
+ "val_median": 0.5625
+}

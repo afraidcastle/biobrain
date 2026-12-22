@@ -1,0 +1,65 @@
+{
+ "protocol": {
+  "name": "mem_cross_attn_v2",
+  "checkpoint": "runs/rental_8k/best.pt",
+  "store": "cortex_v2/episodic_memory_8k.pt",
+  "k": 8,
+  "steps": 400,
+  "batch": 256,
+  "lr": 0.001,
+  "gate_thresh": 0.8,
+  "gate_temp": 0.05,
+  "module_params": 589906,
+  "train_mem_only": 4500,
+  "eval_n": 1500,
+  "built": "2026-12-22T13:52:11"
+ },
+ "train": {
+  "sec": 1.8,
+  "first_loss": 3.6972947120666504,
+  "last_loss": 0.3234608939290047
+ },
+ "eval_mem_book": {
+  "n": 1500,
+  "base": {
+   "nll": 4.0907,
+   "top1": 0.268
+  },
+  "old_mix": {
+   "nll": 1.3206,
+   "top1": 0.7767
+  },
+  "old_mix_per_token_gated": {
+   "nll": 1.3332,
+   "top1": 0.7687
+  },
+  "cross_attn_v2_gated": {
+   "nll": 2.7638,
+   "top1": 0.566
+  },
+  "gate_mean": 0.982,
+  "max_sim_mean": 1.0
+ },
+ "unseen_val": {
+  "n": 1500,
+  "base": {
+   "nll": 3.653,
+   "top1": 0.32
+  },
+  "old_mix": {
+   "nll": 3.7742,
+   "top1": 0.3147
+  },
+  "old_mix_per_token_gated": {
+   "nll": 3.6567,
+   "top1": 0.3187
+  },
+  "cross_attn_v2_gated": {
+   "nll": 3.755,
+   "top1": 0.3127
+  },
+  "gate_mean": 0.0705,
+  "max_sim_mean": 0.6016
+ },
+ "seconds": 4.9
+}
