@@ -253,6 +253,37 @@ def find_quotes(brain, query, k=3):
     return out
 
 
+# Standalone retrieval component (retrieval_qa.py); fall back to the legacy helpers above if unavailable.
+_QUOTE_INDEX = None
+
+
+def get_quote_index(brain=None):
+    global _QUOTE_INDEX
+    if _QUOTE_INDEX is None:
+        try:
+            from retrieval_qa import QuoteIndex
+            try:
+                _QUOTE_INDEX = QuoteIndex.from_store()
+            except Exception:
+                if brain is None:
+                    return None
+                _QUOTE_INDEX = QuoteIndex.from_brain(brain)
+        except Exception:
+            return None
+    return _QUOTE_INDEX
+
+
+def find_quotes(brain, query, k=3):
+    """Hybrid extractive search via retrieval_qa.QuoteIndex (lexical + SDR memory boost)."""
+    idx = get_quote_index(brain)
+    if idx is not None:
+        try:
+            return idx.search(query, k=k, brain=brain, use_memory=True)
+        except Exception:
+            return idx.search(query, k=k, use_memory=False)
+    return []
+
+
 HELP = """Commands:
   /teach <input> => <target>   teach the hippocampus a new association (stored for sleep)
   /think [seed]                free-running thought: spreading activation over learned semantic memory
@@ -995,10 +1026,10 @@ def main():
                             print(f"Brain> {ans}")
                             continue
                     qs = find_quotes(b, rest, k=3)
-                    if qs and qs[0]["score"] >= 2.0:
+                    if qs and qs[0].get("confident", False):
                         top = qs[0]
                         print(f"  [own ask] extractive answer (no generation) | {top['title']} | "
-                              f"score {top['score']} | {top['source']} | {top['url']}")
+                              f"score {top['score']} | cov {top['coverage']} | {top['source']} | {top['url']}")
                         print(f"Brain> \"{top['quote']}\"")
                         if len(qs) > 1:
                             print(f"  [own ask] other matches: " + "; ".join(
@@ -1050,7 +1081,9 @@ def main():
                         continue
                     print(f"  [own quote] extractive search (no generation) | {len(qs)} match(es):")
                     for i, q in enumerate(qs, 1):
-                        print(f"   {i}. [{q['title']} | {q['kind']} | score {q['score']}] {q['source']} · {q['url']}")
+                        tag = "confident" if q.get("confident") else "low-coverage"
+                        print(f"   {i}. [{q['title']} | {q['kind']} | score {q['score']} | "
+                              f"cov {q.get('coverage', '?')} | {tag}] {q['source']} · {q['url']}")
                         print(f"      \"{q['quote']}\"")
                 elif sub == "mode":
                     arg = rest.strip().lower()
@@ -1338,10 +1371,10 @@ def main():
                 if chat_mode == "honest":
                     if is_question_prompt(prompt):
                         qs = find_quotes(b, prompt, k=3)
-                        if qs and qs[0]["score"] >= 2.0:
+                        if qs and qs[0].get("confident", False):
                             top = qs[0]
                             print(f"  [own quote] {top['title']} | score {top['score']} | "
-                                  f"{top['source']} · {top['url']}")
+                                  f"cov {top.get('coverage')} | {top['source']} · {top['url']}")
                             print(f"Brain> \"{top['quote']}\"")
                         else:
                             print("  [own] no confident passage matched (honest mode — no free-form answer).")
