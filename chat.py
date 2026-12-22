@@ -42,16 +42,107 @@ SPEECH_CKPT = Path("speech_cortex.pt")
 EPISODIC_CKPT = Path("episodic_memory.pt")
 PRETRAINED_CKPT = Path("episodic_memory_gpt2.pt")
 CONFIDENCE_MODEL = Path("confidence_model.json")
-OWN_CKPT = Path("runs/rental_8k/best.pt")
-OWN_MEM_RAW = Path("cortex_v2/episodic_memory_8k.pt")
-OWN_MEM_COMPRESSED = Path("cortex_v2/episodic_memory_8k_compressed.pt")
+OWN_CKPT = Path("runs/abl_16k_fullkv_gelu_full/best.pt")
+OWN_MEM_RAW = Path("cortex_v2/episodic_memory_16k.pt")
+OWN_MEM_COMPRESSED = Path("cortex_v2/episodic_memory_16k_compressed.pt")
 OWN_MEM = OWN_MEM_COMPRESSED if OWN_MEM_COMPRESSED.exists() else OWN_MEM_RAW
-OWN_SEM = Path("cortex_v2/semantic_store_8k.pt")
-OWN_CONF = Path("cortex_v2/confidence_model_8k.json")
-OWN_GATE_RAW = Path("cortex_v2/memory_gate_8k.json")
-OWN_GATE_COMPRESSED = Path("cortex_v2/memory_gate_8k_compressed.json")
+OWN_SEM = Path("cortex_v2/semantic_store_16k.pt")
+OWN_CONF = Path("cortex_v2/confidence_model_16k.json")
+OWN_GATE_RAW = Path("cortex_v2/memory_gate_16k.json")
+OWN_GATE_COMPRESSED = Path("cortex_v2/memory_gate_16k_compressed.json")
 OWN_GATE = OWN_GATE_COMPRESSED if OWN_GATE_COMPRESSED.exists() else OWN_GATE_RAW
+OWN_TASK_LORA = Path("runs/ret_lora64_replay_16k_gelu/star_lora.pt")
+# fallback to the 8k arm if the 16k GELU artifacts are unavailable
+if not OWN_CKPT.exists():
+    OWN_CKPT = Path("runs/rental_8k/best.pt")
+    OWN_MEM_RAW = Path("cortex_v2/episodic_memory_8k.pt")
+    OWN_MEM_COMPRESSED = Path("cortex_v2/episodic_memory_8k_compressed.pt")
+    OWN_MEM = OWN_MEM_COMPRESSED if OWN_MEM_COMPRESSED.exists() else OWN_MEM_RAW
+    OWN_SEM = Path("cortex_v2/semantic_store_8k.pt")
+    OWN_CONF = Path("cortex_v2/confidence_model_8k.json")
+    OWN_GATE_RAW = Path("cortex_v2/memory_gate_8k.json")
+    OWN_GATE_COMPRESSED = Path("cortex_v2/memory_gate_8k_compressed.json")
+    OWN_GATE = OWN_GATE_COMPRESSED if OWN_GATE_COMPRESSED.exists() else OWN_GATE_RAW
+    OWN_TASK_LORA = Path("runs/ret_lora64_replay_8k/star_lora.pt")
 OWN_STREAM_DIR = Path("corpus_v2/stream")
+OWN_TASK_RX = re.compile(r"(sort these numbers|from smallest to largest|answer:\s*$|"
+                         r"^\s*-?\d+\s*[\+\-\*/]\s*-?\d+\s*=?\s*$)", re.I)
+
+
+def detect_task_prompt(text):
+    """Cheap router for the retention task adapter (arithmetic / sorting templates)."""
+    s = (text or "").strip()
+    if not s:
+        return None
+    low = s.lower()
+    if "sort these numbers" in low or ("sort" in low and "smallest to largest" in low):
+        return "sort"
+    if ("answer:" in low and re.search(r"\d", low)) or OWN_TASK_RX.search(s):
+        return "arith"
+    return None
+
+
+def task_solve(prompt, kind):
+    """Compute the expected answer for the known template families (chat verifier)."""
+    s = (prompt or "").strip()
+    if kind == "sort":
+        m = re.search(r"smallest to largest:\s*([0-9,\s\-]+?)\s*->", s, re.I)
+        if not m:
+            return None
+        nums = [int(x) for x in re.findall(r"-?\d+", m.group(1))]
+        return ", ".join(str(x) for x in sorted(nums)) if nums else None
+    if kind == "arith":
+        m = re.search(r"A box has (\d+) red balls and (\d+) blue balls", s, re.I)
+        if m:
+            return str(int(m.group(1)) + int(m.group(2)))
+        m = re.search(r"\b\w+ has (\d+) apples\b.*?\beats (\d+) of them", s, re.I)
+        if m:
+            return str(int(m.group(1)) - int(m.group(2)))
+        m = re.search(r"\b\w+ has (\d+) coins and finds (\d+) more", s, re.I)
+        if m:
+            return str(int(m.group(1)) + int(m.group(2)))
+        m = re.search(r"\b\w+ has (\d+) stickers, gets (\d+) more, then gives 3 away", s, re.I)
+        if m:
+            return str(int(m.group(1)) + int(m.group(2)) - 3)
+        m = re.match(r"\s*(?:what is\s+)?(-?\d+)\s*([+\-*/])\s*(-?\d+)", s, re.I)
+        if m:
+            a, op, b = int(m.group(1)), m.group(2), int(m.group(3))
+            if op == "+": return str(a + b)
+            if op == "-": return str(a - b)
+            if op == "*": return str(a * b)
+            if op == "/" and b != 0: return str(a // b) if a % b == 0 else str(round(a / b, 2))
+    return None
+
+
+def run_task_adapter(tb, prompt, kind):
+    """Propose -> verify -> select with the task adapter; returns (answer_text, verified, how)."""
+    from verifier import propose_verify, extract_last_number, normalize_answer
+    gold = task_solve(prompt, kind)
+    if kind == "arith" and gold is not None:
+        res = propose_verify(tb, prompt, n_samples=8, max_new_tokens=4, temperature=0.8, top_k=40,
+                             parse_fn=extract_last_number,
+                             verify_fn=lambda a: normalize_answer(str(extract_last_number(a))) ==
+                             normalize_answer(gold))
+        cands = [res.get("selected"), res.get("greedy_parsed")]
+        cands += [extract_last_number(x) for x in res.get("samples", [])]
+        for val in cands:
+            if val is not None and normalize_answer(str(val)) == normalize_answer(gold):
+                return str(val).strip(), True, "verified"
+        val = res.get("greedy_parsed") or extract_last_number(res.get("greedy", "")) or res.get("greedy", "")
+        return str(val).strip(), False, "fallback"
+    if kind == "sort" and gold is not None:
+        gold_nums = [int(x) for x in re.findall(r"-?\d+", gold)]
+        def ok(a):
+            nums = [int(x) for x in re.findall(r"-?\d+", str(a))]
+            return nums[:len(gold_nums)] == gold_nums
+        res = propose_verify(tb, prompt, n_samples=4, max_new_tokens=16, temperature=0.8, top_k=40,
+                             parse_fn=lambda x: str(x).split("\n")[0].strip(), verify_fn=ok)
+        for cand in [res.get("selected"), res.get("greedy")] + list(res.get("samples", [])):
+            if cand and ok(cand):
+                return str(cand).split("\n")[0].strip(), True, "verified"
+        return str(res.get("greedy", "")).split("\n")[0].strip(), False, "fallback"
+    out = tb.generate_text(prompt, tokens=12, temperature=0.0, use_memory=False, alpha=0.0)
+    return out.split("\n")[0].strip(), False, "greedy"
 
 HELP = """Commands:
   /teach <input> => <target>   teach the hippocampus a new association (stored for sleep)
@@ -62,14 +153,15 @@ HELP = """Commands:
   /cortex recall <cue words>   GPT-2 + episodic pattern completion from text it read
   /cortex gen <prompt>         GPT-2 continuation (re-ranked by its episodic memory when available)
   /cortex sleep [steps]        consolidate the last read doc into LoRA adapters (guard: keep old retained)
-  /own [status|on|off]         own BPE cortex (rental_8k + migrated SDR store); on = normal chat & /ask use it
+  /own [status|on|off]         own BPE cortex (16k GELU full-MHA + re-encoded SDR store); on = normal chat & /ask use it
   /own read <N|path> [max_tokens]  read held-out book N (0..15) or a text file into the own episodic store
   /own recall <cue>            own cortex + SDR episodic pattern completion
   /own gen <prompt>            own cortex continuation (re-ranked by its episodic memory)
   /own ask <question>          grounded answer from own cortex, citing its sources + calibrated confidence
   /own sem <token_id> [k]      semantic bridge: top next-token successors of a BPE token id
   /own sleep [N|path] [steps]  consolidate a held-out book (N) or text file into own-cortex LoRA (replay + guard)
-  /ask <question>              grounded answer: active cortex (own rental_8k by default, else GPT-2) + episodic memory, citing docs
+  /own task [on|off|status|<prompt>]  route arithmetic/sorting prompts to the retention task adapter (or run one)
+  /ask <question>              grounded answer: active cortex (own 16k GELU by default, else GPT-2) + episodic memory, citing docs
   /selftalk [turns] [topic]    run the two-hemisphere self-talk loop (Right memory/affect <-> Left language)
   /predict [words]             free-running thought through the recurrent predictive cortex (predict.pt)
   /search <words>              pick the next word by bounded lookahead search (LM + episodic + semantic)
@@ -298,6 +390,9 @@ def main():
     ep = EpisodicChat()
     pc = None                                  # PersistentPretrainedBrain (lazy: /cortex or /mind)
     ob = None                                  # OwnBrain (lazy: own BPE cortex)
+    task_brain = None                          # lazy retention task adapter (arithmetic/sorting)
+    task_error = None
+    task_auto = True
     own_mon = None                             # calibrated confidence monitor for own cortex
     own_active = (not args.no_own) and OWN_CKPT.exists() and OWN_MEM.exists()
 
@@ -321,6 +416,20 @@ def main():
                     own_mon = None
         return ob
 
+    def ensure_task_brain():
+        nonlocal task_brain, task_error
+        if task_brain is None and OWN_TASK_LORA.exists():
+            try:
+                from cortex_v2 import OwnCortex, OwnBrain
+                tc = OwnCortex(OWN_CKPT, lora_path=OWN_TASK_LORA, auto_lora=False)
+                if not tc.lora_loaded:
+                    raise RuntimeError(tc.lora_error or "task LoRA did not load")
+                task_brain = OwnBrain(tc, memory_path=None)
+            except Exception as e:
+                task_error = f"{type(e).__name__}: {e}"
+                task_brain = None
+        return task_brain
+
     life.affect = Affect.load()
     if Path("affect_state.json").exists():
         print(f"[affect] restored from affect_state.json (mood {life.affect.mood()} "
@@ -341,10 +450,12 @@ def main():
     if own_active:
         print(f"[own] own BPE cortex ACTIVE: {OWN_CKPT} + {OWN_MEM} "
               f"(normal chat & /ask use it; /own off for hippocampus+Broca)")
+        print(f"[own] memory store: {OWN_MEM.name} | gate: {OWN_GATE.name} | "
+              f"task adapter: {'available (auto-route on)' if OWN_TASK_LORA.exists() else 'missing'}")
     elif OWN_CKPT.exists() and OWN_MEM.exists():
         print("[own] own BPE cortex ready but inactive (use /own on; /own status for details)")
     else:
-        print("[own] own BPE cortex not available (train runs/rental_8k + migrate_cortex.py; /cortex = GPT-2)")
+        print("[own] own BPE cortex not available (train + migrate_cortex.py; /cortex = GPT-2)")
     print("Chat freely. /help for commands.\n")
 
     force_emotion = None
@@ -599,6 +710,9 @@ def main():
                     else:
                         print("  [own] lora: none"
                               + (f" (error: {c.lora_error})" if c.lora_error else ""))
+                    print(f"  [own] task adapter: {OWN_TASK_LORA} | exists={OWN_TASK_LORA.exists()} | "
+                          f"auto={task_auto} | loaded={task_brain is not None}"
+                          + (f" | error={task_error}" if task_error else ""))
                 elif sub == "on":
                     b = ensure_own()
                     own_active = True
@@ -680,7 +794,7 @@ def main():
                     toks = rest.split() if rest else []
                     target = toks[0] if toks else "4"
                     steps = int(toks[1]) if len(toks) > 1 and toks[1].isdigit() else 40
-                    tag = "4k" if c.V == 4096 else "8k" if c.V == 8192 else "8k"
+                    tag = "4k" if c.V == 4096 else "8k" if c.V == 8192 else "16k" if c.V == 16384 else "8k"
                     data_dir = Path("corpus_v2") / f"v2_{tag}"
                     if target.isdigit():
                         bins = sorted((data_dir / "stream").glob("*.bin"))
@@ -778,6 +892,36 @@ def main():
                         line += f" | calibrated P(correct) {cf['calibrated_p']}"
                     print(line)
                     print(f"Brain> {res.get('answer', '')}")
+                elif sub == "task":
+                    arg = rest.strip()
+                    if arg.lower() in ("", "status"):
+                        tb = ensure_task_brain()
+                        print(f"  [own task] auto={task_auto} | adapter={OWN_TASK_LORA} | "
+                              f"exists={OWN_TASK_LORA.exists()} | loaded={tb is not None}"
+                              + (f" | error={task_error}" if task_error else ""))
+                        if tb is not None:
+                            try:
+                                from sleep_cortex import lora_modules
+                                lp = sum(m.A.numel() + m.B.numel() for _, _, m in lora_modules(tb.cortex.model))
+                            except Exception:
+                                lp = 0
+                            print(f"  [own task] base {tb.cortex.name} + LoRA {lp} params | greedy router")
+                    elif arg.lower() == "on":
+                        task_auto = True
+                        print("  [own task] auto-routing ON (arithmetic/sorting prompts -> task adapter)")
+                    elif arg.lower() == "off":
+                        task_auto = False
+                        print("  [own task] auto-routing OFF")
+                    else:
+                        tb = ensure_task_brain()
+                        if tb is None:
+                            print(f"  [own task] task adapter unavailable: {task_error or 'missing ' + str(OWN_TASK_LORA)}")
+                            continue
+                        kind = detect_task_prompt(arg) or "arith"
+                        ans, verified, how = run_task_adapter(tb, arg, kind)
+                        print(f"  [own task] adapter={OWN_TASK_LORA.name} | kind={kind} | "
+                              f"{how}{' (verified)' if verified else ' (unverified)'}")
+                        print(f"Brain> {(arg + ans).strip()}")
                 elif sub == "sem":
                     b = ensure_own()
                     if b.bridge is None:
@@ -795,7 +939,7 @@ def main():
                 else:
                     print("  [usage] /own [status|on|off | read <N|path> [max_tokens] | "
                           "recall <cue> | gen <prompt> | ask <question> | sem <token_id> [k] | "
-                          "sleep [N|path] [steps]]")
+                          "sleep [N|path] [steps] | task [on|off|status|<prompt>]]")
             except Exception as e:
                 print(f"  [own] error: {type(e).__name__}: {e}")
             continue
@@ -1041,6 +1185,16 @@ def main():
             try:
                 b = ensure_own()
                 prompt = raw
+                task_kind = detect_task_prompt(prompt) if (task_auto and OWN_TASK_LORA.exists()) else None
+                if task_kind:
+                    tb = ensure_task_brain()
+                    if tb is not None:
+                        ans, verified, how = run_task_adapter(tb, prompt, task_kind)
+                        print(f"  [own task] {task_kind} -> adapter {OWN_TASK_LORA.name} | "
+                              f"{how}{' (verified)' if verified else ' (unverified)'}")
+                        print(f"Brain> {(prompt + ans).strip()}")
+                        last_word = raw.split()[-1].lower() if raw.split() else last_word
+                        continue
                 txt = b.generate_text(prompt, tokens=48, temperature=0.75, top_k=40,
                                       use_memory=(b.episodes > 0), alpha=b.alpha,
                                       repetition_penalty=1.15)

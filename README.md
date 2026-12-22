@@ -118,8 +118,11 @@ Protocol v2: BPB (bits/byte) primary; 200k val tokens; n-gram baselines fit on 5
 - **LoRA target bug fixed (`sleep_cortex.py`)**: the injector only wrapped `qkv` on arch_v2 blocks (131k sleep / 1.05M
   r64 params instead of 526k / 4.21M) because v2 names layers `o_proj` and `mlp.fc1/fc2`; now targets all block/MLP Linears
   (SwiGLU `mlp.w12/w_down` supported). Old buggy adapters/results kept as `*_qkvonly_bug.*`.
-- **Live chat default still baseline 16k** (`runs/rental_16k_35m_vram/best.pt`) until chat is switched to the GELU base
-  (note: on GELU base the sibling `sleep_lora.pt` auto-loads, giving live 36.5% gated cloze).
+- **Chat wired (P40)**: `chat.py` now defaults to the GELU full-MHA base + re-encoded compressed memory + sleep LoRA
+  (8k fallback if 16k artifacts are missing). `/own status` shows base/LoRA/memory/task state; `/own task [on|off|status|<prompt>]`
+  auto-routes arithmetic/sorting prompts to the retention task adapter (`runs/ret_lora64_replay_16k_gelu/star_lora.pt`)
+  with propose→verify (8 samples; prints verified/unverified); `/own sleep` tag inference fixed for 16k; normal chat and
+  `/ask` use the 16k GELU brain. Smoke-tested end-to-end (`/own status`, task prompt verified, normal generation, `/ask`).
 
 ### Migrated brain layer for `rental_8k` (`migrate_cortex.py --tag 8k`)
 - **Episodic store**: raw `cortex_v2/episodic_memory_8k.pt` = 31,872 SDR episodes / 4 stream books, 2.14 MB;
