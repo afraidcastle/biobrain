@@ -1,0 +1,70 @@
+{
+  "mixed": {
+    "indist": {
+      "n": 96,
+      "accuracy": 0.4479,
+      "nll": 2.3237,
+      "mean_focus_gain": 0.9298,
+      "daydream_frac": 0.125,
+      "snaps": 0,
+      "mean_stress": 0.1015,
+      "max_stress": 0.75,
+      "end_stress": 0.0,
+      "mean_effective_dopamine": 1.1714,
+      "first_half_acc": 0.3958,
+      "second_half_acc": 0.5,
+      "hp_state": {
+        "state": "focused",
+        "daydream_left": 0,
+        "focus_lock": 0,
+        "snaps": 0,
+        "daydreams": 1,
+        "pivots": 0
+      },
+      "final_neuromod": {
+        "cortisol": 0.0125,
+        "dopamine_tonic": 0.55,
+        "dopamine_phasic": 0.832,
+        "dopamine_level": 1.382,
+        "effective_dopamine": 1.3745,
+        "reward_trace": 1.8409,
+        "daydream_stress": 0.0125,
+        "focus_gain": 0.6
+      }
+    },
+    "paraphrase": {
+      "n": 96,
+      "accuracy": 0.3021,
+      "nll": 3.7567,
+      "mean_focus_gain": 0.7776,
+      "daydream_frac": 0.3958,
+      "snaps": 0,
+      "mean_stress": 0.2552,
+      "max_stress": 1.0,
+      "end_stress": 0.0,
+      "mean_effective_dopamine": 0.9503,
+      "first_half_acc": 0.3125,
+      "second_half_acc": 0.2917,
+      "hp_state": {
+        "state": "focused",
+        "daydream_left": 0,
+        "focus_lock": 0,
+        "snaps": 0,
+        "daydreams": 3,
+        "pivots": 0
+      },
+      "final_neuromod": {
+        "cortisol": 0.075,
+        "dopamine_tonic": 0.55,
+        "dopamine_phasic": 0.6729,
+        "dopamine_level": 1.2229,
+        "effective_dopamine": 1.1779,
+        "reward_trace": 1.46,
+        "daydream_stress": 0.075,
+        "focus_gain": 0.6
+      }
+    }
+  },
+  "elapsed_s": 25.2,
+  "note": "coupled cortisol+dopamine on real heldout multi-note task; compare cortisol_heldout_results.json"
+}

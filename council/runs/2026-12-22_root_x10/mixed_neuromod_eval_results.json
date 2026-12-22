@@ -1,0 +1,30 @@
+{
+  "mixed_schedule": {
+    "daydream_low_frac": 0.9067,
+    "daydream_recover_frac": 0.0067,
+    "eff_dop_end_low": 0.2238,
+    "eff_dop_end_recover": 1.5,
+    "stress_end_low": 0.9812,
+    "stress_end_recover": 0.0,
+    "final": {
+      "cortisol": 0.0,
+      "dopamine_tonic": 0.55,
+      "dopamine_phasic": 1.4011,
+      "dopamine_level": 1.5,
+      "effective_dopamine": 1.5,
+      "reward_trace": 0.0036,
+      "daydream_stress": 0.0,
+      "focus_gain": 0.6
+    },
+    "hp": {
+      "state": "focused",
+      "daydream_left": 0,
+      "focus_lock": 0,
+      "snaps": 0,
+      "daydreams": 10,
+      "pivots": 0
+    }
+  },
+  "elapsed_s": 0.0,
+  "note": "controlled low-accuracy (0.25) -> recovery (0.90) diagnostic; pure controller"
+}

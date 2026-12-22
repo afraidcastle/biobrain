@@ -495,6 +495,13 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    examples; snaps 0 (snap threshold .80 > mean association .588); mean focus-gain .344 weakened suppression.
    Negative result: chronic daydreaming hurts; next needs adaptive accuracy threshold, capped stress/daydream
    exposure, and calibrated snap threshold before retesting.
+   **Mixed cortisol + dopamine** (`mixed_neuromod.py`): cortisol suppresses effective dopamine; positive
+   accuracy RPE (plus small novelty) buffers cortisol; effective dopamine feeds daydream focus. Controlled schedule:
+   low accuracy → eff-dop .224 / stress .981 / daydream 90.7%; recovery → eff-dop 1.5 / stress 0 / daydream **0.7%**
+   (vs 18.7% cortisol-only tail). Real heldout multi-note task (`mixed_heldout_eval.py`): in-dist **.4479** vs
+   fixed-focus .4583 vs cortisol-only .4062; paraphrase **.3021** = baseline (cortisol-only .2917); daydream down
+   to **12.5% / 39.6%**; stress ends 0. Coupling rescues cortisol damage but does not beat the fixed baseline yet;
+   snaps still 0 (threshold .80 > assoc .588).
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage
