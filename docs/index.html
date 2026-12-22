@@ -57,8 +57,8 @@
           <div class="hero-stats" aria-label="Key results">
             <div><b>33.7M</b><span>cortex parameters</span></div>
             <div><b>1.291</b><span>val BPB · GELU 16k</span></div>
-            <div><b>12.2×</b><span>memory compression</span></div>
-            <div><b>0.031</b><span>confidence ECE</span></div>
+            <div><b>37.5%</b><span>gated memory cloze</span></div>
+            <div><b>0.027</b><span>confidence ECE</span></div>
           </div>
         </div>
         <div class="hero-visual reveal">
@@ -239,9 +239,9 @@
           <div class="stat-card reveal"><span class="mono">cortex</span><b>33.7M</b><span>params · 16k vocab</span><small>13.87M at 8k vocab</small></div>
           <div class="stat-card reveal"><span class="mono">trainer val</span><b>1.291</b><span>BPB · 33.89% top-1</span><small>full-MHA + GELU · beats baseline</small></div>
           <div class="stat-card reveal"><span class="mono">benchmark</span><b>1.363</b><span>BPB · 31.78% top-1</span><small>GPT-2-124M: 1.275 / 32.5%</small></div>
-          <div class="stat-card reveal"><span class="mono">memory</span><b>0.183 MB</b><span>12.2× compressed</span><small>16k baseline · gated 36.5%</small></div>
-          <div class="stat-card reveal"><span class="mono">calibration</span><b>0.031</b><span>ECE · AUROC 0.838</span><small>16k baseline · Brier 0.149</small></div>
-          <div class="stat-card reveal"><span class="mono">streaming read</span><b>35.88%</b><span>top-1 · +0.47 pt</span><small>16k baseline · base 35.41% → episodic</small></div>
+          <div class="stat-card reveal"><span class="mono">memory</span><b>1.15 MB</b><span>1.9× compressed · surprise-50</span><small>GELU base · gated 37.5%</small></div>
+          <div class="stat-card reveal"><span class="mono">calibration</span><b>0.027</b><span>ECE · AUROC 0.821</span><small>GELU 16k · Brier 0.153</small></div>
+          <div class="stat-card reveal"><span class="mono">streaming read</span><b>35.48%</b><span>top-1 · +1.41 pt</span><small>GELU base · 34.07% → episodic</small></div>
         </div>
 
         <div class="results-grid">
@@ -268,22 +268,22 @@
                 <b>2.23 MB</b>
               </div>
               <div class="comp-row">
-                <span class="bar-label">Prototype summary · 2,048</span>
-                <div class="bar-track"><i style="--w:8.2%;--c:linear-gradient(90deg,#2bb89a,#67f0c4)"></i></div>
-                <b>0.183 MB</b>
+                <span class="bar-label">GELU 16k · surprise-50</span>
+                <div class="bar-track"><i style="--w:51.6%;--c:linear-gradient(90deg,#2bb89a,#67f0c4)"></i></div>
+                <b>1.15 MB · 1.9×</b>
               </div>
               <div class="comp-row">
-                <span class="bar-label">8k surprise top-25%</span>
-                <div class="bar-track"><i style="--w:21%;--c:linear-gradient(90deg,#2f7f9e,#63c2e8)"></i></div>
-                <b>0.47 MB · 4.5×</b>
+                <span class="bar-label">Baseline · proto 2,048</span>
+                <div class="bar-track"><i style="--w:8.2%;--c:linear-gradient(90deg,#2f7f9e,#63c2e8)"></i></div>
+                <b>0.183 MB</b>
               </div>
             </div>
             <div class="mini-metrics">
-              <div><b>31,872</b><span>raw episodes · 8k</span></div>
-              <div><b>8,237</b><span>kept episodes · 0.47 MB</span></div>
-              <div><b>36.5%</b><span>gated cloze (base 33.3%)</span></div>
+              <div><b>31,872</b><span>raw episodes · 16k</span></div>
+              <div><b>16,192</b><span>kept surprise-50 · 1.15 MB</span></div>
+              <div><b>37.5%</b><span>gated cloze (base 33.3%)</span></div>
             </div>
-            <p class="note">Compression is not free: prototypes win on size but lose exact recall; surprise pruning keeps gated cloze at 36.5% while shrinking the store 4.5×.</p>
+            <p class="note">Compression is not free: on the new GELU base, surprise-50 (1.9×) reached 37.5% gated cloze while prototype summaries again lost fidelity (proto_2048 → 30.2%); the baseline 16k prototype store reached 12.2× at 36.5%.</p>
           </article>
         </div>
 
@@ -299,15 +299,15 @@
               <tbody>
                 <tr><td><b>Language modelling</b><br><span class="muted">trainer val BPB / top-1</span></td><td>1.388 / 33.24%</td><td><b>1.291 / 33.89%</b></td><td>1.47M held-out tokens · GELU full-MHA</td></tr>
                 <tr><td><b>Frozen benchmark</b><br><span class="muted">BPB / top-1</span></td><td>1.449 / 31.70%</td><td><b>1.363 / 31.78%</b></td><td>200k held-out tokens · GELU full-MHA</td></tr>
-                <tr><td><b>Streaming episodic read</b><br><span class="muted">top-1 base → episodic</span></td><td>29.99 → 30.92% <em class="up">+0.94 pt</em></td><td><b>35.41 → 35.88% <em class="up">+0.47 pt</em></b></td><td>11,953 read-once episodes · recall 99.9–100%</td></tr>
-                <tr><td><b>Gated memory cloze</b><br><span class="muted">base → gated with memory</span></td><td>30.2 → <b>36.5%</b></td><td>33.3 → <b>36.5%</b></td><td>96 multiple-choice cloze tasks</td></tr>
-                <tr><td><b>Calibrated confidence</b><br><span class="muted">ECE / Brier / AUROC</span></td><td>0.022 / 0.156 / 0.808</td><td><b>0.031 / 0.149 / 0.838</b></td><td>7-feature monitor</td></tr>
+                <tr><td><b>Streaming episodic read</b><br><span class="muted">top-1 base → episodic</span></td><td>29.99 → 30.92% <em class="up">+0.94 pt</em></td><td><b>34.07 → 35.48% <em class="up">+1.41 pt</em></b></td><td>11,953 read-once episodes · recall 99.9–100%</td></tr>
+                <tr><td><b>Gated memory cloze</b><br><span class="muted">base → gated with memory</span></td><td>30.2 → <b>36.5%</b></td><td>33.3 → <b>37.5%</b></td><td>96 multiple-choice tasks · live adapted 36.5%</td></tr>
+                <tr><td><b>Calibrated confidence</b><br><span class="muted">ECE / Brier / AUROC</span></td><td>0.022 / 0.156 / 0.808</td><td><b>0.027 / 0.153 / 0.821</b></td><td>7-feature monitor</td></tr>
                 <tr><td><b>Semantic bridge</b><br><span class="muted">top-16 token transitions</span></td><td>1.61 MB · val top-1 13.6%</td><td>3.21 MB · val top-1 14.2%</td><td>5M train tokens · coverage 96.1%</td></tr>
-                <tr><td><b>Sleep consolidation</b><br><span class="muted">new book tail ΔNLL</span></td><td>−0.0393 (replay + guard)</td><td>−0.0435 (replay + guard)</td><td>rank-8 LoRA · old/val guard</td></tr>
+                <tr><td><b>Sleep consolidation</b><br><span class="muted">new book tail ΔNLL</span></td><td>−0.0393 (replay + guard)</td><td><b>−0.0627 (B) · val −0.0282</b></td><td>full LoRA r8 · guard rejects no-replay</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="note">16k language-modelling rows use the new <b>full-MHA + GELU</b> backbone (`runs/abl_16k_fullkv_gelu_full`). Streaming, gated-cloze, calibration, sleep and task rows are measured on the baseline 16k backbone until the memory/sleep/task suite is re-run on the new base.</p>
+          <p class="note">All 16k rows are measured on the new <b>full-MHA + GELU</b> backbone after its suite re-run. Gated cloze is 37.5% on base weights and 36.5% live with the sleep adapter + re-encoded memory store. The LoRA injector was fixed for arch_v2 nested layers before these runs.</p>
         </div>
 
         <div class="two-col">
@@ -327,8 +327,8 @@
             <h3>STaR arithmetic without forgetting the language</h3>
             <p class="muted">Full fine-tuning on synthetic tasks learned the task and forgot general text (16k val NLL 3.88 → 5.91). The retention path freezes base weights and trains LoRA r64 + 50% replay.</p>
             <div class="task-grid">
-              <div><span class="mono">16k · full FT STaR</span><b>0 → 70%</b><small>arith_open greedy · pass@4 86.7%</small></div>
-              <div><span class="mono">8k · full FT STaR</span><b>0 → 36.7%</b><small>pass@4 70% · sort 60→96.7%</small></div>
+              <div><span class="mono">16k GELU · retention SFT+STaR</span><b>0 → 30.0%</b><small>arith_open greedy · pass@4 63.3% · sort 93.3% · val +0.032</small></div>
+              <div><span class="mono">8k · full FT STaR</span><b>0 → 36.7%</b><small>pass@4 70% · sort 60→96.7% · forgets val text</small></div>
               <div><span class="mono">expert bank · 8k</span><b>router 100%</b><small>task prompts → task adapter · prose → sleep/base</small></div>
             </div>
           </article>
@@ -418,7 +418,7 @@
             <div class="tl-body">
               <span class="mono">full budget · 373.6M tokens</span>
               <h3>GELU full-MHA finally beats the baseline</h3>
-              <p>Full-MHA SwiGLU closed 60% of the gap (1.300 vs 1.2935). Swapping SwiGLU for <b>GELU (d_ff 2064)</b> at matched params broke through: <b>BPB 1.291 / top-1 33.89%</b>, benchmark <b>1.363 / 31.78%</b>, ~15% slower. New best 16k backbone; memory/sleep/task suite to re-run.</p>
+              <p>Full-MHA SwiGLU closed 60% of the gap (1.300 vs 1.2935). Swapping SwiGLU for <b>GELU (d_ff 2064)</b> at matched params broke through: <b>BPB 1.291 / top-1 33.89%</b>, benchmark <b>1.363 / 31.78%</b>, ~15% slower. Suite re-run: gated cloze <b>37.5%</b> base / 36.5% live adapted, ECE 0.027, sleep B −0.0627 / val −0.0282, retention STaR <b>30.0%</b> greedy / <b>63.3%</b> pass@4 with val +0.032.</p>
             </div>
           </div>
         </div>
@@ -441,7 +441,7 @@
           <article class="card limit reveal"><span class="mono">NEG-01</span><h3>No general assistant</h3><p>Free-form generation is weak and open-ended arithmetic/sorting without verifier scaffolding sits near 0%. This is a 34M next-token cortex, not a chat model.</p></article>
           <article class="card limit reveal"><span class="mono">NEG-02</span><h3>Cross-attention memory lost</h3><p>Trainable memory cross-attention scored 2.76 NLL in-store vs 1.32 for sharp retrieval — soft attention is the wrong tool for exact single-token recall.</p></article>
           <article class="card limit reveal"><span class="mono">NEG-03</span><h3>Prototype memory trades fidelity</h3><p>The 12.2× compressed prototype store is tiny and keeps gated cloze at 36.5%, but exact per-document recall degrades; surprise pruning preserves more detail.</p></article>
-          <article class="card limit reveal"><span class="mono">NEG-04</span><h3>arch_v2 needed a second round of ablations</h3><p>GQA KV4 + SwiGLU v2 lost at 8 epochs. Full-MHA recovered most of the gap; swapping SwiGLU for GELU then beat baseline 16k (1.291 vs 1.2935) but costs ~15% throughput and still needs the memory/sleep/task suite re-run.</p></article>
+          <article class="card limit reveal"><span class="mono">NEG-04</span><h3>arch_v2 needed a second round of ablations</h3><p>GQA KV4 + SwiGLU v2 lost at 8 epochs. Full-MHA recovered most of the gap; swapping SwiGLU for GELU then beat baseline 16k (1.291 vs 1.2935) and its suite re-run holds up (gated 37.5%, sleep &amp; retention positive). Costs: ~15% slower throughput and streaming episodic 35.48% vs 35.88% on the old base.</p></article>
           <article class="card limit reveal"><span class="mono">NEG-05</span><h3>Gates are task-shaped</h3><p>TPR-0.85 calibration works on sentence-prefix cloze prompts; per-token max-sim fails there because memory and unseen distributions overlap. Thresholds must be recalibrated per task.</p></article>
           <article class="card limit reveal"><span class="mono">NEG-06</span><h3>Not self-aware — and not close</h3><p>It has calibrated uncertainty and provenance, but no persistent self-model, global workspace, agency, or theory of mind. We do not claim awareness; we measure functional self-monitoring only.</p></article>
         </div>
@@ -460,7 +460,7 @@
             <span class="pill teal">now</span>
             <h3>Memory &amp; routing</h3>
             <ul class="ticks">
-              <li>Adopt GELU full-MHA base; re-run memory, sleep and task harness on it.</li>
+              <li>Wire GELU base + re-encoded memory/sleep/task adapters into chat.</li>
               <li>Wire expert-bank router into chat and long-lived sessions.</li>
               <li>Scale memory readout to span-level / multi-token targets.</li>
             </ul>

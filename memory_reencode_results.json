@@ -1,29 +1,29 @@
 {
  "protocol": {
   "name": "memory_reencode_v1",
-  "tag": "8k",
-  "checkpoint": "runs/rental_8k/best.pt",
+  "tag": "16k",
+  "checkpoint": "runs/abl_16k_fullkv_gelu_full/best.pt",
   "lora_loaded": true,
-  "lora_path": "runs\\rental_8k\\sleep_lora.pt",
-  "keep_frac": 0.25,
-  "gate_threshold": 0.5303,
-  "built": "2026-12-22T12:16:33"
+  "lora_path": "runs\\abl_16k_fullkv_gelu_full\\sleep_lora.pt",
+  "keep_frac": 0.5,
+  "gate_threshold": 0.5208,
+  "built": "2026-12-22T17:02:50"
  },
  "store": {
-  "path": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\cortex_v2\\episodic_memory_8k_compressed.pt",
-  "episodes": 7936,
-  "bytes": 456569,
-  "MB": 0.457
+  "path": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\cortex_v2\\episodic_memory_16k_compressed.pt",
+  "episodes": 15872,
+  "bytes": 1131139,
+  "MB": 1.131
  },
  "cloze_mc": {
-  "base": 0.3021,
-  "base_mem_books": 0.2833,
-  "base_unseen": 0.3333,
+  "base": 0.3229,
+  "base_mem_books": 0.3,
+  "base_unseen": 0.3611,
   "gated": 0.3646,
-  "gated_mem_books": 0.3833,
-  "gated_unseen": 0.3333,
-  "gated_used": 82,
+  "gated_mem_books": 0.35,
+  "gated_unseen": 0.3889,
+  "gated_used": 73,
   "ungated": 0.3542
  },
- "seconds": 18.5
+ "seconds": 41.0
 }

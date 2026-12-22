@@ -35,6 +35,28 @@ ROOT = Path(__file__).resolve().parent
 
 
 # ------------------------------------------------------------------ LoRA ----
+LORA_TARGET_NAMES = (
+    "qkv", "proj", "o_proj", "fc1", "fc2",
+    "mlp.fc1", "mlp.fc2", "mlp.w12", "mlp.w_down",
+)
+
+
+def _get_submodule(blk, name):
+    if "." in name:
+        parent_name, attr = name.split(".", 1)
+        parent = getattr(blk, parent_name, None)
+        return getattr(parent, attr, None) if parent is not None else None
+    return getattr(blk, name, None)
+
+
+def _set_submodule(blk, name, value):
+    if "." in name:
+        parent_name, attr = name.split(".", 1)
+        setattr(getattr(blk, parent_name), attr, value)
+    else:
+        setattr(blk, name, value)
+
+
 class LoRALinear(nn.Module):
     def __init__(self, base, rank=8, alpha=16.0):
         super().__init__()
@@ -57,21 +79,22 @@ class LoRALinear(nn.Module):
 def lora_modules(model):
     out = []
     for i, blk in enumerate(model.blocks):
-        for name in ("qkv", "proj", "fc1", "fc2"):
-            m = getattr(blk, name, None)
+        for name in LORA_TARGET_NAMES:
+            m = _get_submodule(blk, name)
             if isinstance(m, LoRALinear):
                 out.append((i, name, m))
     return out
 
 
-def add_lora_own(model, rank=8, alpha=16.0, targets=("qkv", "proj", "fc1", "fc2")):
+def add_lora_own(model, rank=8, alpha=16.0, targets=None):
     model.requires_grad_(False)
+    names = tuple(targets) if targets is not None else LORA_TARGET_NAMES
     n = 0
     for blk in model.blocks:
-        for name in targets:
-            lin = getattr(blk, name, None)
+        for name in names:
+            lin = _get_submodule(blk, name)
             if isinstance(lin, nn.Linear):
-                setattr(blk, name, LoRALinear(lin, rank=rank, alpha=alpha))
+                _set_submodule(blk, name, LoRALinear(lin, rank=rank, alpha=alpha))
                 n += 1
     return n
 

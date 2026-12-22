@@ -1,7 +1,7 @@
 {
  "project": "bio-brain",
  "created": "2026-12-22T04:03:16+08:00",
- "updated": "2026-12-22T16:38:48+08:00",
+ "updated": "2026-12-22T17:14:50+08:00",
  "cadence": "30m",
  "working_dir": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment",
  "kit_entry": "live.py",
@@ -313,6 +313,12 @@
    "status": "done",
    "note": "trainer BPB 1.291/top1 33.89 vs baseline 1.2935/33.66; bench 1.363/31.78 vs 1.369/31.60; streaming epi 35.48 vs 35.88; 277.4k tok/s. Ablations: GELU beats SwiGLU, RoPE needed (+0.011), RMSNorm>=LayerNorm, lr5e-4 right, dropout tiny. Memory/sleep/task suite not yet rerun on new base.",
    "last_attempt": "2026-12-22T16:38:48+08:00"
+  },
+  "P39": {
+   "title": "16k GELU memory/sleep/task suite + LoRA target bug fix",
+   "status": "done",
+   "note": "gated cloze 37.5 base / 36.5 live; ECE .0272; sleep replay+guard B -0.0627 val -0.0282; retention STaR greedy30/pass4 63.3/sort93.3/val+0.032; fixed arch_v2 LoRA nested targets",
+   "last_attempt": "2026-12-22T17:14:50+08:00"
   }
  },
  "last_tick": "2026-12-22T08:30:55+08:00",

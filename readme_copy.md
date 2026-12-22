@@ -96,12 +96,30 @@ Protocol v2: BPB (bits/byte) primary; 200k val tokens; n-gram baselines fit on 5
 - Frozen benchmark (`benchmark_v2_results_16k_gelu_full.json`): **BPB 1.363 / top-1 31.78% / nll 3.8128** vs baseline
   1.369 / 31.60% / 3.8300 — **wins both trainer val and frozen benchmark**. Streaming pg1023: 11,953 read → 11,953 eps;
   base 34.07% / 3.3003 → episodic 35.48% / 3.2709 (**+1.41 pt, dNLL −0.0293**), recall 99.9% (baseline streaming was
-  35.88%; memory suite has not yet been re-run on this backbone).
-- **Not yet run on the new backbone**: `migrate_cortex` / `compress_memory` / `think_eval` / `sleep_cortex` /
-  `retention_sft`. Existing 16k memory stores, gates, confidence model, sleep adapter and task adapters belong to the
-  baseline `runs/rental_16k_35m_vram` weights; re-encode + recalibrate + retrain adapters before serving chat on it.
-  Active baseline 16k remains `runs/rental_16k_35m_vram/best.pt` until that harness is re-run; new backbone checkpoint is
-  `runs/abl_16k_fullkv_gelu_full/best.pt`.
+  35.88%; full suite re-run below).
+- **Memory suite on the new backbone** (base weights; all artifacts under `cortex_v2/*_16k*`, baseline copies in `_archive/baseline16k_artifacts/`):
+  * `migrate_cortex` (35 s): raw SDR **31,872 eps / 2.23 MB**; streaming eval base 32.06% / 3.9922 →
+    episodic 31.86% / 3.8698 (**dNLL −0.1223**, recall 99.9%); gate **0.5195**; semantic bridge 3.21 MB /
+    val top-1 14.21% / 96.1% coverage; confidence **ECE 0.0272 / Brier 0.1531 / AUROC 0.8205 / acc 35.2%**.
+  * `compress_memory` (2m53): raw 2.23 MB → gated 36.5%; **surprise_50 wins: 1.15 MB (1.9×), gate 0.4929,
+    gated cloze 37.5% (mem 38.3 / unseen 36.1, used 69)** — best gated cloze so far; prototypes negative again.
+  * `think_eval` base (50 s): cloze **33.3% → gated 37.5%** (mem 38.3); order_perm 20.0%, sort 63.3%,
+    arith_mcq 26.7%, open 0%.
+  * `sleep_cortex` (89 s, fixed full LoRA **526,336 params**, 32 modules): A no-replay −0.0412;
+    A→B no-replay **guard rejects/rolls back** (B −0.0605, A +0.0322, val +0.0246); A→B **replay+guard accepted:
+    B −0.0627, A +0.0040, val −0.0282**. Adapter `runs/abl_16k_fullkv_gelu_full/sleep_lora.pt`.
+  * `reencode_memory` through the fixed adapter: 15,872 eps / 1.131 MB, gate **0.5208**; live gated cloze
+    **36.5%** (base 32.3 / unseen 38.9, used 73) — matches baseline-16k live 36.5% while the no-adapter base reaches 37.5%.
+    Live adapted `think_eval`: order_perm 25.0%, sort 63.3%, arith_mcq 23.3%, open 0%.
+  * `retention_sft` full LoRA r64+50% replay (**4,210,688 params**): base → SFT → STaR: arith_open greedy
+    **0% → 6.7% → 30.0%** (pass@4 **0% → 23.3% → 63.3%**, sample 29.2%); sort **63.3% → 93.3% → 93.3%**;
+    arith_mcq 26.7% → 43.3% → 40.0%; val NLL 3.8438 → 3.8694 → **3.8756 (+0.032 drift only)**.
+    Adapters `runs/ret_lora64_replay_16k_gelu/{sft_lora.pt,star_lora.pt}`.
+- **LoRA target bug fixed (`sleep_cortex.py`)**: the injector only wrapped `qkv` on arch_v2 blocks (131k sleep / 1.05M
+  r64 params instead of 526k / 4.21M) because v2 names layers `o_proj` and `mlp.fc1/fc2`; now targets all block/MLP Linears
+  (SwiGLU `mlp.w12/w_down` supported). Old buggy adapters/results kept as `*_qkvonly_bug.*`.
+- **Live chat default still baseline 16k** (`runs/rental_16k_35m_vram/best.pt`) until chat is switched to the GELU base
+  (note: on GELU base the sibling `sleep_lora.pt` auto-loads, giving live 36.5% gated cloze).
 
 ### Migrated brain layer for `rental_8k` (`migrate_cortex.py --tag 8k`)
 - **Episodic store**: raw `cortex_v2/episodic_memory_8k.pt` = 31,872 SDR episodes / 4 stream books, 2.14 MB;

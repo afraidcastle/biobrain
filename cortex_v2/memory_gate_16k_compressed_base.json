@@ -1,0 +1,13 @@
+{
+ "tag": "16k",
+ "store": "surprise_50",
+ "threshold": 0.4929,
+ "method": "sentence_prefix_tpr0.85",
+ "bytes": 1152901,
+ "MB": 1.153,
+ "compression_vs_raw": 1.94,
+ "gated_acc": 0.375,
+ "gated_mem_books": 0.3833,
+ "gated_unseen": 0.3611,
+ "built": "2026-12-22T16:53:54"
+}
