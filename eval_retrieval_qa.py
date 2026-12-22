@@ -30,11 +30,26 @@ QA = [
     {"q": "In Chancery", "doc": "Bleak House", "kw": ["chancery"], "type": "passage"},
     {"q": "H. M. Caldwell Company", "doc": "Middlemarch", "kw": ["caldwell"], "type": "passage"},
     {"q": "George Henry Lewes", "doc": "Middlemarch", "kw": ["lewes"], "type": "passage"},
+    # paraphrases / author-by-topic / aliases
+    {"q": "Who is the author of the novel about Chancery?", "doc": "Bleak House", "kw": ["dickens"], "type": "author-paraphrase"},
+    {"q": "Who created Dorothea Brooke?", "doc": "Middlemarch", "kw": ["eliot"], "type": "author-paraphrase"},
+    {"q": "Who translated the epic poem about Grendel?", "doc": "Beowulf", "kw": ["lesslie", "hall"], "type": "author-paraphrase"},
+    {"q": "Who wrote the book about Esther Summerson?", "doc": "Bleak House", "kw": ["dickens"], "type": "author-paraphrase"},
+    {"q": "character called Esther Summerson", "doc": "Bleak House", "kw": ["esther"], "type": "paraphrase"},
+    {"q": "Alexandre Dumas", "doc": "three musketeers", "kw": ["dumas"], "type": "entity"},
+    {"q": "Charles Dickens", "doc": "Bleak House", "kw": ["dickens"], "type": "entity"},
+    {"q": "JNO LESSLIE HALL", "doc": "Beowulf", "kw": ["hall"], "type": "entity"},
     # negative controls: absent from the stored books -> should abstain
     {"q": "What is the capital of France?", "negative": True, "type": "negative"},
     {"q": "Who wrote Harry Potter?", "negative": True, "type": "negative"},
+    {"q": "Who wrote The Great Gatsby?", "negative": True, "type": "negative"},
+    {"q": "Who painted the Mona Lisa?", "negative": True, "type": "negative"},
+    {"q": "What is the boiling point of water?", "negative": True, "type": "negative"},
+    {"q": "how to install a graphics card", "negative": True, "type": "negative"},
+    {"q": "who won the world cup in 2022?", "negative": True, "type": "negative"},
     {"q": "quantum chromodynamics lattice", "negative": True, "type": "negative"},
     {"q": "sourdough bread recipe", "negative": True, "type": "negative"},
+    {"q": "recipe for chocolate cake", "negative": True, "type": "negative"},
 ]
 
 

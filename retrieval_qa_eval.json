@@ -1,13 +1,13 @@
 {
   "lexical": {
     "summary": {
-      "n": 16,
-      "pass_all": "16/16",
-      "positives": 12,
-      "pos_doc_top1": "12/12",
-      "pos_keyword_in_top_quote": "12/12",
-      "pos_answered": "12/12",
-      "negatives_abstained": "4/4",
+      "n": 30,
+      "pass_all": "30/30",
+      "positives": 20,
+      "pos_doc_top1": "20/20",
+      "pos_keyword_in_top_quote": "20/20",
+      "pos_answered": "20/20",
+      "negatives_abstained": "10/10",
       "mode": "lexical",
       "min_coverage": 0.6,
       "min_score": 1.0
@@ -22,7 +22,7 @@
         "kw_ok": true,
         "pass": true,
         "best_title": "Bleak House",
-        "best_score": 26.5259,
+        "best_score": 34.5259,
         "best_coverage": 1.0,
         "best_quote": "BLEAK HOUSE by CHARLES DICKENS"
       },
@@ -35,7 +35,7 @@
         "kw_ok": true,
         "pass": true,
         "best_title": "The three musketeers",
-        "best_score": 21.6429,
+        "best_score": 29.6429,
         "best_coverage": 1.0,
         "best_quote": "The Three Musketeers By Alexandre Dumas, Père First Volume of the D'Artagnan Series"
       },
@@ -48,7 +48,7 @@
         "kw_ok": true,
         "pass": true,
         "best_title": "Middlemarch",
-        "best_score": 13.9837,
+        "best_score": 21.9837,
         "best_coverage": 1.0,
         "best_quote": "Middlemarch George Eliot New York and Boston H. M. Caldwell Company Publishers To my dear Husband, George Henry Lewes, i"
       },
@@ -61,7 +61,7 @@
         "kw_ok": true,
         "pass": true,
         "best_title": "Beowulf: An Anglo-Saxon Epic Poem",
-        "best_score": 12.2519,
+        "best_score": 20.2519,
         "best_coverage": 1.0,
         "best_quote": "BEOWULF AN ANGLO-SAXON EPIC POEM _TRANSLATED FROM THE HEYNE-SOCIN TEXT_ BY JNO: LESSLIE HALL, Ph. D. (J.H.U.) Professor "
       },
@@ -170,6 +170,110 @@
         "best_quote": "Caldwell Company Publishers To my dear Husband, George Henry Lewes, in this nineteenth year of our blessed union."
       },
       {
+        "q": "Who is the author of the novel about Chancery?",
+        "type": "author-paraphrase",
+        "negative": false,
+        "answered": true,
+        "doc_ok": true,
+        "kw_ok": true,
+        "pass": true,
+        "best_title": "Bleak House",
+        "best_score": 16.843,
+        "best_coverage": 1.0,
+        "best_quote": "BLEAK HOUSE by CHARLES DICKENS"
+      },
+      {
+        "q": "Who created Dorothea Brooke?",
+        "type": "author-paraphrase",
+        "negative": false,
+        "answered": true,
+        "doc_ok": true,
+        "kw_ok": true,
+        "pass": true,
+        "best_title": "Middlemarch",
+        "best_score": 20.265,
+        "best_coverage": 1.0,
+        "best_quote": "Middlemarch George Eliot New York and Boston H. M. Caldwell Company Publishers To my dear Husband, George Henry Lewes, i"
+      },
+      {
+        "q": "Who translated the epic poem about Grendel?",
+        "type": "author-paraphrase",
+        "negative": false,
+        "answered": true,
+        "doc_ok": true,
+        "kw_ok": true,
+        "pass": true,
+        "best_title": "Beowulf: An Anglo-Saxon Epic Poem",
+        "best_score": 27.2136,
+        "best_coverage": 0.667,
+        "best_quote": "BEOWULF AN ANGLO-SAXON EPIC POEM _TRANSLATED FROM THE HEYNE-SOCIN TEXT_ BY JNO: LESSLIE HALL, Ph. D. (J.H.U.) Professor "
+      },
+      {
+        "q": "Who wrote the book about Esther Summerson?",
+        "type": "author-paraphrase",
+        "negative": false,
+        "answered": true,
+        "doc_ok": true,
+        "kw_ok": true,
+        "pass": true,
+        "best_title": "Bleak House",
+        "best_score": 24.4603,
+        "best_coverage": 1.0,
+        "best_quote": "BLEAK HOUSE by CHARLES DICKENS"
+      },
+      {
+        "q": "character called Esther Summerson",
+        "type": "paraphrase",
+        "negative": false,
+        "answered": true,
+        "doc_ok": true,
+        "kw_ok": true,
+        "pass": true,
+        "best_title": "Bleak House",
+        "best_score": 16.4603,
+        "best_coverage": 1.0,
+        "best_quote": "\" \"No, ma'am, Esther Summerson."
+      },
+      {
+        "q": "Alexandre Dumas",
+        "type": "entity",
+        "negative": false,
+        "answered": true,
+        "doc_ok": true,
+        "kw_ok": true,
+        "pass": true,
+        "best_title": "The three musketeers",
+        "best_score": 21.8367,
+        "best_coverage": 1.0,
+        "best_quote": "The Three Musketeers By Alexandre Dumas, Père First Volume of the D'Artagnan Series"
+      },
+      {
+        "q": "Charles Dickens",
+        "type": "entity",
+        "negative": false,
+        "answered": true,
+        "doc_ok": true,
+        "kw_ok": true,
+        "pass": true,
+        "best_title": "Bleak House",
+        "best_score": 25.8648,
+        "best_coverage": 1.0,
+        "best_quote": "BLEAK HOUSE by CHARLES DICKENS"
+      },
+      {
+        "q": "JNO LESSLIE HALL",
+        "type": "entity",
+        "negative": false,
+        "answered": true,
+        "doc_ok": true,
+        "kw_ok": true,
+        "pass": true,
+        "best_title": "Beowulf: An Anglo-Saxon Epic Poem",
+        "best_score": 25.4822,
+        "best_coverage": 1.0,
+        "best_quote": "BEOWULF AN ANGLO-SAXON EPIC POEM _TRANSLATED FROM THE HEYNE-SOCIN TEXT_ BY JNO: LESSLIE HALL, Ph."
+      },
+      {
         "q": "What is the capital of France?",
         "type": "negative",
         "negative": true,
@@ -190,6 +294,56 @@
         "best_coverage": 0.5
       },
       {
+        "q": "Who wrote The Great Gatsby?",
+        "type": "negative",
+        "negative": true,
+        "answered": false,
+        "pass": true,
+        "best_title": "Bleak House",
+        "best_score": 6.296,
+        "best_coverage": 0.5
+      },
+      {
+        "q": "Who painted the Mona Lisa?",
+        "type": "negative",
+        "negative": true,
+        "answered": false,
+        "pass": true,
+        "best_title": "Bleak House",
+        "best_score": 8.7515,
+        "best_coverage": 0.333
+      },
+      {
+        "q": "What is the boiling point of water?",
+        "type": "negative",
+        "negative": true,
+        "answered": false,
+        "pass": true,
+        "best_title": "Bleak House",
+        "best_score": 9.6524,
+        "best_coverage": 0.333
+      },
+      {
+        "q": "how to install a graphics card",
+        "type": "negative",
+        "negative": true,
+        "answered": false,
+        "pass": true,
+        "best_title": "Bleak House",
+        "best_score": 11.763,
+        "best_coverage": 0.333
+      },
+      {
+        "q": "who won the world cup in 2022?",
+        "type": "negative",
+        "negative": true,
+        "answered": false,
+        "pass": true,
+        "best_title": "Bleak House",
+        "best_score": 9.39,
+        "best_coverage": 0.25
+      },
+      {
         "q": "quantum chromodynamics lattice",
         "type": "negative",
         "negative": true,
@@ -208,18 +362,28 @@
         "best_title": "The three musketeers",
         "best_score": 12.3994,
         "best_coverage": 0.333
+      },
+      {
+        "q": "recipe for chocolate cake",
+        "type": "negative",
+        "negative": true,
+        "answered": false,
+        "pass": true,
+        "best_title": "Bleak House",
+        "best_score": 12.3994,
+        "best_coverage": 0.333
       }
     ]
   },
   "hybrid": {
     "summary": {
-      "n": 16,
-      "pass_all": "16/16",
-      "positives": 12,
-      "pos_doc_top1": "12/12",
-      "pos_keyword_in_top_quote": "12/12",
-      "pos_answered": "12/12",
-      "negatives_abstained": "4/4",
+      "n": 30,
+      "pass_all": "30/30",
+      "positives": 20,
+      "pos_doc_top1": "20/20",
+      "pos_keyword_in_top_quote": "20/20",
+      "pos_answered": "20/20",
+      "negatives_abstained": "10/10",
       "mode": "hybrid",
       "min_coverage": 0.6,
       "min_score": 1.0
@@ -234,7 +398,7 @@
         "kw_ok": true,
         "pass": true,
         "best_title": "Bleak House",
-        "best_score": 26.5697,
+        "best_score": 34.5697,
         "best_coverage": 1.0,
         "best_quote": "BLEAK HOUSE by CHARLES DICKENS"
       },
@@ -247,7 +411,7 @@
         "kw_ok": true,
         "pass": true,
         "best_title": "The three musketeers",
-        "best_score": 21.7961,
+        "best_score": 29.7961,
         "best_coverage": 1.0,
         "best_quote": "The Three Musketeers By Alexandre Dumas, Père First Volume of the D'Artagnan Series"
       },
@@ -260,7 +424,7 @@
         "kw_ok": true,
         "pass": true,
         "best_title": "Middlemarch",
-        "best_score": 14.0275,
+        "best_score": 22.0275,
         "best_coverage": 1.0,
         "best_quote": "Middlemarch George Eliot New York and Boston H. M. Caldwell Company Publishers To my dear Husband, George Henry Lewes, i"
       },
@@ -273,7 +437,7 @@
         "kw_ok": true,
         "pass": true,
         "best_title": "Beowulf: An Anglo-Saxon Epic Poem",
-        "best_score": 12.416,
+        "best_score": 20.416,
         "best_coverage": 1.0,
         "best_quote": "BEOWULF AN ANGLO-SAXON EPIC POEM _TRANSLATED FROM THE HEYNE-SOCIN TEXT_ BY JNO: LESSLIE HALL, Ph. D. (J.H.U.) Professor "
       },
@@ -382,6 +546,110 @@
         "best_quote": "Caldwell Company Publishers To my dear Husband, George Henry Lewes, in this nineteenth year of our blessed union."
       },
       {
+        "q": "Who is the author of the novel about Chancery?",
+        "type": "author-paraphrase",
+        "negative": false,
+        "answered": true,
+        "doc_ok": true,
+        "kw_ok": true,
+        "pass": true,
+        "best_title": "Bleak House",
+        "best_score": 16.9196,
+        "best_coverage": 1.0,
+        "best_quote": "BLEAK HOUSE by CHARLES DICKENS"
+      },
+      {
+        "q": "Who created Dorothea Brooke?",
+        "type": "author-paraphrase",
+        "negative": false,
+        "answered": true,
+        "doc_ok": true,
+        "kw_ok": true,
+        "pass": true,
+        "best_title": "Middlemarch",
+        "best_score": 20.3853,
+        "best_coverage": 1.0,
+        "best_quote": "Middlemarch George Eliot New York and Boston H. M. Caldwell Company Publishers To my dear Husband, George Henry Lewes, i"
+      },
+      {
+        "q": "Who translated the epic poem about Grendel?",
+        "type": "author-paraphrase",
+        "negative": false,
+        "answered": true,
+        "doc_ok": true,
+        "kw_ok": true,
+        "pass": true,
+        "best_title": "Beowulf: An Anglo-Saxon Epic Poem",
+        "best_score": 27.3886,
+        "best_coverage": 0.667,
+        "best_quote": "BEOWULF AN ANGLO-SAXON EPIC POEM _TRANSLATED FROM THE HEYNE-SOCIN TEXT_ BY JNO: LESSLIE HALL, Ph. D. (J.H.U.) Professor "
+      },
+      {
+        "q": "Who wrote the book about Esther Summerson?",
+        "type": "author-paraphrase",
+        "negative": false,
+        "answered": true,
+        "doc_ok": true,
+        "kw_ok": true,
+        "pass": true,
+        "best_title": "Bleak House",
+        "best_score": 24.5369,
+        "best_coverage": 1.0,
+        "best_quote": "BLEAK HOUSE by CHARLES DICKENS"
+      },
+      {
+        "q": "character called Esther Summerson",
+        "type": "paraphrase",
+        "negative": false,
+        "answered": true,
+        "doc_ok": true,
+        "kw_ok": true,
+        "pass": true,
+        "best_title": "Bleak House",
+        "best_score": 16.5478,
+        "best_coverage": 1.0,
+        "best_quote": "\" \"No, ma'am, Esther Summerson."
+      },
+      {
+        "q": "Alexandre Dumas",
+        "type": "entity",
+        "negative": false,
+        "answered": true,
+        "doc_ok": true,
+        "kw_ok": true,
+        "pass": true,
+        "best_title": "The three musketeers",
+        "best_score": 21.8586,
+        "best_coverage": 1.0,
+        "best_quote": "The Three Musketeers By Alexandre Dumas, Père First Volume of the D'Artagnan Series"
+      },
+      {
+        "q": "Charles Dickens",
+        "type": "entity",
+        "negative": false,
+        "answered": true,
+        "doc_ok": true,
+        "kw_ok": true,
+        "pass": true,
+        "best_title": "Bleak House",
+        "best_score": 25.8648,
+        "best_coverage": 1.0,
+        "best_quote": "BLEAK HOUSE by CHARLES DICKENS"
+      },
+      {
+        "q": "JNO LESSLIE HALL",
+        "type": "entity",
+        "negative": false,
+        "answered": true,
+        "doc_ok": true,
+        "kw_ok": true,
+        "pass": true,
+        "best_title": "Beowulf: An Anglo-Saxon Epic Poem",
+        "best_score": 25.5697,
+        "best_coverage": 1.0,
+        "best_quote": "BEOWULF AN ANGLO-SAXON EPIC POEM _TRANSLATED FROM THE HEYNE-SOCIN TEXT_ BY JNO: LESSLIE HALL, Ph."
+      },
+      {
         "q": "What is the capital of France?",
         "type": "negative",
         "negative": true,
@@ -402,6 +670,56 @@
         "best_coverage": 0.5
       },
       {
+        "q": "Who wrote The Great Gatsby?",
+        "type": "negative",
+        "negative": true,
+        "answered": false,
+        "pass": true,
+        "best_title": "Bleak House",
+        "best_score": 6.4054,
+        "best_coverage": 0.5
+      },
+      {
+        "q": "Who painted the Mona Lisa?",
+        "type": "negative",
+        "negative": true,
+        "answered": false,
+        "pass": true,
+        "best_title": "Bleak House",
+        "best_score": 8.839,
+        "best_coverage": 0.333
+      },
+      {
+        "q": "What is the boiling point of water?",
+        "type": "negative",
+        "negative": true,
+        "answered": false,
+        "pass": true,
+        "best_title": "Bleak House",
+        "best_score": 9.7946,
+        "best_coverage": 0.333
+      },
+      {
+        "q": "how to install a graphics card",
+        "type": "negative",
+        "negative": true,
+        "answered": false,
+        "pass": true,
+        "best_title": "Bleak House",
+        "best_score": 11.8614,
+        "best_coverage": 0.333
+      },
+      {
+        "q": "who won the world cup in 2022?",
+        "type": "negative",
+        "negative": true,
+        "answered": false,
+        "pass": true,
+        "best_title": "Bleak House",
+        "best_score": 9.4993,
+        "best_coverage": 0.25
+      },
+      {
         "q": "quantum chromodynamics lattice",
         "type": "negative",
         "negative": true,
@@ -419,6 +737,16 @@
         "pass": true,
         "best_title": "The three musketeers",
         "best_score": 12.4651,
+        "best_coverage": 0.333
+      },
+      {
+        "q": "recipe for chocolate cake",
+        "type": "negative",
+        "negative": true,
+        "answered": false,
+        "pass": true,
+        "best_title": "Bleak House",
+        "best_score": 12.5198,
         "best_coverage": 0.333
       }
     ]

@@ -27,9 +27,11 @@ DEFAULT_STREAM_DIR = ROOT / "corpus_v2" / "stream"
 STOPWORDS = set("""a an the and or but if of in on at to for with about from by as is are was were be been being
 do does did can could would should will shall may might must i you he she it we they his her their our your my me
 this that these those there here what who whom whose which when where why how tell please explain describe give
-book books text passage passages story stories say says said""".split())
+book books text passage passages story stories say says said
+character characters called named person people""".split())
 AUTHOR_WORDS = {"wrote", "write", "written", "author", "authors", "writer", "novel", "novelist",
-                "by", "translated", "translate", "translator", "translation"}
+                "by", "translated", "translate", "translator", "translation",
+                "created", "create", "creator", "penned"}
 _SENT_RE = re.compile(r"[^.!?\n][^.!?]{20,360}[.!?]")
 _WORD_RE = re.compile(r"[a-z0-9']+")
 
@@ -187,6 +189,40 @@ class QuoteIndex:
         return out
 
     # ---------- search ----------
+    def _score_snippet(self, s, terms, author_q, mem, memory_weight):
+        qset = set(terms)
+        hits = [t for t in terms if t in s["counts"]]
+        if not hits:
+            return None
+        n = len(self.snippets)
+        lex = 0.0
+        for t in hits:
+            df = self.df.get(t, 0)
+            idf = math.log(1.0 + (n - df + 0.5) / (df + 0.5))
+            tf = s["counts"][t]
+            denom = tf + self.k1 * (1.0 - self.b + self.b * s["length"] / max(self.avgdl, 1e-9))
+            lex += idf * tf * (self.k1 + 1.0) / denom
+        coverage = len(hits) / len(qset)
+        title_hits = len(qset & s["title_tokens"])
+        bonus = 0.0
+        if s["kind"] == "header":
+            bonus += 1.5 * title_hits
+            if author_q and title_hits:
+                bonus += 8.0
+            elif author_q and coverage > 0:
+                bonus += 1.5
+        elif title_hits:
+            bonus += 0.25 * title_hits
+        mem_sim = mem.get(s["doc_id"], 0.0)
+        mem_bonus = memory_weight * max(0.0, mem_sim - 0.5) * 2.0
+        return {
+            "doc_id": s["doc_id"], "title": s["title"], "source": s["source"],
+            "id": s["id"], "url": s["url"], "kind": s["kind"], "quote": s["quote"],
+            "score": round(lex + bonus + mem_bonus, 4), "lexical": round(lex, 4),
+            "memory_sim": round(mem_sim, 4), "memory_bonus": round(mem_bonus, 4),
+            "coverage": round(coverage, 3),
+        }
+
     def search(self, query: str, k: int = 3, brain=None, use_memory: bool = True,
                memory_weight: float = 0.35, min_coverage: float | None = None,
                min_score: float | None = None) -> list[dict]:
@@ -195,43 +231,42 @@ class QuoteIndex:
             return []
         min_cov = self.min_coverage if min_coverage is None else float(min_coverage)
         min_scr = self.min_score if min_score is None else float(min_score)
-        qset = set(terms)
         mem = self._memory_doc_scores(brain, query) if (use_memory and brain is not None) else {}
-        n = len(self.snippets)
         results = []
         for s in self.snippets:
-            hits = [t for t in terms if t in s["counts"]]
-            if not hits:
+            r = self._score_snippet(s, terms, author_q, mem, memory_weight)
+            if r is None:
                 continue
-            lex = 0.0
-            for t in hits:
-                df = self.df.get(t, 0)
-                idf = math.log(1.0 + (n - df + 0.5) / (df + 0.5))
-                tf = s["counts"][t]
-                denom = tf + self.k1 * (1.0 - self.b + self.b * s["length"] / max(self.avgdl, 1e-9))
-                lex += idf * tf * (self.k1 + 1.0) / denom
-            coverage = len(hits) / len(qset)
-            title_hits = len(qset & s["title_tokens"])
-            bonus = 0.0
-            if s["kind"] == "header":
-                bonus += 1.5 * title_hits
-                if author_q and title_hits:
-                    bonus += 8.0
-                elif author_q and coverage > 0:
-                    bonus += 1.5
-            elif title_hits:
-                bonus += 0.25 * title_hits
-            mem_sim = mem.get(s["doc_id"], 0.0)
-            mem_bonus = memory_weight * max(0.0, mem_sim - 0.5) * 2.0
-            score = round(lex + bonus + mem_bonus, 4)
-            results.append({
-                "doc_id": s["doc_id"], "title": s["title"], "source": s["source"],
-                "id": s["id"], "url": s["url"], "kind": s["kind"], "quote": s["quote"],
-                "score": score, "lexical": round(lex, 4), "memory_sim": round(mem_sim, 4),
-                "memory_bonus": round(mem_bonus, 4), "coverage": round(coverage, 3),
-                "confident": bool(coverage >= min_cov and score >= min_scr),
-            })
+            r["confident"] = bool(r["coverage"] >= min_cov and r["score"] >= min_scr)
+            results.append(r)
         results.sort(key=lambda r: (-r["score"], r["kind"] != "header"))
+
+        # Author/translator intent routes to the title-page header of the best-supported book.
+        if author_q and results:
+            top_doc = results[0]["doc_id"]
+            doc_cov = max((r["coverage"] for r in results if r["doc_id"] == top_doc), default=0.0)
+            if doc_cov >= min_cov:
+                header = next((s for s in self.snippets
+                               if s["doc_id"] == top_doc and s["kind"] == "header"), None)
+                if header is not None:
+                    hr = self._score_snippet(header, terms, author_q, mem, memory_weight)
+                    if hr is None:
+                        hr = {
+                            "doc_id": header["doc_id"], "title": header["title"],
+                            "source": header["source"], "id": header["id"], "url": header["url"],
+                            "kind": "header", "quote": header["quote"],
+                            "score": round(results[0]["score"] + 8.0, 4), "lexical": 0.0,
+                            "memory_sim": round(mem.get(top_doc, 0.0), 4),
+                            "memory_bonus": round(memory_weight * max(0.0, mem.get(top_doc, 0.0) - 0.5) * 2.0, 4),
+                            "coverage": doc_cov,
+                        }
+                    else:
+                        hr["score"] = round(max(hr["score"], results[0]["score"] + 8.0), 4)
+                        hr["coverage"] = max(hr["coverage"], doc_cov)
+                    hr["confident"] = bool(hr["coverage"] >= min_cov and hr["score"] >= min_scr)
+                    results = [hr] + [r for r in results
+                                      if not (r["doc_id"] == top_doc and r["kind"] == "header")]
+
         out, seen = [], set()
         for r in results:
             key = (r["doc_id"], r["quote"].lower())

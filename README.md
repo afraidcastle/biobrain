@@ -127,12 +127,13 @@ Protocol v2: BPB (bits/byte) primary; 200k val tokens; n-gram baselines fit on 5
   emitting raw gibberish. `/own mode raw` restores free-form continuation; `/own gen <prompt>` still does raw continuation.
   Smoke-tested (`/own quote Who wrote Bleak House?` → “BLEAK HOUSE by CHARLES DICKENS”; Esther Summerson quote; unknown
   question abstains; verified Maya=20; raw mode works).
-- **Standalone retrieval/QA (P42)**: `retrieval_qa.py` (`QuoteIndex.from_store/from_brain`, BM25 over sentence/header
-  snippets from full `corpus_v2/stream/pg*.txt`, title/author/translator boosts, optional SDR-memory document boost when
-  a loaded `OwnBrain` is passed, abstention via coverage ≥ 0.6 + score ≥ 1.0; CLI:
-  `python3.13 retrieval_qa.py "Who wrote Bleak House?"`). `eval_retrieval_qa.py` checks 12 positives (source book +
-  answer keyword + answered) and 4 negative controls: **16/16 lexical, 16/16 hybrid** (`retrieval_qa_eval.json`).
-  `chat.py` `/own quote`, `/own ask`, and honest-mode questions now call `QuoteIndex.search(brain=b, use_memory=True)`.
+- **Standalone retrieval/QA (P42/P43)**: `retrieval_qa.py` (`QuoteIndex.from_store/from_brain`, BM25 over sentence/header
+  snippets from full `corpus_v2/stream/pg*.txt`, title/author/translator boosts, author-intent routing to the matched book's
+  title page, optional SDR-memory document boost when a loaded `OwnBrain` is passed, abstention via coverage ≥ 0.6 + score ≥ 1.0; CLI:
+  `python3.13 retrieval_qa.py "Who wrote Bleak House?"`). `eval_retrieval_qa.py` checks 20 positives (authors, translators,
+  author-by-topic paraphrases, entities, passages) and 10 negative controls: **30/30 lexical, 30/30 hybrid**
+  (`retrieval_qa_eval.json`). `chat.py` `/own quote`, `/own ask`, and honest-mode questions now call
+  `QuoteIndex.search(brain=b, use_memory=True)`.
 
 ### Migrated brain layer for `rental_8k` (`migrate_cortex.py --tag 8k`)
 - **Episodic store**: raw `cortex_v2/episodic_memory_8k.pt` = 31,872 SDR episodes / 4 stream books, 2.14 MB;
