@@ -1,0 +1,164 @@
+{
+  "heldout_docs": [
+    31,
+    1,
+    7,
+    12,
+    30,
+    11,
+    22,
+    14
+  ],
+  "calib_docs": [
+    3,
+    23,
+    25,
+    15,
+    4,
+    10,
+    0,
+    26,
+    29,
+    20,
+    8,
+    6
+  ],
+  "window": 100,
+  "aucs": {
+    "mean": {
+      "calib_auc": 0.7444,
+      "test_auc": 0.6456,
+      "calib_pos_mean": 0.525,
+      "calib_neg_mean": 0.5118
+    },
+    "top10": {
+      "calib_auc": 0.7253,
+      "test_auc": 0.6644,
+      "calib_pos_mean": 0.5497,
+      "calib_neg_mean": 0.536
+    },
+    "max": {
+      "calib_auc": 0.7179,
+      "test_auc": 0.6502,
+      "calib_pos_mean": 0.5546,
+      "calib_neg_mean": 0.5406
+    }
+  },
+  "best_variant": "mean",
+  "snap_threshold": 0.5265,
+  "results": {
+    "transient": {
+      "no_hysteresis": {
+        "episodes": 24,
+        "snap_rate": 0.9167,
+        "first_snap_success": 0.375,
+        "false_alert_rate": 0.5417,
+        "no_snap_rate": 0.0833,
+        "precision": 0.4091,
+        "mean_latency": 3.23
+      },
+      "req2_only": {
+        "episodes": 24,
+        "snap_rate": 0.375,
+        "first_snap_success": 0.0833,
+        "false_alert_rate": 0.2917,
+        "no_snap_rate": 0.625,
+        "precision": 0.2222,
+        "mean_latency": 5.22
+      },
+      "hysteresis_soft2": {
+        "episodes": 24,
+        "snap_rate": 0.0833,
+        "first_snap_success": 0.0,
+        "false_alert_rate": 0.0833,
+        "no_snap_rate": 0.9167,
+        "precision": 0.0,
+        "mean_latency": 6.0
+      },
+      "hysteresis_cost_soft": {
+        "episodes": 24,
+        "snap_rate": 0.0833,
+        "first_snap_success": 0.0417,
+        "false_alert_rate": 0.0417,
+        "no_snap_rate": 0.9167,
+        "precision": 0.5,
+        "mean_latency": 5.5
+      },
+      "hysteresis_mild": {
+        "episodes": 24,
+        "snap_rate": 0.0,
+        "first_snap_success": 0.0,
+        "false_alert_rate": 0.0,
+        "no_snap_rate": 1.0,
+        "precision": 0.0,
+        "mean_latency": null
+      },
+      "hysteresis_full": {
+        "episodes": 24,
+        "snap_rate": 0.0,
+        "first_snap_success": 0.0,
+        "false_alert_rate": 0.0,
+        "no_snap_rate": 1.0,
+        "precision": 0.0,
+        "mean_latency": null
+      }
+    },
+    "sustained": {
+      "no_hysteresis": {
+        "episodes": 24,
+        "snap_rate": 0.9167,
+        "first_snap_success": 0.2917,
+        "false_alert_rate": 0.625,
+        "no_snap_rate": 0.0833,
+        "precision": 0.3182,
+        "mean_latency": 3.5
+      },
+      "req2_only": {
+        "episodes": 24,
+        "snap_rate": 0.4583,
+        "first_snap_success": 0.25,
+        "false_alert_rate": 0.2083,
+        "no_snap_rate": 0.5417,
+        "precision": 0.5455,
+        "mean_latency": 5.45
+      },
+      "hysteresis_soft2": {
+        "episodes": 24,
+        "snap_rate": 0.0417,
+        "first_snap_success": 0.0417,
+        "false_alert_rate": 0.0,
+        "no_snap_rate": 0.9583,
+        "precision": 1.0,
+        "mean_latency": 6.0
+      },
+      "hysteresis_cost_soft": {
+        "episodes": 24,
+        "snap_rate": 0.0833,
+        "first_snap_success": 0.0417,
+        "false_alert_rate": 0.0417,
+        "no_snap_rate": 0.9167,
+        "precision": 0.5,
+        "mean_latency": 4.5
+      },
+      "hysteresis_mild": {
+        "episodes": 24,
+        "snap_rate": 0.0,
+        "first_snap_success": 0.0,
+        "false_alert_rate": 0.0,
+        "no_snap_rate": 1.0,
+        "precision": 0.0,
+        "mean_latency": null
+      },
+      "hysteresis_full": {
+        "episodes": 24,
+        "snap_rate": 0.0,
+        "first_snap_success": 0.0,
+        "false_alert_rate": 0.0,
+        "no_snap_rate": 1.0,
+        "precision": 0.0,
+        "mean_latency": null
+      }
+    }
+  },
+  "elapsed_s": 23.4
+}

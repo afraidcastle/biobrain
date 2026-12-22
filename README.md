@@ -520,6 +520,13 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    .3021; hysteresis **.4479/.3021** with snaps 4→0 and daydream 10%→40% paraphrase (paraphrase NLL 3.723→3.757).
    Realistic reorienting cost makes returning to focus harder, as hypothesized; on a task with no reward for
    daydream exploration this hurts slightly — needs an associative-search task with exploration payoff to test upside.
+   **Associative search** (`associative_search_eval.py`, heldout docs, local head note-level AUC .646, calibrated snap
+   threshold .5265, 24 episodes, 2 positives + 8 distractors each): no hysteresis precision .409 transient / .318
+   sustained, first-snap success .375/.292, false alerts .542/.625. **2-cue hysteresis only**: sustained precision
+   rises to **.545**, false alerts fall to **.208**, success .250; transient success collapses .375→.083. Stronger
+   reorient cost (.10×2, .25) never fires (effective threshold above real note scores); soft cost .03/.05 yields
+   almost no snaps. Reorienting cost trades false alarms for missed transient associations — best when cues are
+   sustained/repeated.
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage
