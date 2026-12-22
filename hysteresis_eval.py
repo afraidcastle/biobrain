@@ -32,14 +32,17 @@ LORA = ROOT / "runs/metal_16k/selective_attention_supp_lora.pt"
 SUPP = ROOT / "runs/metal_16k/selective_attention_supp_suppressor.pt"
 
 
-def run_h(rows, snap_thr, reorient_cost, reorient_required, emb_norm, model, sup, dev):
+def run_h(rows, snap_thr, reorient_cost, reorient_required, emb_norm, model, sup, dev,
+          hysteresis_stress_threshold=0.0, hysteresis_dopamine_threshold=10.0):
     mm = MixedNeuromod(dopamine=DopamineSystem(tonic=0.55),
                        cortisol=CortisolSystem(baseline=0.15, accuracy_threshold=0.60, window=20))
     hp = HypnagogicPivot([1.0] + [0.0] * 511, low_focus=0.30,
                          snap_threshold=float(snap_thr), max_daydream=10,
                          daydream_relax=0.55, snap_focus_gain=1.6,
                          min_focus_steps=3, reorient_cost=reorient_cost,
-                         reorient_required=reorient_required)
+                         reorient_required=reorient_required,
+                         hysteresis_stress_threshold=hysteresis_stress_threshold,
+                         hysteresis_dopamine_threshold=hysteresis_dopamine_threshold)
     accs, nlls, gains, states, snaps, snap_acc = [], [], [], [], 0, []
     for r in rows:
         assoc = example_assoc(r, emb_norm)
@@ -121,10 +124,15 @@ def main():
     snap_thr = float(np.percentile(assoc_train, 50))
     out = {"snap_threshold_pct50": round(snap_thr, 4),
            "cue_diagnostic": cue_diagnostic(), "heldout": {}}
-    for cname, cost, req in (("no_hysteresis", 0.0, 1), ("hysteresis", 0.5, 2)):
+    for cname, cost, req, sthr, dthr in (
+            ("no_hysteresis", 0.0, 1, 0.0, 10.0),
+            ("hysteresis", 0.5, 2, 0.0, 10.0),
+            ("gated_hysteresis", 0.5, 2, 0.5, 0.35)):
         out["heldout"][cname] = {}
         for name, rows in (("indist", test_ind), ("paraphrase", test_para)):
-            res = run_h(rows, snap_thr, cost, req, emb_norm, model, sup, dev)
+            res = run_h(rows, snap_thr, cost, req, emb_norm, model, sup, dev,
+                        hysteresis_stress_threshold=sthr,
+                        hysteresis_dopamine_threshold=dthr)
             out["heldout"][cname][name] = res
             print(f"[hyst] {cname} {name} {json.dumps(res)}", flush=True)
     out["elapsed_s"] = round(time.time() - t0, 1)

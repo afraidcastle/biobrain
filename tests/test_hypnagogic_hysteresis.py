@@ -40,6 +40,41 @@ class TestHysteresis(unittest.TestCase):
             hp.step(0.8, [0.0, 1.0, 0.0])           # focused, no daydream
         self.assertLess(hp.reorient_debt, d0)
 
+    def test_gate_requires_cortisol_and_dopamine_thresholds(self):
+        # low stress: hysteresis off, single cue snaps immediately despite required=2
+        hp_off = HypnagogicPivot([1.0, 0.0, 0.0], low_focus=0.30, snap_threshold=0.65,
+                                 reorient_cost=0.5, reorient_required=2,
+                                 hysteresis_stress_threshold=0.6,
+                                 hysteresis_dopamine_threshold=0.35)
+        r0 = hp_off.step(0.1, [0.0, 1.0, 0.0], stress=0.2)
+        self.assertTrue(r0["entered_daydream"])
+        self.assertFalse(r0["hysteresis_active"])
+        self.assertFalse(hp_off.hysteresis_active)
+        r1 = hp_off.step(0.1, [1.0, 0.0, 0.0], stress=0.2)
+        self.assertTrue(r1["snap"])
+
+        # high stress + low dopamine: hysteresis on, requires consecutive cues
+        hp_on = HypnagogicPivot([1.0, 0.0, 0.0], low_focus=0.30, snap_threshold=0.65,
+                                reorient_cost=0.5, reorient_required=2,
+                                hysteresis_stress_threshold=0.6,
+                                hysteresis_dopamine_threshold=0.35)
+        r0 = hp_on.step(0.2, [0.0, 1.0, 0.0], stress=0.8)
+        self.assertTrue(r0["entered_daydream"])
+        self.assertTrue(r0["hysteresis_active"])
+        r1 = hp_on.step(0.2, [1.0, 0.0, 0.0], stress=0.8)
+        self.assertFalse(r1["snap"])
+        r2 = hp_on.step(0.2, [1.0, 0.0, 0.0], stress=0.8)
+        self.assertTrue(r2["snap"])
+
+        # high stress but high dopamine: hysteresis off
+        hp_hi = HypnagogicPivot([1.0, 0.0, 0.0], low_focus=0.30, snap_threshold=0.65,
+                                reorient_cost=0.5, reorient_required=2,
+                                hysteresis_stress_threshold=0.6,
+                                hysteresis_dopamine_threshold=0.35)
+        r0 = hp_hi.step(0.8, [0.0, 1.0, 0.0], stress=0.9)
+        self.assertFalse(r0["entered_daydream"])
+        self.assertFalse(hp_hi.hysteresis_active)
+
 
 if __name__ == "__main__":
     unittest.main()

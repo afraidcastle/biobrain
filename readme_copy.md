@@ -527,6 +527,13 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    reorient cost (.10×2, .25) never fires (effective threshold above real note scores); soft cost .03/.05 yields
    almost no snaps. Reorienting cost trades false alarms for missed transient associations — best when cues are
    sustained/repeated.
+   **Threshold-gated hysteresis** (`HypnagogicPivot` params `hysteresis_stress_threshold`,
+   `hysteresis_dopamine_threshold`; `hysteresis_eval.py`, `associative_search_eval.py`): hysteresis starts only
+   when stress ≥ .5 AND effective dopamine ≤ .35; otherwise normal 1-cue snapping. Heldout multi-note: gated equals
+   no-hysteresis (**.4583/.3021**, NLL 2.3229/3.7224, 1/3 snaps; never engaged because stress/dopamine thresholds
+   weren't crossed). Associative search: **gated_normal = no-hysteresis** (transient success .375 / sustained .292,
+   precision .409/.318) while **gated_stressed = 2-cue hysteresis** (sustained precision .545, false .208, success
+   .25; transient .083). Gate reserves reorienting cost for stressed/low-dopamine drift only.
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage

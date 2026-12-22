@@ -74,7 +74,29 @@
         "snap_accuracy": null,
         "reorient_debt_end": 0.6485
       }
+    },
+    "gated_hysteresis": {
+      "indist": {
+        "n": 96,
+        "accuracy": 0.4583,
+        "nll": 2.3229,
+        "mean_focus_gain": 1.0062,
+        "daydream_frac": 0.0,
+        "snaps": 1,
+        "snap_accuracy": 0.0,
+        "reorient_debt_end": 0.0
+      },
+      "paraphrase": {
+        "n": 96,
+        "accuracy": 0.3021,
+        "nll": 3.7224,
+        "mean_focus_gain": 0.917,
+        "daydream_frac": 0.1771,
+        "snaps": 3,
+        "snap_accuracy": 0.0,
+        "reorient_debt_end": 0.0
+      }
     }
   },
-  "elapsed_s": 43.8
+  "elapsed_s": 64.5
 }

@@ -30,7 +30,8 @@ class HypnagogicPivot:
     def __init__(self, subject_vec, low_focus=0.30, snap_threshold=0.65,
                  max_daydream=12, daydream_relax=0.55, snap_focus_gain=1.6,
                  pivot_rate=0.08, min_focus_steps=3,
-                 reorient_cost=0.0, reorient_required=1, reorient_decay=0.94):
+                 reorient_cost=0.0, reorient_required=1, reorient_decay=0.94,
+                 hysteresis_stress_threshold=0.0, hysteresis_dopamine_threshold=10.0):
         self.subject_vec = _norm([float(x) for x in subject_vec])
         self.low_focus = float(low_focus)
         self.snap_threshold = float(snap_threshold)
@@ -44,6 +45,9 @@ class HypnagogicPivot:
         self.reorient_decay = float(reorient_decay)
         self.reorient_debt = 0.0
         self.cue_streak = 0
+        self.hysteresis_stress_threshold = float(hysteresis_stress_threshold)
+        self.hysteresis_dopamine_threshold = float(hysteresis_dopamine_threshold)
+        self.hysteresis_active = False
         self.state = "focused"
         self.daydream_left = 0
         self.focus_lock = 0
@@ -76,21 +80,33 @@ class HypnagogicPivot:
         entered = False
         snap = False
         pivot = False
+        hyst_gate = (float(stress) >= self.hysteresis_stress_threshold
+                     and float(focus_level) <= self.hysteresis_dopamine_threshold)
         if self.state == "focused" and self.focus_lock <= 0 and focus_level < eff_low_focus:
             self.state = "daydream"
             self.daydream_left = eff_max_daydream
             self.daydreams += 1
-            self.reorient_debt = 1.0
+            self.hysteresis_active = bool(hyst_gate)
+            self.reorient_debt = 1.0 if hyst_gate else 0.0
             self.cue_streak = 0
             entered = True
         if self.state == "daydream":
-            eff_snap = min(0.999, self.snap_threshold
-                           + (1.0 - self.snap_threshold) * self.reorient_cost * self.reorient_debt)
+            if hyst_gate and not self.hysteresis_active:
+                self.hysteresis_active = True
+                self.reorient_debt = 1.0
+                self.cue_streak = 0
+            if self.hysteresis_active:
+                eff_snap = min(0.999, self.snap_threshold
+                               + (1.0 - self.snap_threshold) * self.reorient_cost * self.reorient_debt)
+                required = self.reorient_required
+            else:
+                eff_snap = self.snap_threshold
+                required = 1
             if assoc >= eff_snap:
                 self.cue_streak += 1
             else:
                 self.cue_streak = 0
-            if self.cue_streak >= self.reorient_required:
+            if self.cue_streak >= required:
                 self.state = "focused"
                 self.daydream_left = 0
                 self.focus_lock = self.min_focus_steps
@@ -113,6 +129,8 @@ class HypnagogicPivot:
             self.reorient_debt = self.reorient_debt * self.reorient_decay
             if self.focus_lock <= 0 and self.reorient_debt < 1e-4:
                 self.reorient_debt = 0.0
+            if self.reorient_debt <= 0.0:
+                self.hysteresis_active = False
             if assoc >= self.snap_threshold:
                 if token_vec is not None:
                     self._pivot(token_vec)  # strong subject word pivots thought
@@ -128,7 +146,8 @@ class HypnagogicPivot:
                "snap": snap, "pivot": pivot,
                "daydream_left": int(self.daydream_left),
                "reorient_debt": round(self.reorient_debt, 4),
-               "cue_streak": int(self.cue_streak)}
+               "cue_streak": int(self.cue_streak),
+               "hysteresis_active": bool(self.hysteresis_active)}
         self.trace.append(rec)
         return rec
 
@@ -137,4 +156,5 @@ class HypnagogicPivot:
                 "focus_lock": self.focus_lock, "snaps": self.snaps,
                 "daydreams": self.daydreams, "pivots": self.pivots,
                 "reorient_debt": round(self.reorient_debt, 4),
-                "cue_streak": self.cue_streak}
+                "cue_streak": self.cue_streak,
+                "hysteresis_active": bool(self.hysteresis_active)}

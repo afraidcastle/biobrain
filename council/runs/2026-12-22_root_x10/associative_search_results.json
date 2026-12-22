@@ -66,6 +66,24 @@
         "precision": 0.2222,
         "mean_latency": 5.22
       },
+      "gated_normal": {
+        "episodes": 24,
+        "snap_rate": 0.9167,
+        "first_snap_success": 0.375,
+        "false_alert_rate": 0.5417,
+        "no_snap_rate": 0.0833,
+        "precision": 0.4091,
+        "mean_latency": 3.23
+      },
+      "gated_stressed": {
+        "episodes": 24,
+        "snap_rate": 0.375,
+        "first_snap_success": 0.0833,
+        "false_alert_rate": 0.2917,
+        "no_snap_rate": 0.625,
+        "precision": 0.2222,
+        "mean_latency": 5.22
+      },
       "hysteresis_soft2": {
         "episodes": 24,
         "snap_rate": 0.0833,
@@ -122,6 +140,24 @@
         "precision": 0.5455,
         "mean_latency": 5.45
       },
+      "gated_normal": {
+        "episodes": 24,
+        "snap_rate": 0.9167,
+        "first_snap_success": 0.2917,
+        "false_alert_rate": 0.625,
+        "no_snap_rate": 0.0833,
+        "precision": 0.3182,
+        "mean_latency": 3.5
+      },
+      "gated_stressed": {
+        "episodes": 24,
+        "snap_rate": 0.4583,
+        "first_snap_success": 0.25,
+        "false_alert_rate": 0.2083,
+        "no_snap_rate": 0.5417,
+        "precision": 0.5455,
+        "mean_latency": 5.45
+      },
       "hysteresis_soft2": {
         "episodes": 24,
         "snap_rate": 0.0417,
@@ -160,5 +196,5 @@
       }
     }
   },
-  "elapsed_s": 23.4
+  "elapsed_s": 25.1
 }

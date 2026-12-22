@@ -115,7 +115,7 @@ def main():
     snap_thr = float(np.percentile(neg_scores, 85))
     print(f"[assoc] variants={json.dumps(aucs)} best={best_v} snap_thr={snap_thr:.4f}", flush=True)
 
-    def simulate(arrangement, cost, required):
+    def simulate(arrangement, cost, required, stress_val=0.0, sthr=0.0, dthr=10.0):
         results = []
         for ep in test_eps:
             items = [{"score": it[best_v], "label": it["label"]} for it in ep["items"]]
@@ -129,11 +129,14 @@ def main():
                                  snap_threshold=snap_thr, max_daydream=20,
                                  daydream_relax=0.55, snap_focus_gain=1.6,
                                  min_focus_steps=3, reorient_cost=cost,
-                                 reorient_required=required)
-            hp.step(0.1, token_vec=None, association=0.01)
+                                 reorient_required=required,
+                                 hysteresis_stress_threshold=sthr,
+                                 hysteresis_dopamine_threshold=dthr)
+            hp.step(0.1, token_vec=None, association=0.01, stress=stress_val)
             first = None
             for i, it in enumerate(seq):
-                rec = hp.step(0.1, token_vec=None, association=it["score"])
+                rec = hp.step(0.1, token_vec=None, association=it["score"],
+                              stress=stress_val)
                 if rec["snap"]:
                     first = {"index": i + 1, "label": it["label"]}
                     break
@@ -156,13 +159,18 @@ def main():
            "calib_docs": [int(x) for x in calib_docs],
            "window": WIN, "aucs": aucs, "best_variant": best_v,
            "snap_threshold": round(snap_thr, 4), "results": {}}
-    configs = (("no_hysteresis", 0.0, 1), ("req2_only", 0.0, 2),
-               ("hysteresis_soft2", 0.03, 2), ("hysteresis_cost_soft", 0.05, 1),
-               ("hysteresis_mild", 0.10, 2), ("hysteresis_full", 0.25, 2))
+    configs = (("no_hysteresis", 0.0, 1, 0.0, 0.0, 10.0),
+               ("req2_only", 0.0, 2, 0.0, 0.0, 10.0),
+               ("gated_normal", 0.0, 2, 0.1, 0.5, 0.35),
+               ("gated_stressed", 0.0, 2, 0.9, 0.5, 0.35),
+               ("hysteresis_soft2", 0.03, 2, 0.0, 0.0, 10.0),
+               ("hysteresis_cost_soft", 0.05, 1, 0.0, 0.0, 10.0),
+               ("hysteresis_mild", 0.10, 2, 0.0, 0.0, 10.0),
+               ("hysteresis_full", 0.25, 2, 0.0, 0.0, 10.0))
     for arr in ("transient", "sustained"):
         out["results"][arr] = {}
-        for cname, cost, req in configs:
-            res = simulate(arr, cost, req)
+        for cname, cost, req, stress_val, sthr, dthr in configs:
+            res = simulate(arr, cost, req, stress_val, sthr, dthr)
             out["results"][arr][cname] = res
             print(f"[assoc] {arr} {cname} {json.dumps(res)}", flush=True)
     out["elapsed_s"] = round(time.time() - t0, 1)
