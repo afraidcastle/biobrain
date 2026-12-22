@@ -51,8 +51,10 @@ Protocol v2: BPB (bits/byte) primary; 200k val tokens; n-gram baselines fit on 5
 | GPT-2 124M zero-shot | **1.275** | 32.5% | 9× more params; own tokenizer |
 | **Own `rental_8k` (13.87M)** trainer val | **1.388** | 33.24% | fixed random windows, nll 3.5645 |
 | Own `rental_8k` benchmark slice | **1.449** | 31.70% | 200k contiguous tokens, nll 3.7222 |
-| **Own `rental_16k_35m` (33.70M)** trainer val | **1.293** | 33.66% | 373.6M tokens, nll 3.6186 |
-| Own `rental_16k_35m` benchmark slice | **1.369** | 31.60% | 200k contiguous tokens, nll 3.8300 |
+| **Own `abl_16k_fullkv_gelu_full` (33.69M)** trainer val | **1.291** | **33.89%** | **new best** · full-MHA+GELU · nll 3.6123 |
+| Own `abl_16k_fullkv_gelu_full` benchmark slice | **1.363** | 31.78% | 200k contiguous tokens, nll 3.8128 |
+| Own `rental_16k_35m` (33.70M baseline) trainer val | 1.293 | 33.66% | 373.6M tokens, nll 3.6186 |
+| Own `rental_16k_35m` benchmark slice | 1.369 | 31.60% | 200k contiguous tokens, nll 3.8300 |
 
 - `rental_8k`: d=384, 6 layers, 6 heads, d_ff 1536, ctx 256, V=8192, 13,870,848 params;
   trained **147.456M tokens (9,000 steps, ~3 epochs)** in **682.9 s = 215,915 tok/s** on a rented
@@ -60,8 +62,9 @@ Protocol v2: BPB (bits/byte) primary; 200k val tokens; n-gram baselines fit on 5
   checkpoint `runs/rental_8k/best.pt` (159 MB incl. optimizer); logs `runs/rental_8k/train_log.jsonl`.
 - Monotone val curve: BPB 2.097 @250 → 1.454 @4250 → 1.394 @8000 → **1.388 @9000**.
 - Honest read: 8k (13.87M) is close to GPT-2-124M on top-1 and ~9–14% worse on the fair cross-tokenizer BPB metric;
-  at **16k / 33.70M**, trainer val is **BPB 1.293 / top-1 33.66%** vs GPT-2-124M zero-shot 1.275 / 32.5% (3.7× fewer params;
-  BPB +0.018, top-1 +1.16 pt). GPT-2 is also a 2019 model; we are not claiming Qwen/DeepSeek parity.
+  at **16k / 33.69M (full-MHA + GELU)**, trainer val is **BPB 1.291 / top-1 33.89%** vs GPT-2-124M zero-shot 1.275 / 32.5%
+  (3.7× fewer params; BPB +0.016, top-1 +1.39 pt); benchmark slice is BPB 1.363 / top-1 31.78% vs GPT-2 1.275 / 32.5%
+  (+6.9% BPB). GPT-2 is also a 2019 model; we are not claiming Qwen/DeepSeek parity.
 
 ### Scale run 1 — 16k / 33.70M (`configs/rental_16k_35m_vram.json`, `runs/rental_16k_35m_vram/`)
 - Arch: d=512, 8 layers, 8 heads, d_ff 2048, ctx 256, V=16384, **33.70M params**; trained **373.555M tokens**
@@ -83,6 +86,22 @@ Protocol v2: BPB (bits/byte) primary; 200k val tokens; n-gram baselines fit on 5
 - Task SFT/STaR 16k (`task_sft_results_16k.json`, checkpoints `runs/task_sft_16k/`): arith_open greedy **0% → 33.3% SFT → 70.0%
   STaR** (pass@4 86.7%, sample 55.0%; STaR accepted 432/1600 = 27.0%); sort_numbers 66.7% → **100% SFT** → 86.7% STaR;
   arith_mcq 16.7% → 33.3% → 23.3%; val retention NLL 3.8795 → 5.7292 → 5.9058 (same general-text forgetting tradeoff).
+
+### New best 16k backbone — full-MHA + GELU (`configs/abl_16k_fullkv_gelu_full.json`, `runs/abl_16k_fullkv_gelu_full/`)
+- Arch: arch_v2 block = RMSNorm + RoPE + **full MHA (n_kv_heads=8)** + **GELU MLP (d_ff=2064)**, d=512, 8 layers, 8 heads,
+  ctx 256, V=16384, **33,694,208 params**. Trained **373.555M tokens** (7,600 steps, batch 192 × 1, lr 5e-4 cosine) in
+  **1,346.7 s = 277,392 tok/s** on a rented RTX 4090 48 GB (~20.2 GB VRAM, ~99% util).
+- Trainer val: **NLL 3.6123 / BPB 1.291 / top-1 33.89%** — beats baseline 16k **3.6186 / 1.2935 / 33.66%** (−0.0025 BPB,
+  +0.23 pt top-1). Monotone curve from log: 1.297@4800 → 1.294@5200 → 1.293@5600 → 1.291@7600.
+- Frozen benchmark (`benchmark_v2_results_16k_gelu_full.json`): **BPB 1.363 / top-1 31.78% / nll 3.8128** vs baseline
+  1.369 / 31.60% / 3.8300 — **wins both trainer val and frozen benchmark**. Streaming pg1023: 11,953 read → 11,953 eps;
+  base 34.07% / 3.3003 → episodic 35.48% / 3.2709 (**+1.41 pt, dNLL −0.0293**), recall 99.9% (baseline streaming was
+  35.88%; memory suite has not yet been re-run on this backbone).
+- **Not yet run on the new backbone**: `migrate_cortex` / `compress_memory` / `think_eval` / `sleep_cortex` /
+  `retention_sft`. Existing 16k memory stores, gates, confidence model, sleep adapter and task adapters belong to the
+  baseline `runs/rental_16k_35m_vram` weights; re-encode + recalibrate + retrain adapters before serving chat on it.
+  Active baseline 16k remains `runs/rental_16k_35m_vram/best.pt` until that harness is re-run; new backbone checkpoint is
+  `runs/abl_16k_fullkv_gelu_full/best.pt`.
 
 ### Migrated brain layer for `rental_8k` (`migrate_cortex.py --tag 8k`)
 - **Episodic store**: raw `cortex_v2/episodic_memory_8k.pt` = 31,872 SDR episodes / 4 stream books, 2.14 MB;
@@ -237,23 +256,24 @@ Prototype status (local 8k, RTX 3050, <3 min runs):
     `arch_v2.CortexLMv2` when `cfg["arch"] == "v2"`; full-budget config ready: **`configs/rental_16k_35m_v2.json`**
     (33.76M params, d512 L8 H8 KV4 d_ff1552, V=16384, ctx256, batch192×1, 7,600 steps = 373.6M tokens, lr 5e-4,
     output `runs/rental_16k_35m_v2`).
-  * **Ablations (P36, positive) at 16k/33.7M, 196.6M tokens (4.3 epochs), batch160×4800 steps**:
+  * **Component ablations (P36/P38) at 16k/33.7M, 196.6M tokens (4.3 epochs), batch160×4800 steps** (single-job 4090):
     | Variant | Params | Val NLL | BPB | Top-1 | Notes |
     |---|---|---|---|---|---|
     | baseline (matched tokens) | 33.70M | ~3.65 | ~1.319 | ~32.4% | from full-run log @step4000 |
     | v2 GQA4 (matched tokens) | 33.76M | ~3.66 | ~1.319 | ~32.4% | from full-run log @step4000 |
-    | **v2 full-MHA (KV8, d_ff1376)** | 33.69M | **3.6544** | **1.306** | **33.17%** | clears baseline/v2 by ~0.013 BPB |
-    | v2 + dropout 0.1 | 33.76M | 3.6641 | 1.310 | 32.87% | helps slightly, still below full-MHA |
-    **Finding: GQA KV4 was the main long-run bottleneck; full-MHA with RoPE/RMSNorm/SwiGLU beats v2 at matched
-    params, but still does not beat the baseline at full budget.**
-    Full-budget validation `abl_16k_v2_fullkv_full` (33.69M, batch192×7600 = 373.6M tokens, 1,444 s = **258.6k tok/s**):
-    best **NLL 3.6381 / BPB 1.300 / top-1 33.55% @step 6800** (final 3.6451 / 1.303 / 33.53%) vs baseline
-    **3.6186 / 1.2935 / 33.66%**. Benchmark: **BPB 1.372 / top-1 31.52%** vs baseline 1.369 / 31.60%; streaming
-    episodic **35.61%** vs 35.88%. Full-MHA recovered ~60% of v2's deficit (+0.016 → +0.0065 BPB) and is much closer than
-    v2, but still trails baseline and is ~21% slower. **Do not adopt arch_v2 as-is; baseline 16k remains active.**
-    Next if revisited: full-MHA + dropout/LR/weight-decay ablations; otherwise stop arch_v2 work and focus on memory
-    readout, LoRA expert bank, and self-model/working-memory. Artifacts `runs/abl_16k_v2_fullkv/`,
-    `runs/abl_16k_v2_dropout/`, `runs/abl_16k_v2_fullkv_full/`, `benchmark_v2_results_16k_v2_fullkv.json`.
+    | full-MHA (KV8, d_ff1376) SwiGLU ref | 33.69M | 3.6544 | 1.306 | 33.17% | clears baseline/v2 by ~0.013 BPB |
+    | + dropout 0.1 | 33.69M | 3.6420 | 1.302 | 33.09% | small BPB gain, top-1 slightly lower |
+    | learned positions (no RoPE) | 33.69M | 3.6851 | 1.317 | 32.61% | clearly worse — **RoPE earns its keep** |
+    | lr 3e-4 (vs 5e-4) | 33.69M | 3.7286 | 1.333 | 32.32% | underfits at this budget — keep lr 5e-4 |
+    | LayerNorm (vs RMSNorm) | 33.70M | 3.6631 | 1.309 | 33.02% | slightly worse/similar — keep RMSNorm |
+    | **GELU MLP (d_ff2064)** | 33.69M | **3.6303** | **1.298** | **33.45%** | **winner; also ~9% faster** |
+    **Finding: GQA KV4 was the main long-run bottleneck; full-MHA + RoPE + RMSNorm + GELU is the winning combo.**
+    * Full-MHA SwiGLU full-budget (`abl_16k_v2_fullkv_full`, 1,444 s = 258.6k tok/s): best 3.6381 / BPB 1.300 /
+      33.55% @6800; benchmark 1.372 / 31.52% — recovered ~60% of v2's deficit, still trailed baseline.
+    * **GELU full-MHA full-budget (`abl_16k_fullkv_gelu_full`, 1,346.7 s = 277.4k tok/s): 3.6123 / BPB 1.291 /
+      33.89% — beats baseline 3.6186 / 1.2935 / 33.66% and benchmark 1.363 vs 1.369.** New best 16k backbone; still ~15%
+      slower than baseline (277k vs 328k tok/s). Artifacts `runs/abl_16k_fullkv_gelu_full/`,
+      `benchmark_v2_results_16k_gelu_full.json`; all ablation logs/checkpoints kept under `runs/abl_16k_*`.
 - **Memory cross-attention — negative on single-token lookup, keep sharp retrieval** (`proto_mem_attn.py`,
   `mem_attn_proto_results.json`): 589,906-param trainable gated cross-attention readout (query=hidden, keys=retrieved
   SDR episode keys, values=target token embeddings, learned gate on max-sim/margin/mean-sim, residual to lm_head) over

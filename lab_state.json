@@ -1,7 +1,7 @@
 {
  "project": "bio-brain",
  "created": "2026-12-22T04:03:16+08:00",
- "updated": "2026-12-22T15:19:52+08:00",
+ "updated": "2026-12-22T16:38:48+08:00",
  "cadence": "30m",
  "working_dir": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment",
  "kit_entry": "live.py",
@@ -307,6 +307,12 @@
    "status": "done",
    "note": "best BPB 1.300/top1 33.55 @6800 vs baseline 1.2935/33.66; bench 1.372/31.52 vs 1.369/31.60; streaming epi 35.61 vs 35.88; 258.6k vs 327.6k tok/s; GQA4 was main v2 bottleneck",
    "last_attempt": "2026-12-22T15:19:52+08:00"
+  },
+  "P38": {
+   "title": "ablations + full-budget GELU full-MHA: new best 16k backbone",
+   "status": "done",
+   "note": "trainer BPB 1.291/top1 33.89 vs baseline 1.2935/33.66; bench 1.363/31.78 vs 1.369/31.60; streaming epi 35.48 vs 35.88; 277.4k tok/s. Ablations: GELU beats SwiGLU, RoPE needed (+0.011), RMSNorm>=LayerNorm, lr5e-4 right, dropout tiny. Memory/sleep/task suite not yet rerun on new base.",
+   "last_attempt": "2026-12-22T16:38:48+08:00"
   }
  },
  "last_tick": "2026-12-22T08:30:55+08:00",

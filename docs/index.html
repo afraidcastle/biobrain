@@ -56,7 +56,7 @@
           </div>
           <div class="hero-stats" aria-label="Key results">
             <div><b>33.7M</b><span>cortex parameters</span></div>
-            <div><b>1.2935</b><span>val BPB · 16k model</span></div>
+            <div><b>1.291</b><span>val BPB · GELU 16k</span></div>
             <div><b>12.2×</b><span>memory compression</span></div>
             <div><b>0.031</b><span>confidence ECE</span></div>
           </div>
@@ -237,25 +237,25 @@
 
         <div class="stat-grid">
           <div class="stat-card reveal"><span class="mono">cortex</span><b>33.7M</b><span>params · 16k vocab</span><small>13.87M at 8k vocab</small></div>
-          <div class="stat-card reveal"><span class="mono">trainer val</span><b>1.2935</b><span>BPB · 33.66% top-1</span><small>best baseline 16k</small></div>
-          <div class="stat-card reveal"><span class="mono">benchmark</span><b>1.369</b><span>BPB · 31.60% top-1</span><small>GPT-2-124M: 1.275 / 32.5%</small></div>
-          <div class="stat-card reveal"><span class="mono">memory</span><b>0.183 MB</b><span>12.2× compressed</span><small>2,048 prototypes · gated 36.5%</small></div>
-          <div class="stat-card reveal"><span class="mono">calibration</span><b>0.031</b><span>ECE · AUROC 0.838</span><small>Brier 0.149 · 16k cortex</small></div>
-          <div class="stat-card reveal"><span class="mono">streaming read</span><b>35.88%</b><span>top-1 · +0.47 pt</span><small>base 35.41% → episodic 35.88%</small></div>
+          <div class="stat-card reveal"><span class="mono">trainer val</span><b>1.291</b><span>BPB · 33.89% top-1</span><small>full-MHA + GELU · beats baseline</small></div>
+          <div class="stat-card reveal"><span class="mono">benchmark</span><b>1.363</b><span>BPB · 31.78% top-1</span><small>GPT-2-124M: 1.275 / 32.5%</small></div>
+          <div class="stat-card reveal"><span class="mono">memory</span><b>0.183 MB</b><span>12.2× compressed</span><small>16k baseline · gated 36.5%</small></div>
+          <div class="stat-card reveal"><span class="mono">calibration</span><b>0.031</b><span>ECE · AUROC 0.838</span><small>16k baseline · Brier 0.149</small></div>
+          <div class="stat-card reveal"><span class="mono">streaming read</span><b>35.88%</b><span>top-1 · +0.47 pt</span><small>16k baseline · base 35.41% → episodic</small></div>
         </div>
 
         <div class="results-grid">
           <article class="card chart-card reveal">
             <div class="card-top"><span class="mono">benchmark BPB ↓</span><span class="pill">lower is better</span></div>
             <h3>Bits per byte on held-out books</h3>
-            <div class="bar-chart" role="img" aria-label="Benchmark bits per byte: GPT-2 124M 1.275, own 16k 1.369, own 8k 1.449, bigram 2.318, unigram 2.707">
+            <div class="bar-chart" role="img" aria-label="Benchmark bits per byte: GPT-2 124M 1.275, own 16k 1.363, own 8k 1.449, bigram 2.318, unigram 2.707">
               <div class="bar-row ref"><span class="bar-label">GPT-2-124M <em>reference</em></span><div class="bar-track"><i style="--w:47.1%;--c:linear-gradient(90deg,#7f8eb3,#b9c6e6)"></i></div><b>1.275</b></div>
-              <div class="bar-row"><span class="bar-label">BioBrain 16k · 33.7M</span><div class="bar-track"><i style="--w:50.6%;--c:linear-gradient(90deg,#2bb89a,#67f0c4)"></i></div><b>1.369</b></div>
+              <div class="bar-row"><span class="bar-label">BioBrain 16k · 33.7M</span><div class="bar-track"><i style="--w:50.4%;--c:linear-gradient(90deg,#2bb89a,#67f0c4)"></i></div><b>1.363</b></div>
               <div class="bar-row"><span class="bar-label">BioBrain 8k · 13.9M</span><div class="bar-track"><i style="--w:53.5%;--c:linear-gradient(90deg,#2f7f9e,#63c2e8)"></i></div><b>1.449</b></div>
               <div class="bar-row"><span class="bar-label">Bigram baseline</span><div class="bar-track"><i style="--w:85.6%;--c:linear-gradient(90deg,#435277,#7b8bb3)"></i></div><b>2.318</b></div>
               <div class="bar-row"><span class="bar-label">Unigram baseline</span><div class="bar-track"><i style="--w:100%;--c:linear-gradient(90deg,#3a4560,#667391)"></i></div><b>2.707</b></div>
             </div>
-            <p class="note">The 33.7M model is within <b>7.4%</b> of GPT-2-124M on this benchmark slice and within <b>1.4%</b> on trainer validation BPB (different eval slice: 1.47M tokens). It is not a GPT-2 replacement — it is a small-model research platform.</p>
+            <p class="note">The 33.7M GELU full-MHA model is within <b>6.9%</b> of GPT-2-124M on this benchmark slice and within <b>1.25%</b> on trainer validation BPB (different eval slice: 1.47M tokens). It is not a GPT-2 replacement — it is a small-model research platform.</p>
           </article>
 
           <article class="card chart-card reveal">
@@ -295,10 +295,10 @@
           </div>
           <div class="table-scroll">
             <table>
-              <thead><tr><th>Capability</th><th>8k (13.87M)</th><th>16k (33.70M)</th><th>Protocol</th></tr></thead>
+              <thead><tr><th>Capability</th><th>8k (13.87M)</th><th>16k best (33.69M)</th><th>Protocol</th></tr></thead>
               <tbody>
-                <tr><td><b>Language modelling</b><br><span class="muted">trainer val BPB / top-1</span></td><td>1.388 / 33.24%</td><td><b>1.2935 / 33.66%</b></td><td>1.47M held-out tokens</td></tr>
-                <tr><td><b>Frozen benchmark</b><br><span class="muted">BPB / top-1</span></td><td>1.449 / 31.70%</td><td><b>1.369 / 31.60%</b></td><td>200k held-out tokens</td></tr>
+                <tr><td><b>Language modelling</b><br><span class="muted">trainer val BPB / top-1</span></td><td>1.388 / 33.24%</td><td><b>1.291 / 33.89%</b></td><td>1.47M held-out tokens · GELU full-MHA</td></tr>
+                <tr><td><b>Frozen benchmark</b><br><span class="muted">BPB / top-1</span></td><td>1.449 / 31.70%</td><td><b>1.363 / 31.78%</b></td><td>200k held-out tokens · GELU full-MHA</td></tr>
                 <tr><td><b>Streaming episodic read</b><br><span class="muted">top-1 base → episodic</span></td><td>29.99 → 30.92% <em class="up">+0.94 pt</em></td><td><b>35.41 → 35.88% <em class="up">+0.47 pt</em></b></td><td>11,953 read-once episodes · recall 99.9–100%</td></tr>
                 <tr><td><b>Gated memory cloze</b><br><span class="muted">base → gated with memory</span></td><td>30.2 → <b>36.5%</b></td><td>33.3 → <b>36.5%</b></td><td>96 multiple-choice cloze tasks</td></tr>
                 <tr><td><b>Calibrated confidence</b><br><span class="muted">ECE / Brier / AUROC</span></td><td>0.022 / 0.156 / 0.808</td><td><b>0.031 / 0.149 / 0.838</b></td><td>7-feature monitor</td></tr>
@@ -307,6 +307,7 @@
               </tbody>
             </table>
           </div>
+          <p class="note">16k language-modelling rows use the new <b>full-MHA + GELU</b> backbone (`runs/abl_16k_fullkv_gelu_full`). Streaming, gated-cloze, calibration, sleep and task rows are measured on the baseline 16k backbone until the memory/sleep/task suite is re-run on the new base.</p>
         </div>
 
         <div class="two-col">
@@ -409,21 +410,21 @@
             <div class="tl-body">
               <span class="mono">196.6M-token ablations</span>
               <h3>Full MHA recovers most of the gap</h3>
-              <p>Full-MHA (33.69M) reached <b>BPB 1.306 / top-1 33.17%</b> vs v2/baseline ~1.319 at the same token point. Dropout 0.1 helped slightly (1.310).</p>
+              <p>Full-MHA (33.69M) reached <b>BPB 1.306 / top-1 33.17%</b> vs v2/baseline ~1.319 at the same token point. Dropout 0.1 helped slightly (1.302), learned positions hurt (1.317), lr 3e-4 underfit (1.333), LayerNorm was neutral (1.309).</p>
             </div>
           </div>
           <div class="tl-item reveal">
             <span class="tl-dot blue"></span>
             <div class="tl-body">
-              <span class="mono">full budget · validation</span>
-              <h3>Full-MHA closes 60% of the deficit — still second</h3>
-              <p>Best <b>BPB 1.300 / 33.55%</b> @6,800 vs baseline 1.2935 / 33.66%, and ~21% slower. Component ablations (learned-pos, LR, GELU, LayerNorm, dropout) now isolate what remains worth keeping.</p>
+              <span class="mono">full budget · 373.6M tokens</span>
+              <h3>GELU full-MHA finally beats the baseline</h3>
+              <p>Full-MHA SwiGLU closed 60% of the gap (1.300 vs 1.2935). Swapping SwiGLU for <b>GELU (d_ff 2064)</b> at matched params broke through: <b>BPB 1.291 / top-1 33.89%</b>, benchmark <b>1.363 / 31.78%</b>, ~15% slower. New best 16k backbone; memory/sleep/task suite to re-run.</p>
             </div>
           </div>
         </div>
         <div class="callout warm reveal">
-          <span class="mono">keep the baseline</span>
-          <p>The baseline 16k transformer remains the active backbone. A new architecture gets adopted only if it beats it on the frozen benchmark at matched budget — not just in a promising short run.</p>
+          <span class="mono">new best backbone</span>
+          <p>Ablations earned their keep: full-MHA + RoPE + RMSNorm + GELU beats baseline 16k on trainer val and the frozen benchmark. RoPE is essential, RMSNorm/LR stay, dropout is negligible; the remaining cost is ~15% slower throughput and a memory suite that must be recalibrated on the new base.</p>
         </div>
       </div>
     </section>
@@ -440,7 +441,7 @@
           <article class="card limit reveal"><span class="mono">NEG-01</span><h3>No general assistant</h3><p>Free-form generation is weak and open-ended arithmetic/sorting without verifier scaffolding sits near 0%. This is a 34M next-token cortex, not a chat model.</p></article>
           <article class="card limit reveal"><span class="mono">NEG-02</span><h3>Cross-attention memory lost</h3><p>Trainable memory cross-attention scored 2.76 NLL in-store vs 1.32 for sharp retrieval — soft attention is the wrong tool for exact single-token recall.</p></article>
           <article class="card limit reveal"><span class="mono">NEG-03</span><h3>Prototype memory trades fidelity</h3><p>The 12.2× compressed prototype store is tiny and keeps gated cloze at 36.5%, but exact per-document recall degrades; surprise pruning preserves more detail.</p></article>
-          <article class="card limit reveal"><span class="mono">NEG-04</span><h3>arch_v2 did not beat baseline</h3><p>Short-run gains did not extrapolate to 8 epochs. Full-MHA recovered most of the deficit but remained ~0.5% behind and ~21% slower.</p></article>
+          <article class="card limit reveal"><span class="mono">NEG-04</span><h3>arch_v2 needed a second round of ablations</h3><p>GQA KV4 + SwiGLU v2 lost at 8 epochs. Full-MHA recovered most of the gap; swapping SwiGLU for GELU then beat baseline 16k (1.291 vs 1.2935) but costs ~15% throughput and still needs the memory/sleep/task suite re-run.</p></article>
           <article class="card limit reveal"><span class="mono">NEG-05</span><h3>Gates are task-shaped</h3><p>TPR-0.85 calibration works on sentence-prefix cloze prompts; per-token max-sim fails there because memory and unseen distributions overlap. Thresholds must be recalibrated per task.</p></article>
           <article class="card limit reveal"><span class="mono">NEG-06</span><h3>Not self-aware — and not close</h3><p>It has calibrated uncertainty and provenance, but no persistent self-model, global workspace, agency, or theory of mind. We do not claim awareness; we measure functional self-monitoring only.</p></article>
         </div>
@@ -459,9 +460,9 @@
             <span class="pill teal">now</span>
             <h3>Memory &amp; routing</h3>
             <ul class="ticks">
+              <li>Adopt GELU full-MHA base; re-run memory, sleep and task harness on it.</li>
               <li>Wire expert-bank router into chat and long-lived sessions.</li>
               <li>Scale memory readout to span-level / multi-token targets.</li>
-              <li>Finish arch ablations; adopt only clear wins.</li>
             </ul>
           </div>
           <div class="road-card reveal">

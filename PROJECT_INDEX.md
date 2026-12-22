@@ -27,8 +27,9 @@ Root: `C:\Users\User\OneDrive\Desktop\Experiment`
 ## Active artifacts quick reference
 
 - **8k cortex**: `runs/rental_8k/best.pt` (13.87M; trainer BPB 1.388 / benchmark 1.449); sleep adapter `runs/rental_8k/sleep_lora.pt`; task adapter `runs/ret_lora64_replay_8k/star_lora.pt`.
-- **16k cortex (best baseline)**: `runs/rental_16k_35m_vram/best.pt` (33.70M; trainer BPB 1.2935 / benchmark 1.369); sleep `runs/rental_16k_35m_vram/sleep_lora.pt`; task `runs/ret_lora64_replay_16k/star_lora.pt`.
-- **arch_v2 experiments**: `runs/rental_16k_35m_v2/` (GQA4 v2, lost at full budget), `runs/abl_16k_v2_fullkv/` (full-MHA ablation winner, BPB 1.306 @196.6M tokens), `runs/abl_16k_v2_dropout/`, `runs/abl_16k_v2_fullkv_full/` (full-budget validation: BPB 1.300 best / 1.372 benchmark, still behind baseline 1.2935 / 1.369).
+- **16k cortex — new best LM backbone**: `runs/abl_16k_fullkv_gelu_full/best.pt` (33.69M; full-MHA + GELU, trainer BPB **1.291** / top-1 **33.89%**, benchmark **1.363** / 31.78%, streaming episodic 35.48%); memory/sleep/task suite not yet re-run on this base.
+- **16k baseline (still active chat memory harness)**: `runs/rental_16k_35m_vram/best.pt` (33.70M; trainer BPB 1.2935 / benchmark 1.369; streaming 35.88%); sleep `runs/rental_16k_35m_vram/sleep_lora.pt`; task `runs/ret_lora64_replay_16k/star_lora.pt`; memory artifacts/gates/confidence belong to this base.
+- **arch_v2 experiments**: `runs/rental_16k_35m_v2/` (GQA4 v2, lost at full budget), `runs/abl_16k_fullkv_gelu_full/` (full-budget winner: 1.291 vs baseline 1.2935), `runs/abl_16k_fullkv_gelu/`, `runs/abl_16k_fullkv_layernorm/`, `runs/abl_16k_fullkv_lr3e4/`, `runs/abl_16k_v2_fullkv_full/` (SwiGLU full-MHA: 1.300), `runs/abl_16k_v2_fullkv/`, `runs/abl_16k_v2_dropout/`.
 - **Active memory**: `cortex_v2/episodic_memory_8k_compressed.pt` + `memory_gate_8k_compressed.json` (8k chat default, 0.47 MB); 16k stores/gates in `cortex_v2/*_16k*`.
 - **Bundles**: upload from `dist/` (see `RENTAL_RUNBOOK.md`).
 - **Superseded runs**: `_archive/superseded_runs/` (smoke v2 and full-FT retention ablations; old full-FT `runs/task_sft*` still in `runs/` for reference).
