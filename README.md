@@ -483,6 +483,12 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    (threshold transfer from 6 calib docs noisy). **Divided attention** (2 subject vectors + background): three-way
    accuracy **.467 vs .333 chance**, but severe interference/winner-take-all — subject B recall ~1.0 while subject A
    mean recall .358; split attention is unstable. Head artifact: `runs/metal_16k/subject_relevance_head.pt`.
+   **Cortisol/stress drive** (`cortisol.py`, wired into `HypnagogicPivot.step(stress=...)`): rolling accuracy below
+   threshold (0.60) raises cortisol; recovery decays it. High cortisol raises the effective low-focus threshold
+   (+.35·stress), extends daydream caps (+6·stress steps), and deepens relaxation (-.25·stress). Controlled
+   low-accuracy→recovery diagnostic (`cortisol_eval.py`): low phase stress .15→1.0 and daydream fraction
+   **0% → 91.3%** (no-stress baseline 0% because focus .32 > .30); recovery stress→0 and daydream 18.7%;
+   16 daydream entries. Controller diagnostic, not yet end-to-end task accuracy.
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage

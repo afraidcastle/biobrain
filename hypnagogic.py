@@ -56,19 +56,23 @@ class HypnagogicPivot:
                                   for s, t in zip(self.subject_vec, tv)])
         self.pivots += 1
 
-    def step(self, focus_level, token_vec=None, association=None):
+    def step(self, focus_level, token_vec=None, association=None, stress=0.0):
         if association is None:
             if token_vec is None:
                 raise ValueError("token_vec or association required")
             assoc = self.association(token_vec)
         else:
             assoc = float(association)
+        st = float(_clamp(stress, 0.0, 1.0))
+        eff_low_focus = self.low_focus + 0.35 * st
+        eff_max_daydream = self.max_daydream + int(round(6.0 * st))
+        eff_relax = max(0.25, self.daydream_relax - 0.25 * st)
         entered = False
         snap = False
         pivot = False
-        if self.state == "focused" and self.focus_lock <= 0 and focus_level < self.low_focus:
+        if self.state == "focused" and self.focus_lock <= 0 and focus_level < eff_low_focus:
             self.state = "daydream"
-            self.daydream_left = self.max_daydream
+            self.daydream_left = eff_max_daydream
             self.daydreams += 1
             entered = True
         if self.state == "daydream":
@@ -95,7 +99,7 @@ class HypnagogicPivot:
                     self._pivot(token_vec)  # strong subject word pivots thought
                     pivot = True
         if self.state == "daydream":
-            focus_gain = self.daydream_relax
+            focus_gain = eff_relax
         elif snap:
             focus_gain = self.snap_focus_gain
         else:

@@ -1,0 +1,40 @@
+{
+  "no_stress": {
+    "use_stress": false,
+    "daydream_low": 0,
+    "daydream_recover": 0,
+    "daydream_low_frac": 0.0,
+    "daydream_recover_frac": 0.0,
+    "stress_end_low": 0.15,
+    "stress_peak": 0.15,
+    "stress_end_recover": 0.15,
+    "final_state": {
+      "state": "focused",
+      "daydream_left": 0,
+      "focus_lock": 0,
+      "snaps": 0,
+      "daydreams": 0,
+      "pivots": 0
+    }
+  },
+  "with_stress": {
+    "use_stress": true,
+    "daydream_low": 137,
+    "daydream_recover": 28,
+    "daydream_low_frac": 0.9133,
+    "daydream_recover_frac": 0.1867,
+    "stress_end_low": 1.0,
+    "stress_peak": 1.0,
+    "stress_end_recover": 0.0,
+    "final_state": {
+      "state": "focused",
+      "daydream_left": 0,
+      "focus_lock": 0,
+      "snaps": 0,
+      "daydreams": 16,
+      "pivots": 0
+    }
+  },
+  "elapsed_s": 0.0,
+  "note": "controlled accuracy schedule (0.25 low -> 0.90 recovery); controller diagnostic"
+}
