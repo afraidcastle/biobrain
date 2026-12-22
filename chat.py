@@ -144,6 +144,115 @@ def run_task_adapter(tb, prompt, kind):
     out = tb.generate_text(prompt, tokens=12, temperature=0.0, use_memory=False, alpha=0.0)
     return out.split("\n")[0].strip(), False, "greedy"
 
+def is_question_prompt(text):
+    s = (text or "").strip()
+    if not s:
+        return False
+    if s.endswith("?"):
+        return True
+    return bool(re.match(r"^(who|what|where|when|why|how|which|is|are|was|were|did|does|do|"
+                         r"can|could|would|should|tell me|explain|describe|give me)\b", s, re.I))
+
+
+_QUOTE_STOP = set("""a an the and or but if of in on at to for with about from by as is are was were be been being
+do does did can could would should will shall may might must i you he she it we they his her their our your my me
+this that these those there here what who whom whose which when where why how tell please explain describe give
+book books text passage passages story stories say says said""".split())
+_QUOTE_CACHE = {}
+
+
+def _load_doc_text(brain, doc_id):
+    key = str(doc_id)
+    info = brain.docs.get(key, {})
+    bid = str(info.get("id") or "").replace("pg", "")
+    if bid:
+        p = Path("corpus_v2/stream") / f"pg{bid}.txt"
+        if p.exists():
+            return p.read_text(encoding="utf-8", errors="ignore"), info
+    return str(info.get("text") or ""), info
+
+
+def _doc_snippets(brain, doc_id):
+    key = str(doc_id)
+    text, info = _load_doc_text(brain, doc_id)
+    cached = _QUOTE_CACHE.get(key)
+    if cached and cached["n"] == len(text):
+        return cached
+    snips = []
+    seen = set()
+    head_lines = [ln.strip() for ln in text[:800].splitlines() if ln.strip()]
+    kept = []
+    for ln in head_lines:
+        low = ln.lower()
+        if low.startswith(("contents", "chapter", "preface", "table of contents")):
+            break
+        kept.append(ln)
+        if len(kept) >= 4:
+            break
+    head_lines = kept
+    if head_lines:
+        head = re.sub(r"\s+", " ", " ".join(head_lines))[:280]
+        snips.append(("header", head, head.lower()))
+        seen.add(head.lower())
+    for m in re.finditer(r"[^.!?\n][^.!?]{20,360}[.!?]", text):
+        sent = re.sub(r"\s+", " ", m.group(0)).strip()
+        low = sent.lower()
+        if 25 <= len(sent) <= 360 and low not in seen:
+            seen.add(low)
+            snips.append(("sentence", sent, low))
+    cached = {"n": len(text), "info": info, "snips": snips}
+    _QUOTE_CACHE[key] = cached
+    return cached
+
+
+def find_quotes(brain, query, k=3):
+    """Extractive search over stored book texts (no model generation)."""
+    q = (query or "").strip()
+    words = [w for w in re.findall(r"[a-z0-9']+", q.lower()) if len(w) > 1 and w not in _QUOTE_STOP]
+    if not words:
+        words = [w for w in re.findall(r"[a-z0-9']+", q.lower()) if len(w) > 1]
+    author_q = bool(re.search(r"\b(who wrote|author|written by|writer)\b", q, re.I))
+    if not words:
+        return []
+    results = []
+    for doc_id in brain.docs:
+        sn = _doc_snippets(brain, doc_id)
+        info = sn["info"]
+        title = str(info.get("title") or f"doc {doc_id}")
+        tlow = title.lower()
+        title_hits = sum(1 for w in words if w in tlow)
+        for kind, sent, slow in sn["snips"]:
+            hits = sum(1 for w in words if w in slow)
+            if hits == 0:
+                continue
+            score = float(hits)
+            if kind == "header":
+                if title_hits:
+                    score += 1.5 * title_hits
+                if author_q:
+                    score += 1.5
+            elif title_hits:
+                score += 0.25 * title_hits
+            # reward sentences covering more distinct query terms
+            score += 0.25 * hits
+            results.append({
+                "doc_id": doc_id, "title": title, "source": info.get("source"),
+                "id": info.get("id"), "url": info.get("url"), "kind": kind,
+                "score": round(score, 2), "quote": sent,
+            })
+    results.sort(key=lambda r: (-r["score"], r["kind"] != "header"))
+    out, seen = [], set()
+    for r in results:
+        key = (r["doc_id"], r["quote"].lower())
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(r)
+        if len(out) >= int(k):
+            break
+    return out
+
+
 HELP = """Commands:
   /teach <input> => <target>   teach the hippocampus a new association (stored for sleep)
   /think [seed]                free-running thought: spreading activation over learned semantic memory
@@ -161,6 +270,8 @@ HELP = """Commands:
   /own sem <token_id> [k]      semantic bridge: top next-token successors of a BPE token id
   /own sleep [N|path] [steps]  consolidate a held-out book (N) or text file into own-cortex LoRA (replay + guard)
   /own task [on|off|status|<prompt>]  route arithmetic/sorting prompts to the retention task adapter (or run one)
+  /own quote <query>           extractive search over stored books (quotes + citations, no generation)
+  /own mode [honest|raw]       chat behaviour: honest = quote/task or abstain; raw = old free-form continuation
   /ask <question>              grounded answer: active cortex (own 16k GELU by default, else GPT-2) + episodic memory, citing docs
   /selftalk [turns] [topic]    run the two-hemisphere self-talk loop (Right memory/affect <-> Left language)
   /predict [words]             free-running thought through the recurrent predictive cortex (predict.pt)
@@ -393,6 +504,7 @@ def main():
     task_brain = None                          # lazy retention task adapter (arithmetic/sorting)
     task_error = None
     task_auto = True
+    chat_mode = "honest"
     own_mon = None                             # calibrated confidence monitor for own cortex
     own_active = (not args.no_own) and OWN_CKPT.exists() and OWN_MEM.exists()
 
@@ -713,6 +825,7 @@ def main():
                     print(f"  [own] task adapter: {OWN_TASK_LORA} | exists={OWN_TASK_LORA.exists()} | "
                           f"auto={task_auto} | loaded={task_brain is not None}"
                           + (f" | error={task_error}" if task_error else ""))
+                    print(f"  [own] chat mode: {chat_mode} (honest = quote/task or abstain; raw = free continuation)")
                 elif sub == "on":
                     b = ensure_own()
                     own_active = True
@@ -872,26 +985,30 @@ def main():
                         print("  [usage] /own ask <question about text it has read>")
                         continue
                     b = ensure_own()
-                    res = b.ask(rest, tokens=40, alpha=b.alpha, temperature=0.7, monitor=own_mon)
-                    srcs = res.get("sources") or []
-                    if srcs:
-                        print("  [own ask] memory sources:")
-                        for s in srcs[:3]:
-                            print(f"    - {str(s.get('title', '?'))[:88]} | {s.get('source')} "
-                                  f"| sim {s.get('best_sim')} | {str(s.get('url', ''))[:90]}")
+                    if detect_task_prompt(rest):
+                        tb = ensure_task_brain()
+                        if tb is not None:
+                            kind = detect_task_prompt(rest)
+                            ans, verified, how = run_task_adapter(tb, rest, kind)
+                            print(f"  [own ask] routed to task adapter | {how}"
+                                  f"{' (verified)' if verified else ' (unverified)'}")
+                            print(f"Brain> {ans}")
+                            continue
+                    qs = find_quotes(b, rest, k=3)
+                    if qs and qs[0]["score"] >= 2.0:
+                        top = qs[0]
+                        print(f"  [own ask] extractive answer (no generation) | {top['title']} | "
+                              f"score {top['score']} | {top['source']} | {top['url']}")
+                        print(f"Brain> \"{top['quote']}\"")
+                        if len(qs) > 1:
+                            print(f"  [own ask] other matches: " + "; ".join(
+                                f"{q['title']} ({q['score']})" for q in qs[1:3]))
                     else:
-                        print("  [own ask] no episodic source matched (read first: /own read)")
-                    cf = res.get("confidence") or {}
-                    line = (f"  [own ask] confidence: top1 {cf.get('top1_prob')} P | "
-                            f"entropy {cf.get('entropy')} nats | best_source_sim {cf.get('best_source_sim')}")
-                    if cf.get("memory_gate") is not None:
-                        line += f" | gate {cf['memory_gate']}"
-                        if not cf.get("used_memory", True):
-                            line += " (memory skipped)"
-                    if cf.get("calibrated_p") is not None:
-                        line += f" | calibrated P(correct) {cf['calibrated_p']}"
-                    print(line)
-                    print(f"Brain> {res.get('answer', '')}")
+                        print("  [own ask] not enough evidence in memory to answer reliably "
+                              "(no confident passage matched).")
+                        for q in qs[:2]:
+                            print(f"    closest: [{q['title']}] (score {q['score']}) {q['quote'][:180]}")
+                        print("  [own ask] try /own quote <keywords> or /own task <arithmetic template>.")
                 elif sub == "task":
                     arg = rest.strip()
                     if arg.lower() in ("", "status"):
@@ -922,6 +1039,28 @@ def main():
                         print(f"  [own task] adapter={OWN_TASK_LORA.name} | kind={kind} | "
                               f"{how}{' (verified)' if verified else ' (unverified)'}")
                         print(f"Brain> {(arg + ans).strip()}")
+                elif sub == "quote":
+                    if not rest:
+                        print("  [usage] /own quote <keywords or question>")
+                        continue
+                    b = ensure_own()
+                    qs = find_quotes(b, rest, k=3)
+                    if not qs:
+                        print("  [own quote] no passage in the stored books matched that query.")
+                        continue
+                    print(f"  [own quote] extractive search (no generation) | {len(qs)} match(es):")
+                    for i, q in enumerate(qs, 1):
+                        print(f"   {i}. [{q['title']} | {q['kind']} | score {q['score']}] {q['source']} · {q['url']}")
+                        print(f"      \"{q['quote']}\"")
+                elif sub == "mode":
+                    arg = rest.strip().lower()
+                    if arg in ("", "status"):
+                        print(f"  [own mode] {chat_mode} (honest = quote/task or abstain; raw = free continuation)")
+                    elif arg in ("honest", "raw"):
+                        chat_mode = arg
+                        print(f"  [own mode] -> {chat_mode}")
+                    else:
+                        print("  [usage] /own mode [honest|raw]")
                 elif sub == "sem":
                     b = ensure_own()
                     if b.bridge is None:
@@ -938,8 +1077,9 @@ def main():
                     print(f"  [own sem] token {tid} ({b.cortex.decode([tid])!r}) -> {desc}")
                 else:
                     print("  [usage] /own [status|on|off | read <N|path> [max_tokens] | "
-                          "recall <cue> | gen <prompt> | ask <question> | sem <token_id> [k] | "
-                          "sleep [N|path] [steps] | task [on|off|status|<prompt>]]")
+                          "recall <cue> | gen <prompt> | ask <question> | quote <query> | "
+                          "mode [honest|raw] | sem <token_id> [k] | sleep [N|path] [steps] | "
+                          "task [on|off|status|<prompt>]]")
             except Exception as e:
                 print(f"  [own] error: {type(e).__name__}: {e}")
             continue
@@ -1195,6 +1335,26 @@ def main():
                         print(f"Brain> {(prompt + ans).strip()}")
                         last_word = raw.split()[-1].lower() if raw.split() else last_word
                         continue
+                if chat_mode == "honest":
+                    if is_question_prompt(prompt):
+                        qs = find_quotes(b, prompt, k=3)
+                        if qs and qs[0]["score"] >= 2.0:
+                            top = qs[0]
+                            print(f"  [own quote] {top['title']} | score {top['score']} | "
+                                  f"{top['source']} · {top['url']}")
+                            print(f"Brain> \"{top['quote']}\"")
+                        else:
+                            print("  [own] no confident passage matched (honest mode — no free-form answer).")
+                            print("Brain> I'm a 34M research model and can't answer that reliably yet. "
+                                  "Try /own quote <keywords>, /own task <arithmetic template>, "
+                                  "or /own gen <text> for raw continuation.")
+                    else:
+                        print("  [own] honest mode — raw continuation is disabled for normal chat.")
+                        print("Brain> I'm a small research model: I can verify arithmetic templates "
+                              "(/own task), search stored books (/own quote <query>), "
+                              "or continue text (/own gen <prompt>).")
+                    last_word = raw.split()[-1].lower() if raw.split() else last_word
+                    continue
                 txt = b.generate_text(prompt, tokens=48, temperature=0.75, top_k=40,
                                       use_memory=(b.episodes > 0), alpha=b.alpha,
                                       repetition_penalty=1.15)
