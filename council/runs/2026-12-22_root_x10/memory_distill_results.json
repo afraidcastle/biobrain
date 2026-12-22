@@ -1,0 +1,37 @@
+{
+  "train_prompts": 200,
+  "train_rows_used": 83,
+  "eval_prompts": 120,
+  "steps": 40,
+  "batch": 4,
+  "lora_params": 526336,
+  "val_before": {
+    "n": 19921,
+    "nll": 3.8465198360110113,
+    "top1": 0.32262436624667434
+  },
+  "val_after": {
+    "n": 19921,
+    "nll": 3.9154547129844985,
+    "top1": 0.3135886752673059
+  },
+  "val_delta_nll": 0.0689,
+  "accepted": false,
+  "loss_first": 3.0873,
+  "loss_last": 2.6667,
+  "eval_train_prompts": {
+    "n": 83,
+    "base_top1": 0.04819277108433735,
+    "teacher_memory_top1": 0.9518072289156626,
+    "distilled_no_memory_top1": 0.3132530120481928
+  },
+  "eval_heldout_prompts": {
+    "n": 120,
+    "base_top1": 0.4666666666666667,
+    "teacher_memory_top1": 0.85,
+    "distilled_no_memory_top1": 0.4083333333333333
+  },
+  "lora_saved": null,
+  "elapsed_s": 53.4,
+  "errors": []
+}

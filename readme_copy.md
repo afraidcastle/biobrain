@@ -410,6 +410,50 @@ Prototype status (local 8k, RTX 3050, <3 min runs):
 Next prototype steps: (a) extend `arch_v2` to ctx 512 and train longer at 35M with retained task/memory harness;
 (b) memory cross-attn v2 with span targets + gate supervision; (c) LoRA expert-bank router; (d) MoE at 60M rung.
 
+### Efficiency snapshot (measured; 16k GELU full-MHA + merged 10× root)
+- **Training compute:** 33.69M params trained on **373.6M tokens (~11.1 tokens/param — undertrained vs
+  compute-optimal budgets)**, 7,600 steps × batch 192 × ctx 256, 1,346.7 s (~22.4 min) on a rented 4090 =
+  **277.4k tok/s** (~56 effective TFLOP/s, ~75.5 PFLOP total). More tokens/data at the same size is cheaper
+  leverage than more parameters.
+- **Quality per parameter:** BPB **1.291** vs GPT-2-124M **1.275** — **3.7× fewer parameters** for only
+  **+1.25% BPB**; benchmark BPB 1.363. Strong parameter efficiency.
+- **Storage:** checkpoint 386 MB on disk (includes dead optimizer state; pure fp32 weights 134.8 MB, bf16 ~67 MB);
+  sleep LoRA 2.1 MB, task LoRA 17 MB, metal router 74 KB, bridge gate 5.6 KB. 10× memory root 34.5 MB total
+  (gist 11.44 + exact 22.32 + span 0.75 MB) for 318,720 tokens (~108 B/token; gist ~36 B/token); 1× root 3.44 MB.
+- **Runtime/GPU:** local RTX 3050 4 GB, merged 10× root peaks **884 MB allocated / 944 MB reserved**
+  (metal stack 749 MB / 1.10 GB); naive generation **~24 tok/s** (no KV cache), context steps flat
+  ~0.35–0.39 s regardless of length because >256 tokens are truncated; span lookup ~0.026 s;
+  gate+bridge adds ~60 ms prompt overhead. Startup cortex load ~3.3 s + brain load ~1.8 s.
+- **Not yet measured/optimized:** power per token, KV-cache incremental decoding, quantization (bf16/int8/4-bit),
+  batched generation. These are straightforward efficiency wins.
+
+### Beyond parameter scaling — prioritized non-parameter roadmap (start here)
+Scaling parameters is only one lever; the current evidence points to the following higher-leverage work at the
+same 33.7M size (parameter scaling remains a later controlled rung):
+1. **Make memory useful, not just stored** — memory-conditioned training/sleep distillation (train cortex to
+   exploit retrieved memory), context-aligned SDR keys, span-level readout; corrected 10× cloze is still null
+   (`158/280` gated = base, p=1.0), while the learned bridge improves stored-prefix readout (NLL −1.84 vs −1.49
+   gate-only, 0 unseen-val harm).
+   *Started:* bridge + metal stack wired into `chat.py`; first episodic→cortical LoRA distillation
+   (`distill_memory_lora.py`) was rejected by its val-retention guard (val NLL +0.069; heldout stored
+   prompts: base .467 / memory teacher .850 / distilled .408). Negative first result — next: more
+   teacher examples, lower-LR/replay schedule, and heldout-generalization checks.
+2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
+   dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
+3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage
+   (53/280), statistical power; make improvements falsifiable before scaling.
+4. **Task/post-training** — richer synthetic tasks, scratchpad/STaR, propose→verify, retention-safe multi-task
+   adapters; arith_mcq task expert only .267 vs .200 base, sort .867 vs .733.
+5. **Inference efficiency** — KV-cache decoding, quantization/4-bit, batching, faster attention; ~24 tok/s naive.
+6. **Continual learning** — auto re-encode memory after `/own sleep`, episodic→LoRA consolidation with replay/guard,
+   broader router/expert data.
+7. **Structured memory compression** — prototypes/summaries hybrid with salient-exact spans; better pruning policy
+   than surprise-50.
+8. **System-2/control** — confidence calibration, abstention, retrieval tools, cited QA, better routing/verification.
+
+Only scale parameters after data tokens, memory utilization, measurement quality, and training recipe are stronger —
+otherwise 3.7× compute buys ~1% BPB and the model still barely uses its memory.
+
 ---
 
 ## 3. Evidence rules — what counts as "comparable at smaller scale"
