@@ -448,6 +448,9 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    full-val Δ **+0.0024**, heldout stored prompts **.4667→.4917**, memory-active (n=51) **.0588→.0784**
    (teacher .961). Modest but retention-safe consolidation; adapter saved as
    `runs/metal_16k/memory_distill_lora_v6.pt`, not default-wired into chat (no broad general gain).
+   **Tuning sweep** (`tune_memory_distill.py`): best is finer-checkpoint v6 at **step 15** (val Δ **+0.0014**,
+   heldout stored **.4667→.4917**, memory-active **.0588→.0784**; adapter `runs/metal_16k/tune_lora_last2_m5.pt`).
+   3-layer lr1e-4, rank128, attention-only, MLP-only and lr3e-4 sweeps did not beat it (all plateau ≤.0784).
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage

@@ -1,0 +1,97 @@
+{
+  "tag": "last2_lr3",
+  "layers": [
+    6,
+    7
+  ],
+  "rank": 64,
+  "targets": "all",
+  "lr": 0.0003,
+  "steps": 40,
+  "monitor": 5,
+  "replay_weight": 1.0,
+  "anchor_weight": 0.01,
+  "lora_params": 1052672,
+  "checkpoints": [
+    {
+      "step": 5,
+      "val_delta": 0.0009,
+      "mem_active": 0.0588,
+      "loss_m": 6.11,
+      "loss_r": 3.103
+    },
+    {
+      "step": 10,
+      "val_delta": 0.0044,
+      "mem_active": 0.0784,
+      "loss_m": 5.794,
+      "loss_r": 3.181
+    },
+    {
+      "step": 15,
+      "val_delta": 0.0072,
+      "mem_active": 0.0784,
+      "loss_m": 5.205,
+      "loss_r": 3.216
+    },
+    {
+      "step": 20,
+      "val_delta": 0.0139,
+      "mem_active": 0.0784,
+      "loss_m": 6.02,
+      "loss_r": 3.191
+    },
+    {
+      "step": 25,
+      "val_delta": 0.024,
+      "mem_active": 0.0784,
+      "loss_m": 5.066,
+      "loss_r": 3.091
+    },
+    {
+      "step": 30,
+      "val_delta": 0.038,
+      "mem_active": 0.0784,
+      "loss_m": 4.697,
+      "loss_r": 3.266
+    },
+    {
+      "step": 35,
+      "val_delta": 0.0543,
+      "mem_active": 0.0588,
+      "loss_m": 4.082,
+      "loss_r": 2.725
+    },
+    {
+      "step": 40,
+      "val_delta": 0.0778,
+      "mem_active": 0.0588,
+      "loss_m": 3.97,
+      "loss_r": 3.122
+    }
+  ],
+  "accepted": true,
+  "best_step": 10,
+  "val_full_delta": 0.003,
+  "eval_heldout": {
+    "n": 120,
+    "base_top1": 0.4667,
+    "teacher_memory_top1": 0.85,
+    "distilled_no_memory_top1": 0.4833
+  },
+  "eval_teacher_active": {
+    "n": 51,
+    "base_top1": 0.0588,
+    "teacher_memory_top1": 0.9608,
+    "distilled_no_memory_top1": 0.0784
+  },
+  "eval_train_rows": {
+    "n": 150,
+    "base_top1": 0.0667,
+    "teacher_memory_top1": 0.9333,
+    "distilled_no_memory_top1": 0.0933
+  },
+  "elapsed_s": 65.4,
+  "errors": [],
+  "lora_saved": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\runs\\metal_16k\\tune_lora_last2_lr3.pt"
+}

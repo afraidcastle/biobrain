@@ -1,0 +1,111 @@
+{
+  "tag": "last2_m5",
+  "layers": [
+    6,
+    7
+  ],
+  "rank": 64,
+  "targets": "all",
+  "lr": 0.0002,
+  "steps": 50,
+  "monitor": 5,
+  "replay_weight": 1.0,
+  "anchor_weight": 0.01,
+  "lora_params": 1052672,
+  "checkpoints": [
+    {
+      "step": 5,
+      "val_delta": 0.0005,
+      "mem_active": 0.0588,
+      "loss_m": 6.148,
+      "loss_r": 3.103
+    },
+    {
+      "step": 10,
+      "val_delta": 0.001,
+      "mem_active": 0.0588,
+      "loss_m": 5.842,
+      "loss_r": 3.175
+    },
+    {
+      "step": 15,
+      "val_delta": 0.0022,
+      "mem_active": 0.0784,
+      "loss_m": 5.384,
+      "loss_r": 3.216
+    },
+    {
+      "step": 20,
+      "val_delta": 0.0038,
+      "mem_active": 0.0784,
+      "loss_m": 6.098,
+      "loss_r": 3.191
+    },
+    {
+      "step": 25,
+      "val_delta": 0.0057,
+      "mem_active": 0.0784,
+      "loss_m": 5.332,
+      "loss_r": 3.075
+    },
+    {
+      "step": 30,
+      "val_delta": 0.0096,
+      "mem_active": 0.0784,
+      "loss_m": 5.02,
+      "loss_r": 3.247
+    },
+    {
+      "step": 35,
+      "val_delta": 0.0157,
+      "mem_active": 0.0784,
+      "loss_m": 4.457,
+      "loss_r": 2.7
+    },
+    {
+      "step": 40,
+      "val_delta": 0.0254,
+      "mem_active": 0.0784,
+      "loss_m": 4.299,
+      "loss_r": 3.097
+    },
+    {
+      "step": 45,
+      "val_delta": 0.0366,
+      "mem_active": 0.0588,
+      "loss_m": 3.658,
+      "loss_r": 3.134
+    },
+    {
+      "step": 50,
+      "val_delta": 0.0421,
+      "mem_active": 0.0588,
+      "loss_m": 5.033,
+      "loss_r": 3.028
+    }
+  ],
+  "accepted": true,
+  "best_step": 15,
+  "val_full_delta": 0.0014,
+  "eval_heldout": {
+    "n": 120,
+    "base_top1": 0.4667,
+    "teacher_memory_top1": 0.85,
+    "distilled_no_memory_top1": 0.4917
+  },
+  "eval_teacher_active": {
+    "n": 51,
+    "base_top1": 0.0588,
+    "teacher_memory_top1": 0.9608,
+    "distilled_no_memory_top1": 0.0784
+  },
+  "eval_train_rows": {
+    "n": 150,
+    "base_top1": 0.0667,
+    "teacher_memory_top1": 0.9333,
+    "distilled_no_memory_top1": 0.0933
+  },
+  "elapsed_s": 74.9,
+  "errors": [],
+  "lora_saved": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\runs\\metal_16k\\tune_lora_last2_m5.pt"
+}
