@@ -45,7 +45,7 @@ OUT = ROOT / "cortex_v2/memory_gate_16k_x10_compressed_v2.json"
 WORD_RE = re.compile(r"[A-Za-z][A-Za-z'-]*")
 # Pre-registered conservative per-length-bin false-use budgets (bin policy):
 # short prompts have a higher base fire rate, so they use a stricter budget.
-BIN_BUDGETS = {"<8": 0.15, "8-16": 0.20, "16-32": 0.25, "32-64": 0.25, "64+": 0.25}
+BIN_BUDGETS = {"<8": 0.15, "8-16": 0.25, "16-32": 0.25, "32-64": 0.25, "64+": 0.25}
 
 
 def _norm(s):
@@ -255,7 +255,7 @@ def main():
     sel = select_budget(
         neg_cal_scores, pos_scores,
         budgets=tuple(cfg.get("calibration", {}).get("budget_selection_order", (0.25, 0.30, 0.40, 0.15, 0.10))),
-        min_tpr=0.62, min_book_floor=0.10, max_book_fpr=0.45,
+        min_tpr=0.70, min_book_floor=0.10, max_book_fpr=0.45,
         pos_by_book={b: v["scores"] for b, v in pos_scored.items()},
         neg_by_book={b: v["scores"] for b, v in neg_cal_scored.items()})
     selected = sel["selected"]

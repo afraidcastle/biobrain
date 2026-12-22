@@ -1,0 +1,3113 @@
+{
+  "meta": {
+    "name": "biobrain_qa_x10_small",
+    "seed": 20261222,
+    "index_mode": "active_store",
+    "book_ids": [
+      "1023",
+      "1257",
+      "145",
+      "16328",
+      "2147",
+      "78075",
+      "2465",
+      "78091",
+      "3296",
+      "78047",
+      "78053",
+      "78032",
+      "1661",
+      "78025",
+      "5122",
+      "59892",
+      "730",
+      "158",
+      "78009",
+      "2160",
+      "345",
+      "110",
+      "245",
+      "69608",
+      "601",
+      "98",
+      "284",
+      "63469",
+      "1342",
+      "78016",
+      "78013",
+      "78017",
+      "1727",
+      "161",
+      "68957",
+      "2413",
+      "36034",
+      "78104",
+      "768",
+      "78019"
+    ],
+    "source": "all store docs: Bleak House (pg1023), The three musketeers (pg1257), Middlemarch (pg145), Beowulf: An Anglo-Saxon Epic Poem (pg16328), The Works of Edgar Allan Poe — Volume 1 (pg2147), The eclipse of Russia (pg78075), Carmen (pg2465), Records of Captain Clapperton's last expedition to Africa, Vol. 1 (of 2) (pg78091), The Confessions of St. Augustine (pg3296), The dogaressas of Venice (the wives of the doges) (pg78047), Field Artillery Training. 1914 (pg78053), Twelve years in the army (pg78032), The Adventures of Sherlock Holmes (pg1661), Main currents in American thought (pg78025), The Trail of the Lonesome Pine (pg5122), Changeling, and Other Stories (pg59892), Oliver Twist (pg730), Emma (pg158), A guide to the history of physical education (pg78009), The Expedition of Humphry Clinker (pg2160), Dracula (pg345), Tess of the d'Urbervilles: A Pure Woman (pg110), Life on the Mississippi (pg245), Weird Tales, Volume 1, Number 4, June, 1923: The unique magazine (pg69608), The Monk: A Romance (pg601), A Tale of Two Cities (pg98), The House of Mirth (pg284), Washington Confidential (pg63469), Pride and Prejudice (pg1342), Herman Melville (pg78016), Arrian on coursing (pg78013), The Swiss family Robinson (pg78017), The Odyssey (pg1727), Sense and Sensibility (pg161), Weird Tales, Volume 1, Number 1, March 1923: The unique magazine (pg68957), Madame Bovary (pg2413), White nights, and other stories (pg36034), An historical account of all the voyages round the world, performed by English navigators, vol. 4 of 4 (pg78104), Wuthering Heights (pg768), An historical account of all the voyages round the world, performed by English navigators, vol. 3 of 4 (pg78019)",
+    "negatives_source": "9 configured books + absent-term vocabulary",
+    "all_store_docs": true,
+    "neg_books": [
+      "36",
+      "1259",
+      "78103",
+      "78120",
+      "223",
+      "393",
+      "10007",
+      "23",
+      "78118"
+    ],
+    "split_rule": "per-type rounded 70/30 (test when counter % 10 in {0,3,7})",
+    "counts": {
+      "total": 207,
+      "positives": 167,
+      "negatives": 40,
+      "by_type": {
+        "author_metadata": 23,
+        "author_topic": 64,
+        "entity": 40,
+        "cloze": 40,
+        "negative_absent_term": 20,
+        "negative_unindexed_sentence": 20
+      },
+      "by_split": {
+        "test": 63,
+        "dev": 144
+      },
+      "by_split_negative": {
+        "test|neg=False": 51,
+        "dev|neg=False": 116,
+        "test|neg=True": 12,
+        "dev|neg=True": 28
+      }
+    },
+    "fields": {
+      "query": "text sent to retrieval",
+      "doc_id": "indexed store doc id (0..3) for positives",
+      "doc_title": "expected source book",
+      "answer_keywords": "keywords that must appear in the returned quote",
+      "answer_span": "source sentence containing the answer (positives)",
+      "negative": "true if the index should abstain"
+    },
+    "notes": "Automatically generated; no hand-authored queries. Dev/test split stratified by type; negatives include unindexed-book sentences and absent-term questions."
+  },
+  "items": [
+    {
+      "id": "author_metadata-000",
+      "type": "author_metadata",
+      "split": "test",
+      "query": "Who wrote Bleak House?",
+      "doc_id": "0",
+      "doc_title": "Bleak House",
+      "id_": "1023",
+      "answer_keywords": [
+        "dickens"
+      ],
+      "answer_name": "Charles Dickens",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-001",
+      "type": "author_metadata",
+      "split": "dev",
+      "query": "Who is the author of Bleak House?",
+      "doc_id": "0",
+      "doc_title": "Bleak House",
+      "id_": "1023",
+      "answer_keywords": [
+        "dickens"
+      ],
+      "answer_name": "Charles Dickens",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-002",
+      "type": "author_metadata",
+      "split": "dev",
+      "query": "Who is the writer of Bleak House?",
+      "doc_id": "0",
+      "doc_title": "Bleak House",
+      "id_": "1023",
+      "answer_keywords": [
+        "dickens"
+      ],
+      "answer_name": "Charles Dickens",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-003",
+      "type": "author_metadata",
+      "split": "test",
+      "query": "Who wrote The three musketeers?",
+      "doc_id": "1",
+      "doc_title": "The three musketeers",
+      "id_": "1257",
+      "answer_keywords": [
+        "dumas"
+      ],
+      "answer_name": "Alexandre Dumas",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-004",
+      "type": "author_metadata",
+      "split": "dev",
+      "query": "Who is the author of The three musketeers?",
+      "doc_id": "1",
+      "doc_title": "The three musketeers",
+      "id_": "1257",
+      "answer_keywords": [
+        "dumas"
+      ],
+      "answer_name": "Alexandre Dumas",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-005",
+      "type": "author_metadata",
+      "split": "dev",
+      "query": "Who is the writer of The three musketeers?",
+      "doc_id": "1",
+      "doc_title": "The three musketeers",
+      "id_": "1257",
+      "answer_keywords": [
+        "dumas"
+      ],
+      "answer_name": "Alexandre Dumas",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-006",
+      "type": "author_metadata",
+      "split": "dev",
+      "query": "Who wrote Middlemarch?",
+      "doc_id": "2",
+      "doc_title": "Middlemarch",
+      "id_": "145",
+      "answer_keywords": [
+        "eliot"
+      ],
+      "answer_name": "George Eliot",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-007",
+      "type": "author_metadata",
+      "split": "test",
+      "query": "Who is the author of Middlemarch?",
+      "doc_id": "2",
+      "doc_title": "Middlemarch",
+      "id_": "145",
+      "answer_keywords": [
+        "eliot"
+      ],
+      "answer_name": "George Eliot",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-008",
+      "type": "author_metadata",
+      "split": "dev",
+      "query": "Who is the writer of Middlemarch?",
+      "doc_id": "2",
+      "doc_title": "Middlemarch",
+      "id_": "145",
+      "answer_keywords": [
+        "eliot"
+      ],
+      "answer_name": "George Eliot",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-009",
+      "type": "author_metadata",
+      "split": "dev",
+      "query": "Who translated Beowulf: An Anglo-Saxon Epic Poem?",
+      "doc_id": "3",
+      "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
+      "id_": "16328",
+      "answer_keywords": [
+        "lesslie",
+        "hall"
+      ],
+      "answer_name": "J. Lesslie Hall",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-010",
+      "type": "author_metadata",
+      "split": "test",
+      "query": "Who is the translator of Beowulf: An Anglo-Saxon Epic Poem?",
+      "doc_id": "3",
+      "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
+      "id_": "16328",
+      "answer_keywords": [
+        "lesslie",
+        "hall"
+      ],
+      "answer_name": "J. Lesslie Hall",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-011",
+      "type": "author_metadata",
+      "split": "dev",
+      "query": "Who wrote Carmen?",
+      "doc_id": "6",
+      "doc_title": "Carmen",
+      "id_": "2465",
+      "answer_keywords": [
+        "merimee"
+      ],
+      "answer_name": "Prosper Merimee",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-012",
+      "type": "author_metadata",
+      "split": "dev",
+      "query": "Who is the author of Carmen?",
+      "doc_id": "6",
+      "doc_title": "Carmen",
+      "id_": "2465",
+      "answer_keywords": [
+        "merimee"
+      ],
+      "answer_name": "Prosper Merimee",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-013",
+      "type": "author_metadata",
+      "split": "test",
+      "query": "Who is the writer of Carmen?",
+      "doc_id": "6",
+      "doc_title": "Carmen",
+      "id_": "2465",
+      "answer_keywords": [
+        "merimee"
+      ],
+      "answer_name": "Prosper Merimee",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-014",
+      "type": "author_metadata",
+      "split": "dev",
+      "query": "Who wrote The Adventures of Sherlock Holmes?",
+      "doc_id": "12",
+      "doc_title": "The Adventures of Sherlock Holmes",
+      "id_": "1661",
+      "answer_keywords": [
+        "doyle",
+        "conan"
+      ],
+      "answer_name": "Arthur Conan Doyle",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-015",
+      "type": "author_metadata",
+      "split": "dev",
+      "query": "Who is the author of The Adventures of Sherlock Holmes?",
+      "doc_id": "12",
+      "doc_title": "The Adventures of Sherlock Holmes",
+      "id_": "1661",
+      "answer_keywords": [
+        "doyle",
+        "conan"
+      ],
+      "answer_name": "Arthur Conan Doyle",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-016",
+      "type": "author_metadata",
+      "split": "dev",
+      "query": "Who is the writer of The Adventures of Sherlock Holmes?",
+      "doc_id": "12",
+      "doc_title": "The Adventures of Sherlock Holmes",
+      "id_": "1661",
+      "answer_keywords": [
+        "doyle",
+        "conan"
+      ],
+      "answer_name": "Arthur Conan Doyle",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-017",
+      "type": "author_metadata",
+      "split": "test",
+      "query": "Who wrote The Trail of the Lonesome Pine?",
+      "doc_id": "14",
+      "doc_title": "The Trail of the Lonesome Pine",
+      "id_": "5122",
+      "answer_keywords": [
+        "fox"
+      ],
+      "answer_name": "John Fox, Jr.",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-018",
+      "type": "author_metadata",
+      "split": "dev",
+      "query": "Who is the author of The Trail of the Lonesome Pine?",
+      "doc_id": "14",
+      "doc_title": "The Trail of the Lonesome Pine",
+      "id_": "5122",
+      "answer_keywords": [
+        "fox"
+      ],
+      "answer_name": "John Fox, Jr.",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-019",
+      "type": "author_metadata",
+      "split": "dev",
+      "query": "Who is the writer of The Trail of the Lonesome Pine?",
+      "doc_id": "14",
+      "doc_title": "The Trail of the Lonesome Pine",
+      "id_": "5122",
+      "answer_keywords": [
+        "fox"
+      ],
+      "answer_name": "John Fox, Jr.",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-020",
+      "type": "author_metadata",
+      "split": "test",
+      "query": "Who wrote Changeling, and Other Stories?",
+      "doc_id": "15",
+      "doc_title": "Changeling, and Other Stories",
+      "id_": "59892",
+      "answer_keywords": [
+        "byrne"
+      ],
+      "answer_name": "Donn Byrne",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-021",
+      "type": "author_metadata",
+      "split": "dev",
+      "query": "Who is the author of Changeling, and Other Stories?",
+      "doc_id": "15",
+      "doc_title": "Changeling, and Other Stories",
+      "id_": "59892",
+      "answer_keywords": [
+        "byrne"
+      ],
+      "answer_name": "Donn Byrne",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_metadata-022",
+      "type": "author_metadata",
+      "split": "dev",
+      "query": "Who is the writer of Changeling, and Other Stories?",
+      "doc_id": "15",
+      "doc_title": "Changeling, and Other Stories",
+      "id_": "59892",
+      "answer_keywords": [
+        "byrne"
+      ],
+      "answer_name": "Donn Byrne",
+      "negative": false,
+      "source": "title page metadata"
+    },
+    {
+      "id": "author_topic-000",
+      "type": "author_topic",
+      "split": "test",
+      "query": "Who wrote the book that mentions tulkinghorn?",
+      "doc_id": "0",
+      "doc_title": "Bleak House",
+      "id_": "1023",
+      "answer_keywords": [
+        "dickens"
+      ],
+      "answer_name": "Charles Dickens",
+      "term": "tulkinghorn",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-001",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who is the author of the novel featuring tulkinghorn?",
+      "doc_id": "0",
+      "doc_title": "Bleak House",
+      "id_": "1023",
+      "answer_keywords": [
+        "dickens"
+      ],
+      "answer_name": "Charles Dickens",
+      "term": "tulkinghorn",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-002",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions gridley?",
+      "doc_id": "0",
+      "doc_title": "Bleak House",
+      "id_": "1023",
+      "answer_keywords": [
+        "dickens"
+      ],
+      "answer_name": "Charles Dickens",
+      "term": "gridley",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-003",
+      "type": "author_topic",
+      "split": "test",
+      "query": "Who is the author of the novel featuring gridley?",
+      "doc_id": "0",
+      "doc_title": "Bleak House",
+      "id_": "1023",
+      "answer_keywords": [
+        "dickens"
+      ],
+      "answer_name": "Charles Dickens",
+      "term": "gridley",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-004",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions carstone?",
+      "doc_id": "0",
+      "doc_title": "Bleak House",
+      "id_": "1023",
+      "answer_keywords": [
+        "dickens"
+      ],
+      "answer_name": "Charles Dickens",
+      "term": "carstone",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-005",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who is the author of the novel featuring carstone?",
+      "doc_id": "0",
+      "doc_title": "Bleak House",
+      "id_": "1023",
+      "answer_keywords": [
+        "dickens"
+      ],
+      "answer_name": "Charles Dickens",
+      "term": "carstone",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-006",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions vhole?",
+      "doc_id": "0",
+      "doc_title": "Bleak House",
+      "id_": "1023",
+      "answer_keywords": [
+        "dickens"
+      ],
+      "answer_name": "Charles Dickens",
+      "term": "vhole",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-007",
+      "type": "author_topic",
+      "split": "test",
+      "query": "Who is the author of the novel featuring vhole?",
+      "doc_id": "0",
+      "doc_title": "Bleak House",
+      "id_": "1023",
+      "answer_keywords": [
+        "dickens"
+      ],
+      "answer_name": "Charles Dickens",
+      "term": "vhole",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-008",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions dessessart?",
+      "doc_id": "1",
+      "doc_title": "The three musketeers",
+      "id_": "1257",
+      "answer_keywords": [
+        "dumas"
+      ],
+      "answer_name": "Alexandre Dumas",
+      "term": "dessessart",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-009",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who is the author of the novel featuring dessessart?",
+      "doc_id": "1",
+      "doc_title": "The three musketeers",
+      "id_": "1257",
+      "answer_keywords": [
+        "dumas"
+      ],
+      "answer_name": "Alexandre Dumas",
+      "term": "dessessart",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-010",
+      "type": "author_topic",
+      "split": "test",
+      "query": "Who wrote the book that mentions rochellai?",
+      "doc_id": "1",
+      "doc_title": "The three musketeers",
+      "id_": "1257",
+      "answer_keywords": [
+        "dumas"
+      ],
+      "answer_name": "Alexandre Dumas",
+      "term": "rochellai",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-011",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who is the author of the novel featuring rochellai?",
+      "doc_id": "1",
+      "doc_title": "The three musketeers",
+      "id_": "1257",
+      "answer_keywords": [
+        "dumas"
+      ],
+      "answer_name": "Alexandre Dumas",
+      "term": "rochellai",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-012",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions strongbox?",
+      "doc_id": "1",
+      "doc_title": "The three musketeers",
+      "id_": "1257",
+      "answer_keywords": [
+        "dumas"
+      ],
+      "answer_name": "Alexandre Dumas",
+      "term": "strongbox",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-013",
+      "type": "author_topic",
+      "split": "test",
+      "query": "Who is the author of the novel featuring strongbox?",
+      "doc_id": "1",
+      "doc_title": "The three musketeers",
+      "id_": "1257",
+      "answer_keywords": [
+        "dumas"
+      ],
+      "answer_name": "Alexandre Dumas",
+      "term": "strongbox",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-014",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions vaugirard?",
+      "doc_id": "1",
+      "doc_title": "The three musketeers",
+      "id_": "1257",
+      "answer_keywords": [
+        "dumas"
+      ],
+      "answer_name": "Alexandre Dumas",
+      "term": "vaugirard",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-015",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who is the author of the novel featuring vaugirard?",
+      "doc_id": "1",
+      "doc_title": "The three musketeers",
+      "id_": "1257",
+      "answer_keywords": [
+        "dumas"
+      ],
+      "answer_name": "Alexandre Dumas",
+      "term": "vaugirard",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-016",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions farebrother?",
+      "doc_id": "2",
+      "doc_title": "Middlemarch",
+      "id_": "145",
+      "answer_keywords": [
+        "eliot"
+      ],
+      "answer_name": "George Eliot",
+      "term": "farebrother",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-017",
+      "type": "author_topic",
+      "split": "test",
+      "query": "Who is the author of the novel featuring farebrother?",
+      "doc_id": "2",
+      "doc_title": "Middlemarch",
+      "id_": "145",
+      "answer_keywords": [
+        "eliot"
+      ],
+      "answer_name": "George Eliot",
+      "term": "farebrother",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-018",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions raffles?",
+      "doc_id": "2",
+      "doc_title": "Middlemarch",
+      "id_": "145",
+      "answer_keywords": [
+        "eliot"
+      ],
+      "answer_name": "George Eliot",
+      "term": "raffles",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-019",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who is the author of the novel featuring raffles?",
+      "doc_id": "2",
+      "doc_title": "Middlemarch",
+      "id_": "145",
+      "answer_keywords": [
+        "eliot"
+      ],
+      "answer_name": "George Eliot",
+      "term": "raffles",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-020",
+      "type": "author_topic",
+      "split": "test",
+      "query": "Who wrote the book that mentions chettam?",
+      "doc_id": "2",
+      "doc_title": "Middlemarch",
+      "id_": "145",
+      "answer_keywords": [
+        "eliot"
+      ],
+      "answer_name": "George Eliot",
+      "term": "chettam",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-021",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who is the author of the novel featuring chettam?",
+      "doc_id": "2",
+      "doc_title": "Middlemarch",
+      "id_": "145",
+      "answer_keywords": [
+        "eliot"
+      ],
+      "answer_name": "George Eliot",
+      "term": "chettam",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-022",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions fitchett?",
+      "doc_id": "2",
+      "doc_title": "Middlemarch",
+      "id_": "145",
+      "answer_keywords": [
+        "eliot"
+      ],
+      "answer_name": "George Eliot",
+      "term": "fitchett",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-023",
+      "type": "author_topic",
+      "split": "test",
+      "query": "Who is the author of the novel featuring fitchett?",
+      "doc_id": "2",
+      "doc_title": "Middlemarch",
+      "id_": "145",
+      "answer_keywords": [
+        "eliot"
+      ],
+      "answer_name": "George Eliot",
+      "term": "fitchett",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-024",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions higelac?",
+      "doc_id": "3",
+      "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
+      "id_": "16328",
+      "answer_keywords": [
+        "lesslie",
+        "hall"
+      ],
+      "answer_name": "J. Lesslie Hall",
+      "term": "higelac",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-025",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who is the author of the novel featuring higelac?",
+      "doc_id": "3",
+      "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
+      "id_": "16328",
+      "answer_keywords": [
+        "lesslie",
+        "hall"
+      ],
+      "answer_name": "J. Lesslie Hall",
+      "term": "higelac",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-026",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions wealhtheow?",
+      "doc_id": "3",
+      "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
+      "id_": "16328",
+      "answer_keywords": [
+        "lesslie",
+        "hall"
+      ],
+      "answer_name": "J. Lesslie Hall",
+      "term": "wealhtheow",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-027",
+      "type": "author_topic",
+      "split": "test",
+      "query": "Who is the author of the novel featuring wealhtheow?",
+      "doc_id": "3",
+      "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
+      "id_": "16328",
+      "answer_keywords": [
+        "lesslie",
+        "hall"
+      ],
+      "answer_name": "J. Lesslie Hall",
+      "term": "wealhtheow",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-028",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions ecglaf?",
+      "doc_id": "3",
+      "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
+      "id_": "16328",
+      "answer_keywords": [
+        "lesslie",
+        "hall"
+      ],
+      "answer_name": "J. Lesslie Hall",
+      "term": "ecglaf",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-029",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who is the author of the novel featuring ecglaf?",
+      "doc_id": "3",
+      "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
+      "id_": "16328",
+      "answer_keywords": [
+        "lesslie",
+        "hall"
+      ],
+      "answer_name": "J. Lesslie Hall",
+      "term": "ecglaf",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-030",
+      "type": "author_topic",
+      "split": "test",
+      "query": "Who wrote the book that mentions wonred?",
+      "doc_id": "3",
+      "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
+      "id_": "16328",
+      "answer_keywords": [
+        "lesslie",
+        "hall"
+      ],
+      "answer_name": "J. Lesslie Hall",
+      "term": "wonred",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-031",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who is the author of the novel featuring wonred?",
+      "doc_id": "3",
+      "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
+      "id_": "16328",
+      "answer_keywords": [
+        "lesslie",
+        "hall"
+      ],
+      "answer_name": "J. Lesslie Hall",
+      "term": "wonred",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-032",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions tuerto?",
+      "doc_id": "6",
+      "doc_title": "Carmen",
+      "id_": "2465",
+      "answer_keywords": [
+        "merimee"
+      ],
+      "answer_name": "Prosper Merimee",
+      "term": "tuerto",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-033",
+      "type": "author_topic",
+      "split": "test",
+      "query": "Who is the author of the novel featuring tuerto?",
+      "doc_id": "6",
+      "doc_title": "Carmen",
+      "id_": "2465",
+      "answer_keywords": [
+        "merimee"
+      ],
+      "answer_name": "Prosper Merimee",
+      "term": "tuerto",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-034",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions maquila?",
+      "doc_id": "6",
+      "doc_title": "Carmen",
+      "id_": "2465",
+      "answer_keywords": [
+        "merimee"
+      ],
+      "answer_name": "Prosper Merimee",
+      "term": "maquila",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-035",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who is the author of the novel featuring maquila?",
+      "doc_id": "6",
+      "doc_title": "Carmen",
+      "id_": "2465",
+      "answer_keywords": [
+        "merimee"
+      ],
+      "answer_name": "Prosper Merimee",
+      "term": "maquila",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-036",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions pastia?",
+      "doc_id": "6",
+      "doc_title": "Carmen",
+      "id_": "2465",
+      "answer_keywords": [
+        "merimee"
+      ],
+      "answer_name": "Prosper Merimee",
+      "term": "pastia",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-037",
+      "type": "author_topic",
+      "split": "test",
+      "query": "Who is the author of the novel featuring pastia?",
+      "doc_id": "6",
+      "doc_title": "Carmen",
+      "id_": "2465",
+      "answer_keywords": [
+        "merimee"
+      ],
+      "answer_name": "Prosper Merimee",
+      "term": "pastia",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-038",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions dancaire?",
+      "doc_id": "6",
+      "doc_title": "Carmen",
+      "id_": "2465",
+      "answer_keywords": [
+        "merimee"
+      ],
+      "answer_name": "Prosper Merimee",
+      "term": "dancaire",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-039",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who is the author of the novel featuring dancaire?",
+      "doc_id": "6",
+      "doc_title": "Carmen",
+      "id_": "2465",
+      "answer_keywords": [
+        "merimee"
+      ],
+      "answer_name": "Prosper Merimee",
+      "term": "dancaire",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-040",
+      "type": "author_topic",
+      "split": "test",
+      "query": "Who wrote the book that mentions balmoral?",
+      "doc_id": "12",
+      "doc_title": "The Adventures of Sherlock Holmes",
+      "id_": "1661",
+      "answer_keywords": [
+        "doyle",
+        "conan"
+      ],
+      "answer_name": "Arthur Conan Doyle",
+      "term": "balmoral",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-041",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who is the author of the novel featuring balmoral?",
+      "doc_id": "12",
+      "doc_title": "The Adventures of Sherlock Holmes",
+      "id_": "1661",
+      "answer_keywords": [
+        "doyle",
+        "conan"
+      ],
+      "answer_name": "Arthur Conan Doyle",
+      "term": "balmoral",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-042",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions openshaw?",
+      "doc_id": "12",
+      "doc_title": "The Adventures of Sherlock Holmes",
+      "id_": "1661",
+      "answer_keywords": [
+        "doyle",
+        "conan"
+      ],
+      "answer_name": "Arthur Conan Doyle",
+      "term": "openshaw",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-043",
+      "type": "author_topic",
+      "split": "test",
+      "query": "Who is the author of the novel featuring openshaw?",
+      "doc_id": "12",
+      "doc_title": "The Adventures of Sherlock Holmes",
+      "id_": "1661",
+      "answer_keywords": [
+        "doyle",
+        "conan"
+      ],
+      "answer_name": "Arthur Conan Doyle",
+      "term": "openshaw",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-044",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions briony?",
+      "doc_id": "12",
+      "doc_title": "The Adventures of Sherlock Holmes",
+      "id_": "1661",
+      "answer_keywords": [
+        "doyle",
+        "conan"
+      ],
+      "answer_name": "Arthur Conan Doyle",
+      "term": "briony",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-045",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who is the author of the novel featuring briony?",
+      "doc_id": "12",
+      "doc_title": "The Adventures of Sherlock Holmes",
+      "id_": "1661",
+      "answer_keywords": [
+        "doyle",
+        "conan"
+      ],
+      "answer_name": "Arthur Conan Doyle",
+      "term": "briony",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-046",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions grimesby?",
+      "doc_id": "12",
+      "doc_title": "The Adventures of Sherlock Holmes",
+      "id_": "1661",
+      "answer_keywords": [
+        "doyle",
+        "conan"
+      ],
+      "answer_name": "Arthur Conan Doyle",
+      "term": "grimesby",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-047",
+      "type": "author_topic",
+      "split": "test",
+      "query": "Who is the author of the novel featuring grimesby?",
+      "doc_id": "12",
+      "doc_title": "The Adventures of Sherlock Holmes",
+      "id_": "1661",
+      "answer_keywords": [
+        "doyle",
+        "conan"
+      ],
+      "answer_name": "Arthur Conan Doyle",
+      "term": "grimesby",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-048",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions loretta?",
+      "doc_id": "14",
+      "doc_title": "The Trail of the Lonesome Pine",
+      "id_": "5122",
+      "answer_keywords": [
+        "fox"
+      ],
+      "answer_name": "John Fox, Jr.",
+      "term": "loretta",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-049",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who is the author of the novel featuring loretta?",
+      "doc_id": "14",
+      "doc_title": "The Trail of the Lonesome Pine",
+      "id_": "5122",
+      "answer_keywords": [
+        "fox"
+      ],
+      "answer_name": "John Fox, Jr.",
+      "term": "loretta",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-050",
+      "type": "author_topic",
+      "split": "test",
+      "query": "Who wrote the book that mentions cannel?",
+      "doc_id": "14",
+      "doc_title": "The Trail of the Lonesome Pine",
+      "id_": "5122",
+      "answer_keywords": [
+        "fox"
+      ],
+      "answer_name": "John Fox, Jr.",
+      "term": "cannel",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-051",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who is the author of the novel featuring cannel?",
+      "doc_id": "14",
+      "doc_title": "The Trail of the Lonesome Pine",
+      "id_": "5122",
+      "answer_keywords": [
+        "fox"
+      ],
+      "answer_name": "John Fox, Jr.",
+      "term": "cannel",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-052",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions bluegrass?",
+      "doc_id": "14",
+      "doc_title": "The Trail of the Lonesome Pine",
+      "id_": "5122",
+      "answer_keywords": [
+        "fox"
+      ],
+      "answer_name": "John Fox, Jr.",
+      "term": "bluegrass",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-053",
+      "type": "author_topic",
+      "split": "test",
+      "query": "Who is the author of the novel featuring bluegrass?",
+      "doc_id": "14",
+      "doc_title": "The Trail of the Lonesome Pine",
+      "id_": "5122",
+      "answer_keywords": [
+        "fox"
+      ],
+      "answer_name": "John Fox, Jr.",
+      "term": "bluegrass",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-054",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions macfarlan?",
+      "doc_id": "14",
+      "doc_title": "The Trail of the Lonesome Pine",
+      "id_": "5122",
+      "answer_keywords": [
+        "fox"
+      ],
+      "answer_name": "John Fox, Jr.",
+      "term": "macfarlan",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-055",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who is the author of the novel featuring macfarlan?",
+      "doc_id": "14",
+      "doc_title": "The Trail of the Lonesome Pine",
+      "id_": "5122",
+      "answer_keywords": [
+        "fox"
+      ],
+      "answer_name": "John Fox, Jr.",
+      "term": "macfarlan",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-056",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions fitzpaul?",
+      "doc_id": "15",
+      "doc_title": "Changeling, and Other Stories",
+      "id_": "59892",
+      "answer_keywords": [
+        "byrne"
+      ],
+      "answer_name": "Donn Byrne",
+      "term": "fitzpaul",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-057",
+      "type": "author_topic",
+      "split": "test",
+      "query": "Who is the author of the novel featuring fitzpaul?",
+      "doc_id": "15",
+      "doc_title": "Changeling, and Other Stories",
+      "id_": "59892",
+      "answer_keywords": [
+        "byrne"
+      ],
+      "answer_name": "Donn Byrne",
+      "term": "fitzpaul",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-058",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions whorl?",
+      "doc_id": "15",
+      "doc_title": "Changeling, and Other Stories",
+      "id_": "59892",
+      "answer_keywords": [
+        "byrne"
+      ],
+      "answer_name": "Donn Byrne",
+      "term": "whorl",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-059",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who is the author of the novel featuring whorl?",
+      "doc_id": "15",
+      "doc_title": "Changeling, and Other Stories",
+      "id_": "59892",
+      "answer_keywords": [
+        "byrne"
+      ],
+      "answer_name": "Donn Byrne",
+      "term": "whorl",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-060",
+      "type": "author_topic",
+      "split": "test",
+      "query": "Who wrote the book that mentions philistia?",
+      "doc_id": "15",
+      "doc_title": "Changeling, and Other Stories",
+      "id_": "59892",
+      "answer_keywords": [
+        "byrne"
+      ],
+      "answer_name": "Donn Byrne",
+      "term": "philistia",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-061",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who is the author of the novel featuring philistia?",
+      "doc_id": "15",
+      "doc_title": "Changeling, and Other Stories",
+      "id_": "59892",
+      "answer_keywords": [
+        "byrne"
+      ],
+      "answer_name": "Donn Byrne",
+      "term": "philistia",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-062",
+      "type": "author_topic",
+      "split": "dev",
+      "query": "Who wrote the book that mentions lovat?",
+      "doc_id": "15",
+      "doc_title": "Changeling, and Other Stories",
+      "id_": "59892",
+      "answer_keywords": [
+        "byrne"
+      ],
+      "answer_name": "Donn Byrne",
+      "term": "lovat",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "author_topic-063",
+      "type": "author_topic",
+      "split": "test",
+      "query": "Who is the author of the novel featuring lovat?",
+      "doc_id": "15",
+      "doc_title": "Changeling, and Other Stories",
+      "id_": "59892",
+      "answer_keywords": [
+        "byrne"
+      ],
+      "answer_name": "Donn Byrne",
+      "term": "lovat",
+      "negative": false,
+      "source": "doc-specific term"
+    },
+    {
+      "id": "entity-000",
+      "type": "entity",
+      "split": "test",
+      "query": "Which book mentions Cursitor Street?",
+      "doc_id": "0",
+      "doc_title": "Bleak House",
+      "id_": "1023",
+      "answer_keywords": [
+        "cursitor street",
+        "cursitor"
+      ],
+      "answer_span": "Guppy then repair to Cook's Court, Cursitor Street, where the personal introduction of the former to Mr.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-001",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Bois-Tracy?",
+      "doc_id": "1",
+      "doc_title": "The three musketeers",
+      "id_": "1257",
+      "answer_keywords": [
+        "bois-tracy"
+      ],
+      "answer_span": "You go to Madame d'Aguillon's, and you pay your court to her; you go to Madame de Bois-Tracy's, the cousin of Madame de Chevreuse, and you pass for being far advanced in the good graces of that lady.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-002",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Mizraim?",
+      "doc_id": "2",
+      "doc_title": "Middlemarch",
+      "id_": "145",
+      "answer_keywords": [
+        "mizraim"
+      ],
+      "answer_span": "—living in a lumber-room and furbishing up broken-legged theories about Chus and Mizraim?",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-003",
+      "type": "entity",
+      "split": "test",
+      "query": "Which book mentions Geats?",
+      "doc_id": "3",
+      "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
+      "id_": "16328",
+      "answer_keywords": [
+        "geats"
+      ],
+      "answer_span": "--King of the Geats, father of Higelac, and grandfather of Beowulf.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-004",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Adelaide Gallery?",
+      "doc_id": "4",
+      "doc_title": "The Works of Edgar Allan Poe — Volume 1",
+      "id_": "2147",
+      "answer_keywords": [
+        "adelaide gallery",
+        "adelaide"
+      ],
+      "answer_span": "But, in all the experiments made with models at the Adelaide Gallery, it was found that the operation of these fans not only did not propel the machine, but actually impeded its flight.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-005",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Russian Premier?",
+      "doc_id": "5",
+      "doc_title": "The eclipse of Russia",
+      "id_": "78075",
+      "answer_keywords": [
+        "russian premier",
+        "russian"
+      ],
+      "answer_span": "And yet the Kaiser had asked and received the Tsar's permission to initiate the future Russian Premier into the secret.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-006",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Navarro?",
+      "doc_id": "6",
+      "doc_title": "Carmen",
+      "id_": "2465",
+      "answer_keywords": [
+        "navarro"
+      ],
+      "answer_span": "If Navarro wakes up, he'll snatch at his blunderbuss, and then look out for yourself!",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-007",
+      "type": "entity",
+      "split": "test",
+      "query": "Which book mentions Captain Clapperton?",
+      "doc_id": "7",
+      "doc_title": "Records of Captain Clapperton's last expedition to Africa, Vol. 1 (of 2)",
+      "id_": "78091",
+      "answer_keywords": [
+        "captain clapperton",
+        "clapperton"
+      ],
+      "answer_span": "At an early hour on Thursday, the chief, who had been informed the previous evening of the complaint under which Captain Clapperton laboured, came with a dose of medicine for him to take; but after swallowing it my master became so dreadfully ill, that Mr.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-008",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Manichaean?",
+      "doc_id": "8",
+      "doc_title": "The Confessions of St. Augustine",
+      "id_": "3296",
+      "answer_keywords": [
+        "manichaean"
+      ],
+      "answer_span": "Of the matter, however, there was no comparison; for the one was wandering amid Manichaean delusions, the other teaching salvation most soundly.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-009",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Doge Pietro?",
+      "doc_id": "9",
+      "doc_title": "The dogaressas of Venice (the wives of the doges)",
+      "id_": "78047",
+      "answer_keywords": [
+        "doge pietro",
+        "pietro"
+      ],
+      "answer_span": "Doge Pietro, divesting himself of his State mantle, and girding on his sword, headed the pursuers.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-010",
+      "type": "entity",
+      "split": "test",
+      "query": "Which book mentions Klaxon?",
+      "doc_id": "10",
+      "doc_title": "Field Artillery Training. 1914",
+      "id_": "78053",
+      "answer_keywords": [
+        "klaxon"
+      ],
+      "answer_span": "--------------------+-------------+-------------+-------------- Succession of blasts on Klaxon horn Am about to fire two signals.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-011",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Cawnpore?",
+      "doc_id": "11",
+      "doc_title": "Twelve years in the army",
+      "id_": "78032",
+      "answer_keywords": [
+        "cawnpore"
+      ],
+      "answer_span": "The massacre of Cawnpore, and the horrid cruelties perpetrated there by that monster Nana Sahib and his legions of black devils, can never be thought of but with feelings of horror and indignation.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-012",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Oakshott?",
+      "doc_id": "12",
+      "doc_title": "The Adventures of Sherlock Holmes",
+      "id_": "1661",
+      "answer_keywords": [
+        "oakshott"
+      ],
+      "answer_span": "Oakshott, 117, Brixton Road, egg and poultry supplier.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-013",
+      "type": "entity",
+      "split": "test",
+      "query": "Which book mentions Thomas Jefferson?",
+      "doc_id": "13",
+      "doc_title": "Main currents in American thought",
+      "id_": "78025",
+      "answer_keywords": [
+        "thomas jefferson",
+        "jefferson"
+      ],
+      "answer_span": "II • Thomas Jefferson • Agrarian Democrat The years following the great defeat were disastrous to the party of agrarian democracy.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-014",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Helen Hale?",
+      "doc_id": "14",
+      "doc_title": "The Trail of the Lonesome Pine",
+      "id_": "5122",
+      "answer_keywords": [
+        "helen hale",
+        "helen"
+      ],
+      "answer_span": "When they went down to the dining-room, there was another surprise for Helen Hale, for June's timidity was gone and to the wonder of the woman, she was clothed with an impassive reserve that in herself would have been little less than haughtiness and was astounding in a child.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-015",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Nick Chip?",
+      "doc_id": "15",
+      "doc_title": "Changeling, and Other Stories",
+      "id_": "59892",
+      "answer_keywords": [
+        "nick chip",
+        "nick"
+      ],
+      "answer_span": "between the leading contenders of the world's middleweight championship, Nick Chip [so they had Americanized Niccolo Chiapetta] of Buffalo, and Irish Mike McCann.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-016",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Artful Dodger?",
+      "doc_id": "16",
+      "doc_title": "Oliver Twist",
+      "id_": "730",
+      "answer_keywords": [
+        "artful dodger",
+        "artful"
+      ],
+      "answer_span": "To think of Jack Dawkins—lummy Jack—the Dodger—the Artful Dodger—going abroad for a common twopenny-halfpenny sneeze-box!",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-017",
+      "type": "entity",
+      "split": "test",
+      "query": "Which book mentions Abbey-Mill?",
+      "doc_id": "17",
+      "doc_title": "Emma",
+      "id_": "158",
+      "answer_keywords": [
+        "abbey-mill"
+      ],
+      "answer_span": "\"I shall never be invited to Abbey-Mill again,\" was said in rather a sorrowful tone.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-018",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Schenckendorff?",
+      "doc_id": "18",
+      "doc_title": "A guide to the history of physical education",
+      "id_": "78009",
+      "answer_keywords": [
+        "schenckendorff"
+      ],
+      "answer_span": "Looking back over twenty years of effort along these varied lines of activity, von Schenckendorff is forced to admit that much remains to be accomplished.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-019",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions South Parade?",
+      "doc_id": "19",
+      "doc_title": "The Expedition of Humphry Clinker",
+      "id_": "2160",
+      "answer_keywords": [
+        "south parade",
+        "parade"
+      ],
+      "answer_span": "Three days ago we came hither from the Hot Well, and took possession of the first floor of a lodging-house, on the South Parade; a situation which my uncle chose, for its being near the Bath, and remote from the noise of carriages.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-020",
+      "type": "entity",
+      "split": "test",
+      "query": "Which book mentions Sam Bloxam?",
+      "doc_id": "20",
+      "doc_title": "Dracula",
+      "id_": "345",
+      "answer_keywords": [
+        "sam bloxam",
+        "bloxam"
+      ],
+      "answer_span": "There ain't a-many such jobs as this 'ere, an' I'm thinkin' that maybe Sam Bloxam could tell ye summut.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-021",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Royal Oak?",
+      "doc_id": "21",
+      "doc_title": "Tess of the d'Urbervilles: A Pure Woman",
+      "id_": "110",
+      "answer_keywords": [
+        "royal oak",
+        "royal"
+      ],
+      "answer_span": "You declined a little in Oliver Cromwell's time, but to no serious extent, and in Charles the Second's reign you were made Knights of the Royal Oak for your loyalty.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-022",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Ealer?",
+      "doc_id": "22",
+      "doc_title": "Life on the Mississippi",
+      "id_": "245",
+      "answer_keywords": [
+        "ealer"
+      ],
+      "answer_span": "had seen the crossing since Ealer had, and as the night was particularly drizzly, sullen, and dark, Ealer was considering whether he had not better have X.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-023",
+      "type": "entity",
+      "split": "test",
+      "query": "Which book mentions Nikola Tesla?",
+      "doc_id": "23",
+      "doc_title": "Weird Tales, Volume 1, Number 4, June, 1923: The unique magazine",
+      "id_": "69608",
+      "answer_keywords": [
+        "nikola tesla",
+        "nikola"
+      ],
+      "answer_span": "\"But there are other forces in nature which can produce vibration—electricity, for instance, Nikola Tesla demonstrated a number of years ago that the globe is resonant to electric waves.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-024",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Alvarada?",
+      "doc_id": "24",
+      "doc_title": "The Monk: A Romance",
+      "id_": "601",
+      "answer_keywords": [
+        "alvarada"
+      ],
+      "answer_span": "\" \"Probably, you have already heard your Sister mention the name of Alphonso d'Alvarada?",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-025",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Monsieur Defarge?",
+      "doc_id": "25",
+      "doc_title": "A Tale of Two Cities",
+      "id_": "98",
+      "answer_keywords": [
+        "monsieur defarge",
+        "monsieur"
+      ],
+      "answer_span": "\"Willingly, sir,\" said Monsieur Defarge, and quietly stepped with him to the door.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-026",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Gwen Stepney?",
+      "doc_id": "26",
+      "doc_title": "The House of Mirth",
+      "id_": "284",
+      "answer_keywords": [
+        "gwen stepney",
+        "stepney"
+      ],
+      "answer_span": "They took their cue from Gwen Stepney and Lulu Melson—I saw them watching to see what Gwen would do.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-027",
+      "type": "entity",
+      "split": "test",
+      "query": "Which book mentions Gaipa?",
+      "doc_id": "27",
+      "doc_title": "Washington Confidential",
+      "id_": "63469",
+      "answer_keywords": [
+        "gaipa"
+      ],
+      "answer_span": "Other important associates of Maugeri in this case, in addition to La Gaipa were Joseph Tocco, Charles Alberto and Joseph Dentico.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-028",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Lambton?",
+      "doc_id": "28",
+      "doc_title": "Pride and Prejudice",
+      "id_": "1342",
+      "answer_keywords": [
+        "lambton"
+      ],
+      "answer_span": "Will you allow me, or do I ask too much, to introduce my sister to your acquaintance during your stay at Lambton?",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-029",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Had Melville?",
+      "doc_id": "29",
+      "doc_title": "Herman Melville",
+      "id_": "78016",
+      "answer_keywords": [
+        "had melville",
+        "melville"
+      ],
+      "answer_span": "Had Melville's picture been that of a mere propagandist, I doubt if it would have taken such immediate effect: on the contrary, it was that of a genuine critic, who portrayed the whole truth in such a fashion as to make evasion of the unpleasant parts of it almost impossible.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-030",
+      "type": "entity",
+      "split": "test",
+      "query": "Which book mentions Anazarbus?",
+      "doc_id": "30",
+      "doc_title": "Arrian on coursing",
+      "id_": "78013",
+      "answer_keywords": [
+        "anazarbus",
+        "anazarbu"
+      ],
+      "answer_span": "To these the poet of Anazarbus adds the fallow deer, under the name of εὐρυκέρωτες.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-031",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Master Ernest?",
+      "doc_id": "31",
+      "doc_title": "The Swiss family Robinson",
+      "id_": "78017",
+      "answer_keywords": [
+        "master ernest",
+        "master"
+      ],
+      "answer_span": "We found, on returning, Master Ernest tranquilly seated on the bank of the river, and surrounded by a prodigious number of enormous rats which he had killed.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-032",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Pontonous?",
+      "doc_id": "32",
+      "doc_title": "The Odyssey",
+      "id_": "1727",
+      "answer_keywords": [
+        "pontonous",
+        "pontonou"
+      ],
+      "answer_span": "\" Pontonous then mixed wine and water, and handed it round after giving every man his drink-offering.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-033",
+      "type": "entity",
+      "split": "test",
+      "query": "Which book mentions Combe Magna?",
+      "doc_id": "33",
+      "doc_title": "Sense and Sensibility",
+      "id_": "161",
+      "answer_keywords": [
+        "combe magna",
+        "combe"
+      ],
+      "answer_span": "\" Elinor smiled again, to hear her sister describing so accurately their future expenses at Combe Magna.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-034",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Joe Severs?",
+      "doc_id": "34",
+      "doc_title": "Weird Tales, Volume 1, Number 1, March 1923: The unique magazine",
+      "id_": "68957",
+      "answer_keywords": [
+        "joe severs",
+        "severs",
+        "joe sever"
+      ],
+      "answer_span": "I arrived in Peoria shortly before midnight, and was glad to find Joe Severs, son of my uncle's tenant, waiting for me with a flivver.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-035",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Catherine Nicaise Elizabeth?",
+      "doc_id": "35",
+      "doc_title": "Madame Bovary",
+      "id_": "2413",
+      "answer_keywords": [
+        "catherine nicaise elizabeth",
+        "catherine"
+      ],
+      "answer_span": "\"Approach, venerable Catherine Nicaise Elizabeth Leroux!",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-036",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Senka?",
+      "doc_id": "36",
+      "doc_title": "White nights, and other stories",
+      "id_": "36034",
+      "answer_keywords": [
+        "senka"
+      ],
+      "answer_span": "Behave yourself, Senka, behave yourself, or I'll give you away, I'll tell them all about it, my lad, do you understand?",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-037",
+      "type": "entity",
+      "split": "test",
+      "query": "Which book mentions Ceram?",
+      "doc_id": "37",
+      "doc_title": "An historical account of all the voyages round the world, performed by English navigators, vol. 4 of 4",
+      "id_": "78104",
+      "answer_keywords": [
+        "ceram"
+      ],
+      "answer_span": "Early in the morning of the 31st our voyagers had sight of the island of Ceram, which runs in a parallel east and west, abounds in lofty mountains, and is partly cleared, and partly in its original state.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-038",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Master Heathcliff?",
+      "doc_id": "38",
+      "doc_title": "Wuthering Heights",
+      "id_": "768",
+      "answer_keywords": [
+        "master heathcliff",
+        "heathcliff"
+      ],
+      "answer_span": "Next morning I answered the letter by a slip of paper, inscribed, \"Master Heathcliff is requested to send no more notes to Miss Linton, as she will not receive them.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "entity-039",
+      "type": "entity",
+      "split": "dev",
+      "query": "Which book mentions Cape Finister?",
+      "doc_id": "39",
+      "doc_title": "An historical account of all the voyages round the world, performed by English navigators, vol. 3 of 4",
+      "id_": "78019",
+      "answer_keywords": [
+        "cape finister",
+        "finister"
+      ],
+      "answer_span": "On the 26th of August, 1768, the Endeavour sailed from Plymouth, and on the 2d of September they saw land between Cape Finister and Cape Ortegal, on the coast of Gallicia in Spain.",
+      "negative": false,
+      "source": "unique proper noun"
+    },
+    {
+      "id": "cloze-000",
+      "type": "cloze",
+      "split": "test",
+      "query": "Verily, what with tainting, ____, and spoiling, Tom has his revenge.",
+      "doc_id": "0",
+      "doc_title": "Bleak House",
+      "id_": "1023",
+      "answer_keywords": [
+        "plundering"
+      ],
+      "answer_span": "Verily, what with tainting, plundering, and spoiling, Tom has his revenge.",
+      "answer_word": "plundering",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-001",
+      "type": "cloze",
+      "split": "dev",
+      "query": "IN WHICH THE EQUIPMENT OF ARAMIS AND PORTHOS IS TREATED OF Since the four friends had been each in search of his ____, there had been no fixed meeting between them.",
+      "doc_id": "1",
+      "doc_title": "The three musketeers",
+      "id_": "1257",
+      "answer_keywords": [
+        "equipments"
+      ],
+      "answer_span": "IN WHICH THE EQUIPMENT OF ARAMIS AND PORTHOS IS TREATED OF Since the four friends had been each in search of his equipments, there had been no fixed meeting between them.",
+      "answer_word": "equipments",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-002",
+      "type": "cloze",
+      "split": "dev",
+      "query": "He had told her of Dorothea's letter containing the check, and afterwards he had said, \"____ is come, Rosy; he sat with me last night; I dare say he will be here again to-day.",
+      "doc_id": "2",
+      "doc_title": "Middlemarch",
+      "id_": "145",
+      "answer_keywords": [
+        "ladislaw"
+      ],
+      "answer_span": "He had told her of Dorothea's letter containing the check, and afterwards he had said, \"Ladislaw is come, Rosy; he sat with me last night; I dare say he will be here again to-day.",
+      "answer_word": "Ladislaw",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-003",
+      "type": "cloze",
+      "split": "test",
+      "query": "They make this ____: with thee, O my chieftain, To be granted a conference; O gracious King Hrothgar, Friendly answer refuse not to give them!",
+      "doc_id": "3",
+      "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
+      "id_": "16328",
+      "answer_keywords": [
+        "petition"
+      ],
+      "answer_span": "They make this petition: with thee, O my chieftain, To be granted a conference; O gracious King Hrothgar, Friendly answer refuse not to give them!",
+      "answer_word": "petition",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-004",
+      "type": "cloze",
+      "split": "dev",
+      "query": "Upon sight of it, the Ourang-Outang sprang at once through the door of the chamber, down the stairs, and thence, through a window, unfortunately ____, into the street.",
+      "doc_id": "4",
+      "doc_title": "The Works of Edgar Allan Poe — Volume 1",
+      "id_": "2147",
+      "answer_keywords": [
+        "open"
+      ],
+      "answer_span": "Upon sight of it, the Ourang-Outang sprang at once through the door of the chamber, down the stairs, and thence, through a window, unfortunately open, into the street.",
+      "answer_word": "open",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-005",
+      "type": "cloze",
+      "split": "dev",
+      "query": "The bulk of the people are hardly any better equipped for the life-struggle than they were in the days when the Mongols of the Golden Horde held sway among ____ and compelled their princes to lick horses' slaver.",
+      "doc_id": "5",
+      "doc_title": "The eclipse of Russia",
+      "id_": "78075",
+      "answer_keywords": [
+        "them"
+      ],
+      "answer_span": "The bulk of the people are hardly any better equipped for the life-struggle than they were in the days when the Mongols of the Golden Horde held sway among them and compelled their princes to lick horses' slaver.",
+      "answer_word": "them",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-006",
+      "type": "cloze",
+      "split": "dev",
+      "query": "She was to warn ____ with her castanets the instant she caught sight of the patrol.",
+      "doc_id": "6",
+      "doc_title": "Carmen",
+      "id_": "2465",
+      "answer_keywords": [
+        "them"
+      ],
+      "answer_span": "She was to warn them with her castanets the instant she caught sight of the patrol.",
+      "answer_word": "them",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-007",
+      "type": "cloze",
+      "split": "test",
+      "query": "On our entrance he held a bottle of rum in one hand, to which he had been evidently paying his devotions, ____ the other was occupied in shuffling something under a mat.",
+      "doc_id": "7",
+      "doc_title": "Records of Captain Clapperton's last expedition to Africa, Vol. 1 (of 2)",
+      "id_": "78091",
+      "answer_keywords": [
+        "whilst"
+      ],
+      "answer_span": "On our entrance he held a bottle of rum in one hand, to which he had been evidently paying his devotions, whilst the other was occupied in shuffling something under a mat.",
+      "answer_word": "whilst",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-008",
+      "type": "cloze",
+      "split": "dev",
+      "query": "For by their very death was that ____ firmament of authority, in Thy discourses set forth by them, more eminently extended over all that be under it; which whilst they lived here, was not so eminently extended.",
+      "doc_id": "8",
+      "doc_title": "The Confessions of St. Augustine",
+      "id_": "3296",
+      "answer_keywords": [
+        "solid"
+      ],
+      "answer_span": "For by their very death was that solid firmament of authority, in Thy discourses set forth by them, more eminently extended over all that be under it; which whilst they lived here, was not so eminently extended.",
+      "answer_word": "solid",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-009",
+      "type": "cloze",
+      "split": "dev",
+      "query": "Doge ____ died in 827, and his two sons were elected to succeed him.",
+      "doc_id": "9",
+      "doc_title": "The dogaressas of Venice (the wives of the doges)",
+      "id_": "78047",
+      "answer_keywords": [
+        "agnello"
+      ],
+      "answer_span": "Doge Agnello died in 827, and his two sons were elected to succeed him.",
+      "answer_word": "Agnello",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-010",
+      "type": "cloze",
+      "split": "test",
+      "query": "This is ____ by passing the hand beneath the blanket to the play of the shoulder.",
+      "doc_id": "10",
+      "doc_title": "Field Artillery Training. 1914",
+      "id_": "78053",
+      "answer_keywords": [
+        "done"
+      ],
+      "answer_span": "This is done by passing the hand beneath the blanket to the play of the shoulder.",
+      "answer_word": "done",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-011",
+      "type": "cloze",
+      "split": "dev",
+      "query": "9th: Suffering very much from the effects of a cold; very feverish; no use going to ask medical advice; very likely I would receive the same treatment as the old ____ already spoken about.",
+      "doc_id": "11",
+      "doc_title": "Twelve years in the army",
+      "id_": "78032",
+      "answer_keywords": [
+        "soldier"
+      ],
+      "answer_span": "9th: Suffering very much from the effects of a cold; very feverish; no use going to ask medical advice; very likely I would receive the same treatment as the old soldier already spoken about.",
+      "answer_word": "soldier",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-012",
+      "type": "cloze",
+      "split": "dev",
+      "query": "In these cases, save for one rather intricate matter which has been ____ to me from Marseilles, there is nothing which presents any features of interest.",
+      "doc_id": "12",
+      "doc_title": "The Adventures of Sherlock Holmes",
+      "id_": "1661",
+      "answer_keywords": [
+        "referred"
+      ],
+      "answer_span": "In these cases, save for one rather intricate matter which has been referred to me from Marseilles, there is nothing which presents any features of interest.",
+      "answer_word": "referred",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-013",
+      "type": "cloze",
+      "split": "test",
+      "query": "Lewis's technique or not, whether we agree with his indictment of middle-class ____ or dissent from it, his writings are suggestive documents symptomatic of a dissatisfied generation given over to disillusion.",
+      "doc_id": "13",
+      "doc_title": "Main currents in American thought",
+      "id_": "78025",
+      "answer_keywords": [
+        "ideals"
+      ],
+      "answer_span": "Lewis's technique or not, whether we agree with his indictment of middle-class ideals or dissent from it, his writings are suggestive documents symptomatic of a dissatisfied generation given over to disillusion.",
+      "answer_word": "ideals",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-014",
+      "type": "cloze",
+      "split": "dev",
+      "query": "But mountain streams were like June's temper--up quickly and quickly ____ it was noon before he plunged into the tide with his saddle-pockets over one shoulder and his heavy transit under one arm.",
+      "doc_id": "14",
+      "doc_title": "The Trail of the Lonesome Pine",
+      "id_": "5122",
+      "answer_keywords": [
+        "down--so"
+      ],
+      "answer_span": "But mountain streams were like June's temper--up quickly and quickly down--so it was noon before he plunged into the tide with his saddle-pockets over one shoulder and his heavy transit under one arm.",
+      "answer_word": "down--so",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-015",
+      "type": "cloze",
+      "split": "dev",
+      "query": "Very like a flower she was, a Northern flower, ____ and slender and supple and velvety, and strong.",
+      "doc_id": "15",
+      "doc_title": "Changeling, and Other Stories",
+      "id_": "59892",
+      "answer_keywords": [
+        "straight"
+      ],
+      "answer_span": "Very like a flower she was, a Northern flower, straight and slender and supple and velvety, and strong.",
+      "answer_word": "straight",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-016",
+      "type": "cloze",
+      "split": "dev",
+      "query": "\" \"He had better have cut it out, before he came, if he can't speak in a lower tone,\" said ____, grimly.",
+      "doc_id": "16",
+      "doc_title": "Oliver Twist",
+      "id_": "730",
+      "answer_keywords": [
+        "monks"
+      ],
+      "answer_span": "\" \"He had better have cut it out, before he came, if he can't speak in a lower tone,\" said Monks, grimly.",
+      "answer_word": "Monks",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-017",
+      "type": "cloze",
+      "split": "test",
+      "query": "Martin is a very respectable young man, but I cannot ____ him to be Harriet's equal; and am rather surprized indeed that he should have ventured to address her.",
+      "doc_id": "17",
+      "doc_title": "Emma",
+      "id_": "158",
+      "answer_keywords": [
+        "admit"
+      ],
+      "answer_span": "Martin is a very respectable young man, but I cannot admit him to be Harriet's equal; and am rather surprized indeed that he should have ventured to address her.",
+      "answer_word": "admit",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-018",
+      "type": "cloze",
+      "split": "dev",
+      "query": "____ Wassmannsdorff, einem Facsimile der Handschrift Jahn's in Schnepfenthal, dem Idealturnplatze Basedow's vom J.",
+      "doc_id": "18",
+      "doc_title": "A guide to the history of physical education",
+      "id_": "78009",
+      "answer_keywords": [
+        "karl"
+      ],
+      "answer_span": "Karl Wassmannsdorff, einem Facsimile der Handschrift Jahn's in Schnepfenthal, dem Idealturnplatze Basedow's vom J.",
+      "answer_word": "Karl",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-019",
+      "type": "cloze",
+      "split": "dev",
+      "query": "DEAR MARY JONES, Lady Griskin's ____, Mr Crumb, having got 'squire Barton to frank me a kiver, I would not neglect to let you know how it is with me, and the rest of the family.",
+      "doc_id": "19",
+      "doc_title": "The Expedition of Humphry Clinker",
+      "id_": "2160",
+      "answer_keywords": [
+        "botler"
+      ],
+      "answer_span": "DEAR MARY JONES, Lady Griskin's botler, Mr Crumb, having got 'squire Barton to frank me a kiver, I would not neglect to let you know how it is with me, and the rest of the family.",
+      "answer_word": "botler",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-020",
+      "type": "cloze",
+      "split": "test",
+      "query": "I had a dim idea that he was teaching me some lesson, as long ago he used to do in his study at Amsterdam; but he used then to tell me the thing, so that I could have the object of thought in mind all the ____.",
+      "doc_id": "20",
+      "doc_title": "Dracula",
+      "id_": "345",
+      "answer_keywords": [
+        "time"
+      ],
+      "answer_span": "I had a dim idea that he was teaching me some lesson, as long ago he used to do in his study at Amsterdam; but he used then to tell me the thing, so that I could have the object of thought in mind all the time.",
+      "answer_word": "time",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-021",
+      "type": "cloze",
+      "split": "dev",
+      "query": "\" The man had ____ the face of Tess, which had become ash-pale at his intelligence.",
+      "doc_id": "21",
+      "doc_title": "Tess of the d'Urbervilles: A Pure Woman",
+      "id_": "110",
+      "answer_keywords": [
+        "noticed"
+      ],
+      "answer_span": "\" The man had noticed the face of Tess, which had become ash-pale at his intelligence.",
+      "answer_word": "noticed",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-022",
+      "type": "cloze",
+      "split": "dev",
+      "query": "These extraordinary ____ were ten miles apart, a few months ago, but were growing so fast that they may possibly be joined now, and getting along under a single mayor.",
+      "doc_id": "22",
+      "doc_title": "Life on the Mississippi",
+      "id_": "245",
+      "answer_keywords": [
+        "towns"
+      ],
+      "answer_span": "These extraordinary towns were ten miles apart, a few months ago, but were growing so fast that they may possibly be joined now, and getting along under a single mayor.",
+      "answer_word": "towns",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-023",
+      "type": "cloze",
+      "split": "test",
+      "query": "You were remarking to yourself that his diminutive figure unfitted him for ____.",
+      "doc_id": "23",
+      "doc_title": "Weird Tales, Volume 1, Number 4, June, 1923: The unique magazine",
+      "id_": "69608",
+      "answer_keywords": [
+        "tragedy"
+      ],
+      "answer_span": "You were remarking to yourself that his diminutive figure unfitted him for tragedy.",
+      "answer_word": "tragedy",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-024",
+      "type": "cloze",
+      "split": "dev",
+      "query": "A Domestic now entered the room, and informed me that the Bravo whom I had wounded discovered some signs of ____.",
+      "doc_id": "24",
+      "doc_title": "The Monk: A Romance",
+      "id_": "601",
+      "answer_keywords": [
+        "life"
+      ],
+      "answer_span": "A Domestic now entered the room, and informed me that the Bravo whom I had wounded discovered some signs of life.",
+      "answer_word": "life",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-025",
+      "type": "cloze",
+      "split": "dev",
+      "query": "As it passed, leaving Lucie frightened and bewildered in the doorway of the wood-sawyer's house, the feathery snow fell as quietly and lay as white and soft, as if it had ____ been.",
+      "doc_id": "25",
+      "doc_title": "A Tale of Two Cities",
+      "id_": "98",
+      "answer_keywords": [
+        "never"
+      ],
+      "answer_span": "As it passed, leaving Lucie frightened and bewildered in the doorway of the wood-sawyer's house, the feathery snow fell as quietly and lay as white and soft, as if it had never been.",
+      "answer_word": "never",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-026",
+      "type": "cloze",
+      "split": "dev",
+      "query": "A few years from now he'll be in it whether we want him or not, and then he won't be giving away a half-a-million tip for a ____.",
+      "doc_id": "26",
+      "doc_title": "The House of Mirth",
+      "id_": "284",
+      "answer_keywords": [
+        "dinner"
+      ],
+      "answer_span": "A few years from now he'll be in it whether we want him or not, and then he won't be giving away a half-a-million tip for a dinner.",
+      "answer_word": "dinner",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-027",
+      "type": "cloze",
+      "split": "test",
+      "query": "In Washington, Chinese are among the main ____ dope purveyors for the white trade as well as their own people.",
+      "doc_id": "27",
+      "doc_title": "Washington Confidential",
+      "id_": "63469",
+      "answer_keywords": [
+        "retail"
+      ],
+      "answer_span": "In Washington, Chinese are among the main retail dope purveyors for the white trade as well as their own people.",
+      "answer_word": "retail",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-028",
+      "type": "cloze",
+      "split": "dev",
+      "query": "If I wished to think ____ of anybody's children, it should not be of my own, however.",
+      "doc_id": "28",
+      "doc_title": "Pride and Prejudice",
+      "id_": "1342",
+      "answer_keywords": [
+        "slightingly"
+      ],
+      "answer_span": "If I wished to think slightingly of anybody's children, it should not be of my own, however.",
+      "answer_word": "slightingly",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-029",
+      "type": "cloze",
+      "split": "dev",
+      "query": "\"'Hard fare this, Ropey,' he begins; 'hard enough, too, for them that's knowed ____ and lived in Lun'nun.",
+      "doc_id": "29",
+      "doc_title": "Herman Melville",
+      "id_": "78016",
+      "answer_keywords": [
+        "better"
+      ],
+      "answer_span": "\"'Hard fare this, Ropey,' he begins; 'hard enough, too, for them that's knowed better and lived in Lun'nun.",
+      "answer_word": "better",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-030",
+      "type": "cloze",
+      "split": "test",
+      "query": "] ____ invariably calls himself Xenophon; and his predecessor of the same name he designates, for distinction's sake, τὸν πάλαι, τὸν πρεσβύτερον.",
+      "doc_id": "30",
+      "doc_title": "Arrian on coursing",
+      "id_": "78013",
+      "answer_keywords": [
+        "arrian"
+      ],
+      "answer_span": "] Arrian invariably calls himself Xenophon; and his predecessor of the same name he designates, for distinction's sake, τὸν πάλαι, τὸν πρεσβύτερον.",
+      "answer_word": "Arrian",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-031",
+      "type": "cloze",
+      "split": "dev",
+      "query": "It is therefore but just that the little protégé should be given up to your ____ and discretion.",
+      "doc_id": "31",
+      "doc_title": "The Swiss family Robinson",
+      "id_": "78017",
+      "answer_keywords": [
+        "management"
+      ],
+      "answer_span": "It is therefore but just that the little protégé should be given up to your management and discretion.",
+      "answer_word": "management",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-032",
+      "type": "cloze",
+      "split": "dev",
+      "query": "As for the suitors, let them take their pleasure indoors or out as they will, for they have ____ to fret about.",
+      "doc_id": "32",
+      "doc_title": "The Odyssey",
+      "id_": "1727",
+      "answer_keywords": [
+        "nothing"
+      ],
+      "answer_span": "As for the suitors, let them take their pleasure indoors or out as they will, for they have nothing to fret about.",
+      "answer_word": "nothing",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-033",
+      "type": "cloze",
+      "split": "test",
+      "query": "Ferrars can be displeased, when he knows I have ____ you, because I know he has the highest opinion in the world of all your family, and looks upon yourself and the other Miss Dashwoods quite as his own sisters.",
+      "doc_id": "33",
+      "doc_title": "Sense and Sensibility",
+      "id_": "161",
+      "answer_keywords": [
+        "trusted"
+      ],
+      "answer_span": "Ferrars can be displeased, when he knows I have trusted you, because I know he has the highest opinion in the world of all your family, and looks upon yourself and the other Miss Dashwoods quite as his own sisters.",
+      "answer_word": "trusted",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-034",
+      "type": "cloze",
+      "split": "dev",
+      "query": "Olga Slavsky, years younger than her lamented brother, was as pretty a little specimen of dark-eyed femininity as ever enchanted ____ masculine eye.",
+      "doc_id": "34",
+      "doc_title": "Weird Tales, Volume 1, Number 1, March 1923: The unique magazine",
+      "id_": "68957",
+      "answer_keywords": [
+        "fastidious"
+      ],
+      "answer_span": "Olga Slavsky, years younger than her lamented brother, was as pretty a little specimen of dark-eyed femininity as ever enchanted fastidious masculine eye.",
+      "answer_word": "fastidious",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-035",
+      "type": "cloze",
+      "split": "dev",
+      "query": "Her looks grew bolder, her speech more free; she even committed the impropriety of walking out with ____ Rodolphe, a cigarette in her mouth, \"as if to defy the people.",
+      "doc_id": "35",
+      "doc_title": "Madame Bovary",
+      "id_": "2413",
+      "answer_keywords": [
+        "monsieur"
+      ],
+      "answer_span": "Her looks grew bolder, her speech more free; she even committed the impropriety of walking out with Monsieur Rodolphe, a cigarette in her mouth, \"as if to defy the people.",
+      "answer_word": "Monsieur",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-036",
+      "type": "cloze",
+      "split": "dev",
+      "query": "If they ____ the dinner hour they ought at least to have let me know--that is what the post is for, and not to have put me in an absurd position in my own eyes and .",
+      "doc_id": "36",
+      "doc_title": "White nights, and other stories",
+      "id_": "36034",
+      "answer_keywords": [
+        "changed"
+      ],
+      "answer_span": "If they changed the dinner hour they ought at least to have let me know--that is what the post is for, and not to have put me in an absurd position in my own eyes and .",
+      "answer_word": "changed",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-037",
+      "type": "cloze",
+      "split": "test",
+      "query": "At eight took in first and second reefs of top-sails; at eleven at night close reefed the main and fore-top-sail, and ____ the mizen; fresh gales, and cloudy weather.",
+      "doc_id": "37",
+      "doc_title": "An historical account of all the voyages round the world, performed by English navigators, vol. 4 of 4",
+      "id_": "78104",
+      "answer_keywords": [
+        "handed"
+      ],
+      "answer_span": "At eight took in first and second reefs of top-sails; at eleven at night close reefed the main and fore-top-sail, and handed the mizen; fresh gales, and cloudy weather.",
+      "answer_word": "handed",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-038",
+      "type": "cloze",
+      "split": "dev",
+      "query": "I observed several splashes of blood about the bark of the tree, and his hand and forehead were ____ stained; probably the scene I witnessed was a repetition of others acted during the night.",
+      "doc_id": "38",
+      "doc_title": "Wuthering Heights",
+      "id_": "768",
+      "answer_keywords": [
+        "both"
+      ],
+      "answer_span": "I observed several splashes of blood about the bark of the tree, and his hand and forehead were both stained; probably the scene I witnessed was a repetition of others acted during the night.",
+      "answer_word": "both",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "cloze-039",
+      "type": "cloze",
+      "split": "dev",
+      "query": "Solander visited several of the natives houses, and they met with a very ____ reception.",
+      "doc_id": "39",
+      "doc_title": "An historical account of all the voyages round the world, performed by English navigators, vol. 3 of 4",
+      "id_": "78019",
+      "answer_keywords": [
+        "civil"
+      ],
+      "answer_span": "Solander visited several of the natives houses, and they met with a very civil reception.",
+      "answer_word": "civil",
+      "negative": false,
+      "source": "masked content word"
+    },
+    {
+      "id": "negative_absent_term-000",
+      "type": "negative_absent_term",
+      "split": "test",
+      "query": "Which book mentions gribblestone?",
+      "negative": true,
+      "term": "gribblestone",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_absent_term-001",
+      "type": "negative_absent_term",
+      "split": "dev",
+      "query": "Who wrote the book that mentions tremblay?",
+      "negative": true,
+      "term": "tremblay",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_absent_term-002",
+      "type": "negative_absent_term",
+      "split": "dev",
+      "query": "Which book mentions thyroid?",
+      "negative": true,
+      "term": "thyroid",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_absent_term-003",
+      "type": "negative_absent_term",
+      "split": "test",
+      "query": "Who wrote the book that mentions waxlight?",
+      "negative": true,
+      "term": "waxlight",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_absent_term-004",
+      "type": "negative_absent_term",
+      "split": "dev",
+      "query": "Which book mentions scarron?",
+      "negative": true,
+      "term": "scarron",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_absent_term-005",
+      "type": "negative_absent_term",
+      "split": "dev",
+      "query": "Who wrote the book that mentions yassuh?",
+      "negative": true,
+      "term": "yassuh",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_absent_term-006",
+      "type": "negative_absent_term",
+      "split": "dev",
+      "query": "Which book mentions meddill?",
+      "negative": true,
+      "term": "meddill",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_absent_term-007",
+      "type": "negative_absent_term",
+      "split": "test",
+      "query": "Who wrote the book that mentions cluricaune?",
+      "negative": true,
+      "term": "cluricaune",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_absent_term-008",
+      "type": "negative_absent_term",
+      "split": "dev",
+      "query": "Which book mentions hannabury?",
+      "negative": true,
+      "term": "hannabury",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_absent_term-009",
+      "type": "negative_absent_term",
+      "split": "dev",
+      "query": "Who wrote the book that mentions seawood?",
+      "negative": true,
+      "term": "seawood",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_absent_term-010",
+      "type": "negative_absent_term",
+      "split": "test",
+      "query": "Which book mentions valogne?",
+      "negative": true,
+      "term": "valogne",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_absent_term-011",
+      "type": "negative_absent_term",
+      "split": "dev",
+      "query": "Who wrote the book that mentions horsell?",
+      "negative": true,
+      "term": "horsell",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_absent_term-012",
+      "type": "negative_absent_term",
+      "split": "dev",
+      "query": "Which book mentions eggplant?",
+      "negative": true,
+      "term": "eggplant",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_absent_term-013",
+      "type": "negative_absent_term",
+      "split": "test",
+      "query": "Who wrote the book that mentions teetotaller?",
+      "negative": true,
+      "term": "teetotaller",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_absent_term-014",
+      "type": "negative_absent_term",
+      "split": "dev",
+      "query": "Which book mentions ottershaw?",
+      "negative": true,
+      "term": "ottershaw",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_absent_term-015",
+      "type": "negative_absent_term",
+      "split": "dev",
+      "query": "Who wrote the book that mentions hoskins?",
+      "negative": true,
+      "term": "hoskins",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_absent_term-016",
+      "type": "negative_absent_term",
+      "split": "dev",
+      "query": "Which book mentions essart?",
+      "negative": true,
+      "term": "essart",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_absent_term-017",
+      "type": "negative_absent_term",
+      "split": "test",
+      "query": "Who wrote the book that mentions minnie?",
+      "negative": true,
+      "term": "minnie",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_absent_term-018",
+      "type": "negative_absent_term",
+      "split": "dev",
+      "query": "Which book mentions puffer?",
+      "negative": true,
+      "term": "puffer",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_absent_term-019",
+      "type": "negative_absent_term",
+      "split": "dev",
+      "query": "Who wrote the book that mentions verger?",
+      "negative": true,
+      "term": "verger",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_unindexed_sentence-000",
+      "type": "negative_unindexed_sentence",
+      "split": "test",
+      "query": "In such a place the sea had something of the monotony of a blue-green dado: for the chambers themselves were ruled throughout by a terrible tidiness not unlike the terrible tidiness of the sea.",
+      "negative": true,
+      "unindexed_id": "223",
+      "source": "sentence from unindexed book"
+    },
+    {
+      "id": "negative_unindexed_sentence-001",
+      "type": "negative_unindexed_sentence",
+      "split": "dev",
+      "query": "It must not be supposed that Dr Hood's apartments excluded luxury, or even poetry.",
+      "negative": true,
+      "unindexed_id": "223",
+      "source": "sentence from unindexed book"
+    },
+    {
+      "id": "negative_unindexed_sentence-002",
+      "type": "negative_unindexed_sentence",
+      "split": "dev",
+      "query": "These things were there, in their place; but one felt that they were never allowed out of their place.",
+      "negative": true,
+      "unindexed_id": "223",
+      "source": "sentence from unindexed book"
+    },
+    {
+      "id": "negative_unindexed_sentence-003",
+      "type": "negative_unindexed_sentence",
+      "split": "test",
+      "query": "Luxury was there: there stood upon a special table eight or ten boxes of the best cigars; but they were built upon a plan so that the strongest were always nearest the wall and the mildest nearest the window.",
+      "negative": true,
+      "unindexed_id": "223",
+      "source": "sentence from unindexed book"
+    },
+    {
+      "id": "negative_unindexed_sentence-004",
+      "type": "negative_unindexed_sentence",
+      "split": "dev",
+      "query": "Poetry was there: the left-hand corner of the room was lined with as complete a set of English classics as the right hand could show of English and foreign physiologists.",
+      "negative": true,
+      "unindexed_id": "223",
+      "source": "sentence from unindexed book"
+    },
+    {
+      "id": "negative_unindexed_sentence-005",
+      "type": "negative_unindexed_sentence",
+      "split": "dev",
+      "query": "But if one took a volume of Chaucer or Shelley from that rank, its absence irritated the mind like a gap in a man's front teeth.",
+      "negative": true,
+      "unindexed_id": "223",
+      "source": "sentence from unindexed book"
+    },
+    {
+      "id": "negative_unindexed_sentence-006",
+      "type": "negative_unindexed_sentence",
+      "split": "dev",
+      "query": "One could not say the books were never read; probably they were, but there was a sense of their being chained to their places, like the Bibles in the old churches.",
+      "negative": true,
+      "unindexed_id": "223",
+      "source": "sentence from unindexed book"
+    },
+    {
+      "id": "negative_unindexed_sentence-007",
+      "type": "negative_unindexed_sentence",
+      "split": "test",
+      "query": "Dr Hood paced the length of his string of apartments, bounded--as the boys' geographies say--on the east by the North Sea and on the west by the serried ranks of his sociological and criminologist library.",
+      "negative": true,
+      "unindexed_id": "223",
+      "source": "sentence from unindexed book"
+    },
+    {
+      "id": "negative_unindexed_sentence-008",
+      "type": "negative_unindexed_sentence",
+      "split": "dev",
+      "query": "He was clad in an artist's velvet, but with none of an artist's negligence; his hair was heavily shot with grey, but growing thick and healthy; his face was lean, but sanguine and expectant.",
+      "negative": true,
+      "unindexed_id": "223",
+      "source": "sentence from unindexed book"
+    },
+    {
+      "id": "negative_unindexed_sentence-009",
+      "type": "negative_unindexed_sentence",
+      "split": "dev",
+      "query": "Everything about him and his room indicated something at once rigid and restless, like that great northern sea by which (on pure principles of hygiene) he had built his home.",
+      "negative": true,
+      "unindexed_id": "223",
+      "source": "sentence from unindexed book"
+    },
+    {
+      "id": "negative_unindexed_sentence-010",
+      "type": "negative_unindexed_sentence",
+      "split": "test",
+      "query": "Fate, being in a funny mood, pushed the door open and introduced into those long, strict, sea-flanked apartments one who was perhaps the most startling opposite of them and their master.",
+      "negative": true,
+      "unindexed_id": "223",
+      "source": "sentence from unindexed book"
+    },
+    {
+      "id": "negative_unindexed_sentence-011",
+      "type": "negative_unindexed_sentence",
+      "split": "dev",
+      "query": "In answer to a curt but civil summons, the door opened inwards and there shambled into the room a shapeless little figure, which seemed to find its own hat and umbrella as unmanageable as a mass of luggage.",
+      "negative": true,
+      "unindexed_id": "223",
+      "source": "sentence from unindexed book"
+    },
+    {
+      "id": "negative_unindexed_sentence-012",
+      "type": "negative_unindexed_sentence",
+      "split": "dev",
+      "query": "The umbrella was a black and prosaic bundle long past repair; the hat was a broad-curved black hat, clerical but not common in England; the man was the very embodiment of all that is homely and helpless.",
+      "negative": true,
+      "unindexed_id": "223",
+      "source": "sentence from unindexed book"
+    },
+    {
+      "id": "negative_unindexed_sentence-013",
+      "type": "negative_unindexed_sentence",
+      "split": "test",
+      "query": "The doctor regarded the new-comer with a restrained astonishment, not unlike that he would have shown if some huge but obviously harmless sea-beast had crawled into his room.",
+      "negative": true,
+      "unindexed_id": "223",
+      "source": "sentence from unindexed book"
+    },
+    {
+      "id": "negative_unindexed_sentence-014",
+      "type": "negative_unindexed_sentence",
+      "split": "dev",
+      "query": "The new-comer regarded the doctor with that beaming but breathless geniality which characterizes a corpulent charwoman who has just managed to stuff herself into an omnibus.",
+      "negative": true,
+      "unindexed_id": "223",
+      "source": "sentence from unindexed book"
+    },
+    {
+      "id": "negative_unindexed_sentence-015",
+      "type": "negative_unindexed_sentence",
+      "split": "dev",
+      "query": "\" By this time he had sprawlingly recovered the hat, and made an odd little bobbing bow over it, as if setting everything quite right.",
+      "negative": true,
+      "unindexed_id": "223",
+      "source": "sentence from unindexed book"
+    },
+    {
+      "id": "negative_unindexed_sentence-016",
+      "type": "negative_unindexed_sentence",
+      "split": "dev",
+      "query": "\"I hardly understand you,\" replied the scientist, with a cold intensity of manner.",
+      "negative": true,
+      "unindexed_id": "223",
+      "source": "sentence from unindexed book"
+    },
+    {
+      "id": "negative_unindexed_sentence-017",
+      "type": "negative_unindexed_sentence",
+      "split": "test",
+      "query": "It is true that I have sometimes been consulted by the police in cases of peculiar difficulty and importance, but--\" \"Oh, this is of the greatest importance,\" broke in the little man called Brown.",
+      "negative": true,
+      "unindexed_id": "223",
+      "source": "sentence from unindexed book"
+    },
+    {
+      "id": "negative_unindexed_sentence-018",
+      "type": "negative_unindexed_sentence",
+      "split": "dev",
+      "query": "The brows of Dr Hood were drawn down darkly, but the eyes under them were bright with something that might be anger or might be amusement.",
+      "negative": true,
+      "unindexed_id": "223",
+      "source": "sentence from unindexed book"
+    },
+    {
+      "id": "negative_unindexed_sentence-019",
+      "type": "negative_unindexed_sentence",
+      "split": "dev",
+      "query": "\" The great Orion Hood's scientific triumphs had deprived him of many things--some said of his health, others of his God; but they had not wholly despoiled him of his sense of the absurd.",
+      "negative": true,
+      "unindexed_id": "223",
+      "source": "sentence from unindexed book"
+    }
+  ]
+}

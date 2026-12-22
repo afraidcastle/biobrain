@@ -35,6 +35,10 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
+# Council run scratch/probe artifacts (keep local)
+council/runs/*/_*
+council/runs/*/*.log
+
 # Local config overrides / secrets
 .env
 *.pem

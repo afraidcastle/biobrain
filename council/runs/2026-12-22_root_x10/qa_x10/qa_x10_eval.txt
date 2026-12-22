@@ -1,0 +1,11 @@
+
+[lexical] overall 200/207 (96.6%) | pos pass 161/167 (doc 161, kw 163, answered 165) | neg abstain 39/40
+  dev: 139/144 (96.5%) | pos 112/116 | neg 27/28
+  test: 61/63 (96.8%) | pos 49/51 | neg 12/12
+  by type:
+    author_metadata               20/ 23 | doc 20 kw 20 ans 23 pass 20
+    author_topic                  64/ 64 | doc 64 kw 64 ans 64 pass 64
+    cloze                         39/ 40 | doc 39 kw 40 ans 40 pass 39
+    entity                        38/ 40 | doc 38 kw 39 ans 38 pass 38
+    negative_absent_term          19/ 20 | abstain 19/20
+    negative_unindexed_sentence   20/ 20 | abstain 20/20

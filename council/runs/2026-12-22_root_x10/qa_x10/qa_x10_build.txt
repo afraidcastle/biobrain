@@ -1,0 +1,31 @@
+wrote C:\Users\User\AppData\Local\hermes\cache\scratch\build2\qa_set_x10_small.json: 207 items
+{
+ "total": 207,
+ "positives": 167,
+ "negatives": 40,
+ "by_type": {
+  "author_metadata": 23,
+  "author_topic": 64,
+  "entity": 40,
+  "cloze": 40,
+  "negative_absent_term": 20,
+  "negative_unindexed_sentence": 20
+ },
+ "by_split": {
+  "test": 63,
+  "dev": 144
+ },
+ "by_split_negative": {
+  "test|neg=False": 51,
+  "dev|neg=False": 116,
+  "test|neg=True": 12,
+  "dev|neg=True": 28
+ }
+}
+--- sample items ---
+author_metadata | test | Who wrote Bleak House? | kw: ['dickens']
+author_topic | test | Who wrote the book that mentions tulkinghorn? | kw: ['dickens']
+entity | test | Which book mentions Cursitor Street? | kw: ['cursitor street', 'cursitor']
+cloze | test | Verily, what with tainting, ____, and spoiling, Tom has his revenge. | kw: ['plundering']
+negative_absent_term | test | Which book mentions gribblestone? | kw: None
+negative_unindexed_sentence | test | In such a place the sea had something of the monotony of a blue-green dado: for the chambers themsel | kw: None
