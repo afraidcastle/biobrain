@@ -1,0 +1,215 @@
+{
+  "started": "2026-12-22T21:28:01",
+  "errors": [],
+  "startup": {
+    "cortex_load_s": 3.18,
+    "brain_load_s": 0.2,
+    "ctx": 256,
+    "V": 16384,
+    "d": 512,
+    "lora_loaded": true,
+    "episodes": 15936,
+    "docs": 4,
+    "exact_rows": 31868,
+    "gate_feature": "top1_mean",
+    "gate_threshold": 0.5208,
+    "channel_status": {
+      "gist": "loaded:15936",
+      "exact": "loaded:31868",
+      "span": "none",
+      "manifest": "absent"
+    },
+    "warnings": [],
+    "vram_alloc_MB": 325.7,
+    "vram_reserved_MB": 352.3
+  },
+  "generation": {
+    "n": 40,
+    "ok": 40,
+    "latencies": [
+      1.606,
+      0.769,
+      0.706,
+      0.687,
+      0.674,
+      0.715,
+      0.715,
+      0.681,
+      0.674,
+      0.706,
+      0.665,
+      0.683,
+      0.688,
+      0.695,
+      0.681,
+      0.684,
+      0.676,
+      0.667,
+      0.693,
+      0.669,
+      0.659,
+      0.628,
+      0.659,
+      0.682,
+      0.641,
+      0.704,
+      0.682,
+      0.672,
+      0.718,
+      0.679,
+      0.674,
+      0.618,
+      0.673,
+      0.817,
+      0.663,
+      0.729,
+      0.658,
+      0.634,
+      0.611,
+      0.631
+    ],
+    "outputs_empty": 1,
+    "errors": [],
+    "deterministic_greedy": true,
+    "param_variants_ok": "4/4",
+    "p50_s": 0.681,
+    "p95_s": 0.769,
+    "max_s": 1.606,
+    "total_s": 28.17,
+    "throughput": {
+      "runs": 5,
+      "new_tokens": 64,
+      "median_s": 2.498,
+      "tokens_per_s": 25.6
+    }
+  },
+  "context": [
+    {
+      "req_tokens": 1,
+      "encoded_len": 1,
+      "sec": 0.333,
+      "out_len": 17,
+      "ok": true
+    },
+    {
+      "req_tokens": 8,
+      "encoded_len": 8,
+      "sec": 0.344,
+      "out_len": 23,
+      "ok": true
+    },
+    {
+      "req_tokens": 64,
+      "encoded_len": 64,
+      "sec": 0.334,
+      "out_len": 23,
+      "ok": true
+    },
+    {
+      "req_tokens": 128,
+      "encoded_len": 128,
+      "sec": 0.355,
+      "out_len": 17,
+      "ok": true
+    },
+    {
+      "req_tokens": 255,
+      "encoded_len": 255,
+      "sec": 0.366,
+      "out_len": 17,
+      "ok": true
+    },
+    {
+      "req_tokens": 256,
+      "encoded_len": 256,
+      "sec": 0.342,
+      "out_len": 17,
+      "ok": true
+    },
+    {
+      "req_tokens": 257,
+      "encoded_len": 257,
+      "sec": 0.348,
+      "out_len": 17,
+      "ok": true
+    },
+    {
+      "req_tokens": 512,
+      "encoded_len": 512,
+      "sec": 0.35,
+      "out_len": 18,
+      "ok": true
+    },
+    {
+      "req_tokens": 1024,
+      "encoded_len": 1024,
+      "sec": 0.348,
+      "out_len": 35,
+      "ok": true
+    },
+    {
+      "req_tokens": 2048,
+      "encoded_len": 2048,
+      "sec": 0.357,
+      "out_len": 28,
+      "ok": true
+    }
+  ],
+  "gate": {
+    "n": 53,
+    "fired": 52,
+    "errors": [],
+    "latencies": [],
+    "fire_rate": 0.981
+  },
+  "recall": {
+    "midblock_32": {
+      "n": 120,
+      "span_ok": 120,
+      "span_amb": 0,
+      "hidden_ok": 1,
+      "errors": [],
+      "sec": 4.669,
+      "qps": 25.7
+    },
+    "long_300": {
+      "n": 120,
+      "span_ok": 120,
+      "span_amb": 0,
+      "hidden_ok": 15,
+      "errors": [],
+      "sec": 4.706,
+      "qps": 25.5
+    }
+  },
+  "scratch_write_save": {
+    "read": [
+      {
+        "doc": 0,
+        "n": 4095,
+        "eps": 4095
+      },
+      {
+        "doc": 1,
+        "n": 4095,
+        "eps": 8190
+      }
+    ],
+    "read_s": 1.31,
+    "episodes": 8190,
+    "docs": 2,
+    "save_s": 0.09,
+    "load_s": 0.07,
+    "size_bytes": 582301,
+    "reload_episodes": 8190,
+    "reload_docs": 2,
+    "content_sha_match": true,
+    "manifest_loaded": "ok"
+  },
+  "peak": {
+    "vram_peak_alloc_MB": 387.5,
+    "vram_peak_reserved_MB": 425.7
+  },
+  "elapsed_s": 64.9,
+  "finished": "2026-12-22T21:29:06"
+}
