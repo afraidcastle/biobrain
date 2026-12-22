@@ -463,6 +463,12 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    .396 (val +.0091), **suppressor on .458** (val +.0008; gate gold .979 vs distractor .472); unseen paraphrase
    with-note .302 vs .292 LoRA-only. Selective attention works in-distribution; unseen paraphrase still partial and
    NLL slightly worse (2.319 vs 2.223); not default-wired.
+   **Dopamine drive** (`dopamine.py`): low tonic (0.25) raises focus gain (stronger suppression), unseen token
+   bigrams trigger novelty phasic bursts (briefly relax focus), and accuracy/loss RPE raises dopamine + reward trace
+   that scales suppressor gradient plasticity. Result (`selective_attention_supp_dop_results.json`): accepted
+   (val +.0091), gate gold .970 vs distractor .371 (stronger than .979/.472 without dopamine), heldout with-note
+   top-1 .4375 (vs .3958 LoRA-only; .4583 suppressor-only), NLL improved to 2.086 in-dist / 3.172 paraphrase
+   (vs 2.319 / 3.730 suppressor-only). Stronger suppression + better NLL; top-1 roughly tied with suppressor-only.
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage

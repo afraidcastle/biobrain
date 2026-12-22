@@ -31,6 +31,7 @@ class DistractorSuppressor(nn.Module):
         # scalar features -> suppression logit; heuristic init: low local overlap
         # => higher suppression logit (more suppression), then trainable.
         self.head = nn.Linear(self.N_FEATS, 1, bias=True)
+        self.focus_gain = 1.0
         with torch.no_grad():
             self.head.weight.zero_()
             # features: [sim_max, sim_mean, sim_max_local, sim_mean_local, sal]
@@ -38,9 +39,10 @@ class DistractorSuppressor(nn.Module):
             self.head.weight[0, 3] = -4.0
             self.head.bias.fill_(4.0)
 
-    def forward(self, x, note_mask):
+    def forward(self, x, note_mask, focus_gain=None):
         """x: (B,T,C) embeddings; note_mask: (B,T) bool (True=memory note token).
-        Returns keep gate (B,T) in [0,1]."""
+        Returns keep gate (B,T) in [0,1].
+        focus_gain > 1 stronger suppression (low dopamine); < 1 relaxes (novelty)."""
         B, T, C = x.shape
         nm = note_mask.to(dtype=torch.bool, device=x.device)
         nmf = nm.float()
@@ -70,6 +72,9 @@ class DistractorSuppressor(nn.Module):
         score = self.head(feats.to(self.head.weight.dtype)).squeeze(-1)
         suppress = torch.sigmoid(score)
         gate = 1.0 - suppress * nmf
+        fg = float(self.focus_gain if focus_gain is None else focus_gain)
+        if fg != 1.0:
+            gate = gate.clamp_min(1e-6) ** fg
         return gate.clamp(0.0, 1.0)
 
     def gate_stats(self, x, note_mask):

@@ -30,6 +30,7 @@ from train_cortex import load_checkpoint
 from sleep_cortex import (add_lora_own, save_lora_own, eval_ids_own,
                           lora_modules, snapshot_lora, restore_lora)
 from distractor_suppressor import DistractorSuppressor
+from dopamine import DopamineSystem
 
 SPAN = ROOT / "cortex_v2/span_memory_16k_x10.pt"
 TOK = Tokenizer.from_file(str(ROOT / "corpus_v2/bpe_16k.json"))
@@ -190,11 +191,12 @@ def gate_report(model, rows, dev):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--suppressor", choices=["on", "off"], default="on")
+    ap.add_argument("--dopamine", choices=["on", "off"], default="off")
     ap.add_argument("--tag", default="")
     ap.add_argument("--steps", type=int, default=60)
     ap.add_argument("--monitor", type=int, default=20)
     args = ap.parse_args()
-    tag = args.tag or f"supp_{args.suppressor}"
+    tag = args.tag or (f"supp_{args.suppressor}" + ("_dop" if args.dopamine == "on" else ""))
     t0 = time.time()
     span = SpanStore.load(SPAN)
     train, test_ind, test_para = build_dataset(span)
@@ -224,6 +226,7 @@ def main():
             if n in ("A", "B"):
                 p.requires_grad_(True); trainable.append(p)
     sup = None
+    dop = None
     if args.suppressor == "on":
         sup = DistractorSuppressor(model.cfg["d_model"]).to(
             next(model.parameters()).device)
@@ -231,6 +234,9 @@ def main():
         for p in sup.parameters():
             p.requires_grad_(True)
             trainable.append(p)
+        if args.dopamine == "on":
+            dop = DopamineSystem(tonic=0.25)
+            sup.focus_gain = dop.baseline_focus_gain()
     print(f"[selattn:{tag}] trainable={sum(p.numel() for p in trainable)}", flush=True)
 
     train_tok = np.memmap(ROOT / "corpus_v2/v2_16k/train.bin", dtype=np.uint16, mode="r")
@@ -270,6 +276,10 @@ def main():
             xr[i, :len(s) - 1] = torch.tensor(s[:-1], dtype=torch.long)
             yr[i, :len(s) - 1] = torch.tensor(s[1:], dtype=torch.long)
         xr, yr = xr.to(dev), yr.to(dev)
+        if dop is not None:
+            nov = dop.observe_tokens([r["ids"] for r in batch])
+            dop.observe(novelty=nov)
+            sup.focus_gain = dop.focus_gain()
         opt.zero_grad(set_to_none=True)
         with torch.autocast(device_type=dev.type, dtype=torch.bfloat16,
                             enabled=(dev.type == "cuda")):
@@ -279,10 +289,19 @@ def main():
         last4 = torch.stack([last[i, torch.tensor(cand_lists[i], dtype=torch.long, device=dev)]
                              for i in range(len(batch))])
         loss_m = F.cross_entropy(last4, g)
+        if dop is not None:
+            batch_acc = float((last4.argmax(dim=-1) == g).float().mean().item())
+            dop.observe(accuracy=batch_acc)
         loss_r = F.cross_entropy(lr_.reshape(-1, lr_.size(-1)), yr.reshape(-1), ignore_index=0)
         anchor = sum((p.float() ** 2).mean() for p in trainable)
         loss = loss_m + loss_r + 1e-2 * anchor
-        loss.backward(); torch.nn.utils.clip_grad_norm_(trainable, 1.0); opt.step()
+        loss.backward()
+        if dop is not None:
+            pg = dop.plasticity_gain()
+            for p in sup.parameters():
+                if p.grad is not None:
+                    p.grad.mul_(pg)
+        torch.nn.utils.clip_grad_norm_(trainable, 1.0); opt.step()
         losses_m.append(float(loss_m.detach())); losses_r.append(float(loss_r.detach()))
         if step % monitor == 0 or step == steps:
             val_now = eval_ids_own(model, val_ids, device=dev)
@@ -310,6 +329,9 @@ def main():
             sup.load_state_dict(zero_sup)
         print(f"[selattn:{tag}] no accepted checkpoint; reverted", flush=True)
 
+    if sup is not None and dop is not None:
+        dop.reset_phasic()
+        sup.focus_gain = dop.baseline_focus_gain()
     val_full_ids = np.fromfile(ROOT / "corpus_v2/v2_16k/val.bin", dtype=np.uint16)[:20000].astype(np.int64).tolist()
     snap_kept = snapshot_lora(model)
     sup_kept = None if sup is None else {k: v.detach().clone() for k, v in sup.state_dict().items()}
@@ -338,6 +360,8 @@ def main():
         "val_full_delta": round(val_full_after["nll"] - val_full_before["nll"], 4),
         "base": base, "after": after,
         "gate_report": gate_report(model, test_ind, dev),
+        "dopamine": args.dopamine,
+        "dopamine_state": None if dop is None else dop.state(),
         "elapsed_s": round(time.time() - t0, 1), "errors": [],
     }
     res["lora_saved"] = None
