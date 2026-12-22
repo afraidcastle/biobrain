@@ -451,6 +451,12 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    **Tuning sweep** (`tune_memory_distill.py`): best is finer-checkpoint v6 at **step 15** (val Δ **+0.0014**,
    heldout stored **.4667→.4917**, memory-active **.0588→.0784**; adapter `runs/metal_16k/tune_lora_last2_m5.pt`).
    3-layer lr1e-4, rank128, attention-only, MLP-only and lr3e-4 sweeps did not beat it (all plateau ≤.0784).
+   **Path 1+2 started** (`memory_conditioned_eval.py`): masked-word reading tasks with stored-span notes and
+   4-way candidates (distractors absent from note). Inference conditioning (Path 1): base with note improves NLL
+   (indist 1.498→1.386; unseen paraphrase 1.141→1.055) but top-1 stays ~.60/.733. Training last-2 rank64 LoRA
+   (Path 2) passed retention (val +0.0056) and improved heldout with-note top-1 (indist .592→.742; unseen
+   paraphrase .733→.783), with a +1.7 pt within-adapter note benefit (NLL .849→.758 / .770→.709). Positive proof
+   of concept on an easy-distractor task; not yet wired into chat.
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage

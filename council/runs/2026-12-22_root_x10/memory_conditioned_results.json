@@ -1,0 +1,121 @@
+{
+  "train_n": 320,
+  "test_indist_n": 120,
+  "test_paraphrase_n": 120,
+  "rank": 64,
+  "layers": [
+    6,
+    7
+  ],
+  "steps": 80,
+  "monitor": 10,
+  "lora_params": 1052672,
+  "checkpoints": [
+    {
+      "step": 10,
+      "val_delta": 0.0023,
+      "indist_with_note": 0.7,
+      "loss_m": 0.889,
+      "loss_r": 3.208
+    },
+    {
+      "step": 20,
+      "val_delta": 0.0092,
+      "indist_with_note": 0.6917,
+      "loss_m": 0.54,
+      "loss_r": 3.22
+    },
+    {
+      "step": 30,
+      "val_delta": 0.0159,
+      "indist_with_note": 0.6833,
+      "loss_m": 0.54,
+      "loss_r": 3.145
+    },
+    {
+      "step": 40,
+      "val_delta": 0.0107,
+      "indist_with_note": 0.7167,
+      "loss_m": 0.821,
+      "loss_r": 3.155
+    },
+    {
+      "step": 50,
+      "val_delta": 0.0079,
+      "indist_with_note": 0.725,
+      "loss_m": 0.254,
+      "loss_r": 3.142
+    },
+    {
+      "step": 60,
+      "val_delta": 0.0065,
+      "indist_with_note": 0.7167,
+      "loss_m": 0.619,
+      "loss_r": 3.27
+    },
+    {
+      "step": 70,
+      "val_delta": 0.009,
+      "indist_with_note": 0.725,
+      "loss_m": 0.354,
+      "loss_r": 3.116
+    },
+    {
+      "step": 80,
+      "val_delta": 0.0088,
+      "indist_with_note": 0.7417,
+      "loss_m": 0.32,
+      "loss_r": 3.128
+    }
+  ],
+  "accepted": true,
+  "best_step": 80,
+  "val_full_delta": 0.0056,
+  "base": {
+    "indist_no_note": {
+      "n": 120,
+      "top1": 0.6,
+      "nll": 1.4979
+    },
+    "indist_with_note": {
+      "n": 120,
+      "top1": 0.5917,
+      "nll": 1.3858
+    },
+    "paraphrase_no_note": {
+      "n": 120,
+      "top1": 0.7333,
+      "nll": 1.1409
+    },
+    "paraphrase_with_note": {
+      "n": 120,
+      "top1": 0.7333,
+      "nll": 1.055
+    }
+  },
+  "after": {
+    "indist_no_note": {
+      "n": 120,
+      "top1": 0.725,
+      "nll": 0.8491
+    },
+    "indist_with_note": {
+      "n": 120,
+      "top1": 0.7417,
+      "nll": 0.7584
+    },
+    "paraphrase_no_note": {
+      "n": 120,
+      "top1": 0.7667,
+      "nll": 0.7701
+    },
+    "paraphrase_with_note": {
+      "n": 120,
+      "top1": 0.7833,
+      "nll": 0.709
+    }
+  },
+  "elapsed_s": 122.9,
+  "errors": [],
+  "lora_saved": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\runs\\metal_16k\\memory_conditioned_lora.pt"
+}
