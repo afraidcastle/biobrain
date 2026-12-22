@@ -1,0 +1,85 @@
+{
+ "cortex_load_s": 0.72,
+ "cortex_loaded_mem_after": {
+  "alloc_MB": 546.8,
+  "peak_MB": 546.9,
+  "reserved_MB": 591.4
+ },
+ "ctx": 256,
+ "d": 512,
+ "V": 16384,
+ "dual_load_s": 0.34,
+ "dual_mem_after_load": {
+  "alloc_MB": 1051.4,
+  "peak_MB": 1051.4,
+  "reserved_MB": 1084.2
+ },
+ "primary_len": 160864,
+ "exact_len": 318680,
+ "primary_max_items_attr": 50000,
+ "exact_max_items_attr": 500000,
+ "primary_sdr_k": 64,
+ "exact_sdr_k": 64,
+ "book0": {
+  "id": "1023",
+  "title": "Bleak House",
+  "ntok": 7968
+ },
+ "fwd_256_s": 0.132,
+ "mem_after_fwd256": {
+  "alloc_MB": 1077.2,
+  "peak_MB": 1077.7,
+  "reserved_MB": 1111.5
+ },
+ "gate_s": 0.189,
+ "gate_val_aligned256": 0.7021,
+ "exact_match_s": 0.05,
+ "exact_aligned256": true,
+ "exact_aligned256_argmax": 198,
+ "gold_next": 198,
+ "alignment_scan_raw_x10": {
+  "aligned_len128_block0": {
+   "sim": 1.0,
+   "nearest_val": 6247,
+   "gold_next": 6247
+  },
+  "aligned_len256_block0": {
+   "sim": 1.0,
+   "nearest_val": 198,
+   "gold_next": 198
+  },
+  "shift1_len256(doc 1..257)": {
+   "sim": 0.7656,
+   "nearest_val": 4434,
+   "gold_next": 4434
+  },
+  "mid_len256(doc 128..384)": {
+   "sim": 0.9062,
+   "nearest_val": 991,
+   "gold_next": 991
+  },
+  "aligned_start256_len128": {
+   "sim": 1.0,
+   "nearest_val": 991,
+   "gold_next": 991
+  },
+  "aligned_start256_len144": {
+   "sim": 1.0,
+   "nearest_val": 14545,
+   "gold_next": 14545
+  }
+ },
+ "long_prompt_naive_tail_sim": 0.9375,
+ "long_prompt_naive_tail_exact": false,
+ "long_prompt_reanchored_sim": 1.0,
+ "long_prompt_reanchored_exact": true,
+ "long_prompt_reanchor_val": 14545,
+ "long_prompt_gold": 14545,
+ "generate4_s": 0.11,
+ "generate4_txt": ", and the\n",
+ "final_mem": {
+  "alloc_MB": 1087.8,
+  "peak_MB": 1157.1,
+  "reserved_MB": 1195.4
+ }
+}

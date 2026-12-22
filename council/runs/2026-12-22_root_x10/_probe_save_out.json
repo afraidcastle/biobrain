@@ -1,0 +1,36 @@
+{
+ "F_read": {
+  "n": 119,
+  "primary_len": 119,
+  "exact_len": 119,
+  "secs": 0.26
+ },
+ "F_files_after_save": [
+  "_probe_own_save.pt"
+ ],
+ "F_saved_primary_N": 119,
+ "F_saved_meta_keys": [
+  "docs",
+  "next_doc_id",
+  "cortex",
+  "key_mode",
+  "sdr_k"
+ ],
+ "F_saved_docs": 1,
+ "F_reload_primary_len": 119,
+ "F_reload_exact_len": null,
+ "F_exact_path_after_reload": null,
+ "F_exact_meta_docs_before_save": 0,
+ "F_exact_meta_has_docs_after_write": false,
+ "G_N": 160864,
+ "G_unique_keys": 160269,
+ "G_duplicate_rows": 595,
+ "H_append_31x256_to_160k_gpu_s": 0.08,
+ "H_final_len": 168800,
+ "H_new_store_MB": 172.9,
+ "H_gpu_alloc_MB": 903.7,
+ "I_cpu_load_x10raw_s": 0.19,
+ "I_cpu_keys_dtype": "torch.float32",
+ "I_cpu_keys_MB": 652.7,
+ "I_cpu_nearest_1q_s_avg": 0.018
+}

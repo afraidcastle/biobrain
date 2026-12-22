@@ -1,0 +1,84 @@
+{
+ "A_sdr_k_requested32_loaded_attr": 32,
+ "A_row_ones_mean": 64.0,
+ "A_self_maxsim": null,
+ "A_false_exact_ge_097": 2,
+ "A_false_exact_top1_mismatch": 2,
+ "A_maxsim_stats": {
+  "mean": 0.6797,
+  "max": 1.0
+ },
+ "A_control_attr": 64,
+ "A_control_false_exact_ge_097": 2,
+ "A_control_maxsim_mean": 0.6328,
+ "A_control_nn_top1_matches_gold_rate": 0.0,
+ "B_len_before": 160864,
+ "B_len_after_3row_write": 50000,
+ "B_max_items_after": 50000,
+ "B_docs_meta_count_after_drop": 40,
+ "B_doc_ids_present_after_drop": [
+  0,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35
+ ],
+ "B_doc_ids_present_count": 14,
+ "C_span50_keys_shape_field": [
+  31868,
+  512
+ ],
+ "C_span50_keys_actual": [
+  15936,
+  64
+ ],
+ "C_span50_vals": 15936,
+ "C_span50_meta_pruning": "span_window_50",
+ "C_span64_meta_pruning": null,
+ "C_span64_keys_shape_field": [
+  31868,
+  512
+ ],
+ "C_span64_keys_actual": [
+  15996,
+  64
+ ],
+ "C_span50_load_ok_len": 15936,
+ "D_roundtrip": {
+  "N": 161,
+  "keys_shape_field": [
+   161,
+   512
+  ],
+  "keys_packed": true,
+  "key_mode": "sdr",
+  "sdr_k": 64,
+  "surp_u8": true,
+  "meta_docs": 40,
+  "bytes": 347575
+ },
+ "D_roundtrip_reload": {
+  "len": 161,
+  "key_mode": "sdr",
+  "sdr_k": 64,
+  "keys_equal": true,
+  "surp_maxdiff": 0.0
+ },
+ "D_read_key_shape_usage": "keys_shape is written but not read by load()",
+ "E_dense_to_sdr_attr": {
+  "key_mode": "sdr",
+  "sdr_k": 32,
+  "row_ones": [
+   32,
+   32,
+   32,
+   32,
+   32
+  ]
+ }
+}

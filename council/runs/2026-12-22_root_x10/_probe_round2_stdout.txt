@@ -1,0 +1,98 @@
+{
+ "N1_cross_device": [
+  {
+   "L": 32,
+   "gpu_run2run_maxdiff": 0.0,
+   "gpu_cpu_maxdiff": 1e-05,
+   "gpu_vs_cpu_top64_overlap": 64,
+   "gpu_run2run_top64_overlap": 64,
+   "t_gpu_s": 0.117,
+   "t_cpu_s": 0.02
+  },
+  {
+   "L": 64,
+   "gpu_run2run_maxdiff": 0.0,
+   "gpu_cpu_maxdiff": 1e-05,
+   "gpu_vs_cpu_top64_overlap": 64,
+   "gpu_run2run_top64_overlap": 64,
+   "t_gpu_s": 0.024,
+   "t_cpu_s": 0.03
+  },
+  {
+   "L": 128,
+   "gpu_run2run_maxdiff": 0.0,
+   "gpu_cpu_maxdiff": 1e-05,
+   "gpu_vs_cpu_top64_overlap": 64,
+   "gpu_run2run_top64_overlap": 64,
+   "t_gpu_s": 0.011,
+   "t_cpu_s": 0.05
+  },
+  {
+   "L": 200,
+   "gpu_run2run_maxdiff": 0.0,
+   "gpu_cpu_maxdiff": 1e-05,
+   "gpu_vs_cpu_top64_overlap": 64,
+   "gpu_run2run_top64_overlap": 64,
+   "t_gpu_s": 0.01,
+   "t_cpu_s": 0.071
+  },
+  {
+   "L": 255,
+   "gpu_run2run_maxdiff": 0.0,
+   "gpu_cpu_maxdiff": 1e-05,
+   "gpu_vs_cpu_top64_overlap": 64,
+   "gpu_run2run_top64_overlap": 64,
+   "t_gpu_s": 0.01,
+   "t_cpu_s": 0.088
+  },
+  {
+   "L": 256,
+   "gpu_run2run_maxdiff": 0.0,
+   "gpu_cpu_maxdiff": 1e-05,
+   "gpu_vs_cpu_top64_overlap": 64,
+   "gpu_run2run_top64_overlap": 64,
+   "t_gpu_s": 0.01,
+   "t_cpu_s": 0.086
+  }
+ ],
+ "N2_zmean_precision": [
+  {
+   "T": 38,
+   "N": 160864,
+   "z32_mean": 5.537,
+   "z64_mean": 5.537,
+   "max_abs_z_diff": 0.0,
+   "min_var32": 0.002108262851834297,
+   "min_var64": 0.00210826031456203,
+   "frac_rows_z_diff_gt_1e-3": 0.0
+  },
+  {
+   "T": 18,
+   "N": 160864,
+   "z32_mean": 5.8278,
+   "z64_mean": 5.8278,
+   "max_abs_z_diff": 1e-05,
+   "min_var32": 0.0025333408266305923,
+   "min_var64": 0.0025333420523187856,
+   "frac_rows_z_diff_gt_1e-3": 0.0
+  },
+  {
+   "T": 13,
+   "N": 160864,
+   "z32_mean": 5.7454,
+   "z64_mean": 5.7454,
+   "max_abs_z_diff": 0.0,
+   "min_var32": 0.003233283758163452,
+   "min_var64": 0.003233282963884001,
+   "frac_rows_z_diff_gt_1e-3": 0.0
+  }
+ ],
+ "N2_sims_grid_step": 0.01562,
+ "N3_utf8": {
+  "sampled_positions": 3000,
+  "single_tokens_decoding_to_replacement_char": 0,
+  "frac_single_partial": 0.0,
+  "16tok_spans_with_replacement_char": 0,
+  "frac_16tok_spans_partial": 0.0
+ }
+}

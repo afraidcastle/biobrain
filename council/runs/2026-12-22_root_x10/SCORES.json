@@ -1,0 +1,42 @@
+{
+  "run": "2026-12-22_root_x10",
+  "rubric": "COUNCIL.md: Correctness, Edge-case coverage, Regression safety, Performance/footprint, Maintainability (0-5 each), pass >=4.0 + zero unresolved vetoes",
+  "reviewers": {
+    "gate_scientist": {
+      "weights": {"correctness": 0.30, "edge": 0.20, "regression": 0.20, "perf": 0.15, "maint": 0.15},
+      "scores": {
+        "gate_scientist": {"correctness": 3.0, "edge": 4.0, "regression": 4.5, "perf": 4.5, "maint": 4.0, "weighted": 3.875},
+        "memory_engineer": {"correctness": 4.5, "edge": 5.0, "regression": 4.0, "perf": 4.5, "maint": 3.5, "weighted": 4.35},
+        "adversarial": {"correctness": 5.0, "edge": 5.0, "regression": 4.5, "perf": 3.5, "maint": 4.5, "weighted": 4.60}
+      }
+    },
+    "adversarial": {
+      "weights": {"correctness": 0.20, "edge": 0.20, "regression": 0.20, "perf": 0.20, "maint": 0.20},
+      "scores": {
+        "gate_scientist": {"correctness": 4.0, "edge": 4.0, "regression": 4.5, "perf": 4.5, "maint": 4.5, "weighted": 4.30},
+        "memory_engineer": {"correctness": 4.5, "edge": 4.5, "regression": 4.0, "perf": 4.5, "maint": 4.5, "weighted": 4.40},
+        "adversarial": {"correctness": 5.0, "edge": 4.5, "regression": 4.0, "perf": 3.5, "maint": 4.0, "weighted": 4.20}
+      }
+    },
+    "memory_engineer": {
+      "weights": {"correctness": 0.25, "edge": 0.20, "regression": 0.20, "perf": 0.15, "maint": 0.20},
+      "scores": {
+        "gate_scientist": {"correctness": 4.0, "edge": 4.0, "regression": 4.0, "perf": 4.5, "maint": 4.5, "weighted": 4.175},
+        "memory_engineer": {"correctness": 4.5, "edge": 4.0, "regression": 4.0, "perf": 4.5, "maint": 4.0, "weighted": 4.20},
+        "adversarial": {"correctness": 4.5, "edge": 5.0, "regression": 4.5, "perf": 3.5, "maint": 4.5, "weighted": 4.45}
+      }
+    }
+  },
+  "consensus_means": {
+    "adversarial": 4.42,
+    "memory_engineer": 4.32,
+    "gate_scientist": 4.12
+  },
+  "verdict": "All proposals above numerical pass threshold, but every reviewer marks unresolved veto blockers; no proposal merge-ready as written. Consensus implementation order adopted below.",
+  "key_revisions": {
+    "gate_feature": "margin38 (top1 - mean(top3..8)) primary per Gate Scientist round-2 40-book probe (AUC .812 vs zmean .787; per-book floor .25 vs .12); zmean retained secondary",
+    "gate_calibration": "negative-quantile tie-safe budget, stratified over all store docs, per-book floor + holdout report, artifact v2 with store_sha256/key_mode/sdr_k/cortex fingerprint",
+    "span_channel": "SpanStore v4 token-stream verbatim channel + suffix index, deterministic tie rule, atomic multi-channel manifest save/load",
+    "critical_preconditions": ["F1 50k silent truncation", "F3 cache/resume + duplicate doc_id", "F4 10x eval honesty", "F6 chat must not mutate benchmark artifacts"]
+  }
+}
