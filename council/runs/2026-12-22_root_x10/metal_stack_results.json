@@ -1,7 +1,7 @@
 {
   "errors": [],
-  "load_s": 4.86,
-  "brain_load_s": 1.81,
+  "load_s": 4.16,
+  "brain_load_s": 1.78,
   "startup": {
     "episodes": 160864,
     "docs": 40,
@@ -30,7 +30,7 @@
     "n": 302,
     "acc": 1.0,
     "hard_acc": 1.0,
-    "mean_route_ms": 26.15
+    "mean_route_ms": 26.45
   },
   "routing_examples": [
     {
@@ -70,42 +70,42 @@
     "arith_open": {
       "n": 8,
       "greedy": 0.5,
-      "pass_at_4": 0.5
+      "pass_at_4": 1.0
     }
   },
   "span_path": {
     "n": 80,
     "span_exact": 80,
     "ambiguous": 0,
-    "qps": 18.0
+    "qps": 18.5
   },
   "generation": {
     "n": 11,
     "ok": 11,
     "lat": [
-      0.796,
-      0.693,
-      0.717,
-      0.026,
-      0.025,
-      0.025,
-      0.027,
-      0.048,
-      0.026,
-      0.026,
-      0.026
+      0.741,
+      0.646,
+      0.662,
+      0.08,
+      0.084,
+      0.087,
+      0.088,
+      0.083,
+      0.083,
+      0.082,
+      0.083
     ],
     "routes": {
       "task": 2,
       "prose": 9
     },
     "errors": [],
-    "p50_s": 0.026,
-    "max_s": 0.796
+    "p50_s": 0.084,
+    "max_s": 0.741
   },
   "peak": {
-    "vram_peak_alloc_MB": 697.4,
+    "vram_peak_alloc_MB": 748.6,
     "vram_peak_reserved_MB": 1101.0
   },
-  "elapsed_s": 34.2
+  "elapsed_s": 34.0
 }

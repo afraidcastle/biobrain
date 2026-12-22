@@ -223,6 +223,14 @@ class MetalStack:
             if rp.exists():
                 self.router = MetalRouter.load(rp)
         self.router_path = str(router_path or root / "runs/metal_16k/router.pt")
+        self.bridge_gate = None
+        bp = root / "runs/metal_16k/bridge_gate.pt"
+        if bp.exists():
+            try:
+                from bridge_readout import BridgeGate
+                self.bridge_gate = BridgeGate.load(bp)
+            except Exception:
+                self.bridge_gate = None
 
     # ------------------------------------------------------------- features
     def features(self, prompt):
@@ -264,14 +272,47 @@ class MetalStack:
 
     # ---------------------------------------------------------- inference
     @torch.inference_mode()
+    def bridge_decide(self, prompt, router_task_prob=0.0):
+        """Learned biology->metal bridge: use gist memory iff bridge AND gate-v2 agree."""
+        if self.bridge_gate is None:
+            return None
+        from bridge_readout import extract_bridge_features
+        ids = (self.cortex.encode(prompt) if isinstance(prompt, str)
+               else [int(x) for x in prompt])
+        f, payload = extract_bridge_features(
+            self.cortex, self.brain, ids, router_task_prob=router_task_prob,
+            return_payload=True)
+        p = float(self.bridge_gate.predict_proba(f)[0])
+        gate_ok = bool(payload.get("gate_ok", False))
+        use = bool(p >= float(self.bridge_gate.threshold) and gate_ok)
+        alpha = float(self.bridge_gate.alpha_max * p) if use else 0.0
+        return {"use": use, "prob": p, "alpha": alpha, "gate_ok": gate_ok,
+                "gate_score": float(payload.get("gate_score", 0.0))}
+
+    @torch.inference_mode()
     def generate(self, prompt, tokens=48, temperature=0.75, top_k=40,
-                 use_memory=True, use_span=True, **kw):
+                 use_memory=True, use_span=True, use_bridge=True, **kw):
         r = self.prepare(prompt)
+        gate_decision = None
+        alpha = None
+        bridge_info = None
+        if use_memory and self.brain.episodes > 0 and r.get("kind") == "task":
+            # task prompts use the task expert; episodic memory is not used
+            gate_decision = (False, 0.0)
+            alpha = 0.0
+        elif use_memory and use_bridge and self.bridge_gate is not None:
+            bridge_info = self.bridge_decide(prompt, router_task_prob=r.get("task_prob", 0.0))
+            if bridge_info is not None:
+                gate_decision = (bridge_info["use"], bridge_info["prob"])
+                alpha = bridge_info["alpha"]
         txt = self.brain.generate_text(
             prompt, tokens=int(tokens), temperature=temperature, top_k=top_k,
             use_memory=use_memory and self.brain.episodes > 0,
             use_span=bool(use_span and self.brain.span_memory is not None),
-            span_min_suffix=self.brain.span_min_suffix, **kw)
+            span_min_suffix=self.brain.span_min_suffix,
+            gate_decision=gate_decision,
+            alpha=(self.brain.alpha if alpha is None else alpha), **kw)
+        r["bridge"] = bridge_info
         return txt, r
 
     # (Task proposal/verification is driven through verifier.propose_verify +

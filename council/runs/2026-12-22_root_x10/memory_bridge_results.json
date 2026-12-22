@@ -1,0 +1,275 @@
+{
+  "examples": 360,
+  "train_n": 288,
+  "test_n": 72,
+  "by_src_count": {
+    "val_unseen": 120,
+    "stored_aligned": 160,
+    "stored_midblock": 80
+  },
+  "helpful_rate": 0.3639,
+  "bridge": {
+    "feature_names": [
+      "gate_score",
+      "gate_fire",
+      "gate_margin",
+      "prompt_len_log",
+      "base_entropy",
+      "base_margin",
+      "base_top1_prob",
+      "mem_max_sim",
+      "mem_sim_margin",
+      "mem_entropy",
+      "mem_top1_prob",
+      "agree_top1",
+      "exact_hit",
+      "exact_sim",
+      "span_hit",
+      "span_ambiguous",
+      "span_match_frac",
+      "router_task_prob"
+    ],
+    "input_dim": 18,
+    "hidden": 24,
+    "threshold": 0.45,
+    "alpha_max": 0.8,
+    "train_acc": 0.9757,
+    "test_acc": 0.8889,
+    "test_auc": 0.923682140047207,
+    "test_positive_rate": 0.4306,
+    "path": "runs\\metal_16k\\bridge_gate.pt",
+    "bytes": 5573
+  },
+  "policies": {
+    "base": {
+      "n": 72,
+      "nll": 3.8023,
+      "base_nll": 3.8023,
+      "acc": 0.3194,
+      "used": 0,
+      "by_src": {
+        "stored_aligned": {
+          "n": 32,
+          "nll": 3.9886,
+          "base_nll": 3.9886,
+          "acc": 0.3125,
+          "used": 0,
+          "delta_nll": 0.0,
+          "used_rate": 0.0
+        },
+        "stored_midblock": {
+          "n": 16,
+          "nll": 2.6748,
+          "base_nll": 2.6748,
+          "acc": 0.375,
+          "used": 0,
+          "delta_nll": 0.0,
+          "used_rate": 0.0
+        },
+        "val_unseen": {
+          "n": 24,
+          "nll": 4.3057,
+          "base_nll": 4.3057,
+          "acc": 0.2917,
+          "used": 0,
+          "delta_nll": 0.0,
+          "used_rate": 0.0
+        }
+      },
+      "delta_nll": 0.0,
+      "used_rate": 0.0
+    },
+    "fixed_alpha_0.4": {
+      "n": 72,
+      "nll": 2.4265,
+      "base_nll": 3.8023,
+      "acc": 0.625,
+      "used": 72,
+      "by_src": {
+        "stored_aligned": {
+          "n": 32,
+          "nll": 1.2553,
+          "base_nll": 3.9886,
+          "acc": 0.875,
+          "used": 32,
+          "delta_nll": -2.7333,
+          "used_rate": 1.0
+        },
+        "stored_midblock": {
+          "n": 16,
+          "nll": 1.4156,
+          "base_nll": 2.6748,
+          "acc": 0.6875,
+          "used": 16,
+          "delta_nll": -1.2592,
+          "used_rate": 1.0
+        },
+        "val_unseen": {
+          "n": 24,
+          "nll": 4.6619,
+          "base_nll": 4.3057,
+          "acc": 0.25,
+          "used": 24,
+          "delta_nll": 0.3562,
+          "used_rate": 1.0
+        }
+      },
+      "delta_nll": -1.3758,
+      "used_rate": 1.0
+    },
+    "gate_v2_alpha_0.4": {
+      "n": 72,
+      "nll": 2.3077,
+      "base_nll": 3.8023,
+      "acc": 0.6389,
+      "used": 48,
+      "by_src": {
+        "stored_aligned": {
+          "n": 32,
+          "nll": 1.2553,
+          "base_nll": 3.9886,
+          "acc": 0.875,
+          "used": 32,
+          "delta_nll": -2.7333,
+          "used_rate": 1.0
+        },
+        "stored_midblock": {
+          "n": 16,
+          "nll": 1.4156,
+          "base_nll": 2.6748,
+          "acc": 0.6875,
+          "used": 16,
+          "delta_nll": -1.2592,
+          "used_rate": 1.0
+        },
+        "val_unseen": {
+          "n": 24,
+          "nll": 4.3057,
+          "base_nll": 4.3057,
+          "acc": 0.2917,
+          "used": 0,
+          "delta_nll": 0.0,
+          "used_rate": 0.0
+        }
+      },
+      "delta_nll": -1.4946,
+      "used_rate": 0.6667
+    },
+    "bridge_adaptive": {
+      "n": 72,
+      "nll": 1.9958,
+      "base_nll": 3.8023,
+      "acc": 0.6528,
+      "used": 31,
+      "by_src": {
+        "stored_aligned": {
+          "n": 32,
+          "nll": 0.7197,
+          "base_nll": 3.9886,
+          "acc": 0.9062,
+          "used": 22,
+          "delta_nll": -3.2689,
+          "used_rate": 0.6875
+        },
+        "stored_midblock": {
+          "n": 16,
+          "nll": 0.9345,
+          "base_nll": 2.6748,
+          "acc": 0.6875,
+          "used": 6,
+          "delta_nll": -1.7403,
+          "used_rate": 0.375
+        },
+        "val_unseen": {
+          "n": 24,
+          "nll": 4.4048,
+          "base_nll": 4.3057,
+          "acc": 0.2917,
+          "used": 3,
+          "delta_nll": 0.0991,
+          "used_rate": 0.125
+        }
+      },
+      "delta_nll": -1.8065,
+      "used_rate": 0.4306
+    },
+    "bridge_0.4": {
+      "n": 72,
+      "nll": 2.2219,
+      "base_nll": 3.8023,
+      "acc": 0.6667,
+      "used": 31,
+      "by_src": {
+        "stored_aligned": {
+          "n": 32,
+          "nll": 1.1458,
+          "base_nll": 3.9886,
+          "acc": 0.9375,
+          "used": 22,
+          "delta_nll": -2.8428,
+          "used_rate": 0.6875
+        },
+        "stored_midblock": {
+          "n": 16,
+          "nll": 1.1525,
+          "base_nll": 2.6748,
+          "acc": 0.6875,
+          "used": 6,
+          "delta_nll": -1.5223,
+          "used_rate": 0.375
+        },
+        "val_unseen": {
+          "n": 24,
+          "nll": 4.3696,
+          "base_nll": 4.3057,
+          "acc": 0.2917,
+          "used": 3,
+          "delta_nll": 0.0639,
+          "used_rate": 0.125
+        }
+      },
+      "delta_nll": -1.5804,
+      "used_rate": 0.4306
+    },
+    "bridge_and_gate_v2": {
+      "n": 72,
+      "nll": 1.9628,
+      "base_nll": 3.8023,
+      "acc": 0.6528,
+      "used": 28,
+      "by_src": {
+        "stored_aligned": {
+          "n": 32,
+          "nll": 0.7197,
+          "base_nll": 3.9886,
+          "acc": 0.9062,
+          "used": 22,
+          "delta_nll": -3.2689,
+          "used_rate": 0.6875
+        },
+        "stored_midblock": {
+          "n": 16,
+          "nll": 0.9345,
+          "base_nll": 2.6748,
+          "acc": 0.6875,
+          "used": 6,
+          "delta_nll": -1.7403,
+          "used_rate": 0.375
+        },
+        "val_unseen": {
+          "n": 24,
+          "nll": 4.3057,
+          "base_nll": 4.3057,
+          "acc": 0.2917,
+          "used": 0,
+          "delta_nll": 0.0,
+          "used_rate": 0.0
+        }
+      },
+      "delta_nll": -1.8395,
+      "used_rate": 0.3889
+    }
+  },
+  "elapsed_s": 30.1,
+  "errors": []
+}
