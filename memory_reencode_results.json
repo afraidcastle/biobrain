@@ -7,13 +7,13 @@
   "lora_path": "runs\\abl_16k_fullkv_gelu_full\\sleep_lora.pt",
   "keep_frac": 0.5,
   "gate_threshold": 0.5208,
-  "built": "2026-12-22T17:02:50"
+  "built": "2026-12-22T18:35:01"
  },
  "store": {
   "path": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\cortex_v2\\episodic_memory_16k_compressed.pt",
-  "episodes": 15872,
-  "bytes": 1131139,
-  "MB": 1.131
+  "episodes": 15936,
+  "bytes": 1135555,
+  "MB": 1.136
  },
  "cloze_mc": {
   "base": 0.3229,
@@ -25,5 +25,5 @@
   "gated_used": 73,
   "ungated": 0.3542
  },
- "seconds": 41.0
+ "seconds": 19.0
 }

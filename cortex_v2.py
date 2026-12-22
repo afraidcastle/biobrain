@@ -230,8 +230,19 @@ class OwnBrain:
             blk = ids_list[i:i + block]
             if len(blk) < 2:
                 break
-            h, logits = c.hidden_logits(blk[:-1])
-            tgt = torch.tensor(blk[1:], dtype=torch.long, device=c.device)
+            # Store a key for every prefix position of the block, including the
+            # final position (which predicts the first token of the next block).
+            # The old blk[:-1] version dropped one position per block, leaving
+            # block boundaries with no memory key and capping recall at one token.
+            has_next = (i + len(blk)) < len(ids_list)
+            h, logits = c.hidden_logits(blk)
+            if has_next:
+                tgt_list = blk[1:] + [ids_list[i + len(blk)]]
+                tgt = torch.tensor(tgt_list, dtype=torch.long, device=c.device)
+            else:
+                h = h[:-1]
+                logits = logits[:-1]
+                tgt = torch.tensor(blk[1:], dtype=torch.long, device=c.device)
             lse = torch.logsumexp(logits, dim=-1)
             lp = logits.gather(1, tgt[:, None]).squeeze(1) - lse
             p = torch.exp(lp).clamp(0, 1)
@@ -324,9 +335,13 @@ class OwnBrain:
                 gate_val = self.memory_gate_value(h)
                 if self.gate_threshold is None or gate_val >= self.gate_threshold:
                     p_b = torch.softmax(step_logits, dim=-1)
-                    mp, _ = self.memory.query_probs(h[-1:], c.V, k=self.k, temp=self.temp,
-                                                    exact_thresh=2.0)
-                    p_mix = (1.0 - float(alpha)) * p_b + float(alpha) * mp[0]
+                    mp, exact = self.memory.query_probs(h[-1:], c.V, k=self.k, temp=self.temp,
+                                                        exact_thresh=0.97)
+                    if bool(exact[0]):
+                        # exact episodic recall overrides the cortical guess
+                        p_mix = mp[0]
+                    else:
+                        p_mix = (1.0 - float(alpha)) * p_b + float(alpha) * mp[0]
                     step_logits = torch.log(p_mix.clamp_min(1e-12))
             if repetition_penalty and repetition_penalty > 1.0 and out:
                 step_logits = step_logits.clone()
@@ -369,9 +384,12 @@ class OwnBrain:
         use_mem = (len(self.memory) > 0 and
                    (self.gate_threshold is None or gate_val >= self.gate_threshold))
         if use_mem:
-            mp, _, stats = self.memory.query_probs(h[-1:], c.V, k=self.k, temp=self.temp,
-                                                   exact_thresh=2.0, return_maxsim=True)
-            p_mix = (1.0 - float(alpha)) * p_b + float(alpha) * mp
+            mp, exact, stats = self.memory.query_probs(h[-1:], c.V, k=self.k, temp=self.temp,
+                                                       exact_thresh=0.97, return_maxsim=True)
+            if bool(exact[0]):
+                p_mix = mp
+            else:
+                p_mix = (1.0 - float(alpha)) * p_b + float(alpha) * mp
         else:
             mp = None
             stats = {"max_sim": torch.zeros(1, device=p_b.device),

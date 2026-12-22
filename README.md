@@ -159,6 +159,17 @@ Protocol v2: BPB (bits/byte) primary; 200k val tokens; n-gram baselines fit on 5
   reference remains 100%/100%/100%/10/16. Result: negative/weak prototype — trained readout over frozen mean token
   embeddings helps some template QA but does not beat lexical search and overfits stored-book vocabulary; next needs
   contextual span encoders/cross-attention or richer supervision, not just more epochs.
+- **Root fixes: key coverage + sharp exact recall + pruning study (P47)**: `read_tokens` stored only `blk[:-1]` keys
+  (255/block), leaving block-boundary targets with no memory key; now stores every prefix position including the
+  boundary target (7,967 eps/doc raw; re-encoded active store 15,936 eps / 1.136 MB, gate 0.5208, gated cloze 36.5%
+  unchanged). `OwnBrain.generate_text`/`ask` now let exact episodic matches (max sim ≥ 0.97) override the cortical
+  guess: 16-token continuation from a stored prefix goes **0.38 → 16/16 exact** (raw store) and crossing a block
+  boundary **0.12 → 13/16** (context >256 still truncates/misaligns). Pruning study at equal 50% budget (1.136 MB):
+  surprise-50 has mean contiguous run **1.9** keys and 0% of positions in runs ≥16; span-window pruning gives
+  mean run **124.5** (100% in runs ≥16) and lifts sharp recall exact 1/64→10/64 (top-1 .127→.215), but trades
+  gated cloze: surprise-50 **36.5%**, span64 34.4%, span32 35.4%, span16 35.4%, raw (2.23 MB) 33.3%.
+  Active store stays surprise-50 (best cloze); `cortex_v2/episodic_memory_16k_span64.pt` saved as optional
+  contiguous-span channel (`span_prune_results.json`, `window_prune_results.json`).
 
 ### Migrated brain layer for `rental_8k` (`migrate_cortex.py --tag 8k`)
 - **Episodic store**: raw `cortex_v2/episodic_memory_8k.pt` = 31,872 SDR episodes / 4 stream books, 2.14 MB;

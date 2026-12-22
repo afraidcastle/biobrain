@@ -1,0 +1,104 @@
+{
+  "span50_runs": {
+    "0": {
+      "n": 3984,
+      "mean_run": 124.5,
+      "max_run": 128,
+      "n_runs": 32,
+      "frac_ge8": 1.0,
+      "frac_ge16": 1.0
+    },
+    "1": {
+      "n": 3984,
+      "mean_run": 128.52,
+      "max_run": 256,
+      "n_runs": 31,
+      "frac_ge8": 1.0,
+      "frac_ge16": 1.0
+    },
+    "2": {
+      "n": 3984,
+      "mean_run": 128.52,
+      "max_run": 256,
+      "n_runs": 31,
+      "frac_ge8": 1.0,
+      "frac_ge16": 1.0
+    },
+    "3": {
+      "n": 3984,
+      "mean_run": 124.5,
+      "max_run": 128,
+      "n_runs": 32,
+      "frac_ge8": 1.0,
+      "frac_ge16": 1.0
+    }
+  },
+  "gate_threshold": 0.5208,
+  "recall_surprise50": {
+    "mean_top1": 0.127,
+    "exact": 1,
+    "n": 64
+  },
+  "recall_span50": {
+    "mean_top1": 0.2148,
+    "exact": 10,
+    "n": 64
+  },
+  "recall_raw": {
+    "mean_top1": 0.291,
+    "exact": 16,
+    "n": 64
+  },
+  "cloze_surprise50": {
+    "gated": 0.3646,
+    "gated_mem_books": 0.35,
+    "gated_unseen": 0.3889,
+    "used": 73
+  },
+  "cloze_span50": {
+    "gated": 0.3333,
+    "gated_mem_books": 0.3167,
+    "gated_unseen": 0.3611,
+    "used": 72
+  },
+  "seconds": 48.4,
+  "cloze_raw": {
+    "gated": 0.3333,
+    "gated_mem_books": 0.3,
+    "gated_unseen": 0.3889,
+    "used": 87
+  },
+  "window_policies": {
+    "64": {
+      "eps": 15996,
+      "run_len": 64,
+      "cloze_gated": 0.3438,
+      "cloze_mem": 0.3333,
+      "cloze_unseen": 0.3611,
+      "recall_top1": 0.2402,
+      "recall_exact": "6/32",
+      "seconds": 12.0
+    },
+    "32": {
+      "eps": 15996,
+      "run_len": 32,
+      "cloze_gated": 0.3542,
+      "cloze_mem": 0.35,
+      "cloze_unseen": 0.3611,
+      "recall_top1": 0.1934,
+      "recall_exact": "4/32",
+      "seconds": 17.0
+    },
+    "16": {
+      "eps": 15936,
+      "run_len": 16,
+      "cloze_gated": 0.3542,
+      "cloze_mem": 0.35,
+      "cloze_unseen": 0.3611,
+      "recall_top1": 0.168,
+      "recall_exact": "1/32",
+      "seconds": 18.6
+    }
+  },
+  "notes": "active store stays surprise50 (best cloze 36.5%); span64 saved as optional contiguous-span channel; sharp exact recall enabled in generate_text/ask; read_tokens now stores all block prefix keys including boundary target."
+}

@@ -1,0 +1,32 @@
+{
+  "64": {
+    "eps": 15996,
+    "run_len": 64,
+    "cloze_gated": 0.3438,
+    "cloze_mem": 0.3333,
+    "cloze_unseen": 0.3611,
+    "recall_top1": 0.2402,
+    "recall_exact": "6/32",
+    "seconds": 12.0
+  },
+  "32": {
+    "eps": 15996,
+    "run_len": 32,
+    "cloze_gated": 0.3542,
+    "cloze_mem": 0.35,
+    "cloze_unseen": 0.3611,
+    "recall_top1": 0.1934,
+    "recall_exact": "4/32",
+    "seconds": 17.0
+  },
+  "16": {
+    "eps": 15936,
+    "run_len": 16,
+    "cloze_gated": 0.3542,
+    "cloze_mem": 0.35,
+    "cloze_unseen": 0.3611,
+    "recall_top1": 0.168,
+    "recall_exact": "1/32",
+    "seconds": 18.6
+  }
+}
