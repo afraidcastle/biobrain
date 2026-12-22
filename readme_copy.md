@@ -441,7 +441,13 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    teacher) — adapter saved as `runs/metal_16k/memory_distill_lora_v2.pt` but not wired. **v3** (hard gold-token
    CE, rank-64, 266 rows, 100 steps) fitted memory prompts strongly (mem CE 5.34→1.34; memory-active
    heldout .059→.098 vs teacher .961) but broke retention (val +0.167) and was **rejected**; next:
-   lower LR/steps or stronger replay/anchor + early stop.
+   lower LR/steps or stronger replay/anchor + early stop. **v4** (rank-64, lr 1e-4, replay 1×, checkpointing)
+   passed the guard at step 10 (val +0.0119) but had no memory-active gain. **v5** (lr 2e-4, replay 4×)
+   had no accepted checkpoint. **v6 workaround — last-2-layer rank-64 LoRA** (`distill_memory_lora_v6.py`):
+   train only blocks 6–7, lr 2e-4, 120 steps with checkpoint selection → accepted at step 20 with
+   full-val Δ **+0.0024**, heldout stored prompts **.4667→.4917**, memory-active (n=51) **.0588→.0784**
+   (teacher .961). Modest but retention-safe consolidation; adapter saved as
+   `runs/metal_16k/memory_distill_lora_v6.pt`, not default-wired into chat (no broad general gain).
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage
