@@ -438,8 +438,10 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    (val +0.069, heldout .467 base / .850 teacher / .408 distilled). **v2** (bigger teacher pool 181 rows,
    50% train.bin replay, lr 1e-4, 80 steps) passed the guard (val +0.0084) and improved heldout slightly
    (.467→.475), but memory-active prompts (n=51) showed **no gain** (.0588 base = .0588 distilled vs .961
-   teacher) — adapter saved as `runs/metal_16k/memory_distill_lora_v2.pt` but not wired; next needs stronger
-   capacity/longer fit or different distillation target.
+   teacher) — adapter saved as `runs/metal_16k/memory_distill_lora_v2.pt` but not wired. **v3** (hard gold-token
+   CE, rank-64, 266 rows, 100 steps) fitted memory prompts strongly (mem CE 5.34→1.34; memory-active
+   heldout .059→.098 vs teacher .961) but broke retention (val +0.167) and was **rejected**; next:
+   lower LR/steps or stronger replay/anchor + early stop.
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage
