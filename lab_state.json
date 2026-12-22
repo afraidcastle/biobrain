@@ -1,7 +1,7 @@
 {
  "project": "bio-brain",
  "created": "2026-12-22T04:03:16+08:00",
- "updated": "2026-12-22T17:54:17+08:00",
+ "updated": "2026-12-22T18:04:06+08:00",
  "cadence": "30m",
  "working_dir": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment",
  "kit_entry": "live.py",
@@ -343,6 +343,12 @@
    "status": "done",
    "note": "eval expanded to 30; author-intent routing + paraphrase stopwords; 30/30 lexical & hybrid",
    "last_attempt": "2026-12-22T17:54:17+08:00"
+  },
+  "P44": {
+   "title": "systematic QA benchmark + eval harness",
+   "status": "done",
+   "note": "build_qa_set.py/eval_qa_set.py; 163 items 123 pos/40 neg; main 163/163 lexical+hybrid; holdout seed 77777 163/163",
+   "last_attempt": "2026-12-22T18:04:06+08:00"
   }
  },
  "last_tick": "2026-12-22T08:30:55+08:00",

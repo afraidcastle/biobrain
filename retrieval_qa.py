@@ -28,9 +28,10 @@ STOPWORDS = set("""a an the and or but if of in on at to for with about from by 
 do does did can could would should will shall may might must i you he she it we they his her their our your my me
 this that these those there here what who whom whose which when where why how tell please explain describe give
 book books text passage passages story stories say says said
-character characters called named person people""".split())
+character characters called named person people
+mentions mention featuring features feature contains containing includes including appears appear appeared""".split())
 AUTHOR_WORDS = {"wrote", "write", "written", "author", "authors", "writer", "novel", "novelist",
-                "by", "translated", "translate", "translator", "translation",
+                "translated", "translate", "translator", "translation",
                 "created", "create", "creator", "penned"}
 _SENT_RE = re.compile(r"[^.!?\n][^.!?]{20,360}[.!?]")
 _WORD_RE = re.compile(r"[a-z0-9']+")
@@ -51,14 +52,25 @@ def _stem(w: str) -> str:
     return w
 
 
+# Normalize the stopword / intent sets through the same stemmer used by queries.
+STOPWORDS |= {_stem(w) for w in list(STOPWORDS)}
+AUTHOR_WORDS |= {_stem(w) for w in list(AUTHOR_WORDS)}
+
+
 def tokenize(text: str) -> list[str]:
     return [_stem(w) for w in _WORD_RE.findall(_clean_text(text).lower())]
 
 
+_AUTHOR_Q_RE = re.compile(
+    r"^\s*(who|whom|which|what|name)\b[^.?!]{0,60}\b(wrote|write|written|author|authors|writer|novelist|"
+    r"created|create|creator|penned|translat\w*)\b"
+    r"|\b(written|translated|created|penned)\s+by\b"
+    r"|\b(author|writer|translator)\s+(of|for)\b", re.I)
+
+
 def query_terms(query: str) -> tuple[list[str], bool]:
     raw = tokenize(query)
-    author_q = any(w in AUTHOR_WORDS for w in raw) or bool(
-        re.search(r"\b(who wrote|author|written by|writer|translat(ed|or|ion))\b", query, re.I))
+    author_q = bool(_AUTHOR_Q_RE.search(query))
     terms = []
     for w in raw:
         if len(w) <= 1 or w in STOPWORDS:

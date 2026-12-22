@@ -134,6 +134,15 @@ Protocol v2: BPB (bits/byte) primary; 200k val tokens; n-gram baselines fit on 5
   author-by-topic paraphrases, entities, passages) and 10 negative controls: **30/30 lexical, 30/30 hybrid**
   (`retrieval_qa_eval.json`). `chat.py` `/own quote`, `/own ask`, and honest-mode questions now call
   `QuoteIndex.search(brain=b, use_memory=True)`.
+- **Systematic QA benchmark (P44)**: `build_qa_set.py` deterministically builds `qa_set.json` (seed 20261222,
+  **163 items**: 11 author-metadata, 32 author-by-topic, 40 entity, 40 cloze, 20 absent-term negatives from
+  unindexed books, 20 unindexed-book sentence negatives; 113 dev / 50 test; provenance spans + answer keywords).
+  `eval_qa_set.py` reports overall, dev/test, and per-type results (answer = answered ∧ top-1 book ∧ answer keyword
+  in quote). Main set: **163/163 lexical, 163/163 hybrid** (`qa_set_results.json`). An independent second-seed
+  set (`qa_set_holdout.json`, seed 77777) also scores **163/163 lexical** (`qa_set_holdout_results.json`).
+  Caveat: auto-generated templates/cloze guarantee lexical overlap with the source span, so this tests the extractive
+  retriever on its intended family, not open-domain paraphrase/semantic QA; the primary set was also debugged during
+  construction (possessive entities, stopword stemming, author-intent over-trigger).
 
 ### Migrated brain layer for `rental_8k` (`migrate_cortex.py --tag 8k`)
 - **Episodic store**: raw `cortex_v2/episodic_memory_8k.pt` = 31,872 SDR episodes / 4 stream books, 2.14 MB;
