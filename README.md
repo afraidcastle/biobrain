@@ -177,6 +177,14 @@ Protocol v2: BPB (bits/byte) primary; 200k val tokens; n-gram baselines fit on 5
   store (1.135 MB): stored-prefix 16-token continuation **0.31 → 1.00 exact**, random 16-token recall
   **top-1 .127 → .295, exact 1/64 → 16/64**; optional span64 exact channel gives .188 / 8/64 (total 2.27 MB vs 3.37 MB).
   Primary gist store still highest cloze; dual_raw chosen for chat verbatim recall (`dual_memory_results.json`).
+- **10× memory root (P49)**: `configs/memory_x10_books.json` selects 40 books (4 active + 12 other stream + 24
+  medium train books); `scale_memory_x10.py` encodes 40 × 7,968 tokens in resumable chunks (6–29 s each, under the
+  3-min cap): **318,680 raw episodes / 22.32 MB**, **160,864 surprise-50 episodes / 11.44 MB**. Gate 0.5607;
+  gated cloze **35.4%** vs 36.5% at 1× (memory-books 30.0%, unseen 44.4%, used 95/96); dual exact raw channel works
+  at scale (stored-prefix 16-token continuation exact, 318,680 eps, 0.2 s). Scale issue found: top-1 similarity gate
+  saturates with 160k keys (pos .631 vs neg .591, AUC .63 vs .78 at 1×; val_use .895 at TPR85); margin feature
+  `top1 − mean(top3..8)` gives AUC .678 / val_use .60 at TPR85, and threshold .08 cuts memory use 95→58 with the same
+  cloze 35.4%. Results `memory_x10_results.json`, `x10_gate_results.json`; stores are gitignored local artifacts.
 
 ### Migrated brain layer for `rental_8k` (`migrate_cortex.py --tag 8k`)
 - **Episodic store**: raw `cortex_v2/episodic_memory_8k.pt` = 31,872 SDR episodes / 4 stream books, 2.14 MB;

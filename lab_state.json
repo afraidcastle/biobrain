@@ -1,7 +1,7 @@
 {
  "project": "bio-brain",
  "created": "2026-12-22T04:03:16+08:00",
- "updated": "2026-12-22T18:43:36+08:00",
+ "updated": "2026-12-22T18:50:04+08:00",
  "cadence": "30m",
  "working_dir": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment",
  "kit_entry": "live.py",
@@ -373,6 +373,12 @@
    "status": "done",
    "note": "gist surprise50 primary + exact raw/span channel; cloze unchanged 36.5; random recall .127->.295 (1/64->16/64 exact); chat wired",
    "last_attempt": "2026-12-22T18:43:36+08:00"
+  },
+  "P49": {
+   "title": "10x memory root scale",
+   "status": "done",
+   "note": "40 books; raw318680/22.32MB; compressed160864/11.44MB; cloze gated.3542; dual exact works; gate saturates at 160k keys",
+   "last_attempt": "2026-12-22T18:50:04+08:00"
   }
  },
  "last_tick": "2026-12-22T08:30:55+08:00",

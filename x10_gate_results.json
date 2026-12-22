@@ -1,0 +1,27 @@
+{
+  "x10_top1_0.5607": {
+    "gated": 0.3542,
+    "mem": 0.3,
+    "unseen": 0.4444,
+    "used": 95
+  },
+  "x10_margin_0.0476": {
+    "gated": 0.3542,
+    "mem": 0.3,
+    "unseen": 0.4444,
+    "used": 93
+  },
+  "x10_margin_0.06": {
+    "gated": 0.3542,
+    "mem": 0.3,
+    "unseen": 0.4444,
+    "used": 80
+  },
+  "x10_margin_0.08": {
+    "gated": 0.3542,
+    "mem": 0.3,
+    "unseen": 0.4444,
+    "used": 58
+  },
+  "x10_dual_exact16": true
+}
