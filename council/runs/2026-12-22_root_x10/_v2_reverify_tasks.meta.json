@@ -1,0 +1,70 @@
+{
+ "name": "x10_eval_tasks_v2",
+ "split_file": "configs\\x10_eval_splits.json",
+ "split_sha256": "a1e32e7170ef80bcce7bdd343fe9a2af525f220aab1281e809fa1c37a5b3fb4a",
+ "task_file": "_v2_reverify_tasks.jsonl",
+ "task_sha256": "3db0a702f302bec63304ccfd37a2f45370dbde37470b95de71c7b16075482a04",
+ "counts": {
+  "stream_clean": 280,
+  "unseen": 180,
+  "aligned": 48,
+  "lora_trained": 40,
+  "train_flag": 60
+ },
+ "per_book": {
+  "stream_clean:pg1023": 20,
+  "stream_clean:pg1257": 20,
+  "stream_clean:pg145": 20,
+  "stream_clean:pg16328": 20,
+  "stream_clean:pg78075": 20,
+  "stream_clean:pg2465": 20,
+  "stream_clean:pg78091": 20,
+  "stream_clean:pg3296": 20,
+  "stream_clean:pg78047": 20,
+  "stream_clean:pg78053": 20,
+  "stream_clean:pg78032": 20,
+  "stream_clean:pg78025": 20,
+  "stream_clean:pg5122": 20,
+  "stream_clean:pg59892": 20,
+  "lora_trained:pg1661": 20,
+  "lora_trained:pg2147": 20,
+  "train_flag:pg730": 10,
+  "train_flag:pg158": 10,
+  "train_flag:pg345": 10,
+  "train_flag:pg110": 10,
+  "train_flag:pg98": 10,
+  "train_flag:pg1342": 10,
+  "aligned:pg1023": 8,
+  "aligned:pg1257": 8,
+  "aligned:pg145": 8,
+  "aligned:pg16328": 8,
+  "aligned:pg78075": 8,
+  "aligned:pg2465": 8,
+  "unseen:pg36": 20,
+  "unseen:pg1259": 20,
+  "unseen:pg78103": 20,
+  "unseen:pg78120": 20,
+  "unseen:pg223": 20,
+  "unseen:pg393": 20,
+  "unseen:pg10007": 20,
+  "unseen:pg23": 20,
+  "unseen:pg78118": 20
+ },
+ "in_prefix": "280/280",
+ "legacy_overlap": 0,
+ "seeds": {
+  "tasks": 20261223
+ },
+ "prompt_len": {
+  "stream_clean": {
+   "min": 5,
+   "median": 15,
+   "max": 46
+  },
+  "unseen": {
+   "min": 5,
+   "median": 14,
+   "max": 44
+  }
+ }
+}

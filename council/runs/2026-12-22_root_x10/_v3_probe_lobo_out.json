@@ -1,0 +1,2984 @@
+{
+ "seconds": 17.1,
+ "N": 160864,
+ "thr": 0.5607,
+ "modes": {
+  "full": {
+   "acc": "34/96",
+   "p": 0.3542,
+   "mem_books": "18/60",
+   "used": 95,
+   "gate_med": 0.6393,
+   "per_book": {
+    "pg1023": "5/15",
+    "pg1257": "3/15",
+    "pg145": "5/15",
+    "pg16328": "5/15",
+    "pg1661": "1/3",
+    "pg2147": "3/3",
+    "pg2465": "0/3",
+    "pg3296": "0/3",
+    "pg5122": "2/3",
+    "pg59892": "1/3",
+    "pg78025": "1/3",
+    "pg78032": "1/3",
+    "pg78047": "2/3",
+    "pg78053": "2/3",
+    "pg78075": "2/3",
+    "pg78091": "1/3"
+   }
+  },
+  "lobo": {
+   "acc": "32/96",
+   "p": 0.3333,
+   "mem_books": "18/60",
+   "used": 80,
+   "gate_med": 0.6005,
+   "per_book": {
+    "pg1023": "5/15",
+    "pg1257": "3/15",
+    "pg145": "5/15",
+    "pg16328": "5/15",
+    "pg1661": "1/3",
+    "pg2147": "3/3",
+    "pg2465": "0/3",
+    "pg3296": "0/3",
+    "pg5122": "2/3",
+    "pg59892": "1/3",
+    "pg78025": "1/3",
+    "pg78032": "0/3",
+    "pg78047": "2/3",
+    "pg78053": "1/3",
+    "pg78075": "2/3",
+    "pg78091": "1/3"
+   }
+  },
+  "base": {
+   "acc": "31/96",
+   "p": 0.3229,
+   "mem_books": "18/60",
+   "used": 0,
+   "gate_med": 0.6393,
+   "per_book": {
+    "pg1023": "5/15",
+    "pg1257": "3/15",
+    "pg145": "5/15",
+    "pg16328": "5/15",
+    "pg1661": "1/3",
+    "pg2147": "3/3",
+    "pg2465": "0/3",
+    "pg3296": "0/3",
+    "pg5122": "1/3",
+    "pg59892": "1/3",
+    "pg78025": "1/3",
+    "pg78032": "0/3",
+    "pg78047": "2/3",
+    "pg78053": "1/3",
+    "pg78075": "2/3",
+    "pg78091": "1/3"
+   }
+  }
+ },
+ "flips": {
+  "full_vs_base": {
+   "up": 3,
+   "down": 0
+  },
+  "lobo_vs_base": {
+   "up": 1,
+   "down": 0
+  },
+  "full_vs_lobo": {
+   "up": 2,
+   "down": 0
+  }
+ },
+ "rows": {
+  "full": [
+   {
+    "id": "cloze-pg1023-000",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 1,
+    "gold": 0,
+    "gate": 0.6628,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-001",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 3,
+    "gold": 1,
+    "gate": 0.5781,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-002",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 3,
+    "gold": 1,
+    "gate": 0.6289,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-003",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 2,
+    "gold": 0,
+    "gate": 0.6689,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-004",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 2,
+    "gold": 3,
+    "gate": 0.6438,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-005",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 1,
+    "gold": 0,
+    "gate": 0.6214,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-006",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 0,
+    "gold": 2,
+    "gate": 0.6233,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-007",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 3,
+    "gold": 0,
+    "gate": 0.6317,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-008",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6605,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-009",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.611,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-010",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.6448,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-011",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 1,
+    "gold": 2,
+    "gate": 0.6667,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-012",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.6506,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-013",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 3,
+    "gold": 0,
+    "gate": 0.6216,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-014",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6387,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-015",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 2,
+    "gold": 1,
+    "gate": 0.6598,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-016",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 3,
+    "gold": 0,
+    "gate": 0.6116,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-017",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6426,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-018",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 2,
+    "gold": 1,
+    "gate": 0.6205,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-019",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.5777,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-020",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.7023,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-021",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 0,
+    "gold": 2,
+    "gate": 0.6514,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-022",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 0,
+    "gold": 2,
+    "gate": 0.6491,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-023",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 0,
+    "gold": 1,
+    "gate": 0.6344,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-024",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.6313,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-025",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 2,
+    "gold": 1,
+    "gate": 0.6133,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-026",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 2,
+    "gold": 3,
+    "gate": 0.625,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-027",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 1,
+    "gold": 0,
+    "gate": 0.6204,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-028",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 2,
+    "gold": 1,
+    "gate": 0.658,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-029",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 2,
+    "gold": 0,
+    "gate": 0.6415,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-030",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 3,
+    "gold": 1,
+    "gate": 0.6389,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-031",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 3,
+    "gold": 0,
+    "gate": 0.7135,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-032",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 3,
+    "gold": 0,
+    "gate": 0.7479,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-033",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.6891,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-034",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 0,
+    "gold": 2,
+    "gate": 0.6068,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-035",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6523,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-036",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 1,
+    "gold": 2,
+    "gate": 0.7253,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-037",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 0,
+    "gold": 3,
+    "gate": 0.6272,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-038",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 3,
+    "gold": 2,
+    "gate": 0.6435,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-039",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.6706,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-040",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.671,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-041",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 2,
+    "gold": 0,
+    "gate": 0.6567,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-042",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 0,
+    "gold": 2,
+    "gate": 0.6749,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-043",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.6709,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-044",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.7043,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-045",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 0,
+    "gold": 1,
+    "gate": 0.5792,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-046",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 1,
+    "pred": 1,
+    "gold": 1,
+    "gate": 0.5755,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-047",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 0,
+    "gold": 1,
+    "gate": 0.5699,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-048",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 1,
+    "pred": 1,
+    "gold": 1,
+    "gate": 0.5327,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-049",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 2,
+    "gold": 3,
+    "gate": 0.6046,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-050",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 3,
+    "gold": 0,
+    "gate": 0.6436,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-051",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.651,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-052",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.6228,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-053",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.6406,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-054",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 1,
+    "gold": 2,
+    "gate": 0.6127,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-055",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 0,
+    "gold": 1,
+    "gate": 0.5943,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-056",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6024,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-057",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.6179,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-058",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.5609,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-059",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.599,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1661-060",
+    "book": "pg1661",
+    "doc": 12,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.7063,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1661-061",
+    "book": "pg1661",
+    "doc": 12,
+    "ok": 0,
+    "pred": 1,
+    "gold": 0,
+    "gate": 0.6545,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1661-062",
+    "book": "pg1661",
+    "doc": 12,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.7135,
+    "used": true
+   },
+   {
+    "id": "cloze-pg2147-063",
+    "book": "pg2147",
+    "doc": 4,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6152,
+    "used": true
+   },
+   {
+    "id": "cloze-pg2147-064",
+    "book": "pg2147",
+    "doc": 4,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.6367,
+    "used": true
+   },
+   {
+    "id": "cloze-pg2147-065",
+    "book": "pg2147",
+    "doc": 4,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.5781,
+    "used": true
+   },
+   {
+    "id": "cloze-pg2465-066",
+    "book": "pg2465",
+    "doc": 6,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.6458,
+    "used": true
+   },
+   {
+    "id": "cloze-pg2465-067",
+    "book": "pg2465",
+    "doc": 6,
+    "ok": 0,
+    "pred": 1,
+    "gold": 0,
+    "gate": 0.6439,
+    "used": true
+   },
+   {
+    "id": "cloze-pg2465-068",
+    "book": "pg2465",
+    "doc": 6,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.644,
+    "used": true
+   },
+   {
+    "id": "cloze-pg3296-069",
+    "book": "pg3296",
+    "doc": 8,
+    "ok": 0,
+    "pred": 3,
+    "gold": 2,
+    "gate": 0.6523,
+    "used": true
+   },
+   {
+    "id": "cloze-pg3296-070",
+    "book": "pg3296",
+    "doc": 8,
+    "ok": 0,
+    "pred": 2,
+    "gold": 0,
+    "gate": 0.7458,
+    "used": true
+   },
+   {
+    "id": "cloze-pg3296-071",
+    "book": "pg3296",
+    "doc": 8,
+    "ok": 0,
+    "pred": 1,
+    "gold": 0,
+    "gate": 0.6918,
+    "used": true
+   },
+   {
+    "id": "cloze-pg5122-072",
+    "book": "pg5122",
+    "doc": 14,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6344,
+    "used": true
+   },
+   {
+    "id": "cloze-pg5122-073",
+    "book": "pg5122",
+    "doc": 14,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.6034,
+    "used": true
+   },
+   {
+    "id": "cloze-pg5122-074",
+    "book": "pg5122",
+    "doc": 14,
+    "ok": 0,
+    "pred": 0,
+    "gold": 1,
+    "gate": 0.6397,
+    "used": true
+   },
+   {
+    "id": "cloze-pg59892-075",
+    "book": "pg59892",
+    "doc": 15,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.6578,
+    "used": true
+   },
+   {
+    "id": "cloze-pg59892-076",
+    "book": "pg59892",
+    "doc": 15,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6417,
+    "used": true
+   },
+   {
+    "id": "cloze-pg59892-077",
+    "book": "pg59892",
+    "doc": 15,
+    "ok": 0,
+    "pred": 1,
+    "gold": 2,
+    "gate": 0.7234,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78025-078",
+    "book": "pg78025",
+    "doc": 13,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.6543,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78025-079",
+    "book": "pg78025",
+    "doc": 13,
+    "ok": 0,
+    "pred": 3,
+    "gold": 2,
+    "gate": 0.7098,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78025-080",
+    "book": "pg78025",
+    "doc": 13,
+    "ok": 0,
+    "pred": 2,
+    "gold": 3,
+    "gate": 0.613,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78032-081",
+    "book": "pg78032",
+    "doc": 11,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.7396,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78032-082",
+    "book": "pg78032",
+    "doc": 11,
+    "ok": 0,
+    "pred": 1,
+    "gold": 0,
+    "gate": 0.6233,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78032-083",
+    "book": "pg78032",
+    "doc": 11,
+    "ok": 0,
+    "pred": 0,
+    "gold": 3,
+    "gate": 0.5892,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78047-084",
+    "book": "pg78047",
+    "doc": 9,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6075,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78047-085",
+    "book": "pg78047",
+    "doc": 9,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.6064,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78047-086",
+    "book": "pg78047",
+    "doc": 9,
+    "ok": 0,
+    "pred": 3,
+    "gold": 2,
+    "gate": 0.6193,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78053-087",
+    "book": "pg78053",
+    "doc": 10,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6325,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78053-088",
+    "book": "pg78053",
+    "doc": 10,
+    "ok": 0,
+    "pred": 2,
+    "gold": 3,
+    "gate": 0.6373,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78053-089",
+    "book": "pg78053",
+    "doc": 10,
+    "ok": 1,
+    "pred": 1,
+    "gold": 1,
+    "gate": 0.6357,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78075-090",
+    "book": "pg78075",
+    "doc": 5,
+    "ok": 1,
+    "pred": 1,
+    "gold": 1,
+    "gate": 0.643,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78075-091",
+    "book": "pg78075",
+    "doc": 5,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.6578,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78075-092",
+    "book": "pg78075",
+    "doc": 5,
+    "ok": 0,
+    "pred": 2,
+    "gold": 3,
+    "gate": 0.6931,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78091-093",
+    "book": "pg78091",
+    "doc": 7,
+    "ok": 0,
+    "pred": 2,
+    "gold": 1,
+    "gate": 0.6082,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78091-094",
+    "book": "pg78091",
+    "doc": 7,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6192,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78091-095",
+    "book": "pg78091",
+    "doc": 7,
+    "ok": 0,
+    "pred": 2,
+    "gold": 1,
+    "gate": 0.612,
+    "used": true
+   }
+  ],
+  "lobo": [
+   {
+    "id": "cloze-pg1023-000",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 1,
+    "gold": 0,
+    "gate": 0.6497,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-001",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 3,
+    "gold": 1,
+    "gate": 0.5542,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1023-002",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 3,
+    "gold": 1,
+    "gate": 0.5698,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-003",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 2,
+    "gold": 0,
+    "gate": 0.6406,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-004",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 2,
+    "gold": 3,
+    "gate": 0.5906,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-005",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 1,
+    "gold": 0,
+    "gate": 0.619,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-006",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 0,
+    "gold": 2,
+    "gate": 0.5489,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1023-007",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 3,
+    "gold": 0,
+    "gate": 0.567,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-008",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6406,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-009",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.5876,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-010",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.601,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-011",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 1,
+    "gold": 2,
+    "gate": 0.6233,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-012",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.6506,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-013",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 3,
+    "gold": 0,
+    "gate": 0.5684,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1023-014",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6191,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-015",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 2,
+    "gold": 1,
+    "gate": 0.593,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-016",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 3,
+    "gold": 0,
+    "gate": 0.5725,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-017",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6152,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-018",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 2,
+    "gold": 1,
+    "gate": 0.596,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-019",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.5777,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-020",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.5894,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-021",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 0,
+    "gold": 2,
+    "gate": 0.619,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-022",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 0,
+    "gold": 2,
+    "gate": 0.5852,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-023",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 0,
+    "gold": 1,
+    "gate": 0.6,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-024",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.6188,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-025",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 2,
+    "gold": 1,
+    "gate": 0.549,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1257-026",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 2,
+    "gold": 3,
+    "gate": 0.6234,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-027",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 1,
+    "gold": 0,
+    "gate": 0.6112,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-028",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 2,
+    "gold": 1,
+    "gate": 0.6476,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1257-029",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 2,
+    "gold": 0,
+    "gate": 0.6112,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-030",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 3,
+    "gold": 1,
+    "gate": 0.5712,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-031",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 3,
+    "gold": 0,
+    "gate": 0.7135,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-032",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 3,
+    "gold": 0,
+    "gate": 0.7323,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-033",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.6602,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-034",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 0,
+    "gold": 2,
+    "gate": 0.6042,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-035",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6055,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-036",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 1,
+    "gold": 2,
+    "gate": 0.7031,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-037",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 0,
+    "gold": 3,
+    "gate": 0.6105,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-038",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 3,
+    "gold": 2,
+    "gate": 0.608,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-039",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.5786,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-040",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.5911,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-041",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 2,
+    "gold": 0,
+    "gate": 0.5819,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-042",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 0,
+    "gold": 2,
+    "gate": 0.6178,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-043",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.6128,
+    "used": true
+   },
+   {
+    "id": "cloze-pg145-044",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.7019,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-045",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 0,
+    "gold": 1,
+    "gate": 0.4967,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-046",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 1,
+    "pred": 1,
+    "gold": 1,
+    "gate": 0.4844,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-047",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 0,
+    "gold": 1,
+    "gate": 0.4753,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-048",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 1,
+    "pred": 1,
+    "gold": 1,
+    "gate": 0.4735,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-049",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 2,
+    "gold": 3,
+    "gate": 0.5036,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-050",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 3,
+    "gold": 0,
+    "gate": 0.6436,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-051",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6406,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-052",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.5904,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-053",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.6272,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-054",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 1,
+    "gold": 2,
+    "gate": 0.6127,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-055",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 0,
+    "gold": 1,
+    "gate": 0.5696,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-056",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.5716,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-057",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.5668,
+    "used": true
+   },
+   {
+    "id": "cloze-pg16328-058",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.5442,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-059",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.599,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1661-060",
+    "book": "pg1661",
+    "doc": 12,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.675,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1661-061",
+    "book": "pg1661",
+    "doc": 12,
+    "ok": 0,
+    "pred": 1,
+    "gold": 0,
+    "gate": 0.5689,
+    "used": true
+   },
+   {
+    "id": "cloze-pg1661-062",
+    "book": "pg1661",
+    "doc": 12,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.6389,
+    "used": true
+   },
+   {
+    "id": "cloze-pg2147-063",
+    "book": "pg2147",
+    "doc": 4,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.5781,
+    "used": true
+   },
+   {
+    "id": "cloze-pg2147-064",
+    "book": "pg2147",
+    "doc": 4,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.6289,
+    "used": true
+   },
+   {
+    "id": "cloze-pg2147-065",
+    "book": "pg2147",
+    "doc": 4,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.5781,
+    "used": true
+   },
+   {
+    "id": "cloze-pg2465-066",
+    "book": "pg2465",
+    "doc": 6,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.6458,
+    "used": true
+   },
+   {
+    "id": "cloze-pg2465-067",
+    "book": "pg2465",
+    "doc": 6,
+    "ok": 0,
+    "pred": 1,
+    "gold": 0,
+    "gate": 0.6283,
+    "used": true
+   },
+   {
+    "id": "cloze-pg2465-068",
+    "book": "pg2465",
+    "doc": 6,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.625,
+    "used": true
+   },
+   {
+    "id": "cloze-pg3296-069",
+    "book": "pg3296",
+    "doc": 8,
+    "ok": 0,
+    "pred": 3,
+    "gold": 2,
+    "gate": 0.6465,
+    "used": true
+   },
+   {
+    "id": "cloze-pg3296-070",
+    "book": "pg3296",
+    "doc": 8,
+    "ok": 0,
+    "pred": 2,
+    "gold": 0,
+    "gate": 0.6948,
+    "used": true
+   },
+   {
+    "id": "cloze-pg3296-071",
+    "book": "pg3296",
+    "doc": 8,
+    "ok": 0,
+    "pred": 1,
+    "gold": 0,
+    "gate": 0.6823,
+    "used": true
+   },
+   {
+    "id": "cloze-pg5122-072",
+    "book": "pg5122",
+    "doc": 14,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.5664,
+    "used": true
+   },
+   {
+    "id": "cloze-pg5122-073",
+    "book": "pg5122",
+    "doc": 14,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.5619,
+    "used": true
+   },
+   {
+    "id": "cloze-pg5122-074",
+    "book": "pg5122",
+    "doc": 14,
+    "ok": 0,
+    "pred": 0,
+    "gold": 1,
+    "gate": 0.6094,
+    "used": true
+   },
+   {
+    "id": "cloze-pg59892-075",
+    "book": "pg59892",
+    "doc": 15,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.6055,
+    "used": true
+   },
+   {
+    "id": "cloze-pg59892-076",
+    "book": "pg59892",
+    "doc": 15,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.625,
+    "used": true
+   },
+   {
+    "id": "cloze-pg59892-077",
+    "book": "pg59892",
+    "doc": 15,
+    "ok": 0,
+    "pred": 1,
+    "gold": 2,
+    "gate": 0.5656,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78025-078",
+    "book": "pg78025",
+    "doc": 13,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.623,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78025-079",
+    "book": "pg78025",
+    "doc": 13,
+    "ok": 0,
+    "pred": 3,
+    "gold": 2,
+    "gate": 0.6853,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78025-080",
+    "book": "pg78025",
+    "doc": 13,
+    "ok": 0,
+    "pred": 2,
+    "gold": 3,
+    "gate": 0.5986,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78032-081",
+    "book": "pg78032",
+    "doc": 11,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.7333,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78032-082",
+    "book": "pg78032",
+    "doc": 11,
+    "ok": 0,
+    "pred": 1,
+    "gold": 0,
+    "gate": 0.5903,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78032-083",
+    "book": "pg78032",
+    "doc": 11,
+    "ok": 0,
+    "pred": 0,
+    "gold": 3,
+    "gate": 0.5382,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78047-084",
+    "book": "pg78047",
+    "doc": 9,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.5431,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78047-085",
+    "book": "pg78047",
+    "doc": 9,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.5442,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78047-086",
+    "book": "pg78047",
+    "doc": 9,
+    "ok": 0,
+    "pred": 3,
+    "gold": 2,
+    "gate": 0.608,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78053-087",
+    "book": "pg78053",
+    "doc": 10,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.5284,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78053-088",
+    "book": "pg78053",
+    "doc": 10,
+    "ok": 0,
+    "pred": 2,
+    "gold": 3,
+    "gate": 0.5294,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78053-089",
+    "book": "pg78053",
+    "doc": 10,
+    "ok": 0,
+    "pred": 3,
+    "gold": 1,
+    "gate": 0.5987,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78075-090",
+    "book": "pg78075",
+    "doc": 5,
+    "ok": 1,
+    "pred": 1,
+    "gold": 1,
+    "gate": 0.5799,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78075-091",
+    "book": "pg78075",
+    "doc": 5,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.6125,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78075-092",
+    "book": "pg78075",
+    "doc": 5,
+    "ok": 0,
+    "pred": 2,
+    "gold": 3,
+    "gate": 0.6339,
+    "used": true
+   },
+   {
+    "id": "cloze-pg78091-093",
+    "book": "pg78091",
+    "doc": 7,
+    "ok": 0,
+    "pred": 2,
+    "gold": 1,
+    "gate": 0.5439,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78091-094",
+    "book": "pg78091",
+    "doc": 7,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.5535,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78091-095",
+    "book": "pg78091",
+    "doc": 7,
+    "ok": 0,
+    "pred": 2,
+    "gold": 1,
+    "gate": 0.5755,
+    "used": true
+   }
+  ],
+  "base": [
+   {
+    "id": "cloze-pg1023-000",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 3,
+    "gold": 0,
+    "gate": 0.6628,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1023-001",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 3,
+    "gold": 1,
+    "gate": 0.5781,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1023-002",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 3,
+    "gold": 1,
+    "gate": 0.6289,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1023-003",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 2,
+    "gold": 0,
+    "gate": 0.6689,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1023-004",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 2,
+    "gold": 3,
+    "gate": 0.6438,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1023-005",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 3,
+    "gold": 0,
+    "gate": 0.6214,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1023-006",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 0,
+    "gold": 2,
+    "gate": 0.6233,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1023-007",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 3,
+    "gold": 0,
+    "gate": 0.6317,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1023-008",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6605,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1023-009",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.611,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1023-010",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.6448,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1023-011",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 1,
+    "gold": 2,
+    "gate": 0.6667,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1023-012",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.6506,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1023-013",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 0,
+    "pred": 3,
+    "gold": 0,
+    "gate": 0.6216,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1023-014",
+    "book": "pg1023",
+    "doc": 0,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6387,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1257-015",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 2,
+    "gold": 1,
+    "gate": 0.6598,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1257-016",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 3,
+    "gold": 0,
+    "gate": 0.6116,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1257-017",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6426,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1257-018",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 2,
+    "gold": 1,
+    "gate": 0.6205,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1257-019",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.5777,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1257-020",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.7023,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1257-021",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 0,
+    "gold": 2,
+    "gate": 0.6514,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1257-022",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 0,
+    "gold": 2,
+    "gate": 0.6491,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1257-023",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 0,
+    "gold": 1,
+    "gate": 0.6344,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1257-024",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.6313,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1257-025",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 2,
+    "gold": 1,
+    "gate": 0.6133,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1257-026",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 2,
+    "gold": 3,
+    "gate": 0.625,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1257-027",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 1,
+    "gold": 0,
+    "gate": 0.6204,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1257-028",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 2,
+    "gold": 1,
+    "gate": 0.658,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1257-029",
+    "book": "pg1257",
+    "doc": 1,
+    "ok": 0,
+    "pred": 1,
+    "gold": 0,
+    "gate": 0.6415,
+    "used": false
+   },
+   {
+    "id": "cloze-pg145-030",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 3,
+    "gold": 1,
+    "gate": 0.6389,
+    "used": false
+   },
+   {
+    "id": "cloze-pg145-031",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 3,
+    "gold": 0,
+    "gate": 0.7135,
+    "used": false
+   },
+   {
+    "id": "cloze-pg145-032",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 3,
+    "gold": 0,
+    "gate": 0.7479,
+    "used": false
+   },
+   {
+    "id": "cloze-pg145-033",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.6891,
+    "used": false
+   },
+   {
+    "id": "cloze-pg145-034",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 0,
+    "gold": 2,
+    "gate": 0.6068,
+    "used": false
+   },
+   {
+    "id": "cloze-pg145-035",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6523,
+    "used": false
+   },
+   {
+    "id": "cloze-pg145-036",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 1,
+    "gold": 2,
+    "gate": 0.7253,
+    "used": false
+   },
+   {
+    "id": "cloze-pg145-037",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 0,
+    "gold": 3,
+    "gate": 0.6272,
+    "used": false
+   },
+   {
+    "id": "cloze-pg145-038",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 3,
+    "gold": 2,
+    "gate": 0.6435,
+    "used": false
+   },
+   {
+    "id": "cloze-pg145-039",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 2,
+    "gold": 3,
+    "gate": 0.6706,
+    "used": false
+   },
+   {
+    "id": "cloze-pg145-040",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.671,
+    "used": false
+   },
+   {
+    "id": "cloze-pg145-041",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 2,
+    "gold": 0,
+    "gate": 0.6567,
+    "used": false
+   },
+   {
+    "id": "cloze-pg145-042",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 0,
+    "pred": 0,
+    "gold": 2,
+    "gate": 0.6749,
+    "used": false
+   },
+   {
+    "id": "cloze-pg145-043",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.6709,
+    "used": false
+   },
+   {
+    "id": "cloze-pg145-044",
+    "book": "pg145",
+    "doc": 2,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.7043,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-045",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 0,
+    "gold": 1,
+    "gate": 0.5792,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-046",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 1,
+    "pred": 1,
+    "gold": 1,
+    "gate": 0.5755,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-047",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 0,
+    "gold": 1,
+    "gate": 0.5699,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-048",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 1,
+    "pred": 1,
+    "gold": 1,
+    "gate": 0.5327,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-049",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 2,
+    "gold": 3,
+    "gate": 0.6046,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-050",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 3,
+    "gold": 0,
+    "gate": 0.6436,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-051",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.651,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-052",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.6228,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-053",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 0,
+    "gold": 3,
+    "gate": 0.6406,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-054",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 1,
+    "gold": 2,
+    "gate": 0.6127,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-055",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 0,
+    "gold": 1,
+    "gate": 0.5943,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-056",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6024,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-057",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.6179,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-058",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.5609,
+    "used": false
+   },
+   {
+    "id": "cloze-pg16328-059",
+    "book": "pg16328",
+    "doc": 3,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.599,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1661-060",
+    "book": "pg1661",
+    "doc": 12,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.7063,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1661-061",
+    "book": "pg1661",
+    "doc": 12,
+    "ok": 0,
+    "pred": 1,
+    "gold": 0,
+    "gate": 0.6545,
+    "used": false
+   },
+   {
+    "id": "cloze-pg1661-062",
+    "book": "pg1661",
+    "doc": 12,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.7135,
+    "used": false
+   },
+   {
+    "id": "cloze-pg2147-063",
+    "book": "pg2147",
+    "doc": 4,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6152,
+    "used": false
+   },
+   {
+    "id": "cloze-pg2147-064",
+    "book": "pg2147",
+    "doc": 4,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.6367,
+    "used": false
+   },
+   {
+    "id": "cloze-pg2147-065",
+    "book": "pg2147",
+    "doc": 4,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.5781,
+    "used": false
+   },
+   {
+    "id": "cloze-pg2465-066",
+    "book": "pg2465",
+    "doc": 6,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.6458,
+    "used": false
+   },
+   {
+    "id": "cloze-pg2465-067",
+    "book": "pg2465",
+    "doc": 6,
+    "ok": 0,
+    "pred": 1,
+    "gold": 0,
+    "gate": 0.6439,
+    "used": false
+   },
+   {
+    "id": "cloze-pg2465-068",
+    "book": "pg2465",
+    "doc": 6,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.644,
+    "used": false
+   },
+   {
+    "id": "cloze-pg3296-069",
+    "book": "pg3296",
+    "doc": 8,
+    "ok": 0,
+    "pred": 3,
+    "gold": 2,
+    "gate": 0.6523,
+    "used": false
+   },
+   {
+    "id": "cloze-pg3296-070",
+    "book": "pg3296",
+    "doc": 8,
+    "ok": 0,
+    "pred": 2,
+    "gold": 0,
+    "gate": 0.7458,
+    "used": false
+   },
+   {
+    "id": "cloze-pg3296-071",
+    "book": "pg3296",
+    "doc": 8,
+    "ok": 0,
+    "pred": 1,
+    "gold": 0,
+    "gate": 0.6918,
+    "used": false
+   },
+   {
+    "id": "cloze-pg5122-072",
+    "book": "pg5122",
+    "doc": 14,
+    "ok": 0,
+    "pred": 2,
+    "gold": 0,
+    "gate": 0.6344,
+    "used": false
+   },
+   {
+    "id": "cloze-pg5122-073",
+    "book": "pg5122",
+    "doc": 14,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.6034,
+    "used": false
+   },
+   {
+    "id": "cloze-pg5122-074",
+    "book": "pg5122",
+    "doc": 14,
+    "ok": 0,
+    "pred": 0,
+    "gold": 1,
+    "gate": 0.6397,
+    "used": false
+   },
+   {
+    "id": "cloze-pg59892-075",
+    "book": "pg59892",
+    "doc": 15,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.6578,
+    "used": false
+   },
+   {
+    "id": "cloze-pg59892-076",
+    "book": "pg59892",
+    "doc": 15,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6417,
+    "used": false
+   },
+   {
+    "id": "cloze-pg59892-077",
+    "book": "pg59892",
+    "doc": 15,
+    "ok": 0,
+    "pred": 1,
+    "gold": 2,
+    "gate": 0.7234,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78025-078",
+    "book": "pg78025",
+    "doc": 13,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.6543,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78025-079",
+    "book": "pg78025",
+    "doc": 13,
+    "ok": 0,
+    "pred": 3,
+    "gold": 2,
+    "gate": 0.7098,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78025-080",
+    "book": "pg78025",
+    "doc": 13,
+    "ok": 0,
+    "pred": 2,
+    "gold": 3,
+    "gate": 0.613,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78032-081",
+    "book": "pg78032",
+    "doc": 11,
+    "ok": 0,
+    "pred": 1,
+    "gold": 3,
+    "gate": 0.7396,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78032-082",
+    "book": "pg78032",
+    "doc": 11,
+    "ok": 0,
+    "pred": 1,
+    "gold": 0,
+    "gate": 0.6233,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78032-083",
+    "book": "pg78032",
+    "doc": 11,
+    "ok": 0,
+    "pred": 0,
+    "gold": 3,
+    "gate": 0.5892,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78047-084",
+    "book": "pg78047",
+    "doc": 9,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6075,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78047-085",
+    "book": "pg78047",
+    "doc": 9,
+    "ok": 1,
+    "pred": 3,
+    "gold": 3,
+    "gate": 0.6064,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78047-086",
+    "book": "pg78047",
+    "doc": 9,
+    "ok": 0,
+    "pred": 3,
+    "gold": 2,
+    "gate": 0.6193,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78053-087",
+    "book": "pg78053",
+    "doc": 10,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6325,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78053-088",
+    "book": "pg78053",
+    "doc": 10,
+    "ok": 0,
+    "pred": 2,
+    "gold": 3,
+    "gate": 0.6373,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78053-089",
+    "book": "pg78053",
+    "doc": 10,
+    "ok": 0,
+    "pred": 3,
+    "gold": 1,
+    "gate": 0.6357,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78075-090",
+    "book": "pg78075",
+    "doc": 5,
+    "ok": 1,
+    "pred": 1,
+    "gold": 1,
+    "gate": 0.643,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78075-091",
+    "book": "pg78075",
+    "doc": 5,
+    "ok": 1,
+    "pred": 2,
+    "gold": 2,
+    "gate": 0.6578,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78075-092",
+    "book": "pg78075",
+    "doc": 5,
+    "ok": 0,
+    "pred": 2,
+    "gold": 3,
+    "gate": 0.6931,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78091-093",
+    "book": "pg78091",
+    "doc": 7,
+    "ok": 0,
+    "pred": 2,
+    "gold": 1,
+    "gate": 0.6082,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78091-094",
+    "book": "pg78091",
+    "doc": 7,
+    "ok": 1,
+    "pred": 0,
+    "gold": 0,
+    "gate": 0.6192,
+    "used": false
+   },
+   {
+    "id": "cloze-pg78091-095",
+    "book": "pg78091",
+    "doc": 7,
+    "ok": 0,
+    "pred": 2,
+    "gold": 1,
+    "gate": 0.612,
+    "used": false
+   }
+  ]
+ }
+}

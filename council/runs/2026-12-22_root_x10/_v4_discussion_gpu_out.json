@@ -1,0 +1,42 @@
+{
+ "probe": "v4_discussion_gpu",
+ "ts": "2026-12-22T19:26:58",
+ "load_s": 2.64,
+ "mem_rows": 15936,
+ "prompt_str_tokens": 250,
+ "shared_prompt_gate": 0.6721,
+ "rows": {
+  "c1": {
+   "cid_len": 1,
+   "pid_len_used": 250,
+   "gate": 0.6721,
+   "alpha_eff": 0.2,
+   "score": -2.18962,
+   "total_logprob": -2.1896
+  },
+  "c5": {
+   "cid_len": 5,
+   "pid_len_used": 250,
+   "gate": 0.6721,
+   "alpha_eff": 0.2,
+   "score": -1.540812,
+   "total_logprob": -7.7041
+  },
+  "c20": {
+   "cid_len": 20,
+   "pid_len_used": 236,
+   "gate": 0.6721,
+   "alpha_eff": 0.2,
+   "score": -1.479525,
+   "total_logprob": -29.5905
+  }
+ },
+ "gates_equal": true,
+ "pid_len_differs": true,
+ "scores_equal": false,
+ "c1_score_long_window": -2.18962,
+ "c1_score_short_window": -2.253622,
+ "c1_score_delta_from_window": 0.064002,
+ "seconds": 3.61,
+ "peak_mb": 590.6
+}

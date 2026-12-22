@@ -1,0 +1,1002 @@
+{
+ "protocol": "x10_eval_v2",
+ "split": "unseen",
+ "limit": null,
+ "modes": [
+  "base",
+  "gated",
+  "ungated"
+ ],
+ "exact_policy": "off",
+ "gate": {
+  "file": "cortex_v2/memory_gate_16k_x10_compressed_v2.json",
+  "feature": "margin38",
+  "threshold": 0.06750800460577012,
+  "exact_thresh": null,
+  "schema": "gate_v2"
+ },
+ "results": {
+  "base": {
+   "rows": [
+    {
+     "id": "unseen-36-000",
+     "book": "pg36",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 2,
+     "correct": 0,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -8.9004,
+      -13.0157,
+      -8.2692,
+      -9.9458
+     ]
+    },
+    {
+     "id": "unseen-1259-000",
+     "book": "pg1259",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 0,
+     "correct": 1,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -10.7427,
+      -14.7095,
+      -24.3017,
+      -23.4906
+     ]
+    },
+    {
+     "id": "unseen-78103-000",
+     "book": "pg78103",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 3,
+     "correct": 0,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -8.5452,
+      -12.0175,
+      -12.7111,
+      -8.2248
+     ]
+    },
+    {
+     "id": "unseen-78120-000",
+     "book": "pg78120",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 0,
+     "correct": 1,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -9.9599,
+      -14.1179,
+      -16.0695,
+      -12.1054
+     ]
+    },
+    {
+     "id": "unseen-223-000",
+     "book": "pg223",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 3,
+     "correct": 0,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -12.6311,
+      -11.7032,
+      -17.7937,
+      -9.5355
+     ]
+    },
+    {
+     "id": "unseen-393-000",
+     "book": "pg393",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 0,
+     "correct": 1,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -7.8653,
+      -9.6967,
+      -10.0464,
+      -8.5403
+     ]
+    },
+    {
+     "id": "unseen-10007-000",
+     "book": "pg10007",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 1,
+     "correct": 0,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -10.365,
+      -7.6346,
+      -9.6056,
+      -12.7063
+     ]
+    },
+    {
+     "id": "unseen-23-000",
+     "book": "pg23",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 0,
+     "correct": 1,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -11.2271,
+      -11.3133,
+      -14.8722,
+      -11.705
+     ]
+    },
+    {
+     "id": "unseen-78118-000",
+     "book": "pg78118",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 1,
+     "correct": 0,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -14.1935,
+      -8.6592,
+      -10.6319,
+      -15.7824
+     ]
+    }
+   ],
+   "metrics": {
+    "n": 9,
+    "micro": 0.4444,
+    "micro_k": 4,
+    "micro_wilson": [
+     0.1888,
+     0.7333
+    ],
+    "macro_per_book": 0.4444,
+    "per_book": {
+     "pg36": {
+      "k": 0,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg1259": {
+      "k": 1,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg78103": {
+      "k": 0,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg78120": {
+      "k": 1,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg223": {
+      "k": 0,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg393": {
+      "k": 1,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg10007": {
+      "k": 0,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg23": {
+      "k": 1,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg78118": {
+      "k": 0,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     }
+    },
+    "used": 0,
+    "changed_vs_base": null,
+    "flips_up": 0,
+    "flips_down": 0,
+    "mcnemar_p": null
+   },
+   "elapsed_s": 0.89
+  },
+  "ungated": {
+   "rows": [
+    {
+     "id": "unseen-36-000",
+     "book": "pg36",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 2,
+     "correct": 0,
+     "gate": 0.0556,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -9.1235,
+      -13.2389,
+      -8.4154,
+      -10.1689
+     ]
+    },
+    {
+     "id": "unseen-1259-000",
+     "book": "pg1259",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 0,
+     "correct": 1,
+     "gate": 0.048,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -10.9659,
+      -14.9326,
+      -24.5248,
+      -23.7137
+     ]
+    },
+    {
+     "id": "unseen-78103-000",
+     "book": "pg78103",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 3,
+     "correct": 0,
+     "gate": 0.0915,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -8.7684,
+      -12.2406,
+      -12.9342,
+      -8.4479
+     ]
+    },
+    {
+     "id": "unseen-78120-000",
+     "book": "pg78120",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 0,
+     "correct": 1,
+     "gate": 0.0708,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -10.183,
+      -14.3411,
+      -16.2926,
+      -12.3285
+     ]
+    },
+    {
+     "id": "unseen-223-000",
+     "book": "pg223",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 3,
+     "correct": 0,
+     "gate": 0.0783,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -12.8543,
+      -11.9264,
+      -18.0169,
+      -9.6782
+     ]
+    },
+    {
+     "id": "unseen-393-000",
+     "book": "pg393",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 0,
+     "correct": 1,
+     "gate": 0.0523,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -8.0884,
+      -9.9198,
+      -10.2695,
+      -8.7635
+     ]
+    },
+    {
+     "id": "unseen-10007-000",
+     "book": "pg10007",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 1,
+     "correct": 0,
+     "gate": 0.0534,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -10.0727,
+      -7.8577,
+      -9.8288,
+      -12.9294
+     ]
+    },
+    {
+     "id": "unseen-23-000",
+     "book": "pg23",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 0,
+     "correct": 1,
+     "gate": 0.0577,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -11.4502,
+      -11.5364,
+      -15.0953,
+      -11.9282
+     ]
+    },
+    {
+     "id": "unseen-78118-000",
+     "book": "pg78118",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 1,
+     "correct": 0,
+     "gate": 0.0365,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -14.4166,
+      -8.8824,
+      -10.855,
+      -16.0055
+     ]
+    }
+   ],
+   "metrics": {
+    "n": 9,
+    "micro": 0.4444,
+    "micro_k": 4,
+    "micro_wilson": [
+     0.1888,
+     0.7333
+    ],
+    "macro_per_book": 0.4444,
+    "per_book": {
+     "pg36": {
+      "k": 0,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg1259": {
+      "k": 1,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg78103": {
+      "k": 0,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg78120": {
+      "k": 1,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg223": {
+      "k": 0,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg393": {
+      "k": 1,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg10007": {
+      "k": 0,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg23": {
+      "k": 1,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg78118": {
+      "k": 0,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     }
+    },
+    "used": 9,
+    "changed_vs_base": 0,
+    "flips_up": 0,
+    "flips_down": 0,
+    "mcnemar_p": 1.0
+   },
+   "elapsed_s": 1.11
+  },
+  "gated": {
+   "rows": [
+    {
+     "id": "unseen-36-000",
+     "book": "pg36",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 2,
+     "correct": 0,
+     "gate": 0.0556,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -8.9004,
+      -13.0157,
+      -8.2692,
+      -9.9458
+     ]
+    },
+    {
+     "id": "unseen-1259-000",
+     "book": "pg1259",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 0,
+     "correct": 1,
+     "gate": 0.048,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -10.7427,
+      -14.7095,
+      -24.3017,
+      -23.4906
+     ]
+    },
+    {
+     "id": "unseen-78103-000",
+     "book": "pg78103",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 3,
+     "correct": 0,
+     "gate": 0.0915,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -8.7684,
+      -12.2406,
+      -12.9342,
+      -8.4479
+     ]
+    },
+    {
+     "id": "unseen-78120-000",
+     "book": "pg78120",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 0,
+     "correct": 1,
+     "gate": 0.0708,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -10.183,
+      -14.3411,
+      -16.2926,
+      -12.3285
+     ]
+    },
+    {
+     "id": "unseen-223-000",
+     "book": "pg223",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 3,
+     "correct": 0,
+     "gate": 0.0783,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -12.8543,
+      -11.9264,
+      -18.0169,
+      -9.6782
+     ]
+    },
+    {
+     "id": "unseen-393-000",
+     "book": "pg393",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 0,
+     "correct": 1,
+     "gate": 0.0523,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -7.8653,
+      -9.6967,
+      -10.0464,
+      -8.5403
+     ]
+    },
+    {
+     "id": "unseen-10007-000",
+     "book": "pg10007",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 1,
+     "correct": 0,
+     "gate": 0.0534,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -10.365,
+      -7.6346,
+      -9.6056,
+      -12.7063
+     ]
+    },
+    {
+     "id": "unseen-23-000",
+     "book": "pg23",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 0,
+     "correct": 1,
+     "gate": 0.0577,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -11.2271,
+      -11.3133,
+      -14.8722,
+      -11.705
+     ]
+    },
+    {
+     "id": "unseen-78118-000",
+     "book": "pg78118",
+     "group": "unseen",
+     "answer": 0,
+     "pred": 1,
+     "correct": 0,
+     "gate": 0.0365,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -14.1935,
+      -8.6592,
+      -10.6319,
+      -15.7824
+     ]
+    }
+   ],
+   "metrics": {
+    "n": 9,
+    "micro": 0.4444,
+    "micro_k": 4,
+    "micro_wilson": [
+     0.1888,
+     0.7333
+    ],
+    "macro_per_book": 0.4444,
+    "per_book": {
+     "pg36": {
+      "k": 0,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg1259": {
+      "k": 1,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg78103": {
+      "k": 0,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg78120": {
+      "k": 1,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg223": {
+      "k": 0,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg393": {
+      "k": 1,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg10007": {
+      "k": 0,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg23": {
+      "k": 1,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg78118": {
+      "k": 0,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     }
+    },
+    "used": 3,
+    "changed_vs_base": 0,
+    "flips_up": 0,
+    "flips_down": 0,
+    "mcnemar_p": 1.0
+   },
+   "elapsed_s": 0.71
+  }
+ },
+ "provenance": {
+  "schema": 1,
+  "created": "2026-12-22T20:06:36",
+  "command": "python3.13 eval_x10.py --tasks council/runs/2026-12-22_root_x10/_v3b_slice_tasks.jsonl --split unseen --modes base,gated,ungated --gate cortex_v2/memory_gate_16k_x10_compressed_v2.json --out council/runs/2026-12-22_root_x10/_v3b_slice_unseen.json",
+  "git_rev": "5b90a8679ae8f1f4e2948a25770ba35af64878de",
+  "dirty": true,
+  "store": {
+   "path": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\cortex_v2\\episodic_memory_16k_x10_compressed.pt",
+   "file_sha256": "563f1b6d3c4024661e58405a41bc7716bdff95124d1b268e61e4d4d3294b5403",
+   "file_bytes": 11436395,
+   "content_sha256": "79a07284292762a9ce05370a70b9c4c852cd4a903345ef45017b735f6c755e1e",
+   "rows": 160864,
+   "dim": 512,
+   "n_docs": 40,
+   "key_mode": "sdr",
+   "sdr_k": 64,
+   "max_items": 500000,
+   "overflow": "raise"
+  },
+  "gate": {
+   "path": "cortex_v2\\memory_gate_16k_x10_compressed_v2.json",
+   "file_sha256": "06bc82fd469e37d710c128c4efa19b10d310ce04c55272e015d032cb3efce019",
+   "bytes": 7793,
+   "schema": "gate_v2",
+   "feature": "margin38",
+   "threshold": 0.06750800460577012,
+   "comparison": ">=",
+   "budget": 0.25,
+   "window_policy": "freeze_prompt_last_min64"
+  },
+  "tasks": {
+   "path": "council/runs/2026-12-22_root_x10/_v3b_slice_tasks.jsonl",
+   "sha256": "063a6398a1f740a5f1ca646d590e30942d7d320dc77c6c5a3c6d6621215dfcdb",
+   "counts": {
+    "unseen": 9
+   }
+  },
+  "splits": {
+   "path": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\configs\\x10_eval_splits.json",
+   "sha256": "a1e32e7170ef80bcce7bdd343fe9a2af525f220aab1281e809fa1c37a5b3fb4a"
+  },
+  "cortex": {
+   "checkpoint": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\runs\\abl_16k_fullkv_gelu_full\\best.pt",
+   "checkpoint_sha256": "9ccb5a81e314582152def9ac11abdd6d3d719d9ac2f2a2698d720cd0d9b578c8",
+   "lora_path": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\runs\\abl_16k_fullkv_gelu_full\\sleep_lora.pt",
+   "lora_sha256": "28f51971849d6ddb1b49eeae2e493fdde220513a80b97fc2f69221a3da206ce0",
+   "lora_loaded": true,
+   "tokenizer_sha256": "dadd4e5a473a2df782ec92e82b011013e531da120a3acbd59209a97006452110"
+  },
+  "pools": null,
+  "metrics": {
+   "base": {
+    "n": 9,
+    "micro": 0.4444,
+    "micro_k": 4,
+    "micro_wilson": [
+     0.1888,
+     0.7333
+    ],
+    "macro_per_book": 0.4444,
+    "per_book": {
+     "pg36": {
+      "k": 0,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg1259": {
+      "k": 1,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg78103": {
+      "k": 0,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg78120": {
+      "k": 1,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg223": {
+      "k": 0,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg393": {
+      "k": 1,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg10007": {
+      "k": 0,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg23": {
+      "k": 1,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg78118": {
+      "k": 0,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     }
+    },
+    "used": 0,
+    "changed_vs_base": null,
+    "flips_up": 0,
+    "flips_down": 0,
+    "mcnemar_p": null
+   },
+   "ungated": {
+    "n": 9,
+    "micro": 0.4444,
+    "micro_k": 4,
+    "micro_wilson": [
+     0.1888,
+     0.7333
+    ],
+    "macro_per_book": 0.4444,
+    "per_book": {
+     "pg36": {
+      "k": 0,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg1259": {
+      "k": 1,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg78103": {
+      "k": 0,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg78120": {
+      "k": 1,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg223": {
+      "k": 0,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg393": {
+      "k": 1,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg10007": {
+      "k": 0,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg23": {
+      "k": 1,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg78118": {
+      "k": 0,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     }
+    },
+    "used": 9,
+    "changed_vs_base": 0,
+    "flips_up": 0,
+    "flips_down": 0,
+    "mcnemar_p": 1.0
+   },
+   "gated": {
+    "n": 9,
+    "micro": 0.4444,
+    "micro_k": 4,
+    "micro_wilson": [
+     0.1888,
+     0.7333
+    ],
+    "macro_per_book": 0.4444,
+    "per_book": {
+     "pg36": {
+      "k": 0,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg1259": {
+      "k": 1,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg78103": {
+      "k": 0,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg78120": {
+      "k": 1,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg223": {
+      "k": 0,
+      "n": 1,
+      "used": 1,
+      "changed": 0
+     },
+     "pg393": {
+      "k": 1,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg10007": {
+      "k": 0,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg23": {
+      "k": 1,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     },
+     "pg78118": {
+      "k": 0,
+      "n": 1,
+      "used": 0,
+      "changed": 0
+     }
+    },
+    "used": 3,
+    "changed_vs_base": 0,
+    "flips_up": 0,
+    "flips_down": 0,
+    "mcnemar_p": 1.0
+   }
+  },
+  "status": "current"
+ },
+ "elapsed_s": 5.7
+}

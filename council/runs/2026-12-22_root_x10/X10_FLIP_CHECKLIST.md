@@ -1,0 +1,12 @@
+# 10× chat/store flip checklist (V4-R5)
+
+Do not flip chat to the 10× store until all gates below pass and the v2 gate artifact is wired as one atomic change.
+
+1. **Store + exact + gate as one change**: set `OWN_MEM = cortex_v2/episodic_memory_16k_x10_compressed.pt`; set `OWN_EXACT = cortex_v2/episodic_memory_16k_x10_raw.pt` (318,680 eps, 40 docs); set `OWN_GATE = cortex_v2/memory_gate_16k_x10_compressed_v2.json`. Never leave the 1× exact channel (4 books) beside a 40-doc gist or a `top1_mean` gate beside a margin38 threshold.
+2. **Feature + thresholds together**: `OwnBrain` must use `gate_feature=margin38` and `gate_thresholds_by_len` from the v2 artifact (`threshold_policy=length_conditioned`, bins `<8:0.15, 8-16:0.20, 16-32:0.25, 32-64:0.25, 64+:0.25`); scalar global threshold is fallback only. Chat loader already reads v2 schema/feature/thresholds and reports `artifact=gate_v2/<status>`; unknown/stale status must refuse or warn.
+3. **Session store versioning**: a pre-existing `cortex_v2/user_memory/user_memory_16k.pt` from the 1× store must not be loaded against the 10× benchmark. Rename/version `OWN_SESSION_MEM` (e.g. `user_memory_x10_16k.pt`) or require manifest content digest match before loading; never delete old user stores automatically.
+4. **Benchmark read-only**: keep `allow_protected_write=False` for benchmark paths; verify `_v4_artifact_check.py` reports `non-source artifacts changed: []`, no stray sidecars; session saves go only under `cortex_v2/user_memory/`.
+5. **Corrected eval re-check**: run `eval_x10.py` with the v2 gate for `stream_clean` (280), `unseen` (180), aligned exact off/on with raw exact store, `1x_gated`; require `verdict` shows CI/p before claiming memory benefit. Current best with new task file: gated mem 158/280 = base (p=1.0), unseen 93/180 vs 92 base (p=1.0) — **no benefit claim**.
+6. **Gate artifact checklist**: strict `validate_gate_artifact` passes with current store content digest/rows/key_mode/sdr_k/dim; independent 9-book FPR ≤.30, `<8` bin ≤.35, holdout FPR ≤.28, fixed-64 stress FPR ≤ budget+.05, TPR ≥.62; `tpr_by_len_bin` keys are length bins (not book ids); `budget_status=validated` only when all criteria pass; provenance digest matches `store_content_sha256`.
+7. **Runtime/VRAM**: confirm peak VRAM <3.5 GB on RTX 3050 4 GB with x10 compressed + x10 raw exact + task cortex; quote index 40 docs ~9 s; no OOM.
+8. **Rollback**: restore OWN_MEM/OWN_EXACT/OWN_GATE/feature to 1× trio and remove/ignore versioned session file; probe active artifacts against `_v4_baseline_manifest.json`.

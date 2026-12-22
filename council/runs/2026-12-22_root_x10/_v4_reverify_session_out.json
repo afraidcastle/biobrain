@@ -1,0 +1,71 @@
+{
+ "files": [
+  "user_memory_16k.pt",
+  "user_memory_16k.pt.exact.pt",
+  "user_memory_16k.pt.manifest.json"
+ ],
+ "store": {
+  "version": 4,
+  "rows": 16055,
+  "max_items": 500000,
+  "max_items_origin": "session",
+  "docs": 5,
+  "meta_keys": [
+   "cortex",
+   "docs",
+   "generation",
+   "key_mode",
+   "next_doc_id",
+   "role",
+   "sdr_k"
+  ]
+ },
+ "exact": {
+  "version": 4,
+  "rows": 31987,
+  "max_items": 500000
+ },
+ "manifest": {
+  "keys": [
+   "channel_docs_mismatch",
+   "channels",
+   "cortex",
+   "doc_ids",
+   "docs_count",
+   "docs_sha256",
+   "exact",
+   "exact_overlap_min",
+   "exact_thresh",
+   "format",
+   "gate_feature",
+   "generation",
+   "key_mode",
+   "kind",
+   "max_items",
+   "max_items_origin",
+   "max_items_saved",
+   "next_doc_id",
+   "payload_version",
+   "primary",
+   "sdr_k",
+   "span",
+   "store",
+   "store_meta_extras",
+   "version"
+  ],
+  "channels": {
+   "primary": 16055,
+   "exact": 31987,
+   "span": null
+  },
+  "docs_count": 5,
+  "max_items": 500000,
+  "max_items_origin": "session",
+  "payload_version": 4
+ },
+ "ignored": {
+  "cortex_v2/user_memory/user_memory_16k.pt": true,
+  "cortex_v2/user_memory/user_memory_16k.pt.manifest.json": true
+ },
+ "session_removed": true
+}

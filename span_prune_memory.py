@@ -5,7 +5,7 @@ keep the contiguous half-window with highest total surprise (instead of
 scattered top-surprise keys).  Builds episodic_memory_16k_span50.pt, compares
 contiguous run coverage and sharp multi-token recall + cloze with active store.
 """
-import json, sys, time
+import json, os, sys, time, uuid
 from pathlib import Path
 import numpy as np
 import torch
@@ -23,6 +23,9 @@ BLOCK = 256
 
 
 def run_stats(positions):
+    if positions is None or len(positions) == 0:
+        return {"n": 0, "mean_run": 0.0, "max_run": 0, "n_runs": 0,
+                "frac_ge8": 0.0, "frac_ge16": 0.0}
     runs, cur, last = [], 1, None
     for p in positions:
         if last is not None and p == last + 1:
@@ -42,12 +45,17 @@ def run_stats(positions):
             "frac_ge16": round(in16 / max(1, total), 3)}
 
 
-def build_span_store():
-    ck = torch.load(RAW, map_location="cpu", weights_only=False)
+def build_span_store(raw_path=None, out_path=None):
+    raw_path = Path(raw_path) if raw_path is not None else RAW
+    out_path = Path(out_path) if out_path is not None else OUT
+    ck = torch.load(raw_path, map_location="cpu", weights_only=False)
     keys, vals, dids, surp = ck["keys"], ck["vals"], ck["doc_ids"], ck["surprises"].float()
+    doc_list = sorted(int(d) for d in torch.unique(dids).tolist())
+    if not doc_list:
+        raise ValueError(f"span build: no doc_ids found in {raw_path}")
     keep = []
     doc_stats = {}
-    for d in range(4):
+    for d in doc_list:
         idx = np.where(dids.numpy() == d)[0]
         kept_d = []
         blocks = [idx[i:i + BLOCK] for i in range(0, len(idx), BLOCK)]
@@ -62,16 +70,32 @@ def build_span_store():
             kept_d.extend(blk[start:start + w].tolist())
         keep.extend(kept_d)
         # local positions contiguous in original store order
-        pos = sorted(k for k in range(len(idx)) if idx[k] in set(kept_d))
+        kept_set = set(int(x) for x in kept_d)
+        pos = [k for k in range(len(idx)) if int(idx[k]) in kept_set]
         doc_stats[str(d)] = run_stats(pos)
+    if set(int(d) for d in doc_list) != set(int(x) for x in np.unique(dids.numpy())):
+        raise AssertionError("span build did not cover every doc_id in the store")
     keep = sorted(keep)
     kt = torch.tensor(keep, dtype=torch.long)
     out = dict(ck)
     for name in ("keys", "vals", "doc_ids", "surprises"):
         out[name] = ck[name][kt]
+    if out.get("keys_packed") or "keys_shape" in out:
+        out["keys_shape"] = [int(out["keys"].shape[0]), int(out["dim"])]
     out["meta"] = dict(ck.get("meta") or {})
     out["meta"]["pruning"] = "span_window_50"
-    torch.save(out, OUT)
+    out["meta"]["pruning_doc_count"] = len(doc_list)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out_path.with_name(f".{out_path.name}.tmp.{os.getpid()}.{uuid.uuid4().hex}")
+    try:
+        torch.save(out, tmp)
+        os.replace(tmp, out_path)
+    finally:
+        if tmp.exists():
+            try:
+                tmp.unlink()
+            except OSError:
+                pass
     return out, doc_stats
 
 
@@ -79,12 +103,18 @@ def build_span_store():
 def sharp_generate(cortex, brain, prompt_ids, n):
     cur = list(prompt_ids)[-cortex.max_ctx:]
     out = []
+    # Freeze the gate once per call on the prompt hidden states (same contract
+    # as OwnBrain.generate_text / verifier.prompt_gate).
+    h0, _ = cortex.hidden_logits(cur)
+    gate_ok, _gate_val = brain.gate_use(h0) if len(brain.memory) > 0 else (False, 0.0)
     for _ in range(n):
         h, logits = cortex.hidden_logits(cur[-cortex.max_ctx:])
         step = logits[-1]
-        if len(brain.memory) > 0 and float(brain.memory_gate_value(h)) >= brain.gate_threshold:
+        if len(brain.memory) > 0 and gate_ok:
             pb = torch.softmax(step, dim=-1)
-            mp, ex = brain.memory.query_probs(h[-1:], cortex.V, k=brain.k, temp=brain.temp, exact_thresh=0.97)
+            mp, ex = brain.memory.query_probs(
+                h[-1:], cortex.V, k=brain.k, temp=brain.temp,
+                exact_thresh=getattr(brain, "exact_sim_thresh", None))
             if bool(ex[0]):
                 step = torch.log(mp[0].clamp_min(1e-12))
             else:
@@ -123,9 +153,9 @@ def main():
 
     cortex = OwnCortex(ROOT / "runs/abl_16k_fullkv_gelu_full/best.pt")
     gate = json.loads((ROOT / "cortex_v2/memory_gate_16k_compressed.json").read_text())["threshold"]
-    raw_b = OwnBrain(cortex, memory_path=RAW, gate_threshold=gate)
-    comp_b = OwnBrain(cortex, memory_path=ROOT / "cortex_v2/episodic_memory_16k_compressed.pt", gate_threshold=gate)
-    span_b = OwnBrain(cortex, memory_path=OUT, gate_threshold=gate)
+    raw_b = OwnBrain(cortex, memory_path=RAW, gate_threshold=gate, gate_feature="top1_mean")
+    comp_b = OwnBrain(cortex, memory_path=ROOT / "cortex_v2/episodic_memory_16k_compressed.pt", gate_threshold=gate, gate_feature="top1_mean")
+    span_b = OwnBrain(cortex, memory_path=OUT, gate_threshold=gate, gate_feature="top1_mean")
     files = sorted((ROOT / "corpus_v2/v2_16k/stream").glob("*.bin"))
     res = {"span50_runs": doc_stats, "gate_threshold": gate}
     for name, b in [("surprise50", comp_b), ("span50", span_b), ("raw", raw_b)]:

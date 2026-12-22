@@ -76,18 +76,42 @@ class Verifier:
 
 
 @torch.inference_mode()
+def prompt_gate(cortex, prompt, brain=None, max_ctx=None):
+    """Candidate-independent memory-gate value for a prompt.
+
+    The gate is computed from the prompt's own hidden states (last <=64
+    positions, matching OwnBrain.memory_gate_value calibration) so every
+    candidate for the same prompt sees the same gate window.
+    """
+    if brain is None or not hasattr(brain, "memory_gate_value"):
+        return 1.0
+    max_ctx = int(max_ctx or cortex.max_ctx)
+    pid = cortex.encode(prompt) if isinstance(prompt, str) else list(prompt or [])
+    pids = (pid or [0])[-max_ctx:]
+    h, _ = cortex.hidden_logits(pids)
+    return float(brain.memory_gate_value(h))
+
+
+@torch.inference_mode()
 def continuation_logprob(cortex, prompt, continuation, brain=None, alpha=0.2,
-                         normalize=True, max_ctx=None):
-    """Log-prob of `continuation` tokens after `prompt` (base or memory-mixed)."""
-    pid = cortex.encode(prompt)
+                         normalize=True, max_ctx=None, gate_val=None,
+                         prompt_ids=None, exact_thresh=None):
+    """Log-prob of `continuation` tokens after `prompt` (base or memory-mixed).
+
+    The gate is candidate-independent (prompt alone).  `prompt_ids` lets a
+    caller pass one shared truncated prompt prefix for all candidates so
+    unequal candidate lengths cannot change the scoring context.
+    """
+    pid = list(prompt_ids) if prompt_ids is not None else cortex.encode(prompt)
     cid = cortex.encode(continuation)
     if not cid:
         return {"score": -1e9, "total_logprob": -1e9, "n_tokens": 0,
-                "avg_logprob": -1e9, "gate": 0.0, "alpha_eff": 0.0}
+                "avg_logprob": -1e9, "gate": 0.0, "alpha_eff": 0.0,
+                "prompt_len": len(pid)}
     max_ctx = int(max_ctx or cortex.max_ctx)
     if len(cid) >= max_ctx:
         cid = cid[:max_ctx - 1]
-    if len(pid) + len(cid) > max_ctx:
+    if prompt_ids is None and len(pid) + len(cid) > max_ctx:
         pid = pid[-(max_ctx - len(cid)):]
     if not pid:
         pid = [0]
@@ -99,35 +123,70 @@ def continuation_logprob(cortex, prompt, continuation, brain=None, alpha=0.2,
     last_h = h[-m:]
     tgt = torch.tensor(cid, dtype=torch.long, device=last_logits.device)
     p_base = torch.softmax(last_logits, dim=-1)
-    gate_val = 0.0
+    gate_val_computed = 0.0
     alpha_eff = 0.0
     if brain is not None and alpha and alpha > 0 and len(brain.memory) > 0:
-        # gate over all prompt hidden states (matches OwnBrain.memory_gate_value calibration)
-        h_ctx = h[:min(len(pid), h.shape[0])] if h.shape[0] > 0 else h[:1]
-        gate_val = brain.memory_gate_value(h_ctx) if hasattr(brain, "memory_gate_value") else 1.0
-        thr = getattr(brain, "gate_threshold", None)
-        if thr is None or gate_val >= thr:
+        if gate_val is None:
+            gate_val_computed = prompt_gate(cortex, prompt, brain=brain, max_ctx=max_ctx)
+        else:
+            gate_val_computed = float(gate_val)
+        gate_ok = True
+        if hasattr(brain, "gate_use"):
+            gate_ok, _ = brain.gate_use(score=gate_val_computed, prompt_len=len(pid))
+        else:
+            thr = getattr(brain, "gate_threshold", None)
+            gate_ok = thr is None or gate_val_computed >= thr
+        if gate_ok:
             alpha_eff = float(alpha)
+    elif gate_val is not None:
+        gate_val_computed = float(gate_val)
+    exact_used = False
     if alpha_eff > 0:
-        mp, _ = brain.memory.query_probs(last_h, cortex.V, k=brain.k, temp=brain.temp,
-                                         exact_thresh=2.0)
-        p = (1.0 - alpha_eff) * p_base + alpha_eff * mp
+        mp, exact = brain.memory.query_probs(last_h, cortex.V, k=brain.k, temp=brain.temp,
+                                             exact_thresh=exact_thresh)
+        exact_used = bool(exact.any()) if exact is not None and exact.numel() else False
+        if exact_used:
+            mixed = (1.0 - alpha_eff) * p_base + alpha_eff * mp
+            if exact is not None and exact.numel() >= p_base.shape[0]:
+                p = torch.where(exact[:, None].bool(), mp, mixed)
+            else:
+                p = mp
+        else:
+            p = (1.0 - alpha_eff) * p_base + alpha_eff * mp
     else:
         p = p_base
     lp = torch.log(p.clamp_min(1e-12)).gather(1, tgt[:, None]).squeeze(1)
     total = float(lp.sum())
     avg = total / m
     return {"score": avg if normalize else total, "total_logprob": total,
-            "avg_logprob": avg, "n_tokens": m, "gate": round(float(gate_val), 4),
-            "alpha_eff": float(alpha_eff)}
+            "avg_logprob": avg, "n_tokens": m, "gate": round(float(gate_val_computed), 4),
+            "alpha_eff": float(alpha_eff), "prompt_len": len(pid),
+            "exact_used": bool(exact_used)}
 
 
 @torch.inference_mode()
-def candidate_scores(cortex, prompt, candidates, brain=None, alpha=0.2, normalize=True):
+def candidate_scores(cortex, prompt, candidates, brain=None, alpha=0.2, normalize=True,
+                     exact_thresh=None):
+    max_ctx = int(cortex.max_ctx)
+    pid_full = cortex.encode(prompt)
+    cids = [cortex.encode(c) for c in candidates]
+    max_cid = max((len(c) for c in cids), default=0)
+    if max_cid == 0:
+        shared_pid = pid_full[-max_ctx:] if len(pid_full) >= max_ctx else list(pid_full)
+    else:
+        max_cid_eff = min(max_cid, max_ctx - 1)
+        room = max_ctx - max_cid_eff
+        shared_pid = pid_full[-room:] if len(pid_full) > room else list(pid_full)
+    if not shared_pid:
+        shared_pid = [0]
+    shared_gate = None
+    if brain is not None and alpha and alpha > 0 and len(brain.memory) > 0:
+        shared_gate = prompt_gate(cortex, prompt, brain=brain)
     rows = []
     for i, cand in enumerate(candidates):
         st = continuation_logprob(cortex, prompt, cand, brain=brain, alpha=alpha,
-                                  normalize=normalize)
+                                  normalize=normalize, gate_val=shared_gate,
+                                  prompt_ids=shared_pid, exact_thresh=exact_thresh)
         rows.append({"index": i, "candidate": cand, **st})
     best = max(range(len(rows)), key=lambda j: rows[j]["score"]) if rows else None
     return rows, best
@@ -156,14 +215,28 @@ def propose_verify(brain, prompt, n_samples=8, max_new_tokens=4, temperature=0.8
     greedy = brain.generate_text(prompt, tokens=max_new_tokens, temperature=0, top_k=1,
                                  use_memory=(brain.episodes > 0), alpha=brain.alpha,
                                  repetition_penalty=1.0)
-    samples, scores = [], []
-    for _ in range(int(n_samples)):
-        s = brain.generate_text(prompt, tokens=max_new_tokens, temperature=temperature,
-                                top_k=top_k, use_memory=(brain.episodes > 0), alpha=brain.alpha,
-                                repetition_penalty=1.0)
-        samples.append(s)
+    samples = [brain.generate_text(prompt, tokens=max_new_tokens, temperature=temperature,
+                                   top_k=top_k, use_memory=(brain.episodes > 0), alpha=brain.alpha,
+                                   repetition_penalty=1.0)
+               for _ in range(int(n_samples))]
+    # Shared prompt prefix across sampled candidates (same rule as candidate_scores).
+    max_ctx = int(brain.cortex.max_ctx)
+    pid_full = brain.cortex.encode(prompt)
+    cids = [brain.cortex.encode(s) for s in samples]
+    max_cid = max((len(c) for c in cids), default=0)
+    max_cid_eff = min(max_cid, max_ctx - 1) if max_cid else 0
+    room = max_ctx - max_cid_eff if max_cid else max_ctx
+    shared_pid = pid_full[-room:] if len(pid_full) > room else list(pid_full)
+    if not shared_pid:
+        shared_pid = [0]
+    shared_gate = None
+    if brain is not None and len(brain.memory) > 0:
+        from verifier import prompt_gate as _prompt_gate
+        shared_gate = _prompt_gate(brain.cortex, prompt, brain=brain)
+    scores = []
+    for s in samples:
         st = continuation_logprob(brain.cortex, prompt, s, brain=brain, alpha=brain.alpha,
-                                  normalize=True)
+                                  normalize=True, prompt_ids=shared_pid, gate_val=shared_gate)
         scores.append(st["score"])
     if samples:
         bi = max(range(len(samples)), key=lambda i: scores[i] + margin)

@@ -1,0 +1,40 @@
+{
+ "probe": "v4_reverify_resume",
+ "ts": "2026-12-22T20:09:36",
+ "skip_run": {
+  "rows": 318680,
+  "docs": 40,
+  "max_items": 500000,
+  "origin": "saved",
+  "s": 2.6
+ },
+ "corrupted_rows": 310713,
+ "repair_run_error": "RuntimeError: refusing to save a store loaded with a stale/untrusted manifest; pass accept_mixed_generation=True to override",
+ "repair_run": {
+  "rows": 310713,
+  "docs": 40,
+  "doc0_rows": 0,
+  "s": 2.1
+ },
+ "stale_manifest_present": true,
+ "stale_manifest_removed": true,
+ "skip_after_repair": {
+  "rows": 318680,
+  "s": 3.3
+ },
+ "doc0_meta_keys": [
+  "cortex_lora",
+  "doc_id",
+  "id",
+  "license",
+  "n_chars",
+  "n_tokens",
+  "source",
+  "split",
+  "text",
+  "text_sha256",
+  "text_source",
+  "title",
+  "url"
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "probe": "v4_reverify_cpu2",
+ "ts": "2026-12-22T20:08:39",
+ "sdr_k_authority": {
+  "loaded_sdr_k": 32,
+  "row_ones": 32.0,
+  "ignored_requested": 64,
+  "self_top_sim": 1.0,
+  "query_sim_row0": 1.0
+ },
+ "old_loader_v4_null_cap": "OLD_FAIL TypeError int() argument must be a string, a bytes-like object or a real number, not 'None",
+ "old_loader_active_1x": "OLD_ACTIVE_OK 15936 50000",
+ "static": {
+  "legacy_read_has_try": true,
+  "episodic_chat_lowers_cap": false,
+  "pretrained_lowers_cap": false,
+  "roam_lowers_cap": true,
+  "generate_text_gate_use": true,
+  "episodic_block_lt2": true
+ },
+ "read_handler_snippet": "if low == \"/read\" or low.startswith(\"/read \"):\n            arg = raw.split(None, 1)[1].strip() if len(raw.split(None, 1)) > 1 else \"\"\n            if not arg:\n                print(\"  [usage] /read <book index N | path/to/text.txt> [max_tokens]\")\n                continue\n            max_tok, target = 4000, arg\n            parts = arg.rsplit(None, 1)\n            if len(parts) == 2 and parts[1].isdigit():\n                target, max_tok = parts[0].strip(), int(parts[1])\n            t0 = time.time()\n            if target.isdigit():\n                from live import parse_books as live_books\n                books = live_books()\n                idx = int(target)\n                if not (0 <= idx < len(books)):\n                    print(f\"  [read] book index must be 0..{len(books) - 1}\")\n                    continue\n                sents = books[idx]\n                source = f\"corpus_big book {id",
+ "gate_provenance": {
+  "memory_gate_16k_compressed.json": {
+   "ok": false,
+   "stale": true,
+   "reasons": [
+    "v1 gate bytes mismatch: artifact=1135555 store=1135491"
+   ],
+   "artifact_schema": "v1",
+   "content_digest_checked": false
+  },
+  "memory_gate_16k_x10_compressed.json": {
+   "ok": true,
+   "stale": false,
+   "reasons": [],
+   "artifact_schema": "v1",
+   "content_digest_checked": false
+  },
+  "memory_gate_16k_x10_compressed_v2.json": {
+   "ok": true,
+   "stale": false,
+   "reasons": [],
+   "artifact_schema": "gate_v2",
+   "content_digest_checked": true
+  }
+ }
+}

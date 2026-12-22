@@ -10,6 +10,12 @@ _archive/
 dist/
 cortex_v2/*.pt
 cortex_v2/**/*.pt
+cortex_v2/user_memory/
+cortex_v2/session/
+*.manifest.json
+cortex_v2/memory_gate_16k_x10_compressed.json
+cortex_v2/memory_gate_16k_x10_compressed_v2.json
+cortex_v2/memory_gate_16k_x10_compressed_v2.report.json
 
 # Corpora (regenerate with corpus_v2.py / tokenize_v2.py)
 corpus_v2/*

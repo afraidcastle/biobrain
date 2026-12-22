@@ -352,7 +352,8 @@ def ingest_docs(docs, memory_path=MEMORY_PATH, device=None, max_tokens_per_doc=6
     if mem_path.exists():
         try:
             mem = EpisodicMemory.load(mem_path, device)
-            mem.max_items = 50000
+            from cortex_v2 import _respect_capacity
+            _respect_capacity(mem, 50000, set_cap=False)
             live.memory = mem
             before = len(mem)
         except Exception as e:

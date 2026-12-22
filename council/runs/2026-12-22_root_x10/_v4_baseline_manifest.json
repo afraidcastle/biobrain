@@ -1,0 +1,182 @@
+{
+ "chat.py": {
+  "sha256": "559347a318a47f945035040967cff9a1fffc0e98801623b61ce129ccc0da33ad",
+  "bytes": 77884,
+  "mtime": 1797936207.968685
+ },
+ "cortex_v2.py": {
+  "sha256": "6ad9c5a980ece42d2efe492d796b947f7c6e791d596df15ea7191755f7b67ff1",
+  "bytes": 24324,
+  "mtime": 1797936128.8217826
+ },
+ "live.py": {
+  "sha256": "1586ff195855c1ed6f6aa8bad8270ff99202722ef71ada3553041de45b72f550",
+  "bytes": 54976,
+  "mtime": 1797911719.938214
+ },
+ "verifier.py": {
+  "sha256": "fd81e081aa8627990d99e9fa1849014a71ab4c796811bc3d6a97ad14b7ff5b8f",
+  "bytes": 8210,
+  "mtime": 1797911436.9444354
+ },
+ "compress_memory.py": {
+  "sha256": "57c074de143654e09740e8252114fe40b926e64c2461af59b09ef89eb9c14083",
+  "bytes": 14831,
+  "mtime": 1797915273.5839746
+ },
+ "span_prune_memory.py": {
+  "sha256": "ad668cd4e418dd3b8453e4927355c5522ae3be1d36d19ad5a1a7616565f4bda1",
+  "bytes": 6693,
+  "mtime": 1797935824.0001047
+ },
+ "scale_memory_x10.py": {
+  "sha256": "dbf798598d8648e341117113e0214ab5a19030e636ea41d165c3cee3a9cd44fd",
+  "bytes": 8391,
+  "mtime": 1797936394.3532057
+ },
+ "reencode_memory.py": {
+  "sha256": "a4a16314d6a63a5fafeaeed73c5a67e6b40aa4c592915b7c2884bd6f35d5ef1c",
+  "bytes": 8576,
+  "mtime": 1797912971.2620935
+ },
+ "migrate_cortex.py": {
+  "sha256": "8fcfa9a64545099750214a9afba184c2a68af08ecc6551671c9198ab38f2d849",
+  "bytes": 18422,
+  "mtime": 1797912010.9281569
+ },
+ "retrieval_qa.py": {
+  "sha256": "af1b6dcb75a2d5f14d1334fe8abccbfa3771b8dd374a667ce0fdb78c41c037da",
+  "bytes": 16027,
+  "mtime": 1797934134.2917497
+ },
+ "train_cortex.py": {
+  "sha256": "7d7caf249b322eeb819a0713e1c17aa9a6b93599c2da89ec79b29e94dc5884a6",
+  "bytes": 14452,
+  "mtime": 1797917950.6905854
+ },
+ "tasks_v1.py": {
+  "sha256": "17d182a636e150002171f050727cd64b786b0f4a46028016d29f42c11821e5c0",
+  "bytes": 11178,
+  "mtime": 1797910546.0636287
+ },
+ "cortex_v2/episodic_memory_16k_compressed.pt": {
+  "sha256": "a02c490614c7cda932ae1d655c51d8e4a63620c8547fa6160dd9cbf0ad611c24",
+  "bytes": 1135491,
+  "mtime": 1797936216.3585773
+ },
+ "cortex_v2/episodic_memory_16k_sleepraw.pt": {
+  "sha256": "c80dd4951672a1b26aa25d8e1cac2f410ac00a719badd75d19f1e313596c5dfd",
+  "bytes": 2234799,
+  "mtime": 1797935686.0768313
+ },
+ "cortex_v2/episodic_memory_16k_x10_raw.pt": {
+  "sha256": "de55fa81192af9cc93f5481dacd8f7e74afcfaeb528073c334132865c3ce2396",
+  "bytes": 22322341,
+  "mtime": 1797936483.140603
+ },
+ "cortex_v2/episodic_memory_16k_x10_compressed.pt": {
+  "sha256": "563f1b6d3c4024661e58405a41bc7716bdff95124d1b268e61e4d4d3294b5403",
+  "bytes": 11436395,
+  "mtime": 1797936486.7801151
+ },
+ "cortex_v2/memory_gate_16k_compressed.json": {
+  "sha256": "a72b2a84813cdbc7733985860c2355c6ed048b571acefb3a4fc46c04c2202770",
+  "bytes": 395,
+  "mtime": 1797935691.455729
+ },
+ "cortex_v2/memory_gate_16k_x10_compressed.json": {
+  "sha256": "068275c3d699427aec97a9b7707629d071c9d3f0cb4500891a6b25f75380697f",
+  "bytes": 572,
+  "mtime": 1797936491.1368423
+ },
+ "cortex_v2/episodic_memory_16k.pt": {
+  "sha256": "ddca8aa3cb1ebd0f419a37289e30fa4bf602e24561daf433970da5164985c910",
+  "bytes": 2234837,
+  "mtime": 1797929438.9838984
+ },
+ "cortex_v2/episodic_memory_8k_compressed.pt": {
+  "sha256": "27088a25296e755e551131f014031555677d65ca08d530fabad742ed4464a46e",
+  "bytes": 456569,
+  "mtime": 1797913241.6149087
+ },
+ "cortex_v2/episodic_memory_8k_sleepraw.pt": {
+  "sha256": "b74b454ee8413c9b803d4af7a51fbfdb7c7633e5cf3ab77628f58a44b584b4ce",
+  "bytes": 1718309,
+  "mtime": 1797912977.9321885
+ },
+ "qa_set_results.json": {
+  "sha256": "3fa1bbf63183549e68122615271357f4f797251dc56e6934dd44d41aa5501748",
+  "bytes": 171007,
+  "mtime": 1797934220.7918863
+ },
+ "qa_set_holdout_results.json": {
+  "sha256": "daea4acee479e2c84b69e2d0ae124894b279c81914725dd424de7f4974c05792",
+  "bytes": 85325,
+  "mtime": 1797934231.6203153
+ },
+ "qa_set_unseen_results.json": {
+  "sha256": "36cd4b94321a65f738b100bad0954a2647c36a3cbb7737024812065b84261de2",
+  "bytes": 86969,
+  "mtime": 1797934236.370827
+ },
+ "paraphrase_qa_results.json": {
+  "sha256": "858290853b533e1b3dc21deb9df576d03c7d643d14bdde9f36c5832ce8b3008a",
+  "bytes": 10200,
+  "mtime": 1797934241.4310243
+ },
+ "retrieval_qa_eval.json": {
+  "sha256": "20b786e1f05284b5756dca37338f74d4796b7e2d6ea5399d5ddade3f1dbd4b7a",
+  "bytes": 11447,
+  "mtime": 1797934246.4353921
+ },
+ "memory_compression_results_16k.json": {
+  "sha256": "a1bd13d9a2def582b7d7a8967467ce9a9981507752481d13cd7c353893a4497c",
+  "bytes": 6758,
+  "mtime": 1797929641.2106295
+ },
+ "memory_reencode_results.json": {
+  "sha256": "c1ade322470d78eff3ff1e709a1a9e896d1d24b159e9da2fe6729a81c7fd401c",
+  "bytes": 716,
+  "mtime": 1797935701.4108138
+ },
+ "think_results_16k_gelu_live.json": {
+  "sha256": "1cab765cd25e6578ee0e38c4b9778246d34c29cbbfdbf95617bdd55f88a11e05",
+  "bytes": 107809,
+  "mtime": 1797930265.9355967
+ },
+ "memory_x10_results.json": {
+  "sha256": "f33154499586c6985bde70a72c654117d72b5fa69bfd45c0681b6efa9db2b194",
+  "bytes": 12605,
+  "mtime": 1797936601.0745358
+ },
+ "x10_gate_results.json": {
+  "sha256": "e6746542dc2af1661c1e2cd3718b727906d3a9c8ba4fb76ae82dc7767998fb96",
+  "bytes": 466,
+  "mtime": 1797936585.1709688
+ },
+ "dual_memory_results.json": {
+  "sha256": "b049b75f4bfd8fdd635ffd79f0301882479f69ae911cedbc50b41655d5066516",
+  "bytes": 664,
+  "mtime": 1797936195.4729197
+ },
+ "smoke_v2_bench.json": {
+  "sha256": "1319f8f45477d30e825af903e1d516380f90df51e66f3fc96f70a0eacc15fd59",
+  "bytes": 1537,
+  "mtime": 1797917977.4212582
+ },
+ "span_prune_results.json": {
+  "sha256": "2bd2733d74835c9a7ef26e7936a5811219f00808f7847d9db08daae83897985e",
+  "bytes": 2301,
+  "mtime": 1797935981.7840374
+ },
+ "window_prune_results.json": {
+  "sha256": "d9f93c5e7b2846d46a15f94c1445b638732ba2aaa5f098fb655e7ad83636d117",
+  "bytes": 649,
+  "mtime": 1797935941.396138
+ },
+ "benchmark_v2_results.json": {
+  "sha256": "ee5ff916317e8398c8473bf98555eb265e0e146d2bc4cc88565c6150223090ae",
+  "bytes": 4032,
+  "mtime": 1797915116.7638881
+ }
+}

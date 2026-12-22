@@ -33,12 +33,16 @@ def evaluate(idx: QuoteIndex, qa: dict, brain=None, use_memory: bool = False):
         else:
             title = (top or {}).get("title", "")
             quote = (top or {}).get("quote", "")
+            top_doc = (top or {}).get("doc_id")
+            docid_ok = bool(not it.get("doc_id") or (top_doc is not None and str(top_doc) == str(it.get("doc_id"))))
             doc_ok = bool(top and it.get("doc_title") and
-                          it["doc_title"].lower() in title.lower())
+                          it["doc_title"].lower() in title.lower() and docid_ok)
             kw_ok = bool(top and any(k.lower() in quote.lower() for k in it["answer_keywords"]))
             ok = answered and doc_ok and kw_ok
             row = {"id": it["id"], "type": it["type"], "split": it["split"],
                    "negative": False, "answered": answered, "doc_ok": doc_ok,
+                   "doc_id_ok": docid_ok, "expected_doc_id": it.get("doc_id"),
+                   "best_doc_id": top_doc,
                    "kw_ok": kw_ok, "pass": ok,
                    "best_title": title or None,
                    "score": top["score"] if top else None,
@@ -111,9 +115,38 @@ def main(argv=None):
         brain = OwnBrain(OwnCortex(ROOT / "runs/abl_16k_fullkv_gelu_full/best.pt"),
                          memory_path=Path(args.store))
         out["hybrid"] = evaluate(idx, qa, brain=brain, use_memory=True)
+    # Provenance (minimal, additive; existing numeric rows unchanged).
+    try:
+        import hashlib, time
+        from provenance import file_sha256, store_block, git_rev
+        from live import EpisodicMemory
+        store_p = Path(args.store)
+        sb = None
+        if qa.get("meta", {}).get("index_mode") != "unseen_stream" and store_p.exists():
+            m = EpisodicMemory.load(store_p, "cpu")
+            d = store_block(m, store_p)
+            sb = {k: d[k] for k in ("path", "file_sha256", "file_bytes", "content_sha256",
+                                    "rows", "n_docs", "key_mode", "sdr_k")}
+        out["provenance"] = {
+            "schema": 1, "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
+            "command": "python3.13 eval_qa_set.py",
+            **git_rev(ROOT),
+            "qa_set": {"path": str(args.qa_set), "sha256": file_sha256(args.qa_set),
+                       "meta": qa.get("meta", {})},
+            "store": sb,
+            "stream_dir": args.stream_dir,
+            "indexed_docs": len(idx.docs),
+            "code_hashes": {f: file_sha256(ROOT / f) for f in
+                            ("retrieval_qa.py", "eval_qa_set.py", "build_qa_set.py")},
+            "mode": "hybrid" if args.hybrid else "lexical",
+        }
+    except Exception as e:
+        out["provenance"] = {"error": f"{type(e).__name__}: {e}"}
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
     for mode, res in out.items():
+        if not isinstance(res, dict) or "overall" not in res:
+            continue
         o = res["overall"]
         print(f"\n[{mode}] overall {o['overall_pass']}/{o['n']} ({o['overall_acc']:.1%}) | "
               f"pos pass {o['pos_pass']}/{o['positives']} (doc {o['pos_doc_top1']}, kw {o['pos_kw_in_quote']}, "

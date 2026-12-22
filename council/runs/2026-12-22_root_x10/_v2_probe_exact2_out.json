@@ -1,0 +1,625 @@
+{
+ "midblock_offsets_1_24": {
+  "len32": {
+   "n": 24,
+   "max_sim_overall": 0.9844,
+   "n_exact97": 1,
+   "n_exact97_wrong_target": 0,
+   "exact97_offsets": [
+    8
+   ],
+   "sim_hist": {
+    "1.0": 0,
+    "0.984375": 0,
+    "0.96875": 0,
+    "0.953125": 0,
+    "0.9375": 1
+   },
+   "examples": [
+    {
+     "off": 1,
+     "len": 32,
+     "max_sim": 0.9219,
+     "exact97": false,
+     "target": 13,
+     "gold": 13,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 2,
+     "len": 32,
+     "max_sim": 0.9375,
+     "exact97": false,
+     "target": 779,
+     "gold": 779,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 3,
+     "len": 32,
+     "max_sim": 0.9219,
+     "exact97": false,
+     "target": 426,
+     "gold": 426,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 4,
+     "len": 32,
+     "max_sim": 0.8906,
+     "exact97": false,
+     "target": 3112,
+     "gold": 3112,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 5,
+     "len": 32,
+     "max_sim": 0.9219,
+     "exact97": false,
+     "target": 198,
+     "gold": 198,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 6,
+     "len": 32,
+     "max_sim": 0.9219,
+     "exact97": false,
+     "target": 3977,
+     "gold": 3977,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 7,
+     "len": 32,
+     "max_sim": 0.9219,
+     "exact97": false,
+     "target": 13,
+     "gold": 13,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 8,
+     "len": 32,
+     "max_sim": 0.9844,
+     "exact97": true,
+     "target": 349,
+     "gold": 349,
+     "target_ok": true,
+     "n_ge_97": 1
+    }
+   ]
+  },
+  "len64": {
+   "n": 24,
+   "max_sim_overall": 0.9844,
+   "n_exact97": 2,
+   "n_exact97_wrong_target": 0,
+   "exact97_offsets": [
+    1,
+    20
+   ],
+   "sim_hist": {
+    "1.0": 0,
+    "0.984375": 0,
+    "0.96875": 0,
+    "0.953125": 0,
+    "0.9375": 3
+   },
+   "examples": [
+    {
+     "off": 1,
+     "len": 64,
+     "max_sim": 0.9844,
+     "exact97": true,
+     "target": 2063,
+     "gold": 2063,
+     "target_ok": true,
+     "n_ge_97": 1
+    },
+    {
+     "off": 2,
+     "len": 64,
+     "max_sim": 0.9688,
+     "exact97": false,
+     "target": 572,
+     "gold": 572,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 3,
+     "len": 64,
+     "max_sim": 0.9688,
+     "exact97": false,
+     "target": 363,
+     "gold": 363,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 4,
+     "len": 64,
+     "max_sim": 0.9531,
+     "exact97": false,
+     "target": 13609,
+     "gold": 13609,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 5,
+     "len": 64,
+     "max_sim": 0.9531,
+     "exact97": false,
+     "target": 198,
+     "gold": 198,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 6,
+     "len": 64,
+     "max_sim": 0.9688,
+     "exact97": false,
+     "target": 8448,
+     "gold": 8448,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 7,
+     "len": 64,
+     "max_sim": 0.9688,
+     "exact97": false,
+     "target": 13,
+     "gold": 13,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 8,
+     "len": 64,
+     "max_sim": 0.9688,
+     "exact97": false,
+     "target": 398,
+     "gold": 398,
+     "target_ok": true,
+     "n_ge_97": 0
+    }
+   ]
+  },
+  "len100": {
+   "n": 24,
+   "max_sim_overall": 1.0,
+   "n_exact97": 6,
+   "n_exact97_wrong_target": 0,
+   "exact97_offsets": [
+    1,
+    2,
+    3,
+    12,
+    16,
+    21
+   ],
+   "sim_hist": {
+    "1.0": 2,
+    "0.984375": 0,
+    "0.96875": 0,
+    "0.953125": 0,
+    "0.9375": 3
+   },
+   "examples": [
+    {
+     "off": 1,
+     "len": 100,
+     "max_sim": 1.0,
+     "exact97": true,
+     "target": 13,
+     "gold": 13,
+     "target_ok": true,
+     "n_ge_97": 1
+    },
+    {
+     "off": 2,
+     "len": 100,
+     "max_sim": 1.0,
+     "exact97": true,
+     "target": 398,
+     "gold": 398,
+     "target_ok": true,
+     "n_ge_97": 1
+    },
+    {
+     "off": 3,
+     "len": 100,
+     "max_sim": 0.9844,
+     "exact97": true,
+     "target": 3274,
+     "gold": 3274,
+     "target_ok": true,
+     "n_ge_97": 1
+    },
+    {
+     "off": 4,
+     "len": 100,
+     "max_sim": 0.9688,
+     "exact97": false,
+     "target": 12,
+     "gold": 12,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 5,
+     "len": 100,
+     "max_sim": 0.9531,
+     "exact97": false,
+     "target": 54,
+     "gold": 54,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 6,
+     "len": 100,
+     "max_sim": 0.9688,
+     "exact97": false,
+     "target": 1232,
+     "gold": 1232,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 7,
+     "len": 100,
+     "max_sim": 0.9688,
+     "exact97": false,
+     "target": 266,
+     "gold": 266,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 8,
+     "len": 100,
+     "max_sim": 0.9688,
+     "exact97": false,
+     "target": 198,
+     "gold": 198,
+     "target_ok": true,
+     "n_ge_97": 0
+    }
+   ]
+  },
+  "len128": {
+   "n": 24,
+   "max_sim_overall": 1.0,
+   "n_exact97": 12,
+   "n_exact97_wrong_target": 0,
+   "exact97_offsets": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    10,
+    11,
+    18,
+    19,
+    24
+   ],
+   "sim_hist": {
+    "1.0": 4,
+    "0.984375": 0,
+    "0.96875": 0,
+    "0.953125": 0,
+    "0.9375": 2
+   },
+   "examples": [
+    {
+     "off": 1,
+     "len": 128,
+     "max_sim": 0.9844,
+     "exact97": true,
+     "target": 1544,
+     "gold": 1544,
+     "target_ok": true,
+     "n_ge_97": 1
+    },
+    {
+     "off": 2,
+     "len": 128,
+     "max_sim": 1.0,
+     "exact97": true,
+     "target": 198,
+     "gold": 198,
+     "target_ok": true,
+     "n_ge_97": 1
+    },
+    {
+     "off": 3,
+     "len": 128,
+     "max_sim": 1.0,
+     "exact97": true,
+     "target": 11385,
+     "gold": 11385,
+     "target_ok": true,
+     "n_ge_97": 1
+    },
+    {
+     "off": 4,
+     "len": 128,
+     "max_sim": 0.9844,
+     "exact97": true,
+     "target": 13,
+     "gold": 13,
+     "target_ok": true,
+     "n_ge_97": 1
+    },
+    {
+     "off": 5,
+     "len": 128,
+     "max_sim": 0.9844,
+     "exact97": true,
+     "target": 9991,
+     "gold": 9991,
+     "target_ok": true,
+     "n_ge_97": 1
+    },
+    {
+     "off": 6,
+     "len": 128,
+     "max_sim": 0.9688,
+     "exact97": false,
+     "target": 478,
+     "gold": 478,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 7,
+     "len": 128,
+     "max_sim": 0.9688,
+     "exact97": false,
+     "target": 539,
+     "gold": 539,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 8,
+     "len": 128,
+     "max_sim": 0.9844,
+     "exact97": true,
+     "target": 198,
+     "gold": 198,
+     "target_ok": true,
+     "n_ge_97": 1
+    }
+   ]
+  },
+  "len200": {
+   "n": 24,
+   "max_sim_overall": 1.0,
+   "n_exact97": 19,
+   "n_exact97_wrong_target": 0,
+   "exact97_offsets": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    17,
+    19,
+    20,
+    21,
+    23
+   ],
+   "sim_hist": {
+    "1.0": 8,
+    "0.984375": 0,
+    "0.96875": 0,
+    "0.953125": 0,
+    "0.9375": 0
+   },
+   "examples": [
+    {
+     "off": 1,
+     "len": 200,
+     "max_sim": 1.0,
+     "exact97": true,
+     "target": 327,
+     "gold": 327,
+     "target_ok": true,
+     "n_ge_97": 1
+    },
+    {
+     "off": 2,
+     "len": 200,
+     "max_sim": 1.0,
+     "exact97": true,
+     "target": 198,
+     "gold": 198,
+     "target_ok": true,
+     "n_ge_97": 1
+    },
+    {
+     "off": 3,
+     "len": 200,
+     "max_sim": 0.9844,
+     "exact97": true,
+     "target": 4434,
+     "gold": 4434,
+     "target_ok": true,
+     "n_ge_97": 1
+    },
+    {
+     "off": 4,
+     "len": 200,
+     "max_sim": 1.0,
+     "exact97": true,
+     "target": 3397,
+     "gold": 3397,
+     "target_ok": true,
+     "n_ge_97": 1
+    },
+    {
+     "off": 5,
+     "len": 200,
+     "max_sim": 0.9844,
+     "exact97": true,
+     "target": 13,
+     "gold": 13,
+     "target_ok": true,
+     "n_ge_97": 1
+    },
+    {
+     "off": 6,
+     "len": 200,
+     "max_sim": 1.0,
+     "exact97": true,
+     "target": 15267,
+     "gold": 15267,
+     "target_ok": true,
+     "n_ge_97": 1
+    },
+    {
+     "off": 7,
+     "len": 200,
+     "max_sim": 0.9844,
+     "exact97": true,
+     "target": 328,
+     "gold": 328,
+     "target_ok": true,
+     "n_ge_97": 1
+    },
+    {
+     "off": 8,
+     "len": 200,
+     "max_sim": 0.9844,
+     "exact97": true,
+     "target": 82,
+     "gold": 82,
+     "target_ok": true,
+     "n_ge_97": 1
+    }
+   ]
+  },
+  "len256": {
+   "n": 24,
+   "max_sim_overall": 0.8906,
+   "n_exact97": 0,
+   "n_exact97_wrong_target": 0,
+   "exact97_offsets": [],
+   "sim_hist": {
+    "1.0": 0,
+    "0.984375": 0,
+    "0.96875": 0,
+    "0.953125": 0,
+    "0.9375": 0
+   },
+   "examples": [
+    {
+     "off": 1,
+     "len": 256,
+     "max_sim": 0.7656,
+     "exact97": false,
+     "target": 4434,
+     "gold": 4434,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 2,
+     "len": 256,
+     "max_sim": 0.8125,
+     "exact97": false,
+     "target": 10516,
+     "gold": 11267,
+     "target_ok": false,
+     "n_ge_97": 0
+    },
+    {
+     "off": 3,
+     "len": 256,
+     "max_sim": 0.75,
+     "exact97": false,
+     "target": 13,
+     "gold": 13,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 4,
+     "len": 256,
+     "max_sim": 0.8125,
+     "exact97": false,
+     "target": 641,
+     "gold": 398,
+     "target_ok": false,
+     "n_ge_97": 0
+    },
+    {
+     "off": 5,
+     "len": 256,
+     "max_sim": 0.75,
+     "exact97": false,
+     "target": 10325,
+     "gold": 298,
+     "target_ok": false,
+     "n_ge_97": 0
+    },
+    {
+     "off": 6,
+     "len": 256,
+     "max_sim": 0.6875,
+     "exact97": false,
+     "target": 1927,
+     "gold": 1927,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 7,
+     "len": 256,
+     "max_sim": 0.6562,
+     "exact97": false,
+     "target": 4689,
+     "gold": 4689,
+     "target_ok": true,
+     "n_ge_97": 0
+    },
+    {
+     "off": 8,
+     "len": 256,
+     "max_sim": 0.7344,
+     "exact97": false,
+     "target": 198,
+     "gold": 198,
+     "target_ok": true,
+     "n_ge_97": 0
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "probe": "v4_discussion",
+ "ts": "2026-12-22T20:04:28",
+ "A_capacity": {
+  "x10_default_max_items": 500000,
+  "x10_rows": 160864,
+  "1x_default_max_items": 50000,
+  "1x_with_chat_OWN_MAX_ITEMS": 50000,
+  "1x_saved_max_items_after_chat_cap": 50000,
+  "saved_None_requested_500k_eff": null
+ },
+ "B_empty_sdr": {
+  "empty_sdr_roundtrip": "ok rows=0"
+ },
+ "C_stale_manifest": {
+  "saved_channels": {
+   "primary": 15938,
+   "exact": 31870,
+   "span": null
+  },
+  "primary_sha_changed": true,
+  "manifest_status": "stale",
+  "exact_loaded_rows": null,
+  "exact_expected_rows": 31870,
+  "load_warnings": [
+   "manifest stale: primary sha256 mismatch",
+   "docs missing for row doc_ids: [0, 1, 2, 3]"
+  ],
+  "stale_manifest_still_pairs_exact": false
+ },
+ "D_nonjson_docs": {
+  "save": "ok",
+  "files_after_failed_save": [
+   "d_nonjson.pt",
+   "d_nonjson.pt.manifest.json"
+  ],
+  "primary_exists": true
+ },
+ "E_save_reload": {
+  "files": [
+   "e_dual.pt",
+   "e_dual.pt.exact.pt",
+   "e_dual.pt.manifest.json"
+  ],
+  "meta_keys_before": [
+   "cortex",
+   "docs",
+   "key_mode",
+   "next_doc_id",
+   "sdr_k"
+  ],
+  "meta_keys_after_save": [
+   "cortex",
+   "docs",
+   "generation",
+   "key_mode",
+   "next_doc_id",
+   "role",
+   "sdr_k"
+  ],
+  "reload_primary": 15943,
+  "reload_exact_from_primary_alone": 31875,
+  "exact_expected": 31875,
+  "manifest_channels": {
+   "primary": "e_dual.pt",
+   "exact": "e_dual.pt.exact.pt",
+   "span": null
+  },
+  "channel_status": {
+   "gist": "loaded:15943",
+   "exact": "loaded:31875",
+   "manifest": "ok"
+  },
+  "load_warnings": [],
+  "manifest_keys": [
+   "channel_docs_mismatch",
+   "channels",
+   "cortex",
+   "doc_ids",
+   "docs_count",
+   "docs_sha256",
+   "exact",
+   "exact_overlap_min",
+   "exact_thresh",
+   "format",
+   "gate_feature",
+   "generation",
+   "key_mode",
+   "kind",
+   "max_items",
+   "max_items_origin",
+   "max_items_saved",
+   "next_doc_id",
+   "payload_version",
+   "primary",
+   "sdr_k",
+   "span",
+   "store",
+   "store_meta_extras",
+   "version"
+  ],
+  "resave_primary_sha_same": false,
+  "resave_manifest_identical": false
+ },
+ "F_sidecars": {
+  "chat_save_targets": [
+   "cortex_v2/episodic_memory_16k_compressed.pt",
+   "cortex_v2/episodic_memory_16k_compressed.pt.exact.pt",
+   "cortex_v2/episodic_memory_16k_compressed.pt.manifest.json"
+  ],
+  "gitignore_has_manifest": true
+ }
+}

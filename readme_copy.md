@@ -23,7 +23,7 @@ site: `docs/` (GitHub Pages-ready; publish from `main` → `/docs`).
 | Layer | Implementation | Label | Scales by |
 |---|---|---|---|
 | Slow cortex | decoder-only transformer, pre-LN, tied embeddings, SDPA, learned positions, GELU MLP, BPE-8192, ctx 256, 13.87M params (`train_cortex.py`, `runs/rental_8k/best.pt`) | **modern standard DL** (bio only as loose inspiration) | more data/tokens, tokenizer 16k–32k, 35–60M+ params, ctx 512–1024, task SFT / rejection sampling |
-| Fast episodic memory | SDR sparse keys (`k=64`, packed) + target tokens + doc provenance, one-shot writes (no gradients) (`live.py` `EpisodicMemory`, `cortex_v2.py` `OwnBrain`). **Active compressed store**: 8,237 episodes / 4 books = **0.47 MB** (surprise top-25% per doc, compact v3); raw 31,872 episodes = 2.14 MB kept for ablation | **biologically inspired** (hippocampal fast memory, sparse codes, salience-gated retention) | more episodes, gated reads, summarised spans, ANN index |
+| Fast episodic memory | SDR sparse keys (`k=64`, packed) + target tokens + doc provenance, one-shot writes (no gradients) (`live.py` `EpisodicMemory`, `cortex_v2.py` `OwnBrain`). **Active 16k store**: 15,936 episodes / 4 books = **1.136 MB** (surprise-50 per doc); **8k arm**: 8,237 episodes = **0.47 MB**; raw kept for ablation | **biologically inspired** (hippocampal fast memory, sparse codes, salience-gated retention) | more episodes, gated reads, summarised spans, ANN index |
 | Semantic bridge | top-16 next-token transitions per BPE token from 5M train tokens (`cortex_v2.TokenBridgeStore`, 1.61 MB) | loosely inspired (semantic memory); implementation is standard statistics | sparse transition/prototype store for 16k–32k vocab |
 | Sleep / consolidation | own-cortex LoRA sleep implemented (`sleep_cortex.py`): rank-8 LoRA on all 6 blocks' qkv/proj/fc1/fc2 = 294,912 params, replay + L2 anchor + old/new NLL guard with rollback; accepted adapter `runs/rental_8k/sleep_lora.pt`. GPT-2 arm LoRA sleep (`lora_sleep.py`, `sleep_pretrained.py`) remains | **biologically inspired** (systems consolidation, replay, forgetting guard) | more steps/books, richer replay, adapter into chat, scale ladder |
 | Confidence / executive | calibrated 7-feature self-monitor (`confidence.py`, `confidence_model_8k.json`), global workspace (`workspace.py`), affect/drives (`affect.py`), self-talk (`two_halves.py`), propose→verify→select (`verifier.py`) | **biologically inspired** cognitive architecture, conventional implementation | gated memory reads, better verifiers, thinking-task training |
@@ -108,7 +108,7 @@ Protocol v2: BPB (bits/byte) primary; 200k val tokens; n-gram baselines fit on 5
   * `sleep_cortex` (89 s, fixed full LoRA **526,336 params**, 32 modules): A no-replay −0.0412;
     A→B no-replay **guard rejects/rolls back** (B −0.0605, A +0.0322, val +0.0246); A→B **replay+guard accepted:
     B −0.0627, A +0.0040, val −0.0282**. Adapter `runs/abl_16k_fullkv_gelu_full/sleep_lora.pt`.
-  * `reencode_memory` through the fixed adapter: 15,872 eps / 1.131 MB, gate **0.5208**; live gated cloze
+  * `reencode_memory` through the fixed adapter: 15,936 eps / 1.136 MB, gate **0.5208**; live gated cloze
     **36.5%** (base 32.3 / unseen 38.9, used 73) — matches baseline-16k live 36.5% while the no-adapter base reaches 37.5%.
     Live adapted `think_eval`: order_perm 25.0%, sort 63.3%, arith_mcq 23.3%, open 0%.
   * `retention_sft` full LoRA r64+50% replay (**4,210,688 params**): base → SFT → STaR: arith_open greedy
@@ -180,11 +180,12 @@ Protocol v2: BPB (bits/byte) primary; 200k val tokens; n-gram baselines fit on 5
 - **10× memory root (P49)**: `configs/memory_x10_books.json` selects 40 books (4 active + 12 other stream + 24
   medium train books); `scale_memory_x10.py` encodes 40 × 7,968 tokens in resumable chunks (6–29 s each, under the
   3-min cap): **318,680 raw episodes / 22.32 MB**, **160,864 surprise-50 episodes / 11.44 MB**. Gate 0.5607;
-  gated cloze **35.4%** vs 36.5% at 1× (memory-books 30.0%, unseen 44.4%, used 95/96); dual exact raw channel works
-  at scale (stored-prefix 16-token continuation exact, 318,680 eps, 0.2 s). Scale issue found: top-1 similarity gate
-  saturates with 160k keys (pos .631 vs neg .591, AUC .63 vs .78 at 1×; val_use .895 at TPR85); margin feature
-  `top1 − mean(top3..8)` gives AUC .678 / val_use .60 at TPR85, and threshold .08 cuts memory use 95→58 with the same
-  cloze 35.4%. Results `memory_x10_results.json`, `x10_gate_results.json`; stores are gitignored local artifacts.
+  **legacy 96-task cloze is contaminated/in-store and is not 10× quality evidence** (gated 35.4% vs 36.5% at 1×:
+  memory-books 30.0%, "unseen" 44.4% — every item is from a book in the 40-book store; base 31/96, gated 34/96,
+  LOBO 32/96). Corrected split/harness: `configs/x10_eval_splits.json`, `build_eval_x10.py`, `eval_x10.py`.
+  Gate 0.5607 saturates with 160k keys (pos .631 vs neg .591, AUC .63 vs .78 at 1×; val_use .895 at TPR85);
+  margin38 primary (see `eval_x10_gate.py` and provisional `memory_gate_16k_x10_compressed_v2.json`). Legacy
+  `memory_x10_results.json` / `x10_gate_results.json` are ad-hoc/legacy-labeled; stores are gitignored local artifacts.
 
 ### Migrated brain layer for `rental_8k` (`migrate_cortex.py --tag 8k`)
 - **Episodic store**: raw `cortex_v2/episodic_memory_8k.pt` = 31,872 SDR episodes / 4 stream books, 2.14 MB;
@@ -213,10 +214,13 @@ Protocol v2: BPB (bits/byte) primary; 200k val tokens; n-gram baselines fit on 5
   picks the active store.
 
 ### Chat wiring (`chat.py`)
-- `/own` arm is **active by default** when `runs/rental_8k/best.pt` + an episodic store exist (`episodic_memory_8k_compressed.pt` preferred, raw fallback; `--no-own` disables):
+- `/own` arm is **active by default** for the 16k GELU cortex `runs/abl_16k_fullkv_gelu_full/best.pt` + active re-encoded store (8k `runs/rental_8k/best.pt` is fallback only; `--no-own` disables):
   normal free-form chat and `/ask` use the own cortex; `/own off` returns to hippocampus+Broca / GPT-2 arms.
-- Commands: `/own [status|on|off|read <N|path> [max_tokens]|recall <cue>|gen <prompt>|ask <question>|sem <token_id> [k]|sleep [N|path] [steps]]`; `OwnCortex` auto-loads sibling `sleep_lora.pt`.
-- `/ask` prints sources/URLs, top-1 prob, entropy, best sim, **calibrated P(correct)**; `/save`, `/own read`, exit persist the store.
+- Commands: `/own [status|on|off|read <N|path> [max_tokens]|recall <cue>|gen <prompt>|ask <question>|quote <query>|mode [honest|raw]|task [on|off|status|<prompt>]|sem <token_id> [k]|sleep [N|path] [steps]]`; `OwnCortex` auto-loads sibling `sleep_lora.pt`.
+- `/own` sessions load **benchmark stores read-only**; `/save`, `/own read`, and dirty exit persist a separate writable session store under `cortex_v2/user_memory/` (with its own manifest/exact sidecars). They never rewrite the benchmark gist/gate artifacts; read-only `/own status` + exit is a no-op.
+- `/ask` prints sources/URLs, top-1 prob, entropy, best sim, **calibrated P(correct)**; `/own ask` is extractive quote search, `/own recall` labels exact/gist/fallback steps.
+- Own-only helpers: `/own quote <query>` (active-brain quote index), `/own mode [honest|raw]`, `/own task [on|off|status|<prompt>]`; `/own read` indexes stream books 0–15 or an explicit file path into the session store.
+- Exact-memory caveat (V2-R01/R04): the `exact` flag means an SDR key match ≥ `exact_thresh` (not block-aligned verbatim text). `read_tokens` block=256 writes a 256-token block as 255 rows; full blocks give `n-1` rows, final short blocks drop their last token (e.g. 600 tokens→599 rows, 257→256, 256→255). Observed mid-block SDR collisions: 6/24, 12/24, 19/24 at len 100/128/200 — no "context-stable exact recall" claim until SpanStore passes. Provenance keys on `store_content_sha256` (content digest); the per-save file sha changes with the generation token.
 - Caveat: 13.9M-cortex generation is locally fluent English but not globally coherent; `/ask` answers are not yet reliable.
 
 ### Thinking evaluation v1 (`tasks_v1.py`, `verifier.py`, `think_eval.py`, `think_results.json`)

@@ -16,6 +16,7 @@ Writes cortex_v2/compressed/*.pt and memory_compression_results.json
 """
 import argparse
 import json
+import math
 import time
 from pathlib import Path
 
@@ -31,30 +32,66 @@ from verifier import candidate_scores
 ROOT = Path(__file__).resolve().parent
 
 
-def prune_by_surprise(mem, frac, max_items=50000):
+def prune_by_surprise(mem, frac, max_items=None):
+    """Keep an exact per-doc surprise budget.
+
+    k = min(n, max(0, floor(frac*n + 0.5))) (half-up) per doc; ties broken by
+    (surprise desc, global index asc) via stable argsort; frac must be in [0,1].
+    Capacity is never lowered; empty input returns a NEW copy with accounting.
+    """
+    frac = float(frac)
+    if not (0.0 <= frac <= 1.0) or frac != frac:
+        raise ValueError(f"prune frac must be in [0,1], got {frac!r}")
     N = len(mem.vals)
+    src_cap = getattr(mem, "max_items", None)
+    if src_cap is None:
+        cap = None
+    elif max_items is None:
+        cap = int(src_cap)
+    else:
+        cap = max(int(src_cap), int(max_items))
+    new = EpisodicMemory(mem.dim, mem.device, max_items=cap,
+                         key_mode=mem.key_mode, sdr_k=mem.sdr_k,
+                         overflow=getattr(mem, "overflow", "raise"))
+    new.cap_saved = getattr(mem, "cap_saved", src_cap)
+    new.cap_origin = "pruned"
+    new.meta = dict(mem.meta)
     if N == 0:
-        return mem
+        new.meta["pruning"] = {
+            "mode": "surprise_budget", "frac": frac, "budget_mode": "half_up",
+            "rows_before": 0, "rows_after": 0, "per_doc": {},
+        }
+        return new
     keep = torch.zeros(N, dtype=torch.bool, device=mem.device)
     docs = mem.doc_ids
+    per_doc = {}
     for d in torch.unique(docs).tolist():
         idx = torch.nonzero(docs == d, as_tuple=False).squeeze(1)
-        if idx.numel() == 0:
+        n = int(idx.numel())
+        if n == 0:
+            continue
+        k = min(n, max(0, int(math.floor(frac * n + 0.5))))
+        if k <= 0:
+            per_doc[str(int(d))] = {"rows_before": n, "rows_after": 0, "k": 0}
+            continue
+        if k >= n:
+            keep[idx] = True
+            per_doc[str(int(d))] = {"rows_before": n, "rows_after": n, "k": n}
             continue
         s = mem.surprises[idx]
-        k = max(1, int(round(float(frac) * idx.numel())))
-        if k >= idx.numel():
-            keep[idx] = True
-        else:
-            thr = torch.kthvalue(s, idx.numel() - k + 1).values
-            keep[idx] = s >= thr
-    new = EpisodicMemory(mem.dim, mem.device, max_items=max_items,
-                         key_mode=mem.key_mode, sdr_k=mem.sdr_k)
+        order = torch.argsort(-s, stable=True)
+        chosen = idx[order[:k]]
+        keep[chosen] = True
+        per_doc[str(int(d))] = {"rows_before": n, "rows_after": int(k), "k": int(k)}
     new.keys = mem.keys[keep].clone()
     new.vals = mem.vals[keep].clone()
     new.surprises = mem.surprises[keep].clone()
     new.doc_ids = mem.doc_ids[keep].clone()
-    new.meta = dict(mem.meta)
+    new.meta["pruning"] = {
+        "mode": "surprise_budget", "frac": frac, "budget_mode": "half_up",
+        "rows_before": int(N), "rows_after": int(keep.sum().item()),
+        "per_doc": per_doc,
+    }
     return new
 
 
@@ -84,11 +121,35 @@ def calibrate_gate_for(mem, cortex, target_tpr=0.85, n_prompts=300, max_tokens=6
     books (recall-oriented), while val prompts give the false-use rate.
     """
     import random
-    stream_files = sorted((ROOT / "corpus_v2" / "stream").glob("*.txt"))[:4]
-    mem_text = "\n".join(p.read_text(encoding="utf-8", errors="ignore")[:30000]
-                         for p in stream_files if p.exists())
+    stream_files = sorted((ROOT / "corpus_v2" / "stream").glob("*.txt"))
+    doc_infos = dict((getattr(mem, "meta", {}) or {}).get("docs") or {})
+    texts = []
+    if doc_infos:
+        for _did, info in doc_infos.items():
+            if not isinstance(info, dict):
+                continue
+            bid = str(info.get("id") or "").replace("pg", "")
+            p = (ROOT / "corpus_v2" / "stream" / f"pg{bid}.txt") if bid else None
+            if p is not None and p.exists():
+                texts.append(p.read_text(encoding="utf-8", errors="ignore")[:30000])
+                continue
+            rp = (ROOT / "data" / "gutenberg_raw" / f"pg{bid}.txt") if bid else None
+            if rp is not None and rp.exists():
+                try:
+                    from corpus_v2 import clean_book
+                    t, _ti, _ma = clean_book(rp.read_text(encoding="utf-8", errors="ignore"))
+                    texts.append(t[:30000])
+                    continue
+                except Exception:
+                    pass
+            texts.append(str(info.get("text") or "")[:30000])
+    if not texts:
+        texts = [p.read_text(encoding="utf-8", errors="ignore")[:30000]
+                 for p in stream_files if p.exists()]
+    mem_text = "\n".join(texts)
     val_text = (ROOT / "corpus_v2" / "val.txt").read_text(encoding="utf-8", errors="ignore")[:400000]
-    brain = OwnBrain(cortex, memory_path=None, gate_threshold=None)
+    brain = OwnBrain(cortex, memory_path=None, gate_threshold=None,
+                     gate_feature="top1_mean")
     brain.memory = mem
     pos_texts = _sentence_prefixes(mem_text, random.Random(seed_pos), n_prompts)
     neg_texts = _sentence_prefixes(val_text, random.Random(seed_neg), n_prompts)
@@ -100,7 +161,7 @@ def calibrate_gate_for(mem, cortex, target_tpr=0.85, n_prompts=300, max_tokens=6
             if len(ids) < 2:
                 continue
             h, _ = cortex.hidden_logits(ids)
-            out.append(brain.memory_gate_value(h, max_positions=64))
+            out.append(brain.memory_gate_value(h, max_positions=64, feature="top1_mean"))
         return sorted(out)
 
     pos = score_many(pos_texts)
@@ -119,30 +180,54 @@ def calibrate_gate_for(mem, cortex, target_tpr=0.85, n_prompts=300, max_tokens=6
     }
 
 
-def eval_on_cloze(cortex, mem, tasks, base_best, gate_thr, alpha=0.2):
-    """Gated & ungated memory accuracy on cloze_mc."""
+def eval_on_cloze(cortex, mem, tasks, base_best, gate_thr, alpha=0.2,
+                  gate_feature="top1_mean", exact_thresh=None):
+    """Gated/ungated/base memory accuracy on cloze_mc with per-task used/changed."""
     out = {}
-    for mode in ("gated", "ungated"):
-        brain = OwnBrain(cortex, memory_path=None, gate_threshold=gate_thr if mode == "gated" else None)
-        brain.memory = mem
+    # base predictions (same scoring path, no memory)
+    base_pred = {}
+    for t in tasks:
+        rows, best = candidate_scores(cortex, t["prompt"], t["candidates"], brain=None,
+                                      alpha=alpha, normalize=True)
+        base_pred[id(t)] = best
+    for mode in ("base", "gated", "ungated"):
+        if mode == "base":
+            brain = None
+        else:
+            brain = OwnBrain(cortex, memory_path=None,
+                             gate_threshold=gate_thr if mode == "gated" else None,
+                             gate_feature=gate_feature)
+            brain.memory = mem
         ok = {True: 0, False: 0}
         n = {True: 0, False: 0}
         used = 0
+        changed = 0
         for t in tasks:
-            rows, best = candidate_scores(cortex, t["prompt"], t["candidates"], brain=brain,
-                                          alpha=alpha, normalize=True)
+            if brain is None:
+                rows, best = None, base_pred.get(id(t))
+            else:
+                rows, best = candidate_scores(cortex, t["prompt"], t["candidates"], brain=brain,
+                                              alpha=alpha, normalize=True,
+                                              exact_thresh=exact_thresh)
             flag = bool(t["meta"].get("memory_book"))
             good = int(best == int(t["answer"]))
             ok[flag] += good
             n[flag] += 1
-            if rows and float(rows[0].get("alpha_eff", 0.0)) > 0:
+            if rows and any(float(r.get("alpha_eff", 0.0)) > 0 for r in rows):
                 used += 1
-        tot = (ok[True] + ok[False]) / max(n[True] + n[False], 1)
+            if best is not None and base_pred.get(id(t)) is not None and best != base_pred[id(t)]:
+                changed += 1
+        tot_n = n[True] + n[False]
+        tot = (ok[True] + ok[False]) / max(tot_n, 1)
         out[mode] = {
             "acc": tot,
             "acc_mem_books": ok[True] / max(n[True], 1),
             "acc_unseen": ok[False] / max(n[False], 1),
             "used": used,
+            "changed": changed,
+            "n_total": tot_n,
+            "n_mem_books": n[True],
+            "n_unseen": n[False],
         }
     return out
 

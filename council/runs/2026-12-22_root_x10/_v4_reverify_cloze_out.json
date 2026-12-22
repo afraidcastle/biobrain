@@ -1,0 +1,56 @@
+{
+ "probe": "v4_reverify_cloze",
+ "ts": "2026-12-22T20:05:36",
+ "gate": 0.5208,
+ "rows": 15936,
+ "n_tasks": 96,
+ "fields_task0": [
+  "answer",
+  "answer_text",
+  "candidates",
+  "id",
+  "kind",
+  "meta",
+  "prompt"
+ ],
+ "meta0": {
+  "book": "pg1023",
+  "title": "Bleak House",
+  "memory_book": true,
+  "sentence": "It is a deadened world, and its growth is sometimes unhealthy for want of air."
+ },
+ "eval": {
+  "base": {
+   "acc": 0.3229166666666667,
+   "acc_mem_books": 0.3,
+   "acc_unseen": 0.3611111111111111,
+   "used": 0,
+   "changed": 0,
+   "n_total": 96,
+   "n_mem_books": 60,
+   "n_unseen": 36
+  },
+  "gated": {
+   "acc": 0.3645833333333333,
+   "acc_mem_books": 0.35,
+   "acc_unseen": 0.3888888888888889,
+   "used": 73,
+   "changed": 10,
+   "n_total": 96,
+   "n_mem_books": 60,
+   "n_unseen": 36
+  },
+  "ungated": {
+   "acc": 0.3541666666666667,
+   "acc_mem_books": 0.3333333333333333,
+   "acc_unseen": 0.3888888888888889,
+   "used": 96,
+   "changed": 11,
+   "n_total": 96,
+   "n_mem_books": 60,
+   "n_unseen": 36
+  }
+ },
+ "elapsed_s": 13.7,
+ "peak_mb": 519.5
+}

@@ -1,0 +1,44 @@
+{
+ "probe": "v4_reverify_quote",
+ "ts": "2026-12-22T20:07:08",
+ "find_quotes_defs": 1,
+ "find_quotes_def_count": 1,
+ "x10_docs": 40,
+ "build_s": 9.3,
+ "index_docs": 40,
+ "snippets": 245902,
+ "search": {
+  "who wrote oliver twist": {
+   "n": 3,
+   "top": "Oliver Twist",
+   "doc_id": "16",
+   "quote": "Oliver Twist OR THE PARISH BOY'S PROGRESS by Charles Dickens",
+   "s": 0.12
+  },
+  "who wrote bleak house": {
+   "n": 3,
+   "top": "Bleak House",
+   "doc_id": "0",
+   "quote": "BLEAK HOUSE by CHARLES DICKENS",
+   "s": 0.12
+  }
+ },
+ "index_1x_docs": 4,
+ "index_1x_snippets": 46770,
+ "index_1x_build_s": 1.5,
+ "doc30": "16",
+ "doc30_info_keys": [
+  "cortex_lora",
+  "doc_id",
+  "id",
+  "license",
+  "n_tokens",
+  "source",
+  "split",
+  "text",
+  "title",
+  "url"
+ ],
+ "doc30_text_chars": 892341,
+ "doc30_snippet_len": 8000
+}

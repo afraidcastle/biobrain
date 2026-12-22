@@ -1,0 +1,99 @@
+{
+ "probe": "v4_integration_2",
+ "ts": "2026-12-22T19:15:07",
+ "A_1x_read_cap": {
+  "start_rows": 15936,
+  "max_items": 50000,
+  "rows_after_each_3000tok_read": [
+   18935,
+   21934,
+   24933,
+   27932,
+   30931,
+   33930,
+   36929,
+   39928,
+   42927,
+   45926,
+   48925,
+   50000,
+   50000,
+   50000
+  ],
+  "first_read_index_hitting_cap": 12,
+  "docs": 18,
+  "rows_by_doc_end": {
+   "1": 46,
+   "2": 3984,
+   "3": 3984,
+   "4": 2999,
+   "5": 2999,
+   "6": 2999,
+   "7": 2999,
+   "8": 2999,
+   "9": 2999,
+   "10": 2999,
+   "11": 2999,
+   "12": 2999,
+   "13": 2999,
+   "14": 2999,
+   "15": 2999,
+   "16": 2999,
+   "17": 2999
+  }
+ },
+ "B_exit_resave_bytes": {
+  "sha_before": "a02c490614c7cda9",
+  "sha_after_noedit_save": "6e7b7148d06d8691",
+  "bytes_changed": true,
+  "rows": 15936,
+  "max_items": 50000,
+  "meta_keys": [
+   "cortex",
+   "docs",
+   "key_mode",
+   "next_doc_id",
+   "sdr_k"
+  ]
+ },
+ "C_verifier_gate_asymmetry": {
+  "prompt_tokens": 250,
+  "ctx": 256,
+  "rows": {
+   "a": {
+    "cand_len": 1,
+    "gate": 0.2744,
+    "alpha_eff": 0.2,
+    "score": -9.9272
+   },
+   "b": {
+    "cand_len": 5,
+    "gate": 0.2788,
+    "alpha_eff": 0.2,
+    "score": -9.9272
+   },
+   "c": {
+    "cand_len": 20,
+    "gate": 0.2805,
+    "alpha_eff": 0.2,
+    "score": -9.9272
+   }
+  },
+  "gate_varies_with_candidate_len": true,
+  "threshold_0.2750": {
+   "a": {
+    "cand_len": 1,
+    "gate": 0.2744,
+    "alpha_eff": 0.0,
+    "score": -9.7041
+   },
+   "c": {
+    "cand_len": 20,
+    "gate": 0.2805,
+    "alpha_eff": 0.2,
+    "score": -9.9272
+   }
+  },
+  "alpha_flips_with_candidate_len": true
+ }
+}

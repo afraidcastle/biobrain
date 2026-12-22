@@ -256,7 +256,8 @@ class PersistentPretrainedBrain:
                     print(f"[pretrained] {self.checkpoint} dim {int(mem.keys.shape[1])} "
                           f"!= cortex {c.d}; ignoring store")
                 else:
-                    mem.max_items = self.max_items
+                    from cortex_v2 import _respect_capacity
+                    _respect_capacity(mem, self.max_items, set_cap=False)
                     self.brain.memory = mem
                     self.brain.key_mode = mem.key_mode
                     self.key_mode = mem.key_mode

@@ -1,0 +1,380 @@
+{
+ "store": {
+  "rows": 599,
+  "n_tokens": 600,
+  "block": 256
+ },
+ "prefix_queries": [
+  {
+   "label": "aligned block0 prefix len100",
+   "len": 100,
+   "start": 0,
+   "max_sim": 1.0,
+   "exact@0.97": true,
+   "target": 1868,
+   "gold_next": 1868,
+   "target_ok": true,
+   "n_ge_0.97": 1,
+   "sim_63_64": 0.984375,
+   "first": true
+  },
+  {
+   "label": "aligned block0 prefix len255",
+   "len": 255,
+   "start": 0,
+   "max_sim": 1.0,
+   "exact@0.97": true,
+   "target": 2045,
+   "gold_next": 2045,
+   "target_ok": true,
+   "n_ge_0.97": 1,
+   "sim_63_64": 0.984375,
+   "first": true
+  },
+  {
+   "label": "aligned block0 full len256",
+   "len": 256,
+   "start": 0,
+   "max_sim": 1.0,
+   "exact@0.97": true,
+   "target": 198,
+   "gold_next": 198,
+   "target_ok": true,
+   "n_ge_0.97": 1,
+   "sim_63_64": 0.984375,
+   "first": true
+  },
+  {
+   "label": "aligned block1 prefix len100",
+   "len": 100,
+   "start": 256,
+   "max_sim": 1.0,
+   "exact@0.97": true,
+   "target": 302,
+   "gold_next": 302,
+   "target_ok": true,
+   "n_ge_0.97": 1,
+   "sim_63_64": 0.984375,
+   "first": true
+  },
+  {
+   "label": "aligned block1 full len256",
+   "len": 256,
+   "start": 256,
+   "max_sim": 1.0,
+   "exact@0.97": true,
+   "target": 198,
+   "gold_next": 198,
+   "target_ok": true,
+   "n_ge_0.97": 1,
+   "sim_63_64": 0.984375,
+   "first": true
+  },
+  {
+   "label": "mid-block +1 len100",
+   "len": 100,
+   "start": 1,
+   "max_sim": 1.0,
+   "exact@0.97": true,
+   "target": 13,
+   "gold_next": 13,
+   "target_ok": true,
+   "n_ge_0.97": 1,
+   "sim_63_64": 0.984375,
+   "first": true
+  },
+  {
+   "label": "mid-block +10 len100",
+   "len": 100,
+   "start": 10,
+   "max_sim": 0.9375,
+   "exact@0.97": false,
+   "target": 13,
+   "gold_next": 13,
+   "target_ok": true,
+   "n_ge_0.97": 0,
+   "sim_63_64": 0.984375,
+   "first": true
+  },
+  {
+   "label": "mid-block +100 len100",
+   "len": 100,
+   "start": 100,
+   "max_sim": 0.9375,
+   "exact@0.97": false,
+   "target": 8831,
+   "gold_next": 8831,
+   "target_ok": true,
+   "n_ge_0.97": 0,
+   "sim_63_64": 0.984375,
+   "first": true
+  },
+  {
+   "label": "mid-block +10 len256",
+   "len": 256,
+   "start": 10,
+   "max_sim": 0.796875,
+   "exact@0.97": false,
+   "target": 6438,
+   "gold_next": 6438,
+   "target_ok": true,
+   "n_ge_0.97": 0,
+   "sim_63_64": 0.984375,
+   "first": true
+  },
+  {
+   "label": "shift1 len256",
+   "len": 256,
+   "start": 1,
+   "max_sim": 0.765625,
+   "exact@0.97": false,
+   "target": 4434,
+   "gold_next": 4434,
+   "target_ok": true,
+   "n_ge_0.97": 0,
+   "sim_63_64": 0.984375,
+   "first": true
+  },
+  {
+   "label": "last-256 window ending at doc end",
+   "len": 256,
+   "start": 344,
+   "max_sim": 0.765625,
+   "exact@0.97": false,
+   "target": 432,
+   "gold_next": null,
+   "target_ok": null,
+   "n_ge_0.97": 0,
+   "sim_63_64": 0.984375,
+   "first": true
+  },
+  {
+   "label": "final block full (88 tokens)",
+   "len": 88,
+   "start": 512,
+   "max_sim": 0.765625,
+   "exact@0.97": false,
+   "target": 432,
+   "gold_next": null,
+   "target_ok": null,
+   "n_ge_0.97": 0,
+   "sim_63_64": 0.984375,
+   "first": true
+  },
+  {
+   "label": "final block prefix len87",
+   "len": 87,
+   "start": 512,
+   "max_sim": 1.0,
+   "exact@0.97": true,
+   "target": 198,
+   "gold_next": 198,
+   "target_ok": true,
+   "n_ge_0.97": 1,
+   "sim_63_64": 0.984375,
+   "first": true
+  },
+  {
+   "label": "doc prefix len599 (>256, last 256 = block1+block2)",
+   "len": 599,
+   "start": 0,
+   "max_sim": 0.90625,
+   "exact@0.97": false,
+   "target": 198,
+   "gold_next": 198,
+   "target_ok": true,
+   "n_ge_0.97": 0,
+   "sim_63_64": 0.984375,
+   "first": false
+  }
+ ],
+ "generation_horizon": {
+  "from_100": {
+   "n_exact": 157,
+   "fail_at_step": 157,
+   "first_fail": {
+    "step": 157,
+    "len": 257,
+    "max_sim": 0.765625,
+    "exact": false,
+    "target": 4434,
+    "gold": 4434,
+    "ok": true
+   }
+  },
+  "from_248": {
+   "n_exact": 9,
+   "fail_at_step": 9,
+   "first_fail": {
+    "step": 9,
+    "len": 257,
+    "max_sim": 0.765625,
+    "exact": false,
+    "target": 4434,
+    "gold": 4434,
+    "ok": true
+   }
+  },
+  "from_255": {
+   "n_exact": 2,
+   "fail_at_step": 2,
+   "first_fail": {
+    "step": 2,
+    "len": 257,
+    "max_sim": 0.765625,
+    "exact": false,
+    "target": 4434,
+    "gold": 4434,
+    "ok": true
+   }
+  },
+  "from_256": {
+   "n_exact": 1,
+   "fail_at_step": 1,
+   "first_fail": {
+    "step": 1,
+    "len": 257,
+    "max_sim": 0.765625,
+    "exact": false,
+    "target": 4434,
+    "gold": 4434,
+    "ok": true
+   }
+  },
+  "from_mid_10_110": {
+   "n_exact": 0,
+   "fail_at_step": 0,
+   "first_fail": {
+    "step": 0,
+    "len": 100,
+    "max_sim": 0.9375,
+    "exact": false,
+    "target": 13,
+    "gold": 1868,
+    "ok": false
+   }
+  }
+ },
+ "exact_thresh_semantics": {
+  "aligned_100": [
+   {
+    "thresh": 0.97,
+    "exact": true,
+    "top_prob": 1.0,
+    "argmax": 1868
+   },
+   {
+    "thresh": 1.0,
+    "exact": true,
+    "top_prob": 1.0,
+    "argmax": 1868
+   },
+   {
+    "thresh": 0.9999999,
+    "exact": true,
+    "top_prob": 1.0,
+    "argmax": 1868
+   },
+   {
+    "thresh": 0.0,
+    "exact": true,
+    "top_prob": 1.0,
+    "argmax": 1868
+   },
+   {
+    "thresh": -1.0,
+    "exact": true,
+    "top_prob": 1.0,
+    "argmax": 1868
+   },
+   {
+    "thresh": 2.0,
+    "exact": false,
+    "top_prob": 0.9063,
+    "argmax": 1868
+   }
+  ],
+  "mid_10_110": [
+   {
+    "thresh": 0.97,
+    "exact": false,
+    "top_prob": 0.9973,
+    "argmax": 13
+   },
+   {
+    "thresh": 1.0,
+    "exact": false,
+    "top_prob": 0.9973,
+    "argmax": 13
+   },
+   {
+    "thresh": 0.9999999,
+    "exact": false,
+    "top_prob": 0.9973,
+    "argmax": 13
+   },
+   {
+    "thresh": 0.0,
+    "exact": true,
+    "top_prob": 1.0,
+    "argmax": 13
+   },
+   {
+    "thresh": -1.0,
+    "exact": true,
+    "top_prob": 1.0,
+    "argmax": 13
+   },
+   {
+    "thresh": 2.0,
+    "exact": false,
+    "top_prob": 0.9973,
+    "argmax": 13
+   }
+  ],
+  "val_like": [
+   {
+    "thresh": 0.97,
+    "exact": false,
+    "top_prob": 0.9973,
+    "argmax": 13
+   },
+   {
+    "thresh": 1.0,
+    "exact": false,
+    "top_prob": 0.9973,
+    "argmax": 13
+   },
+   {
+    "thresh": 0.9999999,
+    "exact": false,
+    "top_prob": 0.9973,
+    "argmax": 13
+   },
+   {
+    "thresh": 0.0,
+    "exact": true,
+    "top_prob": 1.0,
+    "argmax": 13
+   },
+   {
+    "thresh": -1.0,
+    "exact": true,
+    "top_prob": 1.0,
+    "argmax": 13
+   },
+   {
+    "thresh": 2.0,
+    "exact": false,
+    "top_prob": 0.9973,
+    "argmax": 13
+   }
+  ]
+ },
+ "single_key_store": {
+  "rows": 1,
+  "max_sim_unrelated_query": 0.171875,
+  "exact_at_threshold_0": true,
+  "gated_value": 0.161865234375
+ }
+}

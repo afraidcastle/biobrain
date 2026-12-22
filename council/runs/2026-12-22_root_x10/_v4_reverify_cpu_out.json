@@ -1,0 +1,90 @@
+{
+ "probe": "v4_reverify_cpu",
+ "ts": "2026-12-22T20:05:03",
+ "protected_paths": {
+  "protected_reason_probe_name": "benchmark episodic store",
+  "save_protected": "refused ValueError: refusing to write protected benchmark episodic store: C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\cort",
+  "probe_file_exists": false,
+  "epm_save_protected": "refused ValueError: refusing to write protected benchmark episodic store: C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\cort",
+  "save_session_dir": "allowed files=['_v4_probe_session.pt', '_v4_probe_session.pt.manifest.json']"
+ },
+ "v4_payload": {
+  "payload_version": 4,
+  "max_items": null,
+  "max_items_origin": "created_unbounded",
+  "fields": [
+   "dim",
+   "doc_ids",
+   "key_mode",
+   "keys",
+   "keys_packed",
+   "keys_shape",
+   "max_items",
+   "max_items_origin",
+   "max_items_saved",
+   "meta",
+   "overflow",
+   "sdr_k",
+   "surprises",
+   "surprises_u8",
+   "vals",
+   "version"
+  ]
+ },
+ "prune_exact": {
+  "before": 160864,
+  "after": 80439,
+  "docs": 40,
+  "sum_expected_half_up": 80439,
+  "max_items_out": 500000,
+  "max_item_out_attr": 500000,
+  "per_doc_exact": true,
+  "bad_docs": {},
+  "doc0": [
+   4024,
+   2012,
+   2012
+  ]
+ },
+ "fallback_8k": {
+  "OWN_CKPT": "runs\\rental_8k\\best.pt",
+  "OWN_MEM": "cortex_v2\\episodic_memory_8k_compressed.pt",
+  "OWN_EXACT": "cortex_v2\\episodic_memory_8k_sleepraw.pt",
+  "OWN_SESSION_MEM": "cortex_v2\\user_memory\\user_memory_8k.pt",
+  "OWN_GATE": "cortex_v2\\memory_gate_8k_compressed.json",
+  "OWN_TASK_LORA": "runs\\ret_lora64_replay_8k\\star_lora.pt",
+  "OWN_EXACT_exists": true,
+  "exact_rows": 31744,
+  "exact_dim": 384,
+  "8k_cortex_d": 384,
+  "8k_cortex_vocab": 8192,
+  "exact_dim_matches_cortex": true
+ },
+ "gitignore": {
+  "has_manifest": true,
+  "has_user_memory": true,
+  "snippet": [
+   "cortex_v2/*.pt",
+   "cortex_v2/**/*.pt",
+   "cortex_v2/user_memory/",
+   "cortex_v2/session/",
+   "*.manifest.json",
+   "cortex_v2/memory_gate_16k_x10_compressed.json",
+   "cortex_v2/memory_gate_16k_x10_compressed_v2.json",
+   "cortex_v2/memory_gate_16k_x10_compressed_v2.report.json",
+   "# Corpora (regenerate with corpus_v2.py / tokenize_v2.py)",
+   "corpus_v2/*",
+   "!corpus_v2/bpe_4k.json",
+   "!corpus_v2/bpe_8k.json",
+   "!corpus_v2/bpe_16k.json",
+   "!corpus_v2/bpe_32k.json",
+   "!corpus_v2/meta.json",
+   "!corpus_v2/tokenizer_stats.json"
+  ]
+ },
+ "static": {
+  "calibrate_hardcodes_4": false,
+  "span_keys_shape_fixed": false,
+  "span_sharp_uses_gate_use": true
+ }
+}

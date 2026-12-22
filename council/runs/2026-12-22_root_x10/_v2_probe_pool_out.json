@@ -1,0 +1,168 @@
+{
+ "v2_meta": {
+  "val_ids": null,
+  "stream_ids": null,
+  "train_ids": null
+ },
+ "val_ids": [
+  3253,
+  45,
+  61262,
+  708,
+  36,
+  1259,
+  78103,
+  78120,
+  223,
+  393,
+  10007,
+  23,
+  78118
+ ],
+ "val_book_prefix_pools": {
+  "3253": {
+   "found": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\data\\gutenberg_raw\\pg3253.txt",
+   "chars": 3153406,
+   "chars_400k": 400000,
+   "n_sentences_6_32w": 1456,
+   "n_unique_prefixes_400k": 22667,
+   "n_unique_prefixes_400k_head": 22667
+  },
+  "45": {
+   "found": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\data\\gutenberg_raw\\pg45.txt",
+   "chars": 580449,
+   "chars_400k": 400000,
+   "n_sentences_6_32w": 3559,
+   "n_unique_prefixes_400k": 43715,
+   "n_unique_prefixes_400k_head": 43715
+  },
+  "61262": {
+   "found": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\data\\gutenberg_raw\\pg61262.txt",
+   "chars": 316143,
+   "chars_400k": 316143,
+   "n_sentences_6_32w": 2851,
+   "n_unique_prefixes_400k": 35255,
+   "n_unique_prefixes_400k_head": 35255
+  },
+  "708": {
+   "found": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\data\\gutenberg_raw\\pg708.txt",
+   "chars": 294649,
+   "chars_400k": 294649,
+   "n_sentences_6_32w": 1777,
+   "n_unique_prefixes_400k": 25495,
+   "n_unique_prefixes_400k_head": 25495
+  }
+ },
+ "holdout_power": {
+  "120": {
+   "0.22": {
+    "point_le_budget+03": 0.938,
+    "v3_point28_wilson38": 0.938
+   },
+   "0.25": {
+    "point_le_budget+03": 0.772,
+    "v3_point28_wilson38": 0.772
+   },
+   "0.28": {
+    "point_le_budget+03": 0.498,
+    "v3_point28_wilson38": 0.498
+   },
+   "0.3": {
+    "point_le_budget+03": 0.313,
+    "v3_point28_wilson38": 0.313
+   },
+   "0.35": {
+    "point_le_budget+03": 0.05,
+    "v3_point28_wilson38": 0.05
+   }
+  },
+  "150": {
+   "0.22": {
+    "point_le_budget+03": 0.967,
+    "v3_point28_wilson38": 0.967
+   },
+   "0.25": {
+    "point_le_budget+03": 0.828,
+    "v3_point28_wilson38": 0.828
+   },
+   "0.28": {
+    "point_le_budget+03": 0.541,
+    "v3_point28_wilson38": 0.541
+   },
+   "0.3": {
+    "point_le_budget+03": 0.332,
+    "v3_point28_wilson38": 0.332
+   },
+   "0.35": {
+    "point_le_budget+03": 0.042,
+    "v3_point28_wilson38": 0.042
+   }
+  },
+  "240": {
+   "0.22": {
+    "point_le_budget+03": 0.987,
+    "v3_point28_wilson38": 0.987
+   },
+   "0.25": {
+    "point_le_budget+03": 0.868,
+    "v3_point28_wilson38": 0.868
+   },
+   "0.28": {
+    "point_le_budget+03": 0.521,
+    "v3_point28_wilson38": 0.521
+   },
+   "0.3": {
+    "point_le_budget+03": 0.265,
+    "v3_point28_wilson38": 0.265
+   },
+   "0.35": {
+    "point_le_budget+03": 0.012,
+    "v3_point28_wilson38": 0.012
+   }
+  },
+  "300": {
+   "0.22": {
+    "point_le_budget+03": 0.994,
+    "v3_point28_wilson38": 0.994
+   },
+   "0.25": {
+    "point_le_budget+03": 0.896,
+    "v3_point28_wilson38": 0.896
+   },
+   "0.28": {
+    "point_le_budget+03": 0.529,
+    "v3_point28_wilson38": 0.529
+   },
+   "0.3": {
+    "point_le_budget+03": 0.246,
+    "v3_point28_wilson38": 0.246
+   },
+   "0.35": {
+    "point_le_budget+03": 0.006,
+    "v3_point28_wilson38": 0.006
+   }
+  },
+  "400": {
+   "0.22": {
+    "point_le_budget+03": 0.998,
+    "v3_point28_wilson38": 0.998
+   },
+   "0.25": {
+    "point_le_budget+03": 0.924,
+    "v3_point28_wilson38": 0.924
+   },
+   "0.28": {
+    "point_le_budget+03": 0.525,
+    "v3_point28_wilson38": 0.525
+   },
+   "0.3": {
+    "point_le_budget+03": 0.207,
+    "v3_point28_wilson38": 0.207
+   },
+   "0.35": {
+    "point_le_budget+03": 0.002,
+    "v3_point28_wilson38": 0.002
+   }
+  }
+ }
+}

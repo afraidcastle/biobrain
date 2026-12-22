@@ -52,6 +52,12 @@ OWN_GATE_RAW = Path("cortex_v2/memory_gate_16k.json")
 OWN_GATE_COMPRESSED = Path("cortex_v2/memory_gate_16k_compressed.json")
 OWN_GATE = OWN_GATE_COMPRESSED if OWN_GATE_COMPRESSED.exists() else OWN_GATE_RAW
 OWN_TASK_LORA = Path("runs/ret_lora64_replay_16k_gelu/star_lora.pt")
+# Explicit cap for freshly-created session stores (never applied to benchmark loads).
+OWN_MAX_ITEMS = 500_000
+# Writable session store: benchmark stores are read-only; /own read, /save and
+# dirty exit persist here with their own exact/manifest sidecars.
+OWN_SESSION_DIR = Path("cortex_v2/user_memory")
+OWN_SESSION_MEM = OWN_SESSION_DIR / "user_memory_16k.pt"
 # optional verbatim/span exact-recall channel alongside the gist store
 OWN_EXACT = Path("cortex_v2/episodic_memory_16k_sleepraw.pt")
 # fallback to the 8k arm if the 16k GELU artifacts are unavailable
@@ -66,6 +72,8 @@ if not OWN_CKPT.exists():
     OWN_GATE_COMPRESSED = Path("cortex_v2/memory_gate_8k_compressed.json")
     OWN_GATE = OWN_GATE_COMPRESSED if OWN_GATE_COMPRESSED.exists() else OWN_GATE_RAW
     OWN_TASK_LORA = Path("runs/ret_lora64_replay_8k/star_lora.pt")
+    OWN_EXACT = Path("cortex_v2/episodic_memory_8k_sleepraw.pt")
+    OWN_SESSION_MEM = OWN_SESSION_DIR / "user_memory_8k.pt"
 OWN_STREAM_DIR = Path("corpus_v2/stream")
 OWN_TASK_RX = re.compile(r"(sort these numbers|from smallest to largest|answer:\s*$|"
                          r"^\s*-?\d+\s*[\+\-\*/]\s*-?\d+\s*=?\s*$)", re.I)
@@ -207,55 +215,8 @@ def _doc_snippets(brain, doc_id):
     return cached
 
 
-def find_quotes(brain, query, k=3):
-    """Extractive search over stored book texts (no model generation)."""
-    q = (query or "").strip()
-    words = [w for w in re.findall(r"[a-z0-9']+", q.lower()) if len(w) > 1 and w not in _QUOTE_STOP]
-    if not words:
-        words = [w for w in re.findall(r"[a-z0-9']+", q.lower()) if len(w) > 1]
-    author_q = bool(re.search(r"\b(who wrote|author|written by|writer)\b", q, re.I))
-    if not words:
-        return []
-    results = []
-    for doc_id in brain.docs:
-        sn = _doc_snippets(brain, doc_id)
-        info = sn["info"]
-        title = str(info.get("title") or f"doc {doc_id}")
-        tlow = title.lower()
-        title_hits = sum(1 for w in words if w in tlow)
-        for kind, sent, slow in sn["snips"]:
-            hits = sum(1 for w in words if w in slow)
-            if hits == 0:
-                continue
-            score = float(hits)
-            if kind == "header":
-                if title_hits:
-                    score += 1.5 * title_hits
-                if author_q:
-                    score += 1.5
-            elif title_hits:
-                score += 0.25 * title_hits
-            # reward sentences covering more distinct query terms
-            score += 0.25 * hits
-            results.append({
-                "doc_id": doc_id, "title": title, "source": info.get("source"),
-                "id": info.get("id"), "url": info.get("url"), "kind": kind,
-                "score": round(score, 2), "quote": sent,
-            })
-    results.sort(key=lambda r: (-r["score"], r["kind"] != "header"))
-    out, seen = [], set()
-    for r in results:
-        key = (r["doc_id"], r["quote"].lower())
-        if key in seen:
-            continue
-        seen.add(key)
-        out.append(r)
-        if len(out) >= int(k):
-            break
-    return out
-
-
-# Standalone retrieval component (retrieval_qa.py); fall back to the legacy helpers above if unavailable.
+# Standalone retrieval component (retrieval_qa.py); the hybrid find_quotes is
+# defined once below and prefers the active brain's docs.
 _QUOTE_INDEX = None
 
 
@@ -264,15 +225,29 @@ def get_quote_index(brain=None):
     if _QUOTE_INDEX is None:
         try:
             from retrieval_qa import QuoteIndex
-            try:
-                _QUOTE_INDEX = QuoteIndex.from_store()
-            except Exception:
-                if brain is None:
-                    return None
-                _QUOTE_INDEX = QuoteIndex.from_brain(brain)
+            # Prefer the active brain's own document set over the hardcoded 1x
+            # default store so a 10x brain quotes the books it actually holds.
+            if brain is not None and getattr(brain, "docs", None):
+                try:
+                    _QUOTE_INDEX = QuoteIndex.from_brain(brain)
+                except Exception:
+                    _QUOTE_INDEX = None
+            if _QUOTE_INDEX is None:
+                try:
+                    _QUOTE_INDEX = QuoteIndex.from_store()
+                except Exception:
+                    if brain is None:
+                        return None
+                    _QUOTE_INDEX = QuoteIndex.from_brain(brain)
         except Exception:
             return None
     return _QUOTE_INDEX
+
+
+def invalidate_quote_index():
+    """Drop the cached QuoteIndex after the active store gains documents."""
+    global _QUOTE_INDEX
+    _QUOTE_INDEX = None
 
 
 def find_quotes(brain, query, k=3):
@@ -299,7 +274,7 @@ HELP = """Commands:
   /own read <N|path> [max_tokens]  read held-out book N (0..15) or a text file into the own episodic store
   /own recall <cue>            own cortex + SDR episodic pattern completion
   /own gen <prompt>            own cortex continuation (re-ranked by its episodic memory)
-  /own ask <question>          grounded answer from own cortex, citing its sources + calibrated confidence
+  /own ask <question>          extractive quote answer over stored books (no generation; use /ask for grounded generation+confidence)
   /own sem <token_id> [k]      semantic bridge: top next-token successors of a BPE token id
   /own sleep [N|path] [steps]  consolidate a held-out book (N) or text file into own-cortex LoRA (replay + guard)
   /own task [on|off|status|<prompt>]  route arithmetic/sorting prompts to the retention task adapter (or run one)
@@ -357,13 +332,17 @@ class EpisodicChat:
         vocab, w2i = load_live_vocab()
         model = load_live_base(self.device)
         live = LiveLearner(model, vocab, self.device, alpha=0.2, k=16, temp=0.08)
-        live.memory.max_items = self.max_items
+        if self.max_items is not None:
+            live.memory.max_items = int(self.max_items)
         self.w2i = w2i
         self.i2w = {i: w for i, w in enumerate(vocab)}
         if self.checkpoint.exists():
             try:
                 mem = EpisodicMemory.load(self.checkpoint, self.device)
-                mem.max_items = self.max_items
+                # never lower a loaded store's saved capacity; explicit finite
+                # request is ignored unless caller opts in via set_cap.
+                from cortex_v2 import _respect_capacity
+                _respect_capacity(mem, self.max_items, set_cap=False)
                 live.memory = mem
                 self.loaded_from_disk = True
                 print(f"[episodic] loaded {len(mem)} episodes from {self.checkpoint} "
@@ -536,6 +515,7 @@ def main():
     ob = None                                  # OwnBrain (lazy: own BPE cortex)
     task_brain = None                          # lazy retention task adapter (arithmetic/sorting)
     task_error = None
+    task_load_failed = False
     task_auto = True
     chat_mode = "honest"
     own_mon = None                             # calibrated confidence monitor for own cortex
@@ -547,14 +527,85 @@ def main():
             from cortex_v2 import OwnCortex, OwnBrain
             cortex = OwnCortex(OWN_CKPT)
             gate_thr = 0.65
+            gate_feat = "top1_mean"
+            gate_by_len = None
+            gate_schema = "none"
+            gate_status = "missing"
+            gate_art = None
             if OWN_GATE.exists():
                 try:
-                    gate_thr = float(json.loads(OWN_GATE.read_text(encoding="utf-8")).get("threshold", gate_thr))
+                    gate_art = json.loads(OWN_GATE.read_text(encoding="utf-8"))
+                    if gate_art.get("schema") == "gate_v2":
+                        gate_schema = "gate_v2"
+                        gate_feat = gate_art.get("feature", "margin38")
+                        gate_thr = float(gate_art["threshold"])
+                        gate_by_len = gate_art.get("thresholds_by_len") or None
+                        gate_status = str(gate_art.get("budget_status", "provisional"))
+                    elif gate_art.get("threshold") is not None:
+                        gate_schema = "v1_legacy"
+                        gate_feat = "top1_mean"
+                        gate_thr = float(gate_art["threshold"])
+                        gate_status = "legacy"
+                except Exception as e:
+                    gate_status = f"unreadable:{type(e).__name__}"
+            load_mem = OWN_SESSION_MEM if OWN_SESSION_MEM.exists() else OWN_MEM
+            ob = OwnBrain(cortex, memory_path=load_mem, semantic_path=OWN_SEM,
+                          gate_threshold=gate_thr, gate_feature=gate_feat,
+                          gate_thresholds_by_len=gate_by_len,
+                          exact_memory_path=(None if load_mem == OWN_SESSION_MEM
+                                             else (OWN_EXACT if OWN_EXACT.exists() else None)),
+                          allow_protected_write=False)
+            if gate_schema == "gate_v2" and gate_art is not None:
+                try:
+                    from gate_v2 import validate_gate_artifact
+                    from live import store_content_sha256
+                    v = validate_gate_artifact(
+                        gate_art, store_content_sha256=store_content_sha256(ob.memory),
+                        key_mode=ob.memory.key_mode, sdr_k=int(ob.memory.sdr_k),
+                        dim=int(ob.memory.dim), strict=False)
+                    gate_status = (str(gate_art.get("budget_status", "provisional"))
+                                   if v.get("valid") else f"stale:{';'.join(v.get('problems', []))[:120]}")
+                except Exception as e:
+                    gate_status = f"invalid:{type(e).__name__}"
+            elif gate_schema == "v1_legacy":
+                try:
+                    from provenance import check_gate_artifact
+                    chk = check_gate_artifact(OWN_GATE, load_mem, mem=ob.memory)
+                    gate_status = "legacy:" + ("stale" if chk.get("stale") else "ok")
                 except Exception:
-                    pass
-            ob = OwnBrain(cortex, memory_path=OWN_MEM, semantic_path=OWN_SEM,
-                          gate_threshold=gate_thr,
-                          exact_memory_path=OWN_EXACT if OWN_EXACT.exists() else None)
+                    gate_status = "legacy:unchecked"
+            ob.gate_feature_loaded = gate_feat
+            ob.gate_artifact_schema = gate_schema
+            ob.gate_artifact_status = gate_status
+            ob.gate_artifact_file = str(OWN_GATE)
+            if load_mem == OWN_MEM and ob.memory.max_items != OWN_MAX_ITEMS:
+                # Separate writable session copy: benchmark object/file stays
+                # untouched with its saved cap; only the copy grows in RAM and
+                # will be persisted under cortex_v2/user_memory/ on a dirty save.
+                from live import EpisodicMemory as _EM
+                def _copy_mem(src):
+                    if src is None:
+                        return None
+                    dst = _EM(src.dim, src.device, max_items=OWN_MAX_ITEMS,
+                              key_mode=src.key_mode, sdr_k=src.sdr_k, overflow=src.overflow)
+                    dst.keys = src.keys.clone(); dst.vals = src.vals.clone()
+                    dst.surprises = src.surprises.clone(); dst.doc_ids = src.doc_ids.clone()
+                    dst.meta = dict(src.meta)
+                    dst.cap_saved = src.max_items
+                    dst.cap_origin = "session"
+                    return dst
+                ob.memory = _copy_mem(ob.memory)
+                ob.exact_memory = _copy_mem(ob.exact_memory)
+                ob.memory_path = OWN_SESSION_MEM
+                ob.exact_memory_path = (str(OWN_SESSION_MEM) + ".exact.pt"
+                                        if ob.exact_memory is not None else None)
+                ob.loaded_from_disk = False
+                ob.manifest = None
+                ob.manifest_trusted = True
+                ob.channel_status = {"gist": f"session:{len(ob.memory)}",
+                                     "exact": (f"session:{len(ob.exact_memory)}"
+                                               if ob.exact_memory is not None else "none"),
+                                     "manifest": "none"}
             if ConfidenceMonitor is not None and OWN_CONF.exists():
                 try:
                     own_mon = ConfidenceMonitor.load(OWN_CONF)
@@ -563,17 +614,20 @@ def main():
         return ob
 
     def ensure_task_brain():
-        nonlocal task_brain, task_error
-        if task_brain is None and OWN_TASK_LORA.exists():
+        nonlocal task_brain, task_error, task_load_failed
+        if task_brain is None and not task_load_failed and OWN_TASK_LORA.exists():
             try:
                 from cortex_v2 import OwnCortex, OwnBrain
                 tc = OwnCortex(OWN_CKPT, lora_path=OWN_TASK_LORA, auto_lora=False)
                 if not tc.lora_loaded:
                     raise RuntimeError(tc.lora_error or "task LoRA did not load")
-                task_brain = OwnBrain(tc, memory_path=None)
+                task_brain = OwnBrain(tc, memory_path=None, max_items=OWN_MAX_ITEMS,
+                                      gate_feature="top1_mean")
             except Exception as e:
                 task_error = f"{type(e).__name__}: {e}"
                 task_brain = None
+                task_load_failed = True
+                print(f"  [own task] adapter load failed (not retrying): {task_error}")
         return task_brain
 
     life.affect = Affect.load()
@@ -666,11 +720,12 @@ def main():
                 except Exception as e:
                     print(f"  [cortex] episodic store save failed: {e}")
             own_saved = None
-            if ob is not None and ob.episodes > 0:
+            if (ob is not None and ob.episodes > 0 and getattr(ob, "dirty", False)):
                 try:
-                    own_saved = ob.save(OWN_MEM)
+                    own_saved = ob.save(OWN_SESSION_MEM)
+                    invalidate_quote_index()
                 except Exception as e:
-                    print(f"  [own] episodic store save failed: {e}")
+                    print(f"  [own] session store save failed: {e}")
             print("[saved]" + (f" + episodic store ({ep.episodes()} episodes)" if ep_saved else "")
                   + " + affect -> affect_state.json"
                   + (f" + mind -> {mind_saved}" if mind_saved else "")
@@ -715,7 +770,11 @@ def main():
                 print(f"  [read] no such book index or file: {target}")
                 continue
             total_words = sum(len(s) for s in sents)
-            res = ep.read(sents, max_tokens=max_tok)
+            try:
+                res = ep.read(sents, max_tokens=max_tok)
+            except OverflowError as e:
+                print(f"  [read] store capacity reached: {e}")
+                continue
             if res["n"] == 0:
                 print(f"  [read] {source}: nothing readable (no in-vocab sentences)")
                 continue
@@ -847,15 +906,32 @@ def main():
                     print(f"  [own] {c.name} params {base_params/1e6:.2f}M"
                           f"{' + LoRA ' + str(lparams) if lparams else ''} | d={c.d} "
                           f"V={c.V} ctx={c.ctx} tokenizer {c.tok_path.name} | active={own_active}")
-                    print(f"  [own] episodes={b.episodes} docs={len(b.docs)} | alpha={b.alpha} "
-                          f"k={b.k} temp={b.temp} key={b.memory.key_mode} | store={b.memory_path}")
+                    cap_txt = "unbounded" if b.memory.max_items is None else str(b.memory.max_items)
+                    _persist = ('persisted' if b.memory_path and Path(b.memory_path).exists()
+                                else ('session-copy' if b.memory_path else 'session-only'))
+                    print(f"  [own] episodes={b.episodes} docs={len(b.docs)} cap={cap_txt} "
+                          f"origin={getattr(b.memory, 'cap_origin', '?')} | alpha={b.alpha} "
+                          f"k={b.k} temp={b.temp} key={b.memory.key_mode} sdr_k={b.memory.sdr_k} | "
+                          f"store={b.memory_path} ({_persist})")
                     if b.exact_memory is not None:
-                        print(f"  [own] exact/verbatim channel: {len(b.exact_memory)} episodes | "
-                              f"store={b.exact_memory_path} | sim_thresh={b.exact_sim_thresh}")
+                        ecap = "unbounded" if b.exact_memory.max_items is None else str(b.exact_memory.max_items)
+                        print(f"  [own] exact/verbatim channel: {len(b.exact_memory)} episodes cap={ecap} | "
+                              f"store={b.exact_memory_path} | exact_thresh={b.exact_sim_thresh} "
+                              f"overlap_min={b.exact_overlap_min}")
+                    else:
+                        print(f"  [own] exact/verbatim channel: {b.channel_status.get('exact')} "
+                              f"(none configured / not loaded)")
+                    print(f"  [own] channels: {b.channel_status} | manifest={b.channel_status.get('manifest')}"
+                          + (f" | store_stale={b.store_stale()}" if hasattr(b, "store_stale") else ""))
+                    if b.load_warnings:
+                        print(f"  [own] warnings: {b.load_warnings}")
                     print(f"  [own] semantic bridge: "
                           f"{'loaded (V=%d, k=%d)' % (b.bridge.V, b.bridge.k) if b.bridge is not None else 'not loaded'}"
                           f" | calibrated confidence: {'loaded' if own_mon is not None else 'none'}"
-                          f" | memory gate: {b.gate_threshold}")
+                          f" | gate: feature={b.gate_feature} threshold={b.gate_threshold} "
+                          f"artifact={getattr(b, 'gate_artifact_schema', 'none')}/{getattr(b, 'gate_artifact_status', '?')} "
+                          f"policy={'length_conditioned' if getattr(b, 'gate_thresholds_by_len', None) else 'global'} "
+                          f"(window=last min(64,T) prompt, frozen per call)")
                     if c.lora_loaded:
                         print(f"  [own] lora: loaded ({c.lora_path}; {c.lora_meta.get('mode', '?')})")
                     else:
@@ -912,8 +988,9 @@ def main():
                     print(f"  [own] read {rr['n']} tokens -> episodes {before} -> {b.episodes} | "
                           f"base top1 {rr['base_top1']*100:.1f}% nll {rr['base_nll']:.3f} | "
                           f"mean surprise {rr['mean_surprise']:.3f}")
-                    saved = b.save(OWN_MEM)
-                    print(f"  [own] saved -> {saved} | try: /own recall <cue> | /own ask <question>")
+                    saved = b.save(OWN_SESSION_MEM)
+                    invalidate_quote_index()
+                    print(f"  [own] saved -> {saved} (session store; benchmark stores read-only) | try: /own recall <cue> | /own ask <question>")
                 elif sub == "recall":
                     if not rest:
                         print("  [usage] /own recall <cue words from text it read>")
@@ -924,7 +1001,9 @@ def main():
                         print(f"  [own recall] {rest} -> {txt[:300]}")
                         print(f"  [own recall] {len(sims)} tokens, mean sim "
                               f"{sum(sims) / len(sims):.3f}, min {min(sims):.3f} "
-                              f"(episodes={b.episodes})")
+                              f"(episodes={b.episodes}, mode={getattr(b, 'last_recall_mode', 'gist')}, "
+                              f"exact_steps={getattr(b, 'last_recall_used_exact', 0)}, "
+                              f"fallback_steps={getattr(b, 'last_recall_fallback', 0)})")
                     else:
                         print("  [own recall] no memory yet — use /own read <N|path> first")
                 elif sub == "gen":
@@ -1019,6 +1098,9 @@ def main():
                           f"top1 {before_new['top1']*100:.1f}% -> {after_new['top1']*100:.1f}% | "
                           f"val nll {before_val['nll']:.4f} -> {after_val['nll']:.4f} "
                           f"(d {d_val:+.4f}; raw {raw_d_val:+.4f}) | accepted={accepted} | {suffix}")
+                    if accepted and getattr(b, "store_stale", lambda: False)():
+                        print("  [own sleep] WARNING: store/gate fingerprint is now stale after LoRA update; "
+                              "re-encode/recalibrate before saving memory")
                 elif sub == "ask":
                     if not rest:
                         print("  [usage] /own ask <question about text it has read>")
@@ -1480,9 +1562,9 @@ def main():
         except Exception:
             pass
     own_saved = None
-    if ob is not None and ob.episodes > 0:
+    if ob is not None and ob.episodes > 0 and getattr(ob, "dirty", False):
         try:
-            own_saved = ob.save(OWN_MEM)
+            own_saved = ob.save(OWN_SESSION_MEM)
         except Exception:
             pass
     print("[saved life state]" + (f" | episodic store: {ep.episodes()} episodes" if ep_saved else "")

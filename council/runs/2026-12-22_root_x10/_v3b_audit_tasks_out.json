@@ -1,0 +1,230 @@
+{
+ "sha": {
+  "task_sha": "3db0a702f302bec63304ccfd37a2f45370dbde37470b95de71c7b16075482a04",
+  "meta_task_sha": "3db0a702f302bec63304ccfd37a2f45370dbde37470b95de71c7b16075482a04",
+  "split_sha": "a1e32e7170ef80bcce7bdd343fe9a2af525f220aab1281e809fa1c37a5b3fb4a",
+  "meta_split_sha": "a1e32e7170ef80bcce7bdd343fe9a2af525f220aab1281e809fa1c37a5b3fb4a"
+ },
+ "groups": {
+  "stream_clean": 280,
+  "lora_trained": 40,
+  "train_flag": 60,
+  "aligned": 48,
+  "unseen": 180
+ },
+ "letter_balance_bad": {
+  "('train_flag', 'pg730')": {
+   "0": 3,
+   "1": 3,
+   "2": 2,
+   "3": 2
+  },
+  "('train_flag', 'pg158')": {
+   "2": 3,
+   "3": 3,
+   "0": 2,
+   "1": 2
+  },
+  "('train_flag', 'pg345')": {
+   "0": 3,
+   "1": 3,
+   "2": 2,
+   "3": 2
+  },
+  "('train_flag', 'pg110')": {
+   "2": 3,
+   "3": 3,
+   "0": 2,
+   "1": 2
+  },
+  "('train_flag', 'pg98')": {
+   "0": 3,
+   "1": 3,
+   "2": 2,
+   "3": 2
+  },
+  "('train_flag', 'pg1342')": {
+   "2": 3,
+   "3": 3,
+   "0": 2,
+   "1": 2
+  }
+ },
+ "group_letters": {
+  "stream_clean": {
+   "0": 70,
+   "1": 70,
+   "2": 70,
+   "3": 70
+  },
+  "lora_trained": {
+   "0": 10,
+   "1": 10,
+   "2": 10,
+   "3": 10
+  },
+  "train_flag": {
+   "0": 15,
+   "1": 15,
+   "2": 15,
+   "3": 15
+  },
+  "aligned": {
+   "0": 12,
+   "1": 12,
+   "2": 12,
+   "3": 12
+  },
+  "unseen": {
+   "0": 45,
+   "1": 45,
+   "2": 45,
+   "3": 45
+  }
+ },
+ "issues": {
+  "answer_substr_in_prompt": 43,
+  "answer_word_in_prompt": 18
+ },
+ "multi_tok": {
+  "stream_clean": 280,
+  "lora_trained": 40,
+  "train_flag": 59,
+  "unseen": 175
+ },
+ "capital_gold": {
+  "stream_clean": 28,
+  "lora_trained": 3,
+  "train_flag": 3,
+  "aligned": 6,
+  "unseen": 23
+ },
+ "any_upper": {
+  "stream_clean": 28,
+  "lora_trained": 3,
+  "train_flag": 3,
+  "aligned": 26,
+  "unseen": 23
+ },
+ "max_cand_tokens": {
+  "stream_clean": 6,
+  "lora_trained": 6,
+  "train_flag": 5,
+  "aligned": 1,
+  "unseen": 6
+ },
+ "prompt_len": {
+  "stream_clean": {
+   "min": 5,
+   "p10": 7,
+   "median": 15,
+   "p90": 27,
+   "max": 46
+  },
+  "lora_trained": {
+   "min": 5,
+   "p10": 7,
+   "median": 13,
+   "p90": 26,
+   "max": 34
+  },
+  "train_flag": {
+   "min": 5,
+   "p10": 7,
+   "median": 14,
+   "p90": 23,
+   "max": 41
+  },
+  "aligned": {
+   "min": 32,
+   "p10": 64,
+   "median": 160,
+   "p90": 248,
+   "max": 255
+  },
+  "unseen": {
+   "min": 5,
+   "p10": 7,
+   "median": 14,
+   "p90": 30,
+   "max": 44
+  }
+ },
+ "case_cue": {
+  "stream_clean": 28,
+  "lora_trained": 3,
+  "train_flag": 3,
+  "aligned": 1,
+  "unseen": 23
+ },
+ "mem_prefix": {
+  "n": 280,
+  "text_in_prefix": 280,
+  "tok_in_stored": 53,
+  "target_after": 278,
+  "examples_not_tok": [
+   [
+    "stream_clean-1023-000",
+    "1023",
+    9,
+    "There is much good in it; there are"
+   ],
+   [
+    "stream_clean-1023-001",
+    "1023",
+    13,
+    "There is much good in it; there are many good and true"
+   ],
+   [
+    "stream_clean-1023-002",
+    "1023",
+    10,
+    "There is much good in it; there are many"
+   ],
+   [
+    "stream_clean-1023-003",
+    "1023",
+    20,
+    "There is much good in it; there are many good and true peopl"
+   ],
+   [
+    "stream_clean-1023-004",
+    "1023",
+    21,
+    "There is much good in it; there are many good and true peopl"
+   ],
+   [
+    "stream_clean-1023-009",
+    "1023",
+    7,
+    "An arch of the bridge in the"
+   ],
+   [
+    "stream_clean-1023-010",
+    "1023",
+    10,
+    "An arch of the bridge in the park has been"
+   ],
+   [
+    "stream_clean-1023-011",
+    "1023",
+    15,
+    "An arch of the bridge in the park has been sapped and sopped"
+   ]
+  ]
+ },
+ "unseen": {
+  "n": 180,
+  "in_val_src": 180,
+  "in_store_text": 1,
+  "shingle12_max": 0.0,
+  "shingle12_mean": 0.0
+ },
+ "legacy_overlap": {
+  "n": 608,
+  "exact": 0,
+  "containment": 23,
+  "shingle8": 23
+ },
+ "dup_prompts": 0
+}

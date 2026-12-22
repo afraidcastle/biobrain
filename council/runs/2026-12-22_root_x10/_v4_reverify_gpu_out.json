@@ -1,0 +1,114 @@
+{
+ "probe": "v4_reverify_gpu",
+ "ts": "2026-12-22T20:05:26",
+ "ck_keys_after_load": [
+  "best_val",
+  "config",
+  "model",
+  "saved",
+  "step"
+ ],
+ "ck_has_optimizer": false,
+ "verifier": {
+  "prompt_tokens": 250,
+  "rows": [
+   {
+    "idx": 0,
+    "cand_len": 1,
+    "prompt_len": 236,
+    "gate": 0.2404,
+    "alpha_eff": 0.2,
+    "score": -2.253622
+   },
+   {
+    "idx": 1,
+    "cand_len": 5,
+    "prompt_len": 236,
+    "gate": 0.2404,
+    "alpha_eff": 0.2,
+    "score": -1.564936
+   },
+   {
+    "idx": 2,
+    "cand_len": 20,
+    "prompt_len": 236,
+    "gate": 0.2404,
+    "alpha_eff": 0.2,
+    "score": -1.479525
+   }
+  ],
+  "best": 2,
+  "prompt_len_equal": true,
+  "gate_equal": true,
+  "alpha_equal": true,
+  "legacy_direct_prompt_len": {
+   "0": {
+    "prompt_len": 250,
+    "score": -2.18962
+   },
+   "1": {
+    "prompt_len": 250,
+    "score": -1.540812
+   },
+   "2": {
+    "prompt_len": 236,
+    "score": -1.479525
+   }
+  },
+  "shared_prompt_scores": [
+   -2.253622,
+   -1.564936,
+   -1.479525
+  ],
+  "candidate_scores_match_shared": true
+ },
+ "verifier_s": 0.55,
+ "brain": {
+  "rows": 160864,
+  "exact": 318680,
+  "max_items": 500000,
+  "cap_origin": "saved"
+ },
+ "gen8_s": 0.22,
+ "seq": [
+  {
+   "tag": "OwnCortex load (optimizer released)",
+   "alloc_mb": 261.8,
+   "peak_mb": 519.5,
+   "reserved_mb": 304.0,
+   "s": 0.63
+  },
+  {
+   "tag": "OwnBrain(x10 comp + x10 raw exact)",
+   "alloc_mb": 767.4,
+   "peak_mb": 767.4,
+   "reserved_mb": 832.0,
+   "s": 0.33
+  },
+  {
+   "tag": "generate 8 tok (x10 dual)",
+   "alloc_mb": 767.4,
+   "peak_mb": 772.5,
+   "reserved_mb": 832.0,
+   "s": 0.22
+  },
+  {
+   "tag": "+ task cortex/LoRA",
+   "alloc_mb": 1045.8,
+   "peak_mb": 1288.6,
+   "reserved_mb": 1104.0,
+   "s": 0.77
+  },
+  {
+   "tag": "task generate 4 tok",
+   "alloc_mb": 1045.8,
+   "peak_mb": 1288.6,
+   "reserved_mb": 1106.0,
+   "s": 0.05
+  }
+ ],
+ "peak_alloc_mb": 1288.6,
+ "peak_reserved_mb": 1106.0,
+ "gen_text": " a very good one, and the wind",
+ "ck_task_has_optimizer": false
+}

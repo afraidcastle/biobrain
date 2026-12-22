@@ -90,7 +90,9 @@ def split_for(counter: int) -> str:
     return "test" if counter % 10 in (0, 3, 7) else "dev"
 
 
-def build(seed=None, out_path=None, name="biobrain_extractive_qa_v1", book_ids=None):
+def build(seed=None, out_path=None, name="biobrain_extractive_qa_v1", book_ids=None,
+          store_path=None, all_store_docs=False, neg_books=None,
+          entity_per_doc=10, cloze_per_doc=10):
     seed = SEED if seed is None else int(seed)
     rng = random.Random(seed)
     stream_dir = Path(DEFAULT_STREAM_DIR)
@@ -111,21 +113,39 @@ def build(seed=None, out_path=None, name="biobrain_extractive_qa_v1", book_ids=N
         indexed_ids = set(book_ids)
         store_mode = False
     else:
-        docs = load_docs_from_store(DEFAULT_STORE)
+        docs = load_docs_from_store(store_path or DEFAULT_STORE)
+        try:
+            cm = json.loads((ROOT / "corpus_v2" / "meta.json").read_text(encoding="utf-8"))
+            meta_titles = {str(b["id"]): b.get("title", "") for b in cm.get("books", [])}
+        except Exception:
+            meta_titles = {}
         for doc_id, info in docs.items():
             bid = str(info.get("id"))
             p = stream_dir / f"pg{bid}.txt"
+            if p.exists():
+                text = _clean_text(p.read_text(encoding="utf-8", errors="ignore"))
+            else:
+                rp = ROOT / "data" / "gutenberg_raw" / f"pg{bid}.txt"
+                if rp.exists():
+                    from corpus_v2 import clean_book
+                    t, _ti, _ma = clean_book(rp.read_text(encoding="utf-8", errors="ignore"))
+                    text = _clean_text(t)
+                else:
+                    text = _clean_text(str(info.get("text") or ""))
             indexed[str(doc_id)] = {
-                "doc_id": str(doc_id), "id": bid, "title": info.get("title", ""),
-                "text": _clean_text(p.read_text(encoding="utf-8", errors="ignore")),
-                "url": info.get("url", ""),
+                "doc_id": str(doc_id), "id": bid,
+                "title": info.get("title") or meta_titles.get(bid, f"pg{bid}"),
+                "text": text, "url": info.get("url", ""),
             }
         indexed_ids = {v["id"] for v in indexed.values()}
         book_ids = [v["id"] for v in indexed.values()]
         store_mode = True
     unindexed_files = [p for p in sorted(stream_dir.glob("pg*.txt"))
                        if p.stem.replace("pg", "") not in indexed_ids]
-    assert len(indexed) == 4 and unindexed_files, "expected 4 indexed books and unindexed stream books"
+    if all_store_docs:
+        assert len(indexed) >= 1 and (unindexed_files or neg_books), "expected indexed books and negative books"
+    else:
+        assert len(indexed) == 4 and unindexed_files, "expected 4 indexed books and unindexed stream books"
 
     # Document-level token frequencies for discriminative term selection
     doc_counts = {}
@@ -150,7 +170,9 @@ def build(seed=None, out_path=None, name="biobrain_extractive_qa_v1", book_ids=N
 
     # 1) Metadata author/translator questions --------------------------------
     for did, d in indexed.items():
-        a = AUTHORS[d["id"]]
+        a = AUTHORS.get(d["id"])
+        if not a:
+            continue
         title = d["title"]
         if a["role"] == "translator":
             qs = [f"Who translated {title}?", f"Who is the translator of {title}?"]
@@ -169,7 +191,9 @@ def build(seed=None, out_path=None, name="biobrain_extractive_qa_v1", book_ids=N
         "Which author created the story containing {term}?",
     ]
     for did, d in indexed.items():
-        a = AUTHORS[d["id"]]
+        a = AUTHORS.get(d["id"])
+        if not a:
+            continue
         cands = []
         for t, c in doc_counts[did].items():
             if len(t) < 5 or not t.isalpha():
@@ -220,7 +244,7 @@ def build(seed=None, out_path=None, name="biobrain_extractive_qa_v1", book_ids=N
         rng.shuffle(candidates)
         made = 0
         for ent, sents in candidates:
-            if made >= 10:
+            if made >= entity_per_doc:
                 break
             if " " in ent and any(ent.lower() in ot for ot in other_texts):
                 continue
@@ -244,7 +268,7 @@ def build(seed=None, out_path=None, name="biobrain_extractive_qa_v1", book_ids=N
         rng.shuffle(sents)
         made = 0
         for off, sent in sents:
-            if made >= 10:
+            if made >= cloze_per_doc:
                 break
             words = re.findall(r"[A-Za-z][A-Za-z'\-]{3,}", sent)
             cand = [w for w in words
@@ -276,11 +300,28 @@ def build(seed=None, out_path=None, name="biobrain_extractive_qa_v1", book_ids=N
         indexed_vocab |= set(doc_counts[did])
     unindexed_info = []
     unindexed_vocab = Counter()
-    for p in unindexed_files:
-        txt = _clean_text(p.read_text(encoding="utf-8", errors="ignore"))
-        toks = tokenize(txt)
-        unindexed_vocab.update(toks)
-        unindexed_info.append((p.stem.replace("pg", ""), txt))
+    if neg_books:
+        for bid in neg_books:
+            bid = str(bid)
+            p = stream_dir / f"pg{bid}.txt"
+            if p.exists():
+                txt = _clean_text(p.read_text(encoding="utf-8", errors="ignore"))
+            else:
+                rp = ROOT / "data" / "gutenberg_raw" / f"pg{bid}.txt"
+                if not rp.exists():
+                    continue
+                from corpus_v2 import clean_book
+                t, _ti, _ma = clean_book(rp.read_text(encoding="utf-8", errors="ignore"))
+                txt = _clean_text(t)
+            toks = tokenize(txt)
+            unindexed_vocab.update(toks)
+            unindexed_info.append((bid, txt))
+    else:
+        for p in unindexed_files:
+            txt = _clean_text(p.read_text(encoding="utf-8", errors="ignore"))
+            toks = tokenize(txt)
+            unindexed_vocab.update(toks)
+            unindexed_info.append((p.stem.replace("pg", ""), txt))
     absent_terms = sorted(t for t, c in unindexed_vocab.items()
                           if len(t) >= 6 and t.isalpha() and c >= 3 and t not in indexed_vocab)
     rng.shuffle(absent_terms)
@@ -339,9 +380,13 @@ def build(seed=None, out_path=None, name="biobrain_extractive_qa_v1", book_ids=N
         "seed": seed,
         "index_mode": "unseen_stream" if book_ids and not store_mode else "active_store",
         "book_ids": list(book_ids),
-        "source": "4 indexed books: " + ", ".join(
+        "source": ("all store docs: " if all_store_docs else "4 indexed books: ") + ", ".join(
             f"{d['title']} (pg{d['id']})" for d in indexed.values()),
-        "negatives_source": f"{len(unindexed_files)} non-indexed stream books + absent-term vocabulary",
+        "negatives_source": (f"{len(neg_books)} configured books + absent-term vocabulary"
+                             if neg_books else
+                             f"{len(unindexed_files)} non-indexed stream books + absent-term vocabulary"),
+        "all_store_docs": bool(all_store_docs),
+        "neg_books": list(neg_books) if neg_books else None,
         "split_rule": "per-type rounded 70/30 (test when counter % 10 in {0,3,7})",
         "counts": {
             "total": len(items),
@@ -384,6 +429,14 @@ if __name__ == "__main__":
     ap.add_argument("--out", default=str(ROOT / "qa_set.json"))
     ap.add_argument("--name", default="biobrain_extractive_qa_v1")
     ap.add_argument("--book-ids", default="", help="comma-separated stream book ids for unseen-book QA")
+    ap.add_argument("--store", default=str(DEFAULT_STORE), help="episodic store to build QA over")
+    ap.add_argument("--all-store-docs", action="store_true", help="index every store doc (10x QA)")
+    ap.add_argument("--neg-books", default="", help="comma-separated book ids for negatives")
+    ap.add_argument("--entity-per-doc", type=int, default=10)
+    ap.add_argument("--cloze-per-doc", type=int, default=10)
     args = ap.parse_args()
     bids = [x.strip() for x in args.book_ids.split(",") if x.strip()] or None
-    build(args.seed, args.out, args.name, book_ids=bids)
+    negs = [x.strip() for x in args.neg_books.split(",") if x.strip()] or None
+    build(args.seed, args.out, args.name, book_ids=bids, store_path=args.store,
+          all_store_docs=args.all_store_docs, neg_books=negs,
+          entity_per_doc=args.entity_per_doc, cloze_per_doc=args.cloze_per_doc)

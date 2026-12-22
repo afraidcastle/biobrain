@@ -1,0 +1,631 @@
+{
+ "protocol": "x10_eval_v2",
+ "split": "aligned",
+ "limit": 12,
+ "modes": [
+  "gated"
+ ],
+ "exact_policy": "off",
+ "gate": {
+  "file": "cortex_v2/memory_gate_16k_x10_compressed_v2.json",
+  "feature": "margin38",
+  "threshold": 0.06750800460577012,
+  "exact_thresh": null,
+  "schema": "gate_v2"
+ },
+ "results": {
+  "base": {
+   "rows": [
+    {
+     "id": "aligned-1023-000",
+     "book": "pg1023",
+     "group": "aligned",
+     "answer": 0,
+     "pred": 0,
+     "correct": 1,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -7.4331,
+      -8.5167,
+      -8.3524,
+      -10.5805
+     ]
+    },
+    {
+     "id": "aligned-1023-001",
+     "book": "pg1023",
+     "group": "aligned",
+     "answer": 1,
+     "pred": 1,
+     "correct": 1,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -2.9745,
+      -1.2559,
+      -14.5264,
+      -16.4475
+     ]
+    },
+    {
+     "id": "aligned-1023-002",
+     "book": "pg1023",
+     "group": "aligned",
+     "answer": 2,
+     "pred": 2,
+     "correct": 1,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -7.206,
+      -9.2734,
+      -4.6993,
+      -11.0623
+     ]
+    },
+    {
+     "id": "aligned-1023-003",
+     "book": "pg1023",
+     "group": "aligned",
+     "answer": 3,
+     "pred": 0,
+     "correct": 0,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -1.516,
+      -9.6611,
+      -9.7601,
+      -3.4548
+     ]
+    },
+    {
+     "id": "aligned-1023-004",
+     "book": "pg1023",
+     "group": "aligned",
+     "answer": 0,
+     "pred": 0,
+     "correct": 1,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -0.6864,
+      -8.9379,
+      -1.5114,
+      -2.8796
+     ]
+    },
+    {
+     "id": "aligned-1023-005",
+     "book": "pg1023",
+     "group": "aligned",
+     "answer": 1,
+     "pred": 3,
+     "correct": 0,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -8.2047,
+      -5.2592,
+      -12.872,
+      -1.8078
+     ]
+    },
+    {
+     "id": "aligned-1023-006",
+     "book": "pg1023",
+     "group": "aligned",
+     "answer": 2,
+     "pred": 2,
+     "correct": 1,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -20.8755,
+      -16.4077,
+      -0.0017,
+      -19.4463
+     ]
+    },
+    {
+     "id": "aligned-1023-007",
+     "book": "pg1023",
+     "group": "aligned",
+     "answer": 3,
+     "pred": 3,
+     "correct": 1,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -15.2418,
+      -16.2299,
+      -14.7498,
+      -0.5145
+     ]
+    },
+    {
+     "id": "aligned-1257-000",
+     "book": "pg1257",
+     "group": "aligned",
+     "answer": 0,
+     "pred": 0,
+     "correct": 1,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -0.6157,
+      -8.1486,
+      -16.3729,
+      -17.8079
+     ]
+    },
+    {
+     "id": "aligned-1257-001",
+     "book": "pg1257",
+     "group": "aligned",
+     "answer": 1,
+     "pred": 1,
+     "correct": 1,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -17.0708,
+      -2.1784,
+      -5.8973,
+      -11.6376
+     ]
+    },
+    {
+     "id": "aligned-1257-002",
+     "book": "pg1257",
+     "group": "aligned",
+     "answer": 2,
+     "pred": 2,
+     "correct": 1,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -16.0326,
+      -9.8101,
+      -2.6014,
+      -17.0134
+     ]
+    },
+    {
+     "id": "aligned-1257-003",
+     "book": "pg1257",
+     "group": "aligned",
+     "answer": 3,
+     "pred": 3,
+     "correct": 1,
+     "gate": 0.0,
+     "used": false,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -18.0829,
+      -1.4542,
+      -16.8583,
+      -1.2836
+     ]
+    }
+   ],
+   "metrics": {
+    "n": 12,
+    "micro": 0.8333,
+    "micro_k": 10,
+    "micro_wilson": [
+     0.552,
+     0.953
+    ],
+    "macro_per_book": 0.875,
+    "per_book": {
+     "pg1023": {
+      "k": 6,
+      "n": 8,
+      "used": 0,
+      "changed": 0
+     },
+     "pg1257": {
+      "k": 4,
+      "n": 4,
+      "used": 0,
+      "changed": 0
+     }
+    },
+    "used": 0,
+    "changed_vs_base": null,
+    "flips_up": 0,
+    "flips_down": 0,
+    "mcnemar_p": null
+   },
+   "elapsed_s": 0.63
+  },
+  "gated": {
+   "rows": [
+    {
+     "id": "aligned-1023-000",
+     "book": "pg1023",
+     "group": "aligned",
+     "answer": 0,
+     "pred": 0,
+     "correct": 1,
+     "gate": 0.2198,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -1.6104,
+      -8.7398,
+      -8.5756,
+      -10.8036
+     ]
+    },
+    {
+     "id": "aligned-1023-001",
+     "book": "pg1023",
+     "group": "aligned",
+     "answer": 1,
+     "pred": 1,
+     "correct": 1,
+     "gate": 0.2226,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -3.1976,
+      -1.479,
+      -14.7495,
+      -16.6707
+     ]
+    },
+    {
+     "id": "aligned-1023-002",
+     "book": "pg1023",
+     "group": "aligned",
+     "answer": 2,
+     "pred": 2,
+     "correct": 1,
+     "gate": 0.2822,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -7.4292,
+      -9.4966,
+      -1.6002,
+      -11.2854
+     ]
+    },
+    {
+     "id": "aligned-1023-003",
+     "book": "pg1023",
+     "group": "aligned",
+     "answer": 3,
+     "pred": 3,
+     "correct": 1,
+     "gate": 0.2764,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -1.7392,
+      -9.8842,
+      -9.9833,
+      -1.4911
+     ]
+    },
+    {
+     "id": "aligned-1023-004",
+     "book": "pg1023",
+     "group": "aligned",
+     "answer": 0,
+     "pred": 0,
+     "correct": 1,
+     "gate": 0.2945,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -0.9096,
+      -9.161,
+      -1.7345,
+      -3.1027
+     ]
+    },
+    {
+     "id": "aligned-1023-005",
+     "book": "pg1023",
+     "group": "aligned",
+     "answer": 1,
+     "pred": 1,
+     "correct": 1,
+     "gate": 0.2737,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -8.4279,
+      -1.5909,
+      -13.0951,
+      -2.0309
+     ]
+    },
+    {
+     "id": "aligned-1023-006",
+     "book": "pg1023",
+     "group": "aligned",
+     "answer": 2,
+     "pred": 2,
+     "correct": 1,
+     "gate": 0.1717,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -21.0986,
+      -16.6309,
+      -0.2248,
+      -19.6695
+     ]
+    },
+    {
+     "id": "aligned-1023-007",
+     "book": "pg1023",
+     "group": "aligned",
+     "answer": 3,
+     "pred": 3,
+     "correct": 1,
+     "gate": 0.2366,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -15.4649,
+      -16.453,
+      -14.973,
+      -0.7376
+     ]
+    },
+    {
+     "id": "aligned-1257-000",
+     "book": "pg1257",
+     "group": "aligned",
+     "answer": 0,
+     "pred": 0,
+     "correct": 1,
+     "gate": 0.1503,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -0.8276,
+      -5.2739,
+      -16.5961,
+      -18.0311
+     ]
+    },
+    {
+     "id": "aligned-1257-001",
+     "book": "pg1257",
+     "group": "aligned",
+     "answer": 1,
+     "pred": 1,
+     "correct": 1,
+     "gate": 0.235,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -17.2939,
+      -1.2385,
+      -6.1204,
+      -11.8607
+     ]
+    },
+    {
+     "id": "aligned-1257-002",
+     "book": "pg1257",
+     "group": "aligned",
+     "answer": 2,
+     "pred": 2,
+     "correct": 1,
+     "gate": 0.1887,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -16.2557,
+      -10.0332,
+      -2.8245,
+      -17.2365
+     ]
+    },
+    {
+     "id": "aligned-1257-003",
+     "book": "pg1257",
+     "group": "aligned",
+     "answer": 3,
+     "pred": 3,
+     "correct": 1,
+     "gate": 0.2511,
+     "used": true,
+     "exact_policy": "off",
+     "exact_thresh": null,
+     "scores": [
+      -18.3061,
+      -1.6246,
+      -17.0814,
+      -1.5067
+     ]
+    }
+   ],
+   "metrics": {
+    "n": 12,
+    "micro": 1.0,
+    "micro_k": 12,
+    "micro_wilson": [
+     0.7575,
+     1.0
+    ],
+    "macro_per_book": 1.0,
+    "per_book": {
+     "pg1023": {
+      "k": 8,
+      "n": 8,
+      "used": 8,
+      "changed": 2
+     },
+     "pg1257": {
+      "k": 4,
+      "n": 4,
+      "used": 4,
+      "changed": 0
+     }
+    },
+    "used": 12,
+    "changed_vs_base": 2,
+    "flips_up": 2,
+    "flips_down": 0,
+    "mcnemar_p": 0.5
+   },
+   "elapsed_s": 0.89
+  }
+ },
+ "provenance": {
+  "schema": 1,
+  "created": "2026-12-22T20:08:58",
+  "command": "python3.13 eval_x10.py --split aligned --limit 12 --modes gated --exact-policy off --gate cortex_v2/memory_gate_16k_x10_compressed_v2.json --out council/runs/2026-12-22_root_x10/_v2_reverify_eval_al_off.json",
+  "git_rev": "5b90a8679ae8f1f4e2948a25770ba35af64878de",
+  "dirty": true,
+  "store": {
+   "path": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\cortex_v2\\episodic_memory_16k_x10_compressed.pt",
+   "file_sha256": "563f1b6d3c4024661e58405a41bc7716bdff95124d1b268e61e4d4d3294b5403",
+   "file_bytes": 11436395,
+   "content_sha256": "79a07284292762a9ce05370a70b9c4c852cd4a903345ef45017b735f6c755e1e",
+   "rows": 160864,
+   "dim": 512,
+   "n_docs": 40,
+   "key_mode": "sdr",
+   "sdr_k": 64,
+   "max_items": 500000,
+   "overflow": "raise"
+  },
+  "gate": {
+   "path": "cortex_v2\\memory_gate_16k_x10_compressed_v2.json",
+   "file_sha256": "06bc82fd469e37d710c128c4efa19b10d310ce04c55272e015d032cb3efce019",
+   "bytes": 7793,
+   "schema": "gate_v2",
+   "feature": "margin38",
+   "threshold": 0.06750800460577012,
+   "comparison": ">=",
+   "budget": 0.25,
+   "window_policy": "freeze_prompt_last_min64"
+  },
+  "tasks": {
+   "path": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\eval_x10_tasks.jsonl",
+   "sha256": "3db0a702f302bec63304ccfd37a2f45370dbde37470b95de71c7b16075482a04",
+   "counts": {
+    "aligned": 12
+   }
+  },
+  "splits": {
+   "path": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\configs\\x10_eval_splits.json",
+   "sha256": "a1e32e7170ef80bcce7bdd343fe9a2af525f220aab1281e809fa1c37a5b3fb4a"
+  },
+  "cortex": {
+   "checkpoint": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\runs\\abl_16k_fullkv_gelu_full\\best.pt",
+   "checkpoint_sha256": "9ccb5a81e314582152def9ac11abdd6d3d719d9ac2f2a2698d720cd0d9b578c8",
+   "lora_path": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\runs\\abl_16k_fullkv_gelu_full\\sleep_lora.pt",
+   "lora_sha256": "28f51971849d6ddb1b49eeae2e493fdde220513a80b97fc2f69221a3da206ce0",
+   "lora_loaded": true,
+   "tokenizer_sha256": "dadd4e5a473a2df782ec92e82b011013e531da120a3acbd59209a97006452110"
+  },
+  "pools": null,
+  "metrics": {
+   "base": {
+    "n": 12,
+    "micro": 0.8333,
+    "micro_k": 10,
+    "micro_wilson": [
+     0.552,
+     0.953
+    ],
+    "macro_per_book": 0.875,
+    "per_book": {
+     "pg1023": {
+      "k": 6,
+      "n": 8,
+      "used": 0,
+      "changed": 0
+     },
+     "pg1257": {
+      "k": 4,
+      "n": 4,
+      "used": 0,
+      "changed": 0
+     }
+    },
+    "used": 0,
+    "changed_vs_base": null,
+    "flips_up": 0,
+    "flips_down": 0,
+    "mcnemar_p": null
+   },
+   "gated": {
+    "n": 12,
+    "micro": 1.0,
+    "micro_k": 12,
+    "micro_wilson": [
+     0.7575,
+     1.0
+    ],
+    "macro_per_book": 1.0,
+    "per_book": {
+     "pg1023": {
+      "k": 8,
+      "n": 8,
+      "used": 8,
+      "changed": 2
+     },
+     "pg1257": {
+      "k": 4,
+      "n": 4,
+      "used": 4,
+      "changed": 0
+     }
+    },
+    "used": 12,
+    "changed_vs_base": 2,
+    "flips_up": 2,
+    "flips_down": 0,
+    "mcnemar_p": 0.5
+   }
+  },
+  "status": "current"
+ },
+ "elapsed_s": 3.3
+}

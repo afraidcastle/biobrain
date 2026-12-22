@@ -19,7 +19,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import time
+import uuid
 from pathlib import Path
 
 import numpy as np
@@ -30,7 +32,7 @@ ROOT = Path(__file__).resolve().parent
 import sys
 sys.path.insert(0, str(ROOT))
 
-from cortex_v2 import OwnCortex, OwnBrain
+from cortex_v2 import OwnCortex, OwnBrain, _atomic_write_json
 from compress_memory import prune_by_surprise, calibrate_gate_for, eval_on_cloze
 from tasks_v1 import load_tasks
 from corpus_v2 import clean_book
@@ -50,6 +52,83 @@ def load_books():
     return json.loads(CFG.read_text(encoding="utf-8"))["books"]
 
 
+NPY_MAGIC = b"\x93NUMPY"
+
+
+def save_token_cache(cache, ids):
+    """Atomically write the per-book token cache as a real .npy file."""
+    cache = Path(cache)
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    tmp = cache.with_name(f".{cache.name}.tmp.{os.getpid()}.{uuid.uuid4().hex}")
+    try:
+        arr = np.asarray(ids, dtype=np.uint16)
+        with open(tmp, "wb") as f:
+            np.save(f, arr)
+            f.flush()
+            try:
+                os.fsync(f.fileno())
+            except OSError:
+                pass
+        os.replace(tmp, cache)
+    finally:
+        if tmp.exists():
+            try:
+                tmp.unlink()
+            except OSError:
+                pass
+    return cache
+
+
+def load_token_cache(cache, vocab_size=None, migrate=True, expected_len=None):
+    """Load a token cache (.npy or legacy raw uint16 tofile), migrating legacy.
+
+    Requires 1-D values, expected length (default TOKENS_PER_BOOK), and ids
+    within [0, vocab_size).  Invalid/short/out-of-vocab caches return None so
+    tokens_for_book re-encodes from the raw text.  migrate=False is read-only.
+    """
+    cache = Path(cache)
+    if not cache.exists():
+        return None
+    want_len = int(TOKENS_PER_BOOK if expected_len is None else expected_len)
+
+    def _valid(arr):
+        if not isinstance(arr, np.ndarray) or arr.ndim != 1:
+            return False
+        if arr.size != want_len:
+            return False
+        if arr.size and int(arr.min()) < 0:
+            return False
+        if vocab_size is not None and arr.size and int(arr.max()) >= int(vocab_size):
+            return False
+        return True
+
+    try:
+        with open(cache, "rb") as f:
+            magic = f.read(len(NPY_MAGIC))
+    except OSError:
+        return None
+    if magic == NPY_MAGIC:
+        try:
+            arr = np.load(cache, allow_pickle=False)
+            if arr.dtype != np.uint16:
+                return None
+            if _valid(arr):
+                return arr
+        except Exception:
+            return None
+        return None
+    # legacy raw tofile uint16 buffer (no header)
+    try:
+        arr = np.fromfile(cache, dtype=np.uint16)
+    except Exception:
+        return None
+    if not _valid(arr):
+        return None
+    if migrate:
+        save_token_cache(cache, arr)
+    return arr
+
+
 def tokens_for_book(b, tok):
     bid = str(b["id"])
     if b["token_source"] == "stream_bin":
@@ -57,33 +136,49 @@ def tokens_for_book(b, tok):
         arr = np.memmap(p, dtype=np.uint16, mode="r")
         return [int(x) for x in np.array(arr[:min(TOKENS_PER_BOOK, len(arr))])]
     cache = ROOT / "corpus_v2/memory_x10_tokens" / f"pg{bid}.npy"
-    if cache.exists():
-        ids = np.load(cache)
-        return [int(x) for x in ids[:TOKENS_PER_BOOK]]
+    vocab = None
+    try:
+        vocab = int(tok.get_vocab_size())
+    except Exception:
+        vocab = None
+    cached = load_token_cache(cache, vocab_size=vocab, migrate=True)
+    if cached is not None:
+        return [int(x) for x in cached[:TOKENS_PER_BOOK]]
     cache.parent.mkdir(parents=True, exist_ok=True)
     raw = (ROOT / "data/gutenberg_raw" / f"pg{bid}.txt").read_text(encoding="utf-8", errors="ignore")
     text, _title, _marked = clean_book(raw)
     ids = tok.encode(text, add_special_tokens=False).ids[:TOKENS_PER_BOOK + 64]
     ids = ids[:TOKENS_PER_BOOK]
-    np.asarray(ids, dtype=np.uint16).tofile(cache)
+    save_token_cache(cache, ids)
     return ids
 
 
 def do_read(start, end):
     t0 = time.time()
     books = load_books()
+    if start < 0 or end < 0 or start >= end or end > len(books):
+        raise ValueError(f"--read bounds must satisfy 0 <= start < end <= {len(books)}, "
+                         f"got [{start}, {end})")
     cortex = OwnCortex(ROOT / "runs/abl_16k_fullkv_gelu_full/best.pt")
     tok = Tokenizer.from_file(str(TOK_PATH))
     print(f"[x10] read [{start},{end}) | cortex {cortex.name} lora={cortex.lora_loaded} "
           f"| existing raw={RAW.exists()}", flush=True)
     if RAW.exists():
-        brain = OwnBrain(cortex, memory_path=RAW, gate_threshold=None, max_items=MAX_ITEMS)
+        brain = OwnBrain(cortex, memory_path=RAW, gate_threshold=None)
     else:
         brain = OwnBrain(cortex, memory_path=None, gate_threshold=None, max_items=MAX_ITEMS)
     print(f"[x10] starting episodes={len(brain.memory)} docs={len(brain.docs)}", flush=True)
     for i in range(start, min(end, len(books))):
         b = books[i]
         t1 = time.time()
+        doc_id = int(b["index"])
+        existing_rows = int((brain.memory.doc_ids == doc_id).sum()) if len(brain.memory) else 0
+        meta_entry = brain.docs.get(str(doc_id))
+        expected_rows = int(meta_entry.get("n_tokens", -1)) if isinstance(meta_entry, dict) else -1
+        if meta_entry is not None and existing_rows > 0 and existing_rows == expected_rows:
+            print(f"[x10] skip pg{b['id']} doc_id={doc_id} already present ({existing_rows} rows; idempotent resume)",
+                  flush=True)
+            continue
         ids = tokens_for_book(b, tok)
         if len(ids) < 100:
             print(f"[x10] skip {b['id']} too short ({len(ids)} ids)", flush=True)
@@ -96,11 +191,20 @@ def do_read(start, end):
             "text": cortex.decode(ids)[:8000],
             "cortex_lora": bool(cortex.lora_loaded),
         }
-        st = brain.read_tokens(ids, provenance=prov, doc_id=int(b["index"]))
+        repairing = (existing_rows > 0) or (meta_entry is not None)
+        if repairing:
+            print(f"[x10] repairing pg{b['id']} doc_id={doc_id} (rows={existing_rows} docs={meta_entry is not None})",
+                  flush=True)
+        st = brain.read_tokens(ids, provenance=prov, doc_id=doc_id, replace_doc=repairing)
         print(f"[x10] {i:02d} pg{b['id']} {b['title'][:40]:40s} n={st['n']} "
               f"base_nll={st['base_nll']:.3f} top1={st['base_top1']*100:.1f}% "
               f"eps={len(brain.memory)} ({time.time()-t1:.1f}s)", flush=True)
-    brain.save(RAW)
+    # A crash may leave a stale manifest beside a valid primary (manifest is
+    # written last).  The rows/docs just repaired in memory are a new
+    # generation, so explicitly re-bless after row validation rather than
+    # deadlocking the resume path.
+    brain.save(RAW, allow_protected_write=True,
+               accept_mixed_generation=not getattr(brain, "manifest_trusted", True))
     print(f"[x10] chunk [{start},{end}) done: eps={len(brain.memory)} docs={len(brain.docs)} "
           f"raw={RAW.stat().st_size/1e6:.2f}MB elapsed={time.time()-t0:.1f}s", flush=True)
 
@@ -110,20 +214,43 @@ def do_finalize():
     books = load_books()
     assert RAW.exists(), "raw x10 store missing; run read chunks first"
     cortex = OwnCortex(ROOT / "runs/abl_16k_fullkv_gelu_full/best.pt")
-    brain = OwnBrain(cortex, memory_path=RAW, gate_threshold=None, max_items=MAX_ITEMS)
+    brain = OwnBrain(cortex, memory_path=RAW, gate_threshold=None)
     print(f"[x10] loaded raw eps={len(brain.memory)} docs={len(brain.docs)}", flush=True)
     per_doc = {}
     dids = brain.memory.doc_ids.detach().cpu().numpy()
+    present_docs = set(int(x) for x in np.unique(dids))
+    expected_docs = sorted(int(b["index"]) for b in books)
+    missing_rows = [d for d in expected_docs if d not in present_docs]
+    missing_meta = [d for d in expected_docs if str(d) not in brain.docs]
+    if missing_rows or missing_meta:
+        raise RuntimeError(
+            f"x10 raw store incomplete: missing rows for doc_ids {missing_rows}, "
+            f"missing docs metadata for {missing_meta}; run the missing read chunks first")
+    extra_docs = sorted(present_docs - set(expected_docs))
+    if extra_docs:
+        raise RuntimeError(f"x10 raw store has unexpected doc_ids {extra_docs} (expected {expected_docs})")
+    print(f"[x10] doc coverage ok: {len(expected_docs)}/{len(books)} docs", flush=True)
     for d in np.unique(dids):
         per_doc[str(int(d))] = int((dids == d).sum())
+    row_mismatch = []
+    for d in expected_docs:
+        meta_d = brain.docs.get(str(d), {})
+        if isinstance(meta_d, dict) and "n_tokens" in meta_d:
+            if int(meta_d["n_tokens"]) != per_doc[str(d)]:
+                row_mismatch.append((d, int(meta_d["n_tokens"]), per_doc[str(d)]))
+    if row_mismatch:
+        raise RuntimeError(
+            f"x10 raw store per-doc row mismatch (doc, docs.n_tokens, actual): {row_mismatch}")
 
     t1 = time.time()
     pruned = prune_by_surprise(brain.memory, 0.5, max_items=MAX_ITEMS)
     meta = dict(brain.memory.meta)
-    meta["pruning"] = "surprise_top50_per_doc"
+    pruning = dict(pruned.meta.get("pruning") or {}) if isinstance(pruned.meta.get("pruning"), dict) else {}
+    pruning["label"] = "surprise_top50_per_doc"
+    meta["pruning"] = pruning or "surprise_top50_per_doc"
     meta["x10_books"] = [{"index": b["index"], "id": str(b["id"]), "title": b["title"]} for b in books]
     pruned.meta = meta
-    pruned.save(COMP, meta=meta)
+    pruned.save(COMP, meta=meta, allow_protected_write=True)
     print(f"[x10] pruned {len(brain.memory)} -> {len(pruned)} eps "
           f"({COMP.stat().st_size/1e6:.2f}MB) in {time.time()-t1:.1f}s", flush=True)
 
@@ -140,7 +267,7 @@ def do_finalize():
                    "lora_loaded": bool(cortex.lora_loaded),
                    "lora_path": cortex.lora_path if cortex.lora_loaded else None},
     }
-    GATE.write_text(json.dumps(gate_out, indent=1), encoding="utf-8")
+    _atomic_write_json(gate_out, GATE, allow_protected_write=True)
     print(f"[x10] gate threshold {gate['threshold']} use={gate.get('mem_use_rate')} "
           f"val={gate.get('val_use_rate')} ({time.time()-t2:.1f}s)", flush=True)
 
@@ -173,7 +300,7 @@ def do_finalize():
                      "ungated": round(ev["ungated"]["acc"], 4)},
         "seconds_finalize": round(time.time() - t0, 1),
     }
-    RES.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
+    _atomic_write_json(results, RES, allow_protected_write=True)
     print(f"[x10] wrote {RES} in {time.time()-t0:.1f}s", flush=True)
 
 

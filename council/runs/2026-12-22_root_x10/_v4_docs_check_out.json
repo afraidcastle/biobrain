@@ -1,0 +1,77 @@
+[
+ {
+  "check": "cortex_v2/memory_gate_16k_compressed.json bytes match store",
+  "ok": false,
+  "detail": "json=1135555 actual=1135491"
+ },
+ {
+  "check": "cortex_v2/memory_gate_16k_x10_compressed.json bytes match store",
+  "ok": true,
+  "detail": "json=11436395 actual=11436395"
+ },
+ {
+  "check": "README no stale 15,872",
+  "ok": true,
+  "detail": "README:111 says 15,872 eps / 1.131 MB; active store is 15,936 / 1.136 MB"
+ },
+ {
+  "check": "PROJECT_INDEX no stale 15,872",
+  "ok": true,
+  "detail": "PROJECT_INDEX:33 says 15,872 eps / 1.13 MB"
+ },
+ {
+  "check": "README table active store not 8,237",
+  "ok": true,
+  "detail": "README:26 lists 8,237 eps / 0.47 MB as active compressed store"
+ },
+ {
+  "check": "README chat section names 16k default",
+  "ok": true,
+  "detail": "chat section still describes rental_8k as the active arm"
+ },
+ {
+  "check": "README chat section lists /own quote",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "README chat section lists /own mode",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "README chat section lists /own task",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "README warns benchmark stores are chat-writable",
+  "ok": true,
+  "detail": "chat section says /save, /own read, exit persist the store without session-store caveat"
+ },
+ {
+  "check": "README 10x caveat for unseen split",
+  "ok": true,
+  "detail": "README 10x section presents unseen 44.4% without split caveat"
+ },
+ {
+  "check": ".gitignore covers *.manifest.json",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "x10 gate json ignored by git",
+  "ok": true,
+  "detail": "git check-ignore rc=0"
+ },
+ {
+  "check": "readme_copy.md identical to README.md",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "HELP '/own ask' not claiming generation+confidence",
+  "ok": true,
+  "detail": "HELP still promises generation+confidence while /own ask is extractive"
+ }
+]

@@ -1,0 +1,55 @@
+{
+ "cloze_prompt_tokens": {
+  "n": 96,
+  "min": 6,
+  "med": 15,
+  "max": 53,
+  "max_candidate_tokens": 7,
+  "n_prompt_plus_cand_gt_256": 0,
+  "n_prompt_gt_240": 0
+ },
+ "calib_pool_dupes": {
+  "val_neg300_unique": 298,
+  "val_neg300_dupe_rows": 2,
+  "val_neg600_unique": 591,
+  "val_neg600_dupe_rows": 9,
+  "if_split_even_odd_overlap": 4,
+  "first300_vs_last300_overlap": 2,
+  "sentence_pool_val": 2521,
+  "pos4_300_unique": 289
+ },
+ "dense_near_uniform_0.01": {
+  "z64": 4.7226,
+  "z32": 4.7226,
+  "var64": 0.00010039696047928204,
+  "var32": 0.00010039663941294186,
+  "rel_err": 0.0
+ },
+ "dense_near_uniform_0.001": {
+  "z64": 4.3162,
+  "z32": 4.2803,
+  "var64": 1.0028835531472602e-06,
+  "var32": 1.0197713296578037e-06,
+  "rel_err": 0.0083
+ },
+ "dense_near_uniform_0.0001": {
+  "z64": 4.3963,
+  "z32": 1.9941,
+  "var64": 9.990484106658926e-09,
+  "var32": 4.856493301952369e-08,
+  "rel_err": 0.5464
+ },
+ "sdr_grid_float32_sum_abs_err": {
+  "sum": 0.0,
+  "sq": 0.001220703125
+ },
+ "margin38_grid": {
+  "per_row_denom": 384,
+  "per_row_step": 0.0026041666666666665,
+  "prompt_denom_T64": 24576,
+  "prompt_step_T64": 4.0690104166666664e-05,
+  "prompt_step_T12": 0.00021701388888888888,
+  "top1_grid_T12": 0.0013020833333333333,
+  "top1_grid_T64": 0.000244140625
+ }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "x10_eval_splits_v2",
+  "store": {
+    "path": "cortex_v2/episodic_memory_16k_x10_compressed.pt",
+    "content_sha256": "79a07284292762a9ce05370a70b9c4c852cd4a903345ef45017b735f6c755e1e",
+    "rows": 160864,
+    "n_docs": 40,
+    "key_mode": "sdr",
+    "sdr_k": 64,
+    "dim": 512
+  },
+  "store_docs": 40,
+  "store_groups": {
+    "stream_clean": ["1023", "1257", "145", "16328", "78075", "2465", "78091", "3296",
+                     "78047", "78053", "78032", "78025", "5122", "59892"],
+    "lora_trained": ["1661", "2147"],
+    "train_flag": ["730", "158", "345", "110", "98", "1342"],
+    "train_books": ["730", "158", "78009", "2160", "345", "110", "245", "69608", "601",
+                    "98", "284", "63469", "1342", "78016", "78013", "78017", "1727",
+                    "161", "68957", "2413", "36034", "78104", "768", "78019"]
+  },
+  "store_composition": {"in_stream": 16, "in_train": 24, "in_val": 0},
+  "unseen_eval_books": ["36", "1259", "78103", "78120", "223", "393", "10007", "23", "78118"],
+  "gate_cal_neg_books": ["3253", "45", "61262", "708"],
+  "excluded_val_from_store": true,
+  "calibration": {
+    "neg_prompts_per_book": 150,
+    "neg_total": 600,
+    "n_neg_calib": 300,
+    "n_neg_holdout": 300,
+    "split_by": "normalized_prompt_hash",
+    "neg_source": "full cleaned data/gutenberg_raw/pg*.txt sentence prefixes",
+    "pos_prompts_per_doc": 20,
+    "pos_total": 800,
+    "pos_source": "stored token prefix via stream bin or memory_x10_tokens cache",
+    "feature_primary": "margin38",
+    "feature_secondary": "m28/zmean",
+    "window_policy": "freeze_prompt_last_min64",
+    "val_false_use_budget": 0.25,
+    "budget_selection_order": [0.25, 0.30, 0.40, 0.15, 0.10]
+  },
+  "seeds": {"cloze": 20261223, "aligned": 20261224, "prompt_pool": 20261225},
+  "assertions": [
+    "store_docs ids disjoint from unseen_eval_books",
+    "gate_cal_neg_books disjoint from unseen_eval_books",
+    "store_docs ids disjoint from all 13 corpus_v2 val_ids",
+    "unseen_eval_books subset of val_ids",
+    "gate_cal_neg_books subset of val_ids",
+    "every mem-group task prompt is inside that book's stored token prefix",
+    "store_content_sha256 matches the loaded store"
+  ],
+  "val_ids": [3253, 45, 61262, 708, 36, 1259, 78103, 78120, 223, 393, 10007, 23, 78118]
+}

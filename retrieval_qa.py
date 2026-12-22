@@ -128,6 +128,18 @@ class QuoteIndex:
             p = self.stream_dir / f"pg{bid}.txt"
             if p.exists():
                 return p.read_text(encoding="utf-8", errors="ignore")
+            raw = ROOT / "data" / "gutenberg_raw" / f"pg{bid}.txt"
+            if raw.exists():
+                try:
+                    from corpus_v2 import clean_book
+                    text, _title, _marked = clean_book(raw.read_text(encoding="utf-8", errors="ignore"))
+                    if text:
+                        return text
+                except Exception:
+                    try:
+                        return raw.read_text(encoding="utf-8", errors="ignore")
+                    except Exception:
+                        pass
         return str(info.get("text") or "")
 
     @staticmethod

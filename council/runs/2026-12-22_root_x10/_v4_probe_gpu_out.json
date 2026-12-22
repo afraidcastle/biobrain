@@ -1,0 +1,81 @@
+{
+ "probe": "v4_gpu",
+ "ts": "2026-12-22T19:11:06",
+ "cuda": true,
+ "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+ "total_mb": 4095.5,
+ "ck_keys": [
+  "best_val",
+  "config",
+  "eval",
+  "model",
+  "optimizer",
+  "saved",
+  "step"
+ ],
+ "ck_optimizer_mb": 257.1,
+ "brain": {
+  "episodes": 160864,
+  "docs": 40,
+  "max_items": 50000,
+  "exact": 31868,
+  "exact_max_items": 50000
+ },
+ "timing": {
+  "gen8_s": 0.74,
+  "ask8_s": 0.32,
+  "gen_seconds_per_token": 0.092
+ },
+ "task_brain": {
+  "lora_loaded": true,
+  "lora_error": null,
+  "episodes": 0,
+  "max_items": 50000
+ },
+ "mem_sequence": [
+  {
+   "tag": "after OwnCortex(base)",
+   "alloc_mb": 521.5,
+   "reserved_mb": 564.0,
+   "peak_mb": 521.5,
+   "s": 1.03
+  },
+  {
+   "tag": "after OwnBrain(x10 comp + 1x exact sleepraw)",
+   "alloc_mb": 716.5,
+   "reserved_mb": 754.0,
+   "peak_mb": 716.5,
+   "s": 0.2
+  },
+  {
+   "tag": "after generate 8 tok (greedy)",
+   "alloc_mb": 724.6,
+   "reserved_mb": 778.0,
+   "peak_mb": 740.8,
+   "s": 0.74
+  },
+  {
+   "tag": "after ask 8 tok",
+   "alloc_mb": 724.6,
+   "reserved_mb": 894.0,
+   "peak_mb": 834.0,
+   "s": 0.32
+  },
+  {
+   "tag": "after task OwnBrain (second cortex + task LoRA)",
+   "alloc_mb": 1261.0,
+   "reserved_mb": 1312.0,
+   "peak_mb": 1261.5,
+   "s": 0.89
+  },
+  {
+   "tag": "after task generate 4 tok",
+   "alloc_mb": 1261.0,
+   "reserved_mb": 1314.0,
+   "peak_mb": 1264.9,
+   "s": 0.07
+  }
+ ],
+ "peak_alloc_mb": 1264.9,
+ "peak_reserved_mb": 1314.0
+}

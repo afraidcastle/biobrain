@@ -35,14 +35,17 @@ Usage
 import argparse
 import json
 import math
+import os
 import random
 import re
 import time
+import uuid
 from collections import Counter
 from pathlib import Path
 
 import torch
 import torch.nn.functional as F
+import numpy as np
 
 from predict_transformer import TransformerLM, CFG as TCFG, make_blocks, evaluate
 from drive_brain import DriveSystem
@@ -124,6 +127,66 @@ def load_live_base(device, path=BASE_CKPT):
 
 
 # --------------------------------------------------------- episodic memory
+def _fsync_parent_dir(path):
+    """Best-effort directory fsync (POSIX); Windows dir handles often refuse."""
+    try:
+        p = str(Path(path).parent)
+        fd = os.open(p, os.O_RDONLY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+    except Exception:
+        pass
+
+
+def _replace_with_retry(src, dst, attempts=5, delay=0.05):
+    last = None
+    for i in range(int(attempts)):
+        try:
+            os.replace(src, dst)
+            return
+        except PermissionError as e:
+            last = e
+            time.sleep(delay * (i + 1))
+    raise last
+
+
+def _atomic_torch_save(payload, path):
+    """Write a torch payload to `path` atomically (tmp in same dir + os.replace)."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.tmp.{os.getpid()}.{uuid.uuid4().hex}")
+    try:
+        with open(tmp, "wb") as f:
+            torch.save(payload, f)
+            f.flush()
+            try:
+                os.fsync(f.fileno())
+            except OSError:
+                pass
+        _replace_with_retry(tmp, path)
+        _fsync_parent_dir(path)
+        # opportunistic cleanup of orphan temps older than 24h in this directory
+        try:
+            cutoff = time.time() - 86400
+            for cand in path.parent.glob(f".{path.name}.tmp.*"):
+                try:
+                    if cand.exists() and cand.stat().st_mtime < cutoff:
+                        cand.unlink()
+                except OSError:
+                    pass
+        except OSError:
+            pass
+    finally:
+        if tmp.exists():
+            try:
+                tmp.unlink()
+            except OSError:
+                pass
+    return str(path)
+
+
 def _pack_bits(bin_keys):
     """[N,d] 0/1 -> [N,d//8] uint8 bitmap."""
     b = (bin_keys > 0.5).to(torch.uint8).cpu()
@@ -135,7 +198,67 @@ def _pack_bits(bin_keys):
     return (b * shifts).sum(dim=-1).clamp(0, 255).to(torch.uint8)
 
 
+# --------------------------------------------------------------- protection
+_LIVE_ROOT = Path(__file__).resolve().parent
+
+
+def protected_artifact_reason(path):
+    """Return a reason string when `path` is a protected benchmark artifact.
+
+    Session/user stores under cortex_v2/user_memory/ and cortex_v2/session/ are
+    explicitly allowed. Paths outside the repository are never protected.
+    Protected benchmark paths require allow_protected_write=True on save.
+    """
+    p = Path(path)
+    try:
+        p = p.resolve(strict=False)
+    except Exception:
+        p = Path(str(path))
+    root = _LIVE_ROOT
+    try:
+        rel = p.relative_to(root)
+    except ValueError:
+        return None
+    parts = rel.parts
+    if not parts:
+        return None
+    if len(parts) >= 2 and parts[0] == "cortex_v2" and parts[1] in ("user_memory", "session"):
+        return None
+    name = parts[-1]
+    low = name.lower()
+    if len(parts) == 2 and parts[0] == "cortex_v2":
+        if low.startswith("episodic_memory_") and low.endswith(".pt"):
+            return "benchmark episodic store"
+        if low.startswith("memory_gate_") and low.endswith(".json"):
+            return "benchmark gate artifact"
+        if ("episodic_memory_" in low or "memory_gate_" in low) and (
+                low.endswith(".manifest.json") or low.endswith(".exact.pt") or low.endswith(".span.pt")):
+            return "benchmark sidecar"
+    if len(parts) == 2 and parts[0] == "configs":
+        if low in ("memory_x10_books.json", "x10_eval_splits.json"):
+            return "protected config"
+    if len(parts) == 1:
+        # Repo-root `episodic_memory*.pt` files are legacy *user* stores
+        # (episodic_memory.pt / episodic_memory_gpt2.pt), not benchmark stores;
+        # benchmark stores live under cortex_v2/ and are protected above.
+        if low.endswith("_results.json") or low.startswith("qa_set") or low in (
+                "think_tasks_v1.jsonl", "lab_state.json", "lab_log.jsonl", "paraphrase_qa.json"):
+            return "protected result/dataset"
+    return None
+
+
+def _ensure_writable_target(path, allow_protected_write=False):
+    reason = protected_artifact_reason(path)
+    if reason and not allow_protected_write:
+        raise ValueError(
+            f"refusing to write protected {reason}: {path}; write to a session store "
+            f"(cortex_v2/user_memory/ or cortex_v2/session/) or pass allow_protected_write=True"
+        )
+
+
 def _unpack_bits(packed, out_dim, dtype):
+    if packed.shape[0] == 0:
+        return packed.new_zeros((0, out_dim), dtype=dtype)
     shifts = torch.tensor([7, 6, 5, 4, 3, 2, 1, 0], dtype=torch.uint8)
     bits = ((packed.unsqueeze(-1) >> shifts) & 1).reshape(packed.shape[0], -1)[:, :out_dim]
     return bits.to(dtype)
@@ -159,7 +282,8 @@ class EpisodicMemory:
     key on disk (16x smaller than fp16 dense for d=768).
     """
 
-    def __init__(self, dim, device, max_items=200000, key_mode="dense", sdr_k=64):
+    def __init__(self, dim, device, max_items=200000, key_mode="dense", sdr_k=64,
+                 overflow="raise"):
         self.dim = dim
         self.device = torch.device(device) if not isinstance(device, torch.device) else device
         self.key_mode = "sdr" if str(key_mode).lower() == "sdr" else "dense"
@@ -170,7 +294,20 @@ class EpisodicMemory:
         self.vals = torch.empty(0, dtype=torch.long, device=self.device)
         self.surprises = torch.empty(0, device=self.device)
         self.doc_ids = torch.empty(0, dtype=torch.long, device=self.device)
-        self.max_items = max_items
+        # max_items=None means "never shrink": writes grow without an implicit cap.
+        # Any finite cap uses an explicit overflow policy; the default is to raise
+        # OverflowError instead of silently dropping old episodes.
+        self.max_items = None if max_items is None else int(max_items)
+        self.cap_saved = self.max_items
+        self.cap_origin = "created_unbounded" if self.max_items is None else "created"
+        self.ignored_requested_sdr_k = None
+        self.load_warnings = []
+        self._source_path = None
+        self._migrated_from_dense = False
+        overflow = str(overflow).lower()
+        if overflow not in ("raise", "drop_oldest"):
+            raise ValueError(f"overflow must be 'raise' or 'drop_oldest', got {overflow!r}")
+        self.overflow = overflow
         self.meta = {}
 
     def _prep_query(self, q):
@@ -182,8 +319,29 @@ class EpisodicMemory:
     def _sim_chunk(self, qp, keys):
         s = qp @ keys.T
         if self.key_mode == "sdr":
-            return s.float() / float(self.sdr_k)
-        return s.float()
+            return (s.float() / float(self.sdr_k)).clamp(0.0, 1.0)
+        return s.float().clamp(-1.0, 1.0)
+
+    @staticmethod
+    def resolve_exact_thresh(exact_thresh):
+        """Canonical exact-match threshold semantics.
+
+        None or legacy 2.0 => disabled. Finite 0 < thr <= 1 allowed.
+        Raises ValueError for <=0, NaN/inf, or >1 other than legacy 2.0.
+        """
+        if exact_thresh is None:
+            return None
+        try:
+            thr = float(exact_thresh)
+        except Exception:
+            raise ValueError(f"exact_thresh must be None or a float in (0,1], got {exact_thresh!r}")
+        if thr == 2.0:
+            return None  # legacy disable alias
+        if not np.isfinite(thr):
+            raise ValueError(f"exact_thresh must be finite, got {exact_thresh!r}")
+        if thr <= 0.0 or thr > 1.0:
+            raise ValueError(f"exact_thresh must satisfy 0 < thr <= 1 (or None/2.0 to disable), got {thr}")
+        return thr
 
     @torch.no_grad()
     def write(self, keys, vals, surprises, doc_ids=None):
@@ -199,33 +357,57 @@ class EpisodicMemory:
             if dids.numel() != len(vals):
                 dids = dids[:len(vals)] if dids.numel() > len(vals) else torch.cat(
                     [dids, torch.full((len(vals) - dids.numel(),), -1, dtype=torch.long, device=self.device)])
+        n_new = int(keys.shape[0])
+        new_len = len(self.vals) + n_new
+        if self.max_items is not None and new_len > self.max_items:
+            if self.overflow == "raise":
+                raise OverflowError(
+                    f"EpisodicMemory write would grow store to {new_len} rows, above "
+                    f"max_items={self.max_items}; pass max_items=None or an explicit "
+                    f"overflow='drop_oldest' policy"
+                )
+            # explicit FIFO policy (opt-in only)
+            self.keys = torch.cat([self.keys, keys.to(self.device)])
+            self.vals = torch.cat([self.vals, vals.to(self.device)])
+            self.surprises = torch.cat([self.surprises, surprises.to(self.device)])
+            self.doc_ids = torch.cat([self.doc_ids, dids])
+            drop = len(self.vals) - self.max_items
+            self.keys = self.keys[drop:]; self.vals = self.vals[drop:]
+            self.surprises = self.surprises[drop:]; self.doc_ids = self.doc_ids[drop:]
+            return
         self.keys = torch.cat([self.keys, keys.to(self.device)])
         self.vals = torch.cat([self.vals, vals.to(self.device)])
         self.surprises = torch.cat([self.surprises, surprises.to(self.device)])
         self.doc_ids = torch.cat([self.doc_ids, dids])
-        if len(self.vals) > self.max_items:
-            drop = len(self.vals) - self.max_items
-            self.keys = self.keys[drop:]; self.vals = self.vals[drop:]
-            self.surprises = self.surprises[drop:]; self.doc_ids = self.doc_ids[drop:]
 
     @torch.no_grad()
     def query_probs(self, q, V, k=16, temp=0.08, exact_thresh=0.97,
-                    exact_alpha=0.8, max_elems=8_000_000, return_maxsim=False):
+                    exact_alpha=0.8, max_elems=8_000_000, return_maxsim=False,
+                    exact_margin=0.0):
         """Return (Q, V) probability distribution from top-k neighbours.
 
-        If the best match is nearly identical to the query (exact episode
-        recall), that memory is written sharply (one-hot) and tagged exact.
-        Returns (probs, exact_mask); with return_maxsim=True also returns a
-        stats dict {"max_sim", "sim_margin"}.
+        exact_thresh: None (or legacy 2.0) disables the one-hot exact override;
+        otherwise must satisfy 0 < thr <= 1.  An exact override fires only when
+        max_sim >= thr AND every stored row within `exact_margin` of max_sim
+        agrees on one target token (full-row tie scan; conflicting ties leave
+        exact=False and are flagged ambiguous in stats when return_maxsim=True).
         """
+        thr = self.resolve_exact_thresh(exact_thresh)
+        if exact_margin is None:
+            exact_margin = 0.0
+        exact_margin = float(exact_margin)
+        if not np.isfinite(exact_margin) or exact_margin < 0:
+            raise ValueError(f"exact_margin must be finite and >= 0, got {exact_margin!r}")
         Q = q.shape[0]
         out = torch.zeros(Q, V, device=q.device)
         exact = torch.zeros(Q, dtype=torch.bool, device=q.device)
+        ambiguous = torch.zeros(Q, dtype=torch.bool, device=q.device)
         maxsim_all = torch.zeros(Q, device=q.device)
         margin_all = torch.zeros(Q, device=q.device)
         if len(self.vals) == 0:
             if return_maxsim:
-                return out, exact, {"max_sim": maxsim_all, "sim_margin": margin_all}
+                return out, exact, {"max_sim": maxsim_all, "sim_margin": margin_all,
+                                    "exact_ambiguous": ambiguous}
             return out, exact
         qp = self._prep_query(q)
         N = self.keys.shape[0]
@@ -233,7 +415,7 @@ class EpisodicMemory:
         chunk = max(1, min(Q, max_elems // max(1, N)))
         for i in range(0, Q, chunk):
             sims = self._sim_chunk(qp[i:i + chunk], self.keys)   # (c, N)
-            max_sim, max_idx = sims.max(dim=1)
+            max_sim = sims.max(dim=1).values
             maxsim_all[i:i + chunk] = max_sim
             vals, idx = sims.topk(kk, dim=1)
             if kk >= 2:
@@ -241,24 +423,71 @@ class EpisodicMemory:
             w = torch.softmax(vals / temp, dim=1)
             tgt = self.vals[idx]
             out[i:i + chunk].scatter_add_(1, tgt, w)
-            ex = max_sim >= exact_thresh
-            if ex.any():
-                rows = torch.nonzero(ex, as_tuple=False).squeeze(1) + i
-                tgt_exact = self.vals[max_idx[ex]]
-                out[rows] = 0.0
-                out[rows, tgt_exact] = 1.0
-                exact[rows] = True
+            if thr is not None:
+                ex = max_sim >= thr
+                if ex.any():
+                    # full-row tie scan: collect distinct targets among all rows
+                    # within exact_margin of the row maximum; only a unique
+                    # target may invoke the sharp exact override.
+                    for local in torch.nonzero(ex, as_tuple=False).squeeze(1).tolist():
+                        row_sims = sims[local]
+                        band = row_sims >= (max_sim[local] - exact_margin)
+                        tgt_set = torch.unique(self.vals[band])
+                        if tgt_set.numel() == 1:
+                            global_row = i + local
+                            out[global_row] = 0.0
+                            out[global_row, int(tgt_set[0])] = 1.0
+                            exact[global_row] = True
+                        else:
+                            ambiguous[i + local] = True
         if return_maxsim:
-            return out, exact, {"max_sim": maxsim_all, "sim_margin": margin_all}
+            return out, exact, {"max_sim": maxsim_all, "sim_margin": margin_all,
+                                "exact_ambiguous": ambiguous}
         return out, exact
+
+    @torch.no_grad()
+    def row_zmean(self, q, chunk=2048, max_elems=8_000_000):
+        """Per-query zscore of top-1 vs rest (V2 zmean), float64 moments."""
+        Q = q.shape[0]
+        out = torch.zeros(Q, device=q.device)
+        N = len(self.vals)
+        if N <= 1 or Q == 0:
+            return out
+        qp = self._prep_query(q)
+        chunk = max(1, min(Q, int(chunk), max_elems // max(1, N)))
+        for i in range(0, Q, chunk):
+            sims = self._sim_chunk(qp[i:i + chunk], self.keys).double()
+            s1 = sims.max(dim=1).values
+            total = sims.sum(dim=1)
+            sumsq = (sims * sims).sum(dim=1)
+            cnt = float(N - 1)
+            mu = (total - s1) / cnt
+            var = (sumsq - s1 * s1) / cnt - mu * mu
+            var = torch.clamp(var, min=0.0)
+            z = (s1 - mu) / torch.sqrt(torch.clamp(var, min=1e-12))
+            z = torch.where(var < 1e-12, torch.zeros_like(z), z)
+            out[i:i + chunk] = z.float()
+        return out
 
     def __len__(self):
         return len(self.vals)
 
     # -------------------------------------------------------- persistence
-    def save(self, path, meta=None):
+    def save(self, path, meta=None, allow_protected_write=False,
+             allow_migration_overwrite=False):
         """Serialize the store to disk (dense: fp16 keys; SDR: bit-packed uint8)."""
         path = Path(path)
+        _ensure_writable_target(path, allow_protected_write=allow_protected_write)
+        if self._migrated_from_dense and self._source_path is not None:
+            try:
+                same = Path(path).resolve() == Path(self._source_path).resolve()
+            except Exception:
+                same = False
+            if same and not allow_migration_overwrite:
+                raise ValueError(
+                    f"refusing to overwrite dense source {path} with migrated SDR store; "
+                    f"write to a new path or pass allow_migration_overwrite=True"
+                )
         if path.parent and not path.parent.exists():
             path.parent.mkdir(parents=True, exist_ok=True)
         vals = self.vals.detach().to("cpu").long()
@@ -271,9 +500,13 @@ class EpisodicMemory:
             dids_out = dids
         surp = self.surprises.detach().to("cpu").float().clamp(0.0, 1.0)
         payload = {
-            "version": 3,
+            "version": 4,
             "dim": int(self.dim),
-            "max_items": int(self.max_items),
+            "max_items": None if self.max_items is None else int(self.max_items),
+            "max_items_origin": getattr(self, "cap_origin", "saved"),
+            "max_items_saved": None if getattr(self, "cap_saved", self.max_items) is None
+                                else int(getattr(self, "cap_saved", self.max_items)),
+            "overflow": self.overflow,
             "key_mode": self.key_mode,
             "sdr_k": int(self.sdr_k),
             "vals": vals_out,
@@ -284,34 +517,62 @@ class EpisodicMemory:
         }
         if self.key_mode == "sdr":
             payload["keys_packed"] = True
-            payload["keys_shape"] = [int(self.keys.shape[0]), int(self.keys.shape[1])]
+            payload["keys_shape"] = [int(self.keys.shape[0]), int(self.dim)]
             payload["keys"] = _pack_bits(self.keys.detach())
         else:
             payload["keys_packed"] = False
             payload["keys"] = self.keys.detach().to("cpu", torch.float16)
-        torch.save(payload, path)
+        _atomic_torch_save(payload, path)
         return str(path)
 
     @classmethod
     def load(cls, path, device="cpu", key_mode=None, sdr_k=None):
-        """Rebuild an EpisodicMemory saved with save().
+        """Rebuild an EpisodicMemory saved with save() (v2/v3/v4 payloads).
 
-        Loading a dense store with key_mode="sdr" migrates it: top-k of a
-        normalized dense key equals top-k of the raw hidden vector (scaling is
-        a positive scalar), so SDR binary codes are rebuilt from dense keys.
-        A stored SDR store cannot be turned back into dense vectors and stays SDR.
+        Stored key_mode/sdr_k are authoritative for SDR stores; a conflicting
+        requested sdr_k is recorded in `ignored_requested_sdr_k` and ignored.
+        Loading dense with key_mode='sdr' migrates and sets `_migrated_from_dense`.
         """
-        ck = torch.load(path, map_location="cpu", weights_only=False)
+        path = Path(path)
+        try:
+            ck = torch.load(path, map_location="cpu", weights_only=False)
+        except Exception as e:
+            raise RuntimeError(f"could not load episodic store {path}: {type(e).__name__}: {e}") from e
         dev = torch.device(device) if not isinstance(device, torch.device) else device
+        if not isinstance(ck, dict) or "dim" not in ck or "vals" not in ck:
+            raise ValueError(f"invalid episodic payload {path}: missing required fields")
         dim = int(ck["dim"])
-        max_items = int(ck.get("max_items", 200000))
+        raw_cap = ck.get("max_items", 200000)
+        max_items = None if raw_cap is None else int(raw_cap)
+        cap_saved = ck.get("max_items_saved", max_items)
+        cap_saved = None if cap_saved is None else int(cap_saved)
+        cap_origin = str(ck.get("max_items_origin", "legacy"))
+        overflow = str(ck.get("overflow", "raise")).lower()
         stored_mode = str(ck.get("key_mode", "dense")).lower()
         stored_k = int(ck.get("sdr_k", 64))
-        want_mode = str(key_mode).lower() if key_mode else stored_mode
-        want_k = int(sdr_k) if sdr_k else stored_k
-        if stored_mode == "sdr" and want_mode == "dense":
-            want_mode, want_k = "sdr", stored_k
-        mem = cls(dim, dev, max_items=max_items, key_mode=want_mode, sdr_k=want_k)
+        warnings = []
+        ignored_req_k = None
+        if key_mode is not None:
+            want_mode = str(key_mode).lower()
+        else:
+            want_mode = stored_mode
+        if stored_mode == "sdr":
+            want_mode = "sdr"
+            if sdr_k is not None and int(sdr_k) != stored_k:
+                ignored_req_k = int(sdr_k)
+                warnings.append(f"requested sdr_k={int(sdr_k)} ignored; stored sdr_k={stored_k} is authoritative")
+            want_k = stored_k
+        else:
+            want_k = int(sdr_k) if sdr_k else stored_k
+        migrated_from_dense = (stored_mode != "sdr" and want_mode == "sdr")
+        mem = cls(dim, dev, max_items=max_items, key_mode=want_mode, sdr_k=want_k,
+                  overflow=overflow)
+        mem.cap_saved = cap_saved
+        mem.cap_origin = cap_origin
+        mem.ignored_requested_sdr_k = ignored_req_k
+        mem.load_warnings = list(warnings)
+        mem._source_path = str(path.resolve())
+        mem._migrated_from_dense = migrated_from_dense
         packed = bool(ck.get("keys_packed", False))
         if stored_mode == "sdr":
             if packed:
@@ -332,10 +593,22 @@ class EpisodicMemory:
         if ck.get("surprises_u8", False):
             mem.surprises = mem.surprises / 255.0
         dids = ck.get("doc_ids")
-        if dids is not None and len(dids) == len(mem.vals):
-            mem.doc_ids = dids.long().to(dev)
-        else:
-            mem.doc_ids = torch.full((len(mem.vals),), -1, dtype=torch.long, device=dev)
+        if dids is None:
+            raise ValueError(f"invalid episodic payload {path}: missing doc_ids")
+        dids = dids.long().to(dev)
+        n = mem.vals.numel()
+        if mem.keys.shape[0] != n or dids.numel() != n:
+            raise ValueError(
+                f"row-count mismatch in {path}: keys={mem.keys.shape[0]} vals={n} doc_ids={dids.numel()}"
+            )
+        if n and int(mem.vals.min()) < 0:
+            raise ValueError(f"invalid episodic payload {path}: negative vals min={int(mem.vals.min())}")
+        mem.doc_ids = dids
+        ks_field = ck.get("keys_shape")
+        if ks_field is not None:
+            want_shape = [n, dim]
+            if list(map(int, ks_field)) != want_shape:
+                mem.load_warnings.append(f"keys_shape repaired: stored={ks_field} actual={want_shape}")
         mem.meta = dict(ck.get("meta") or {})
         return mem
 
@@ -351,7 +624,8 @@ class EpisodicMemory:
         best_val = torch.zeros(Q, dtype=torch.long, device=q.device)
         for i in range(0, Q, chunk):
             sims = self._sim_chunk(qp[i:i + chunk], self.keys)
-            s, idx = sims.max(dim=1)
+            s = sims.max(dim=1).values
+            idx = (sims == s.unsqueeze(1)).to(torch.uint8).argmax(dim=1)
             best_sim[i:i + chunk] = s
             best_val[i:i + chunk] = self.vals[idx]
         return best_val, best_sim
@@ -369,7 +643,8 @@ class EpisodicMemory:
         best_sim = torch.full((Q,), -2.0, device=q.device)
         for i in range(0, Q, chunk):
             sims = self._sim_chunk(qp[i:i + chunk], self.keys)
-            s, idx = sims.max(dim=1)
+            s = sims.max(dim=1).values
+            idx = (sims == s.unsqueeze(1)).to(torch.uint8).argmax(dim=1)
             best_sim[i:i + chunk] = s
             best_idx[i:i + chunk] = idx
             best_val[i:i + chunk] = self.vals[idx]
@@ -394,6 +669,36 @@ class EpisodicMemory:
             idx_out[i:i + chunk] = idx
             sim_out[i:i + chunk] = v
         return idx_out, sim_out
+
+
+def store_content_sha256(mem):
+    """Canonical content digest of an EpisodicMemory (device/dtype independent).
+
+    header = canonical JSON {dim,key_mode,sdr_k,n_rows,n_docs}
+    body   = packed uint8 keys (SDR) or float32 dense keys, vals int64,
+             doc_ids int64.  Order-sensitive; excludes surprises/meta.
+    Stable across a load->save round-trip of unchanged content.
+    """
+    import hashlib
+    import json as _json
+    n = int(len(mem.vals))
+    doc_ids = mem.doc_ids.detach().to("cpu").long().reshape(-1)
+    vals = mem.vals.detach().to("cpu").long().reshape(-1)
+    n_docs = int(torch.unique(doc_ids).numel()) if n else 0
+    header = _json.dumps({
+        "dim": int(mem.dim), "key_mode": str(mem.key_mode),
+        "sdr_k": int(mem.sdr_k), "n_rows": n, "n_docs": n_docs,
+    }, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    if mem.key_mode == "sdr":
+        keys_bytes = _pack_bits(mem.keys.detach()).contiguous().numpy().tobytes()
+    else:
+        keys_bytes = mem.keys.detach().to("cpu", torch.float32).contiguous().numpy().tobytes()
+    h = hashlib.sha256()
+    h.update(header)
+    h.update(keys_bytes)
+    h.update(vals.numpy().tobytes())
+    h.update(doc_ids.numpy().tobytes())
+    return h.hexdigest()
 
 
 def combine_probs(logits, mem_probs, alpha):
