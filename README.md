@@ -508,6 +508,11 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    (NLL 3.7496, daydream 24%, 3 snaps), stress ends 0. Calibrated snaps make snapping fire and rescue the
    cortisol-only and mixed controllers to baseline, but do not beat fixed focus; snap accuracy is weak/small-n
    (0/1 in-dist, 1/3 paraphrase).
+   **Snap-threshold sweep** (`snap_sweep_eval.py`, mixed controller, train-assoc percentiles 50–95): accuracy
+   stays at baseline **.4583 ind / .3021 paraphrase** for pcts 50–90 (pct95 drops to .4479 in-dist); minor NLL
+   improvements only (pct90 in-dist 2.3172 vs 2.3194 baseline; pct50 paraphrase 3.7227 vs 3.7300), with daydream
+   10%–40% and snap accuracy 0–.5. Threshold calibration alone cannot beat fixed focus — association quality /
+   controller dynamics are the limiter.
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage
