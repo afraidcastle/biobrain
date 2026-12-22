@@ -1,0 +1,314 @@
+{
+  "meta": {
+    "name": "biobrain_paraphrase_probe_v1",
+    "source": "hand-authored paraphrase stress set over the 4 stored books + absent-book negatives",
+    "split_rule": "single probe split",
+    "counts": {
+      "total": 16,
+      "positives": 11,
+      "negatives": 5,
+      "by_type": {
+        "paraphrase_author": 9,
+        "paraphrase_passage": 2,
+        "paraphrase_negative": 5
+      },
+      "mean_lexical_overlap_fraction_pos": 0.941,
+      "zero_overlap_positives": 0
+    },
+    "notes": "Hand-authored stress probe; not for tuning a lexical retriever. Rewordings share few/no content words with source text; absent-book negatives test over-eager matching."
+  },
+  "items": [
+    {
+      "id": "paraphrase-000",
+      "type": "paraphrase_author",
+      "split": "probe",
+      "query": "Who penned the long nineteenth-century British novel about a court of equity and a fog-bound city?",
+      "negative": false,
+      "source": "hand-authored paraphrase stress probe",
+      "doc_title": "Bleak House",
+      "answer_keywords": [
+        "dickens"
+      ],
+      "lexical_overlap_terms": [
+        "bound",
+        "british",
+        "century",
+        "city",
+        "court",
+        "equity",
+        "fog",
+        "long"
+      ],
+      "overlap_fraction": 0.889
+    },
+    {
+      "id": "paraphrase-001",
+      "type": "paraphrase_author",
+      "split": "probe",
+      "query": "Who authored the story of an orphan girl raised by a harsh godmother and later employed as a companion?",
+      "negative": false,
+      "source": "hand-authored paraphrase stress probe",
+      "doc_title": "Bleak House",
+      "answer_keywords": [
+        "dickens"
+      ],
+      "lexical_overlap_terms": [
+        "companion",
+        "employed",
+        "girl",
+        "godmother",
+        "harsh",
+        "later",
+        "orphan",
+        "raised"
+      ],
+      "overlap_fraction": 1.0
+    },
+    {
+      "id": "paraphrase-002",
+      "type": "paraphrase_author",
+      "split": "probe",
+      "query": "Who wrote the Victorian novel about a Chancery lawsuit that drags on for generations?",
+      "negative": false,
+      "source": "hand-authored paraphrase stress probe",
+      "doc_title": "Bleak House",
+      "answer_keywords": [
+        "dickens"
+      ],
+      "lexical_overlap_terms": [
+        "chancery",
+        "drag",
+        "generation",
+        "lawsuit"
+      ],
+      "overlap_fraction": 0.8
+    },
+    {
+      "id": "paraphrase-003",
+      "type": "paraphrase_author",
+      "split": "probe",
+      "query": "Who created the young Gascon swordsman who goes to Paris to join the king's guards?",
+      "negative": false,
+      "source": "hand-authored paraphrase stress probe",
+      "doc_title": "three musketeers",
+      "answer_keywords": [
+        "dumas"
+      ],
+      "lexical_overlap_terms": [
+        "gascon",
+        "goe",
+        "guard",
+        "join",
+        "king",
+        "pari",
+        "swordsman",
+        "young"
+      ],
+      "overlap_fraction": 1.0
+    },
+    {
+      "id": "paraphrase-004",
+      "type": "paraphrase_author",
+      "split": "probe",
+      "query": "Who wrote the swashbuckling adventure about three friends and a young recruit in seventeenth-century France?",
+      "negative": false,
+      "source": "hand-authored paraphrase stress probe",
+      "doc_title": "three musketeers",
+      "answer_keywords": [
+        "dumas"
+      ],
+      "lexical_overlap_terms": [
+        "adventure",
+        "century",
+        "france",
+        "friend",
+        "recruit",
+        "seventeenth",
+        "three",
+        "young"
+      ],
+      "overlap_fraction": 0.889
+    },
+    {
+      "id": "paraphrase-005",
+      "type": "paraphrase_author",
+      "split": "probe",
+      "query": "Who is the author of the provincial English novel about a young woman's unhappy first marriage and reformist ambitions?",
+      "negative": false,
+      "source": "hand-authored paraphrase stress probe",
+      "doc_title": "Middlemarch",
+      "answer_keywords": [
+        "eliot"
+      ],
+      "lexical_overlap_terms": [
+        "ambition",
+        "english",
+        "first",
+        "marriage",
+        "provincial",
+        "unhappy",
+        "woman",
+        "young"
+      ],
+      "overlap_fraction": 0.889
+    },
+    {
+      "id": "paraphrase-006",
+      "type": "paraphrase_author",
+      "split": "probe",
+      "query": "Who wrote the story of a small-town doctor whose modern ideas put him at odds with his neighbours?",
+      "negative": false,
+      "source": "hand-authored paraphrase stress probe",
+      "doc_title": "Middlemarch",
+      "answer_keywords": [
+        "eliot"
+      ],
+      "lexical_overlap_terms": [
+        "doctor",
+        "him",
+        "idea",
+        "modern",
+        "odd",
+        "put",
+        "small",
+        "town"
+      ],
+      "overlap_fraction": 0.889
+    },
+    {
+      "id": "paraphrase-007",
+      "type": "paraphrase_author",
+      "split": "probe",
+      "query": "Who translated the Old English heroic poem about a warrior who defeats a monster and its mother?",
+      "negative": false,
+      "source": "hand-authored paraphrase stress probe",
+      "doc_title": "Beowulf",
+      "answer_keywords": [
+        "hall",
+        "lesslie"
+      ],
+      "lexical_overlap_terms": [
+        "defeat",
+        "english",
+        "heroic",
+        "its",
+        "monster",
+        "mother",
+        "old",
+        "poem",
+        "warrior"
+      ],
+      "overlap_fraction": 1.0
+    },
+    {
+      "id": "paraphrase-008",
+      "type": "paraphrase_author",
+      "split": "probe",
+      "query": "Who translated the epic poem about a Swedish hero who comes to help a Danish king?",
+      "negative": false,
+      "source": "hand-authored paraphrase stress probe",
+      "doc_title": "Beowulf",
+      "answer_keywords": [
+        "hall",
+        "lesslie"
+      ],
+      "lexical_overlap_terms": [
+        "come",
+        "danish",
+        "epic",
+        "help",
+        "hero",
+        "king",
+        "poem",
+        "swedish"
+      ],
+      "overlap_fraction": 1.0
+    },
+    {
+      "id": "paraphrase-009",
+      "type": "paraphrase_passage",
+      "split": "probe",
+      "query": "In which book does a ward of the court live with her guardian and his young cousins?",
+      "negative": false,
+      "source": "hand-authored paraphrase stress probe",
+      "doc_title": "Bleak House",
+      "answer_keywords": [
+        "esther",
+        "jarndyce",
+        "bleak"
+      ],
+      "lexical_overlap_terms": [
+        "court",
+        "cousin",
+        "guardian",
+        "live",
+        "ward",
+        "young"
+      ],
+      "overlap_fraction": 1.0
+    },
+    {
+      "id": "paraphrase-010",
+      "type": "paraphrase_passage",
+      "split": "probe",
+      "query": "In which book does a queen appear beside a warrior king in a great hall?",
+      "negative": false,
+      "source": "hand-authored paraphrase stress probe",
+      "doc_title": "Beowulf",
+      "answer_keywords": [
+        "queen",
+        "hygd",
+        "wealhtheow"
+      ],
+      "lexical_overlap_terms": [
+        "beside",
+        "great",
+        "hall",
+        "king",
+        "queen",
+        "warrior"
+      ],
+      "overlap_fraction": 1.0
+    },
+    {
+      "id": "paraphrase-011",
+      "type": "paraphrase_negative",
+      "split": "probe",
+      "query": "Who wrote the story about a detective solving crimes in Victorian London?",
+      "negative": true,
+      "source": "hand-authored paraphrase stress probe"
+    },
+    {
+      "id": "paraphrase-012",
+      "type": "paraphrase_negative",
+      "split": "probe",
+      "query": "Which book follows a young boy and an escaped enslaved man travelling down a river?",
+      "negative": true,
+      "source": "hand-authored paraphrase stress probe"
+    },
+    {
+      "id": "paraphrase-013",
+      "type": "paraphrase_negative",
+      "split": "probe",
+      "query": "Which poem tells of pilgrims travelling to Canterbury?",
+      "negative": true,
+      "source": "hand-authored paraphrase stress probe"
+    },
+    {
+      "id": "paraphrase-014",
+      "type": "paraphrase_negative",
+      "split": "probe",
+      "query": "Who wrote the novel about a sea captain obsessed with hunting a white whale?",
+      "negative": true,
+      "source": "hand-authored paraphrase stress probe"
+    },
+    {
+      "id": "paraphrase-015",
+      "type": "paraphrase_negative",
+      "split": "probe",
+      "query": "Who wrote the story of a poor orphan boy who becomes a gentleman in nineteenth-century London?",
+      "negative": true,
+      "source": "hand-authored paraphrase stress probe"
+    }
+  ]
+}

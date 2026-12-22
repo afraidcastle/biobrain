@@ -30,7 +30,7 @@ this that these those there here what who whom whose which when where why how te
 book books text passage passages story stories say says said
 character characters called named person people
 mentions mention featuring features feature contains containing includes including appears appear appeared""".split())
-AUTHOR_WORDS = {"wrote", "write", "written", "author", "authors", "writer", "novel", "novelist",
+AUTHOR_WORDS = {"wrote", "write", "written", "authored", "author", "authors", "writer", "novel", "novelist",
                 "translated", "translate", "translator", "translation",
                 "created", "create", "creator", "penned"}
 _SENT_RE = re.compile(r"[^.!?\n][^.!?]{20,360}[.!?]")
@@ -62,9 +62,9 @@ def tokenize(text: str) -> list[str]:
 
 
 _AUTHOR_Q_RE = re.compile(
-    r"^\s*(who|whom|which|what|name)\b[^.?!]{0,60}\b(wrote|write|written|author|authors|writer|novelist|"
+    r"^\s*(who|whom|which|what|name)\b[^.?!]{0,60}\b(wrote|write|written|author\w*|writer|novelist|"
     r"created|create|creator|penned|translat\w*)\b"
-    r"|\b(written|translated|created|penned)\s+by\b"
+    r"|\b(written|authored|translated|created|penned)\s+by\b"
     r"|\b(author|writer|translator)\s+(of|for)\b", re.I)
 
 
@@ -132,10 +132,14 @@ class QuoteIndex:
 
     @staticmethod
     def _header_snippet(text: str) -> str:
-        lines = [ln.strip() for ln in text[:800].splitlines() if ln.strip()]
+        lines = [ln.strip() for ln in text[:1000].splitlines() if ln.strip()]
         kept, total = [], 0
         for ln in lines:
-            if ln.lower().startswith(("contents", "chapter", "preface", "table of contents")):
+            low = ln.lower()
+            if low.startswith(("produced by", "transcriber", "project gutenberg", "credits",
+                               "language:", "online distributed", "[illustration")):
+                continue
+            if low.startswith(("contents", "chapter", "preface", "table of contents")):
                 break
             kept.append(ln)
             total += len(ln) + 1
@@ -167,6 +171,9 @@ class QuoteIndex:
             for m in _SENT_RE.finditer(text):
                 sent = re.sub(r"\s+", " ", m.group(0)).strip()
                 low = sent.lower()
+                if any(x in low for x in ("project gutenberg", "produced by", "proofreading",
+                                          "transcriber", "copyright", "***")):
+                    continue
                 if 25 <= len(sent) <= 360 and low not in seen:
                     seen.add(low)
                     self._add_snippet(doc_id, info, "sentence", sent)
@@ -176,6 +183,9 @@ class QuoteIndex:
                 self.df[t] = self.df.get(t, 0) + 1
         n = max(1, len(self.snippets))
         self.avgdl = sum(s["length"] for s in self.snippets) / n
+        self.doc_vocab: dict[str, set] = {}
+        for s in self.snippets:
+            self.doc_vocab.setdefault(s["doc_id"], set()).update(s["tokens"])
 
     # ---------- hybrid memory signal ----------
     @staticmethod
@@ -253,31 +263,51 @@ class QuoteIndex:
             results.append(r)
         results.sort(key=lambda r: (-r["score"], r["kind"] != "header"))
 
-        # Author/translator intent routes to the title-page header of the best-supported book.
+        # Author/translator intent routes to the title-page header of the best-supported book
+        # using document-level IDF-weighted term coverage (paraphrases rarely fit one sentence).
         if author_q and results:
-            top_doc = results[0]["doc_id"]
-            doc_cov = max((r["coverage"] for r in results if r["doc_id"] == top_doc), default=0.0)
-            if doc_cov >= min_cov:
-                header = next((s for s in self.snippets
-                               if s["doc_id"] == top_doc and s["kind"] == "header"), None)
-                if header is not None:
-                    hr = self._score_snippet(header, terms, author_q, mem, memory_weight)
-                    if hr is None:
-                        hr = {
-                            "doc_id": header["doc_id"], "title": header["title"],
-                            "source": header["source"], "id": header["id"], "url": header["url"],
-                            "kind": "header", "quote": header["quote"],
-                            "score": round(results[0]["score"] + 8.0, 4), "lexical": 0.0,
-                            "memory_sim": round(mem.get(top_doc, 0.0), 4),
-                            "memory_bonus": round(memory_weight * max(0.0, mem.get(top_doc, 0.0) - 0.5) * 2.0, 4),
-                            "coverage": doc_cov,
-                        }
-                    else:
-                        hr["score"] = round(max(hr["score"], results[0]["score"] + 8.0), 4)
-                        hr["coverage"] = max(hr["coverage"], doc_cov)
-                    hr["confident"] = bool(hr["coverage"] >= min_cov and hr["score"] >= min_scr)
-                    results = [hr] + [r for r in results
-                                      if not (r["doc_id"] == top_doc and r["kind"] == "header")]
+            qset = set(terms)
+            n = len(self.snippets)
+            idf = {}
+            for t in qset:
+                df = self.df.get(t, 0)
+                idf[t] = math.log(1.0 + (n - df + 0.5) / (df + 0.5))
+            idf_all = sum(idf.values()) or 1.0
+            doc_best = None
+            for did, vocab in self.doc_vocab.items():
+                matched = [t for t in qset if t in vocab]
+                if not matched:
+                    continue
+                wcov = sum(idf[t] for t in matched) / idf_all
+                doc_lex = max((r["lexical"] for r in results if r["doc_id"] == did), default=0.0)
+                key = (round(wcov, 4), doc_lex)
+                if doc_best is None or key > doc_best[0]:
+                    doc_best = (key, did, wcov)
+            if doc_best is not None:
+                _, top_doc, doc_wcov = doc_best
+                if doc_wcov >= min_cov:
+                    header = next((s for s in self.snippets
+                                   if s["doc_id"] == top_doc and s["kind"] == "header"), None)
+                    if header is not None:
+                        hr = self._score_snippet(header, terms, author_q, mem, memory_weight)
+                        top_doc_result = next((r for r in results if r["doc_id"] == top_doc), None)
+                        base_score = top_doc_result["score"] if top_doc_result else 0.0
+                        if hr is None:
+                            hr = {
+                                "doc_id": header["doc_id"], "title": header["title"],
+                                "source": header["source"], "id": header["id"], "url": header["url"],
+                                "kind": "header", "quote": header["quote"],
+                                "score": round(base_score + 8.0, 4), "lexical": 0.0,
+                                "memory_sim": round(mem.get(top_doc, 0.0), 4),
+                                "memory_bonus": round(memory_weight * max(0.0, mem.get(top_doc, 0.0) - 0.5) * 2.0, 4),
+                                "coverage": round(doc_wcov, 3),
+                            }
+                        else:
+                            hr["score"] = round(max(hr["score"], base_score + 8.0), 4)
+                            hr["coverage"] = round(max(hr["coverage"], doc_wcov), 3)
+                        hr["confident"] = bool(hr["coverage"] >= min_cov and hr["score"] >= min_scr)
+                        results = [hr] + [r for r in results
+                                          if not (r["doc_id"] == top_doc and r["kind"] == "header")]
 
         out, seen = [], set()
         for r in results:

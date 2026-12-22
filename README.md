@@ -143,6 +143,14 @@ Protocol v2: BPB (bits/byte) primary; 200k val tokens; n-gram baselines fit on 5
   Caveat: auto-generated templates/cloze guarantee lexical overlap with the source span, so this tests the extractive
   retriever on its intended family, not open-domain paraphrase/semantic QA; the primary set was also debugged during
   construction (possessive entities, stopword stemming, author-intent over-trigger).
+- **Hard QA probes (P45)**: `build_qa_set.py --book-ids 1661,2465,5122,59892` builds `qa_set_unseen.json` on 4
+  **unseen stream books** (Sherlock Holmes, Carmen, Trail of the Lonesome Pine, Changeling; seed 31337; negatives from the
+  other books): **164/164 lexical** (`qa_set_unseen_results.json`). `build_paraphrase_set.py` builds `paraphrase_qa.json`:
+  16 hand-authored stress items (9 author paraphrases, 2 passage paraphrases, 5 absent-book negatives).
+  Document-level IDF-weighted author routing + Gutenberg boilerplate cleanup lifted paraphrase score **5/16 → 10/16**
+  (6/9 author, 0/2 passage, 4/5 negatives abstain; `paraphrase_qa_results.json`). Remaining misses are semantic
+  collisions (e.g., generic vocabulary matching the wrong book; orphan-boy negative matching Middlemarch) — evidence
+  that deeper paraphrase QA needs embeddings or a trained span/QA readout, not more lexical rules.
 
 ### Migrated brain layer for `rental_8k` (`migrate_cortex.py --tag 8k`)
 - **Episodic store**: raw `cortex_v2/episodic_memory_8k.pt` = 31,872 SDR episodes / 4 stream books, 2.14 MB;

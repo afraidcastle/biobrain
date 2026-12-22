@@ -32,13 +32,23 @@ AUTHORS = {
     "1257": {"name": "Alexandre Dumas", "kw": ["dumas"], "role": "author"},
     "145": {"name": "George Eliot", "kw": ["eliot"], "role": "author"},
     "16328": {"name": "J. Lesslie Hall", "kw": ["lesslie", "hall"], "role": "translator"},
+    # Unseen-book evaluation books (not in the active 16k episodic store)
+    "1661": {"name": "Arthur Conan Doyle", "kw": ["doyle", "conan"], "role": "author",
+             "title": "The Adventures of Sherlock Holmes"},
+    "2465": {"name": "Prosper Merimee", "kw": ["merimee"], "role": "author", "title": "Carmen"},
+    "5122": {"name": "John Fox, Jr.", "kw": ["fox"], "role": "author",
+             "title": "The Trail of the Lonesome Pine"},
+    "59892": {"name": "Donn Byrne", "kw": ["byrne"], "role": "author",
+              "title": "Changeling and Other Stories"},
 }
+UNSEEN_BOOK_IDS = ["1661", "2465", "5122", "59892"]
 
 BAD_SENTENCE_MARKERS = (
     "project gutenberg", "gutenberg", "ebook", "copyright", "transcriber", "***",
     "illustration", "footnote", "contents", "chapter", "preface", "table of ",
     "produced by", "distributed proofreading", "proofreading team", "online distributed",
     "language:", "credits", "end of the project", "start of the project",
+    "publishers", "publisher", "printed by",
 )
 COMMON_CAPS = set("""the a an and or but if of in on at to for with about from by as is are was were be been being
 do does did can could would should will shall may might must i you he she it we they his her their our your my me
@@ -80,21 +90,39 @@ def split_for(counter: int) -> str:
     return "test" if counter % 10 in (0, 3, 7) else "dev"
 
 
-def build(seed=None, out_path=None, name="biobrain_extractive_qa_v1"):
+def build(seed=None, out_path=None, name="biobrain_extractive_qa_v1", book_ids=None):
     seed = SEED if seed is None else int(seed)
     rng = random.Random(seed)
-    docs = load_docs_from_store(DEFAULT_STORE)
     stream_dir = Path(DEFAULT_STREAM_DIR)
     indexed = {}
-    for doc_id, info in docs.items():
-        bid = str(info.get("id"))
-        p = stream_dir / f"pg{bid}.txt"
-        indexed[str(doc_id)] = {
-            "doc_id": str(doc_id), "id": bid, "title": info.get("title", ""),
-            "text": _clean_text(p.read_text(encoding="utf-8", errors="ignore")),
-            "url": info.get("url", ""),
-        }
-    indexed_ids = {v["id"] for v in indexed.values()}
+    if book_ids:
+        book_ids = [str(x) for x in book_ids]
+        meta_pre = {}
+        for i, bid in enumerate(book_ids):
+            a = AUTHORS[bid]
+            p = stream_dir / f"pg{bid}.txt"
+            assert p.exists(), f"missing stream book pg{bid}.txt"
+            indexed[str(i)] = {
+                "doc_id": str(i), "id": bid, "title": a["title"],
+                "text": _clean_text(p.read_text(encoding="utf-8", errors="ignore")),
+                "url": f"https://www.gutenberg.org/ebooks/{bid}",
+            }
+            meta_pre[bid] = "unseen"
+        indexed_ids = set(book_ids)
+        store_mode = False
+    else:
+        docs = load_docs_from_store(DEFAULT_STORE)
+        for doc_id, info in docs.items():
+            bid = str(info.get("id"))
+            p = stream_dir / f"pg{bid}.txt"
+            indexed[str(doc_id)] = {
+                "doc_id": str(doc_id), "id": bid, "title": info.get("title", ""),
+                "text": _clean_text(p.read_text(encoding="utf-8", errors="ignore")),
+                "url": info.get("url", ""),
+            }
+        indexed_ids = {v["id"] for v in indexed.values()}
+        book_ids = [v["id"] for v in indexed.values()]
+        store_mode = True
     unindexed_files = [p for p in sorted(stream_dir.glob("pg*.txt"))
                        if p.stem.replace("pg", "") not in indexed_ids]
     assert len(indexed) == 4 and unindexed_files, "expected 4 indexed books and unindexed stream books"
@@ -309,8 +337,11 @@ def build(seed=None, out_path=None, name="biobrain_extractive_qa_v1"):
     meta = {
         "name": name,
         "seed": seed,
-        "source": "4 indexed stored books (Bleak House, The Three Musketeers, Middlemarch, Beowulf)",
-        "negatives_source": "12 unindexed stream books + absent-term vocabulary",
+        "index_mode": "unseen_stream" if book_ids and not store_mode else "active_store",
+        "book_ids": list(book_ids),
+        "source": "4 indexed books: " + ", ".join(
+            f"{d['title']} (pg{d['id']})" for d in indexed.values()),
+        "negatives_source": f"{len(unindexed_files)} non-indexed stream books + absent-term vocabulary",
         "split_rule": "per-type rounded 70/30 (test when counter % 10 in {0,3,7})",
         "counts": {
             "total": len(items),
@@ -352,5 +383,7 @@ if __name__ == "__main__":
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--out", default=str(ROOT / "qa_set.json"))
     ap.add_argument("--name", default="biobrain_extractive_qa_v1")
+    ap.add_argument("--book-ids", default="", help="comma-separated stream book ids for unseen-book QA")
     args = ap.parse_args()
-    build(args.seed, args.out, args.name)
+    bids = [x.strip() for x in args.book_ids.split(",") if x.strip()] or None
+    build(args.seed, args.out, args.name, book_ids=bids)

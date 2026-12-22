@@ -2,8 +2,15 @@
   "meta": {
     "name": "biobrain_extractive_qa_v1_holdout",
     "seed": 77777,
-    "source": "4 indexed stored books (Bleak House, The Three Musketeers, Middlemarch, Beowulf)",
-    "negatives_source": "12 unindexed stream books + absent-term vocabulary",
+    "index_mode": "active_store",
+    "book_ids": [
+      "1023",
+      "1257",
+      "145",
+      "16328"
+    ],
+    "source": "4 indexed books: Bleak House (pg1023), The three musketeers (pg1257), Middlemarch (pg145), Beowulf: An Anglo-Saxon Epic Poem (pg16328)",
+    "negatives_source": "12 non-indexed stream books + absent-term vocabulary",
     "split_rule": "per-type rounded 70/30 (test when counter % 10 in {0,3,7})",
     "counts": {
       "total": 163,
@@ -1505,15 +1512,15 @@
       "id": "cloze-010",
       "type": "cloze",
       "split": "test",
-      "query": "It was with him she agreed, and not with me; he even has in his pocket a letter from that person, who attaches great importance to you, as I have ____ him say.",
+      "query": "\" She then went out by the same door, which she locked, so that the duke found himself literally a ____.",
       "doc_id": "1",
       "doc_title": "The three musketeers",
       "id_": "1257",
       "answer_keywords": [
-        "heard"
+        "prisoner"
       ],
-      "answer_span": "It was with him she agreed, and not with me; he even has in his pocket a letter from that person, who attaches great importance to you, as I have heard him say.",
-      "answer_word": "heard",
+      "answer_span": "\" She then went out by the same door, which she locked, so that the duke found himself literally a prisoner.",
+      "answer_word": "prisoner",
       "negative": false,
       "source": "masked content word"
     },
@@ -1521,15 +1528,15 @@
       "id": "cloze-011",
       "type": "cloze",
       "split": "dev",
-      "query": "\" \"Now, there is one,\" said Kitty, \"who appears to me quite a different ____ of a man from that poor Monsieur d'Artagnan.",
+      "query": "\" \"Oh, yes; but Madame has not conciliated that little woman he was so ____ of.",
       "doc_id": "1",
       "doc_title": "The three musketeers",
       "id_": "1257",
       "answer_keywords": [
-        "sort"
+        "fond"
       ],
-      "answer_span": "\" \"Now, there is one,\" said Kitty, \"who appears to me quite a different sort of a man from that poor Monsieur d'Artagnan.",
-      "answer_word": "sort",
+      "answer_span": "\" \"Oh, yes; but Madame has not conciliated that little woman he was so fond of.",
+      "answer_word": "fond",
       "negative": false,
       "source": "masked content word"
     },
@@ -1537,15 +1544,15 @@
       "id": "cloze-012",
       "type": "cloze",
       "split": "dev",
-      "query": "Coquenard ____ from a very small stone bottle the third of a glass for each of the young men, served himself in about the same proportion, and passed the bottle to Porthos and Mme.",
+      "query": "I will see about the continuation of it, and tomorrow I hope you will be satisfied with the corrections I shall have made in ____ of your advice.",
       "doc_id": "1",
       "doc_title": "The three musketeers",
       "id_": "1257",
       "answer_keywords": [
-        "poured"
+        "consequence"
       ],
-      "answer_span": "Coquenard poured from a very small stone bottle the third of a glass for each of the young men, served himself in about the same proportion, and passed the bottle to Porthos and Mme.",
-      "answer_word": "poured",
+      "answer_span": "I will see about the continuation of it, and tomorrow I hope you will be satisfied with the corrections I shall have made in consequence of your advice.",
+      "answer_word": "consequence",
       "negative": false,
       "source": "masked content word"
     },
@@ -1553,15 +1560,15 @@
       "id": "cloze-013",
       "type": "cloze",
       "split": "test",
-      "query": "Bonacieux; I say that I ____ reflected; I renew the affair; I obtain the letter, and I run directly to the cardinal.",
+      "query": "Felton ____ he heard the singing of the angel who consoled the three Hebrews in the furnace.",
       "doc_id": "1",
       "doc_title": "The three musketeers",
       "id_": "1257",
       "answer_keywords": [
-        "have"
+        "believed"
       ],
-      "answer_span": "Bonacieux; I say that I have reflected; I renew the affair; I obtain the letter, and I run directly to the cardinal.",
-      "answer_word": "have",
+      "answer_span": "Felton believed he heard the singing of the angel who consoled the three Hebrews in the furnace.",
+      "answer_word": "believed",
       "negative": false,
       "source": "masked content word"
     },
@@ -1569,15 +1576,15 @@
       "id": "cloze-014",
       "type": "cloze",
       "split": "dev",
-      "query": "D'Artagnan then cast an anxious and ____ glance over the field of battle.",
+      "query": "D'Artagnan ____ cast an anxious and rapid glance over the field of battle.",
       "doc_id": "1",
       "doc_title": "The three musketeers",
       "id_": "1257",
       "answer_keywords": [
-        "rapid"
+        "then"
       ],
       "answer_span": "D'Artagnan then cast an anxious and rapid glance over the field of battle.",
-      "answer_word": "rapid",
+      "answer_word": "then",
       "negative": false,
       "source": "masked content word"
     },
@@ -1585,15 +1592,15 @@
       "id": "cloze-015",
       "type": "cloze",
       "split": "dev",
-      "query": "____ made his way through the crowd, advanced toward the host, and pronounced the word \"Forward!",
+      "query": "It had glided down it, tearing the robe, and had ____ slantingly between the flesh and the ribs.",
       "doc_id": "1",
       "doc_title": "The three musketeers",
       "id_": "1257",
       "answer_keywords": [
-        "d'artagnan"
+        "penetrated"
       ],
-      "answer_span": "D'Artagnan made his way through the crowd, advanced toward the host, and pronounced the word \"Forward!",
-      "answer_word": "D'Artagnan",
+      "answer_span": "It had glided down it, tearing the robe, and had penetrated slantingly between the flesh and the ribs.",
+      "answer_word": "penetrated",
       "negative": false,
       "source": "masked content word"
     },
@@ -1601,15 +1608,15 @@
       "id": "cloze-016",
       "type": "cloze",
       "split": "dev",
-      "query": "At that time it was believed that the separation of the Musketeers and the Guards would be but momentary, the king ____ his Parliament that very day and proposing to set out the day after.",
+      "query": "I ____ all the walls, in the hopes of discovering a door, but everywhere the walls returned a full and flat sound.",
       "doc_id": "1",
       "doc_title": "The three musketeers",
       "id_": "1257",
       "answer_keywords": [
-        "holding"
+        "sounded"
       ],
-      "answer_span": "At that time it was believed that the separation of the Musketeers and the Guards would be but momentary, the king holding his Parliament that very day and proposing to set out the day after.",
-      "answer_word": "holding",
+      "answer_span": "I sounded all the walls, in the hopes of discovering a door, but everywhere the walls returned a full and flat sound.",
+      "answer_word": "sounded",
       "negative": false,
       "source": "masked content word"
     },
@@ -1617,15 +1624,15 @@
       "id": "cloze-017",
       "type": "cloze",
       "split": "test",
-      "query": "Then the idea seized him that he had read incorrectly, and that the appointment was for eleven ____.",
+      "query": "She also recollected the furious and imprudent attack she had made upon ____ when he spared the life of her brother.",
       "doc_id": "1",
       "doc_title": "The three musketeers",
       "id_": "1257",
       "answer_keywords": [
-        "o'clock"
+        "d'artagnan"
       ],
-      "answer_span": "Then the idea seized him that he had read incorrectly, and that the appointment was for eleven o'clock.",
-      "answer_word": "o'clock",
+      "answer_span": "She also recollected the furious and imprudent attack she had made upon D'Artagnan when he spared the life of her brother.",
+      "answer_word": "D'Artagnan",
       "negative": false,
       "source": "masked content word"
     },
@@ -1633,15 +1640,15 @@
       "id": "cloze-018",
       "type": "cloze",
       "split": "dev",
-      "query": "\"If you are willing, gentlemen, I will sleep ____ your doorway, and you will then be certain that nobody can reach you.",
+      "query": "They had just prepared their beds and barricaded their door within, when someone knocked at the yard shutter; they demanded who was there, and recognizing the voices of their lackeys, ____ the shutter.",
       "doc_id": "1",
       "doc_title": "The three musketeers",
       "id_": "1257",
       "answer_keywords": [
-        "across"
+        "opened"
       ],
-      "answer_span": "\"If you are willing, gentlemen, I will sleep across your doorway, and you will then be certain that nobody can reach you.",
-      "answer_word": "across",
+      "answer_span": "They had just prepared their beds and barricaded their door within, when someone knocked at the yard shutter; they demanded who was there, and recognizing the voices of their lackeys, opened the shutter.",
+      "answer_word": "opened",
       "negative": false,
       "source": "masked content word"
     },
@@ -1649,15 +1656,15 @@
       "id": "cloze-019",
       "type": "cloze",
       "split": "dev",
-      "query": "She knew her brother-in-law to be a worthy gentleman, a bold ____, an intrepid player, enterprising with women, but by no means remarkable for his skill in intrigues.",
+      "query": "\"But tell me, my dear sister,\" replied he, \"what makes you ____ to England?",
       "doc_id": "1",
       "doc_title": "The three musketeers",
       "id_": "1257",
       "answer_keywords": [
-        "hunter"
+        "come"
       ],
-      "answer_span": "She knew her brother-in-law to be a worthy gentleman, a bold hunter, an intrepid player, enterprising with women, but by no means remarkable for his skill in intrigues.",
-      "answer_word": "hunter",
+      "answer_span": "\"But tell me, my dear sister,\" replied he, \"what makes you come to England?",
+      "answer_word": "come",
       "negative": false,
       "source": "masked content word"
     },
@@ -1665,15 +1672,15 @@
       "id": "cloze-020",
       "type": "cloze",
       "split": "test",
-      "query": "\"And would you not like to be the one person who believed in that man's innocence, if the rest of the ____ belied him?",
+      "query": "I would not believe anything worse of him except under ____ proof.",
       "doc_id": "2",
       "doc_title": "Middlemarch",
       "id_": "145",
       "answer_keywords": [
-        "world"
+        "stringent"
       ],
-      "answer_span": "\"And would you not like to be the one person who believed in that man's innocence, if the rest of the world belied him?",
-      "answer_word": "world",
+      "answer_span": "I would not believe anything worse of him except under stringent proof.",
+      "answer_word": "stringent",
       "negative": false,
       "source": "masked content word"
     },
@@ -1681,15 +1688,15 @@
       "id": "cloze-021",
       "type": "cloze",
       "split": "dev",
-      "query": "The lad loves Mary, and a ____ love for a good woman is a great thing, Susan.",
+      "query": "Many who knew her, thought it a pity that so substantive and rare a creature should have been absorbed into the ____ of another, and be only known in a certain circle as a wife and mother.",
       "doc_id": "2",
       "doc_title": "Middlemarch",
       "id_": "145",
       "answer_keywords": [
-        "true"
+        "life"
       ],
-      "answer_span": "The lad loves Mary, and a true love for a good woman is a great thing, Susan.",
-      "answer_word": "true",
+      "answer_span": "Many who knew her, thought it a pity that so substantive and rare a creature should have been absorbed into the life of another, and be only known in a certain circle as a wife and mother.",
+      "answer_word": "life",
       "negative": false,
       "source": "masked content word"
     },
@@ -1697,15 +1704,15 @@
       "id": "cloze-022",
       "type": "cloze",
       "split": "dev",
-      "query": "Considering he's a son of somebody, he might have got a woman with good blood in her veins, and not too ____, who would have put up with his profession.",
+      "query": "He can't bear to be a ____, and Mary says she won't have him if he is one; and the lad would like to be under me and give his mind to business.",
       "doc_id": "2",
       "doc_title": "Middlemarch",
       "id_": "145",
       "answer_keywords": [
-        "young"
+        "clergyman"
       ],
-      "answer_span": "Considering he's a son of somebody, he might have got a woman with good blood in her veins, and not too young, who would have put up with his profession.",
-      "answer_word": "young",
+      "answer_span": "He can't bear to be a clergyman, and Mary says she won't have him if he is one; and the lad would like to be under me and give his mind to business.",
+      "answer_word": "clergyman",
       "negative": false,
       "source": "masked content word"
     },
@@ -1713,15 +1720,15 @@
       "id": "cloze-023",
       "type": "cloze",
       "split": "test",
-      "query": "And now there's a ____, petty feud set up against the thing in the town, by certain persons who want to make it a failure.",
+      "query": "\" She spoke and wept with that gentleness which makes such words and tears ____ over a loving-hearted man.",
       "doc_id": "2",
       "doc_title": "Middlemarch",
       "id_": "145",
       "answer_keywords": [
-        "mean"
+        "omnipotent"
       ],
-      "answer_span": "And now there's a mean, petty feud set up against the thing in the town, by certain persons who want to make it a failure.",
-      "answer_word": "mean",
+      "answer_span": "\" She spoke and wept with that gentleness which makes such words and tears omnipotent over a loving-hearted man.",
+      "answer_word": "omnipotent",
       "negative": false,
       "source": "masked content word"
     },
@@ -1729,15 +1736,15 @@
       "id": "cloze-024",
       "type": "cloze",
       "split": "dev",
-      "query": "If it had not been for that, Casaubon would not have had so much ____ by half.",
+      "query": "____ the town would almost take trouble for the sake of thwarting him.",
       "doc_id": "2",
       "doc_title": "Middlemarch",
       "id_": "145",
       "answer_keywords": [
-        "money"
+        "half"
       ],
-      "answer_span": "If it had not been for that, Casaubon would not have had so much money by half.",
-      "answer_word": "money",
+      "answer_span": "Half the town would almost take trouble for the sake of thwarting him.",
+      "answer_word": "Half",
       "negative": false,
       "source": "masked content word"
     },
@@ -1745,15 +1752,15 @@
       "id": "cloze-025",
       "type": "cloze",
       "split": "dev",
-      "query": "It was easy for him to settle what was due from him to ____ by inquiring what were God's intentions with regard to himself.",
+      "query": "I believe he went himself to ____ out his cousins, and see what he could do for them.",
       "doc_id": "2",
       "doc_title": "Middlemarch",
       "id_": "145",
       "answer_keywords": [
-        "others"
+        "find"
       ],
-      "answer_span": "It was easy for him to settle what was due from him to others by inquiring what were God's intentions with regard to himself.",
-      "answer_word": "others",
+      "answer_span": "I believe he went himself to find out his cousins, and see what he could do for them.",
+      "answer_word": "find",
       "negative": false,
       "source": "masked content word"
     },
@@ -1761,15 +1768,15 @@
       "id": "cloze-026",
       "type": "cloze",
       "split": "dev",
-      "query": "I ____ wish to bring up particulars against him; but he will make a little attendance here go as far as he can.",
+      "query": "Death and other striking dispositions, such as ____ trustfulness, had come; and Bulstrode would have adopted Cromwell's words—\"Do you call these bare events?",
       "doc_id": "2",
       "doc_title": "Middlemarch",
       "id_": "145",
       "answer_keywords": [
-        "don't"
+        "feminine"
       ],
-      "answer_span": "I don't wish to bring up particulars against him; but he will make a little attendance here go as far as he can.",
-      "answer_word": "don't",
+      "answer_span": "Death and other striking dispositions, such as feminine trustfulness, had come; and Bulstrode would have adopted Cromwell's words—\"Do you call these bare events?",
+      "answer_word": "feminine",
       "negative": false,
       "source": "masked content word"
     },
@@ -1777,15 +1784,15 @@
       "id": "cloze-027",
       "type": "cloze",
       "split": "test",
-      "query": "\" Mary, standing by the fire, saw its red ____ falling on the old man, propped up on his pillows and bed-rest, with his bony hand holding out the key, and the money lying on the quilt before him.",
+      "query": "And that ____ sort of religion is bad for the spirits—bad for the inside, eh?",
       "doc_id": "2",
       "doc_title": "Middlemarch",
       "id_": "145",
       "answer_keywords": [
-        "light"
+        "methodistical"
       ],
-      "answer_span": "\" Mary, standing by the fire, saw its red light falling on the old man, propped up on his pillows and bed-rest, with his bony hand holding out the key, and the money lying on the quilt before him.",
-      "answer_word": "light",
+      "answer_span": "And that methodistical sort of religion is bad for the spirits—bad for the inside, eh?",
+      "answer_word": "methodistical",
       "negative": false,
       "source": "masked content word"
     },
@@ -1793,15 +1800,15 @@
       "id": "cloze-028",
       "type": "cloze",
       "split": "dev",
-      "query": "What he had ____ chiefly was to see his friend Nick and family, and know all about the prosperity of a man to whom he was so much attached.",
+      "query": "She never ____ that vision of a man wanting to do as he liked at the last.",
       "doc_id": "2",
       "doc_title": "Middlemarch",
       "id_": "145",
       "answer_keywords": [
-        "wanted"
+        "forgot"
       ],
-      "answer_span": "What he had wanted chiefly was to see his friend Nick and family, and know all about the prosperity of a man to whom he was so much attached.",
-      "answer_word": "wanted",
+      "answer_span": "She never forgot that vision of a man wanting to do as he liked at the last.",
+      "answer_word": "forgot",
       "negative": false,
       "source": "masked content word"
     },
@@ -1809,15 +1816,15 @@
       "id": "cloze-029",
       "type": "cloze",
       "split": "dev",
-      "query": "But ____ reflected that if any of those high-bred cousins who were bores, should be induced to visit Middlemarch, they would see many things in her own family which might shock them.",
+      "query": "He had ____ said that he had turned out of the way to come to Middlemarch, just to look about him and see whether the neighborhood would suit him to live in.",
       "doc_id": "2",
       "doc_title": "Middlemarch",
       "id_": "145",
       "answer_keywords": [
-        "rosamond"
+        "frankly"
       ],
-      "answer_span": "But Rosamond reflected that if any of those high-bred cousins who were bores, should be induced to visit Middlemarch, they would see many things in her own family which might shock them.",
-      "answer_word": "Rosamond",
+      "answer_span": "He had frankly said that he had turned out of the way to come to Middlemarch, just to look about him and see whether the neighborhood would suit him to live in.",
+      "answer_word": "frankly",
       "negative": false,
       "source": "masked content word"
     },
@@ -1825,15 +1832,15 @@
       "id": "cloze-030",
       "type": "cloze",
       "split": "test",
-      "query": "While ____ is sleeping in a room somewhat apart [x] from the quarters of the other warriors, she seizes one of Hrothgar's favorite counsellors, and carries him off and devours him.",
+      "query": "Determined to leave ____ entirely purified, he arms himself, and goes down to look for the female monster.",
       "doc_id": "3",
       "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
       "id_": "16328",
       "answer_keywords": [
-        "beowulf"
+        "heorot"
       ],
-      "answer_span": "While Beowulf is sleeping in a room somewhat apart [x] from the quarters of the other warriors, she seizes one of Hrothgar's favorite counsellors, and carries him off and devours him.",
-      "answer_word": "Beowulf",
+      "answer_span": "Determined to leave Heorot entirely purified, he arms himself, and goes down to look for the female monster.",
+      "answer_word": "Heorot",
       "negative": false,
       "source": "masked content word"
     },
@@ -1841,15 +1848,15 @@
       "id": "cloze-031",
       "type": "cloze",
       "split": "dev",
-      "query": "'Tis said that he looks for[4] 55 The hoard in the earth, where old he is guarding The heathenish treasure; he'll be nowise the ____.",
+      "query": "E'en now some man of the murderer's progeny Exulting in ornaments enters the building, Boasts of his blood-shedding, offbeareth the jewel Which thou ____ wholly hold in possession!",
       "doc_id": "3",
       "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
       "id_": "16328",
       "answer_keywords": [
-        "better"
+        "shouldst"
       ],
-      "answer_span": "'Tis said that he looks for[4] 55 The hoard in the earth, where old he is guarding The heathenish treasure; he'll be nowise the better.",
-      "answer_word": "better",
+      "answer_span": "E'en now some man of the murderer's progeny Exulting in ornaments enters the building, Boasts of his blood-shedding, offbeareth the jewel Which thou shouldst wholly hold in possession!",
+      "answer_word": "shouldst",
       "negative": false,
       "source": "masked content word"
     },
@@ -1857,15 +1864,15 @@
       "id": "cloze-032",
       "type": "cloze",
       "split": "dev",
-      "query": "proposed to insert a comma after 'scír' (322), and to take 'hring-íren' as ____ 'ring-mail' and as parallel with 'gúð-byrne.",
+      "query": "The lord of the War-Geats [53] (He ____ not from battle) seized by the shoulder[2] The mother of Grendel; then mighty in struggle 65 Swung he his enemy, since his anger was kindled, That she fell to the floor.",
       "doc_id": "3",
       "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
       "id_": "16328",
       "answer_keywords": [
-        "meaning"
+        "shrank"
       ],
-      "answer_span": "proposed to insert a comma after 'scír' (322), and to take 'hring-íren' as meaning 'ring-mail' and as parallel with 'gúð-byrne.",
-      "answer_word": "meaning",
+      "answer_span": "The lord of the War-Geats [53] (He shrank not from battle) seized by the shoulder[2] The mother of Grendel; then mighty in struggle 65 Swung he his enemy, since his anger was kindled, That she fell to the floor.",
+      "answer_word": "shrank",
       "negative": false,
       "source": "masked content word"
     },
@@ -1873,15 +1880,15 @@
       "id": "cloze-033",
       "type": "cloze",
       "split": "test",
-      "query": "And to Beowulf granted The prince of the Ingwins, power over both, ____ war-steeds and weapons; bade him well to enjoy them.",
+      "query": "'Twas the wont of that people 55 To constantly ____ them equipped for the battle,[4] At home or marching--in either condition-- At seasons just such as necessity ordered As best for their ruler; that people was worthy.",
       "doc_id": "3",
       "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
       "id_": "16328",
       "answer_keywords": [
-        "o'er"
+        "keep"
       ],
-      "answer_span": "And to Beowulf granted The prince of the Ingwins, power over both, O'er war-steeds and weapons; bade him well to enjoy them.",
-      "answer_word": "O'er",
+      "answer_span": "'Twas the wont of that people 55 To constantly keep them equipped for the battle,[4] At home or marching--in either condition-- At seasons just such as necessity ordered As best for their ruler; that people was worthy.",
+      "answer_word": "keep",
       "negative": false,
       "source": "masked content word"
     },
@@ -1889,15 +1896,15 @@
       "id": "cloze-034",
       "type": "cloze",
       "split": "dev",
-      "query": "Towered the hall up High and horn-crested, huge between antlers: 30 It battle-waves bided, the blasting fire-demon; Ere ____ then from hottest hatred must sword-wrath Arise for a woman's husband and father.",
+      "query": "But the weeping is mentioned before the 'expectations': the tears may have been due to many emotions, especially gratitude, ____ for expression.",
       "doc_id": "3",
       "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
       "id_": "16328",
       "answer_keywords": [
-        "long"
+        "struggling"
       ],
-      "answer_span": "Towered the hall up High and horn-crested, huge between antlers: 30 It battle-waves bided, the blasting fire-demon; Ere long then from hottest hatred must sword-wrath Arise for a woman's husband and father.",
-      "answer_word": "long",
+      "answer_span": "But the weeping is mentioned before the 'expectations': the tears may have been due to many emotions, especially gratitude, struggling for expression.",
+      "answer_word": "struggling",
       "negative": false,
       "source": "masked content word"
     },
@@ -1905,15 +1912,15 @@
       "id": "cloze-035",
       "type": "cloze",
       "split": "dev",
-      "query": "15 And the ____ heirloom Unferth permit thou, The famed one to have, the heavy-sword splendid[1] The hard-edgèd weapon; with Hrunting to aid me, I shall gain me glory, or grim-death shall take me.",
+      "query": "After he has been ruling for fifty years, his own neighborhood is ____ harried by a fire-spewing dragon.",
       "doc_id": "3",
       "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
       "id_": "16328",
       "answer_keywords": [
-        "ancient"
+        "wofully"
       ],
-      "answer_span": "15 And the ancient heirloom Unferth permit thou, The famed one to have, the heavy-sword splendid[1] The hard-edgèd weapon; with Hrunting to aid me, I shall gain me glory, or grim-death shall take me.",
-      "answer_word": "ancient",
+      "answer_span": "After he has been ruling for fifty years, his own neighborhood is wofully harried by a fire-spewing dragon.",
+      "answer_word": "wofully",
       "negative": false,
       "source": "masked content word"
     },
@@ -1921,15 +1928,15 @@
       "id": "cloze-036",
       "type": "cloze",
       "split": "dev",
-      "query": "Gold-flashing sparkled 5 Webs on the walls then, of wonders a many To ____ of the heroes that look on such objects.",
+      "query": "Then the hard-edgèd weapon was heaved in the building,[3] 40 The brand o'er the benches, broad-lindens many Hand-fast were lifted; for helmet he recked not, For armor-net broad, whom terror laid ____ of.",
       "doc_id": "3",
       "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
       "id_": "16328",
       "answer_keywords": [
-        "each"
+        "hold"
       ],
-      "answer_span": "Gold-flashing sparkled 5 Webs on the walls then, of wonders a many To each of the heroes that look on such objects.",
-      "answer_word": "each",
+      "answer_span": "Then the hard-edgèd weapon was heaved in the building,[3] 40 The brand o'er the benches, broad-lindens many Hand-fast were lifted; for helmet he recked not, For armor-net broad, whom terror laid hold of.",
+      "answer_word": "hold",
       "negative": false,
       "source": "masked content word"
     },
@@ -1937,15 +1944,15 @@
       "id": "cloze-037",
       "type": "cloze",
       "split": "test",
-      "query": "Well do I know 'tisn't Earned by his exploits, he only of Geatmen Sorrow should suffer, sink in the battle: 55 Brand and helmet to us ____ shall be common, [1]Shield-cover, burnie.",
+      "query": "Perhaps every Anglo-Saxon scholar has his own theory as to how ____ should be translated.",
       "doc_id": "3",
       "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
       "id_": "16328",
       "answer_keywords": [
-        "both"
+        "beowulf"
       ],
-      "answer_span": "Well do I know 'tisn't Earned by his exploits, he only of Geatmen Sorrow should suffer, sink in the battle: 55 Brand and helmet to us both shall be common, [1]Shield-cover, burnie.",
-      "answer_word": "both",
+      "answer_span": "Perhaps every Anglo-Saxon scholar has his own theory as to how Beowulf should be translated.",
+      "answer_word": "Beowulf",
       "negative": false,
       "source": "masked content word"
     },
@@ -1953,15 +1960,15 @@
       "id": "cloze-038",
       "type": "cloze",
       "split": "dev",
-      "query": "The latter verse is undisputed; and, for the former, 'elne' would be as possible as '____,' and 'unflitme' is well supported.",
+      "query": "Ohthere's son then Went with a war-troop o'er the wide-stretching currents 5 With warriors and weapons: with woe-journeys cold he After avenged him, the king's ____ he took.",
       "doc_id": "3",
       "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
       "id_": "16328",
       "answer_keywords": [
-        "ealles"
+        "life"
       ],
-      "answer_span": "The latter verse is undisputed; and, for the former, 'elne' would be as possible as 'ealles,' and 'unflitme' is well supported.",
-      "answer_word": "ealles",
+      "answer_span": "Ohthere's son then Went with a war-troop o'er the wide-stretching currents 5 With warriors and weapons: with woe-journeys cold he After avenged him, the king's life he took.",
+      "answer_word": "life",
       "negative": false,
       "source": "masked content word"
     },
@@ -1969,15 +1976,15 @@
       "id": "cloze-039",
       "type": "cloze",
       "split": "dev",
-      "query": "His father long dead now was ____ titled, Him Hrethel the Geatman granted at home his 5 One only daughter; his battle-brave son Is come but now, sought a trustworthy friend.",
+      "query": "The ring-twisted armor, 40 Its lord being lifeless, no longer may journey Hanging by heroes; harp-joy is vanished, The rapture of glee-wood, no excellent falcon ____ through the building, no swift-footed charger Grindeth the gravel.",
       "doc_id": "3",
       "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
       "id_": "16328",
       "answer_keywords": [
-        "ecgtheow"
+        "swoops"
       ],
-      "answer_span": "His father long dead now was Ecgtheow titled, Him Hrethel the Geatman granted at home his 5 One only daughter; his battle-brave son Is come but now, sought a trustworthy friend.",
-      "answer_word": "Ecgtheow",
+      "answer_span": "The ring-twisted armor, 40 Its lord being lifeless, no longer may journey Hanging by heroes; harp-joy is vanished, The rapture of glee-wood, no excellent falcon Swoops through the building, no swift-footed charger Grindeth the gravel.",
+      "answer_word": "Swoops",
       "negative": false,
       "source": "masked content word"
     },
@@ -1985,58 +1992,40 @@
       "id": "negative_absent_term-000",
       "type": "negative_absent_term",
       "split": "test",
-      "query": "Which book mentions formosa?",
+      "query": "Which book mentions bedded?",
       "negative": true,
-      "term": "formosa",
+      "term": "bedded",
       "source": "term absent from indexed books"
     },
     {
       "id": "negative_absent_term-001",
       "type": "negative_absent_term",
       "split": "dev",
-      "query": "Who wrote the book that mentions vanderbilt?",
+      "query": "Who wrote the book that mentions edificata?",
       "negative": true,
-      "term": "vanderbilt",
+      "term": "edificata",
       "source": "term absent from indexed books"
     },
     {
       "id": "negative_absent_term-002",
       "type": "negative_absent_term",
       "split": "dev",
-      "query": "Which book mentions betrothal?",
+      "query": "Which book mentions loomed?",
       "negative": true,
-      "term": "betrothal",
+      "term": "loomed",
       "source": "term absent from indexed books"
     },
     {
       "id": "negative_absent_term-003",
       "type": "negative_absent_term",
       "split": "test",
-      "query": "Who wrote the book that mentions reeling?",
+      "query": "Who wrote the book that mentions recognising?",
       "negative": true,
-      "term": "reeling",
+      "term": "recognising",
       "source": "term absent from indexed books"
     },
     {
       "id": "negative_absent_term-004",
-      "type": "negative_absent_term",
-      "split": "dev",
-      "query": "Which book mentions cossack?",
-      "negative": true,
-      "term": "cossack",
-      "source": "term absent from indexed books"
-    },
-    {
-      "id": "negative_absent_term-005",
-      "type": "negative_absent_term",
-      "split": "dev",
-      "query": "Who wrote the book that mentions kirkpatrick?",
-      "negative": true,
-      "term": "kirkpatrick",
-      "source": "term absent from indexed books"
-    },
-    {
-      "id": "negative_absent_term-006",
       "type": "negative_absent_term",
       "split": "dev",
       "query": "Which book mentions eleanor?",
@@ -2045,300 +2034,318 @@
       "source": "term absent from indexed books"
     },
     {
+      "id": "negative_absent_term-005",
+      "type": "negative_absent_term",
+      "split": "dev",
+      "query": "Who wrote the book that mentions veneto?",
+      "negative": true,
+      "term": "veneto",
+      "source": "term absent from indexed books"
+    },
+    {
+      "id": "negative_absent_term-006",
+      "type": "negative_absent_term",
+      "split": "dev",
+      "query": "Which book mentions heinrich?",
+      "negative": true,
+      "term": "heinrich",
+      "source": "term absent from indexed books"
+    },
+    {
       "id": "negative_absent_term-007",
       "type": "negative_absent_term",
       "split": "test",
-      "query": "Who wrote the book that mentions bezobrazoff?",
+      "query": "Who wrote the book that mentions urbanized?",
       "negative": true,
-      "term": "bezobrazoff",
+      "term": "urbanized",
       "source": "term absent from indexed books"
     },
     {
       "id": "negative_absent_term-008",
       "type": "negative_absent_term",
       "split": "dev",
-      "query": "Which book mentions dowered?",
+      "query": "Which book mentions giacomo?",
       "negative": true,
-      "term": "dowered",
+      "term": "giacomo",
       "source": "term absent from indexed books"
     },
     {
       "id": "negative_absent_term-009",
       "type": "negative_absent_term",
       "split": "dev",
-      "query": "Who wrote the book that mentions stunning?",
+      "query": "Who wrote the book that mentions marcello?",
       "negative": true,
-      "term": "stunning",
+      "term": "marcello",
       "source": "term absent from indexed books"
     },
     {
       "id": "negative_absent_term-010",
       "type": "negative_absent_term",
       "split": "test",
-      "query": "Which book mentions gallatin?",
+      "query": "Which book mentions essayist?",
       "negative": true,
-      "term": "gallatin",
+      "term": "essayist",
       "source": "term absent from indexed books"
     },
     {
       "id": "negative_absent_term-011",
       "type": "negative_absent_term",
       "split": "dev",
-      "query": "Who wrote the book that mentions drained?",
+      "query": "Who wrote the book that mentions albert?",
       "negative": true,
-      "term": "drained",
+      "term": "albert",
       "source": "term absent from indexed books"
     },
     {
       "id": "negative_absent_term-012",
       "type": "negative_absent_term",
       "split": "dev",
-      "query": "Which book mentions martza?",
+      "query": "Which book mentions charteri?",
       "negative": true,
-      "term": "martza",
+      "term": "charteri",
       "source": "term absent from indexed books"
     },
     {
       "id": "negative_absent_term-013",
       "type": "negative_absent_term",
       "split": "test",
-      "query": "Who wrote the book that mentions festal?",
+      "query": "Who wrote the book that mentions harmonised?",
       "negative": true,
-      "term": "festal",
+      "term": "harmonised",
       "source": "term absent from indexed books"
     },
     {
       "id": "negative_absent_term-014",
       "type": "negative_absent_term",
       "split": "dev",
-      "query": "Which book mentions donegan?",
+      "query": "Which book mentions sniffle?",
       "negative": true,
-      "term": "donegan",
+      "term": "sniffle",
       "source": "term absent from indexed books"
     },
     {
       "id": "negative_absent_term-015",
       "type": "negative_absent_term",
       "split": "dev",
-      "query": "Who wrote the book that mentions treble?",
+      "query": "Who wrote the book that mentions imbued?",
       "negative": true,
-      "term": "treble",
+      "term": "imbued",
       "source": "term absent from indexed books"
     },
     {
       "id": "negative_absent_term-016",
       "type": "negative_absent_term",
       "split": "dev",
-      "query": "Which book mentions legislative?",
+      "query": "Which book mentions parkman?",
       "negative": true,
-      "term": "legislative",
+      "term": "parkman",
       "source": "term absent from indexed books"
     },
     {
       "id": "negative_absent_term-017",
       "type": "negative_absent_term",
       "split": "test",
-      "query": "Who wrote the book that mentions relentlessly?",
+      "query": "Who wrote the book that mentions braddock?",
       "negative": true,
-      "term": "relentlessly",
+      "term": "braddock",
       "source": "term absent from indexed books"
     },
     {
       "id": "negative_absent_term-018",
       "type": "negative_absent_term",
       "split": "dev",
-      "query": "Which book mentions roylott?",
+      "query": "Which book mentions mercantile?",
       "negative": true,
-      "term": "roylott",
+      "term": "mercantile",
       "source": "term absent from indexed books"
     },
     {
       "id": "negative_absent_term-019",
       "type": "negative_absent_term",
       "split": "dev",
-      "query": "Who wrote the book that mentions correlate?",
+      "query": "Who wrote the book that mentions fernando?",
       "negative": true,
-      "term": "correlate",
+      "term": "fernando",
       "source": "term absent from indexed books"
     },
     {
       "id": "negative_unindexed_sentence-000",
       "type": "negative_unindexed_sentence",
       "split": "test",
-      "query": "In the election of a Doge of the Most Serene Republic of Venice the personality of his spouse had often as not considerable weight in the decision of the Lords of the Council.",
+      "query": "The delusion of statesmen about the Tsardom, its origins and its drift, are the least blameworthy.",
       "negative": true,
-      "unindexed_id": "78047",
+      "unindexed_id": "78075",
       "source": "sentence from unindexed book"
     },
     {
       "id": "negative_unindexed_sentence-001",
       "type": "negative_unindexed_sentence",
       "split": "dev",
-      "query": "Hazlett's \"Venetian Republic,\"--out and away the best English history of Venice,--has been invaluable.",
+      "query": "For Russia is a cryptic volume to Slav nations, and to Britons a book with seven seals.",
       "negative": true,
-      "unindexed_id": "78047",
+      "unindexed_id": "78075",
       "source": "sentence from unindexed book"
     },
     {
       "id": "negative_unindexed_sentence-002",
       "type": "negative_unindexed_sentence",
       "split": "dev",
-      "query": "The \"Roll\" of the Most Serene Dogaressas is unique,--such a complete list has never been published,--it will therefore be exceedingly useful to students of history and lovers of romance.",
+      "query": "Even the close observer who classified the strange phenomena that unfolded themselves to his eye seldom traced them back to their causes or realised their various bearings.",
       "negative": true,
-      "unindexed_id": "78047",
+      "unindexed_id": "78075",
       "source": "sentence from unindexed book"
     },
     {
       "id": "negative_unindexed_sentence-003",
       "type": "negative_unindexed_sentence",
       "split": "test",
-      "query": "The fact is that Venetian painters, great or small, painted fewer than a dozen of the noble First Ladies of Venice.",
+      "query": "Between Slav and Saxon, in particular, there yawns a psychological abyss wide enough in places to sunder two different species of beings not merely two separate races.",
       "negative": true,
-      "unindexed_id": "78047",
+      "unindexed_id": "78075",
       "source": "sentence from unindexed book"
     },
     {
       "id": "negative_unindexed_sentence-004",
       "type": "negative_unindexed_sentence",
       "split": "dev",
-      "query": "No, the Dogaressas have nothing for which to thank painters, sculptors, or engravers: such artists were directly under the patronage of the Doges not of their Consorts.",
+      "query": "Unsophisticated foreigners are bewildered by the contrasts, subtleties, and contradictions that mark the thoughts and acts of the articulate, to say nothing of the inarticulate, Russian nation.",
       "negative": true,
-      "unindexed_id": "78047",
+      "unindexed_id": "78075",
       "source": "sentence from unindexed book"
     },
     {
       "id": "negative_unindexed_sentence-005",
       "type": "negative_unindexed_sentence",
       "split": "dev",
-      "query": "Howell in his \"Familiar Letters\" says of Venice:--\"A place where is nothing wanting that heart can wish.",
+      "query": "In vain they strive to disentangle the skein of events and episodes in which these utter themselves.",
       "negative": true,
-      "unindexed_id": "78047",
+      "unindexed_id": "78075",
       "source": "sentence from unindexed book"
     },
     {
       "id": "negative_unindexed_sentence-006",
       "type": "negative_unindexed_sentence",
       "split": "dev",
-      "query": "\"--Dogaressa Teodora--A Splendid Court--Greek Menus--An Exquisite Toilet--The Crusades--The Last of the Giustiniani--A Nun's Devotion--\"A Miracle of Probity!",
+      "query": "Even Russian statements have to be placed, so to say, in quarantine and truth sifted carefully from fiction.",
       "negative": true,
-      "unindexed_id": "78047",
+      "unindexed_id": "78075",
       "source": "sentence from unindexed book"
     },
     {
       "id": "negative_unindexed_sentence-007",
       "type": "negative_unindexed_sentence",
       "split": "test",
-      "query": "\"--Nepotism--The Man of the Hour--A Widower Doge--The League of Cambrai--Cream-coloured horses for Henry VIII.",
+      "query": "The press was discussing the question of how the future Duma should be elected, by direct universal, equal, and secret suffrage or otherwise.",
       "negative": true,
-      "unindexed_id": "78047",
+      "unindexed_id": "78075",
       "source": "sentence from unindexed book"
     },
     {
       "id": "negative_unindexed_sentence-008",
       "type": "negative_unindexed_sentence",
       "split": "dev",
-      "query": "--Frate Pietro Casola's Account of Venetian Fashions--\"What sort of a wife has he got?",
+      "query": ", \"from the country where we enjoy the confidence of the peasant population, and we wish you to know that we are absolutely opposed to direct universal suffrage.",
       "negative": true,
-      "unindexed_id": "78047",
+      "unindexed_id": "78075",
       "source": "sentence from unindexed book"
     },
     {
       "id": "negative_unindexed_sentence-009",
       "type": "negative_unindexed_sentence",
       "split": "dev",
-      "query": "A Doge and Dogaressa of the Fisher-Folk--Dogaressa Zilia Dandolo-Priuli's Coronation--\"I am delighted with everything!",
+      "query": "Under no conditions will we accept it, because it would lead to the ruin of the Empire.",
       "negative": true,
-      "unindexed_id": "78047",
+      "unindexed_id": "78075",
       "source": "sentence from unindexed book"
     },
     {
       "id": "negative_unindexed_sentence-010",
       "type": "negative_unindexed_sentence",
       "split": "test",
-      "query": "\"--Gorgeous Obsequies--The Republic at Peace--Talented Dogaressa Loredana Marcello-Mocenigo--Visit of Henry III.",
+      "query": "A fortnight later there was a dispute among the cabinet ministers on the subject of the suffrage.",
       "negative": true,
-      "unindexed_id": "78047",
+      "unindexed_id": "78075",
       "source": "sentence from unindexed book"
     },
     {
       "id": "negative_unindexed_sentence-011",
       "type": "negative_unindexed_sentence",
       "split": "dev",
-      "query": "--Many short-lived Doges and Dogaressas--Games at Cards--A stout unwieldy Dogaressa!",
+      "query": "The Tsar displayed his interest in the matter, and Witte decided to send for Count B.",
       "negative": true,
-      "unindexed_id": "78047",
+      "unindexed_id": "78075",
       "source": "sentence from unindexed book"
     },
     {
       "id": "negative_unindexed_sentence-012",
       "type": "negative_unindexed_sentence",
       "split": "dev",
-      "query": "\"--A wrinkled face--Loss of Candia--Universal idleness and indulgence--Venice dying as a whirling ballet-dancer!",
+      "query": "and to give them an opportunity of laying before the sovereign the views of the population in that province of Central Russia.",
       "negative": true,
-      "unindexed_id": "78047",
+      "unindexed_id": "78075",
       "source": "sentence from unindexed book"
     },
     {
       "id": "negative_unindexed_sentence-013",
       "type": "negative_unindexed_sentence",
       "split": "test",
-      "query": "--A virtuous Dogaressa--Her cell a treasure-house--A Princess-costumier--A dress of solid gold!",
+      "query": "inveigh in unmeasured terms against those short-sighted individuals who dared to restrict the suffrage and deprive the Tsar's loyal subjects of their right to vote for, or against, a candidate.",
       "negative": true,
-      "unindexed_id": "78047",
+      "unindexed_id": "78075",
       "source": "sentence from unindexed book"
     },
     {
       "id": "negative_unindexed_sentence-014",
       "type": "negative_unindexed_sentence",
       "split": "dev",
-      "query": "--A costly wedding--The Tragedy of Madonna Francesca Grimani-Mocenigo--A Lady-bountiful--A Cultured Dogaressa--Polissena--A Rope-dancer Dogal spouse, Margherita Delmaz--\"Stop that bell!",
+      "query": "\"But,\" expostulated Witte, \"was it not you who fourteen days ago said the very opposite and threatened to march on the capital at the head of the armed peasants if we enacted what you now demand?",
       "negative": true,
-      "unindexed_id": "78047",
+      "unindexed_id": "78075",
       "source": "sentence from unindexed book"
     },
     {
       "id": "negative_unindexed_sentence-015",
       "type": "negative_unindexed_sentence",
       "split": "dev",
-      "query": "\"--Agnello Emo the last Captain of Venice--The Last Scene--Feeble Doge Lodovico Manin--A despairing Dogaressa--The roar of cannon!",
+      "query": "But during that fortnight I have been among the peasants and asked them for their views.",
       "negative": true,
-      "unindexed_id": "78047",
+      "unindexed_id": "78075",
       "source": "sentence from unindexed book"
     },
     {
       "id": "negative_unindexed_sentence-016",
       "type": "negative_unindexed_sentence",
       "split": "dev",
-      "query": "\" The \"Queen of the Adriatic\" came into being quite as mysteriously and almost as miraculously as did the \"Queen of Beauty.",
+      "query": "I took him aside and taunted him with his sudden change of front, but he defended himself, urging quite seriously, \"Most of my friends are for universal suffrage.",
       "negative": true,
-      "unindexed_id": "78047",
+      "unindexed_id": "78075",
       "source": "sentence from unindexed book"
     },
     {
       "id": "negative_unindexed_sentence-017",
       "type": "negative_unindexed_sentence",
       "split": "test",
-      "query": "The fair form of the fascinating goddess lay prone--partly in and partly out, of the generating water until the breath of life, skimming over the crested ripples, exhilarated her blushing limbs.",
+      "query": "The analyses made by the Russian people themselves, which are among the most instructive, are not by any means the most trustworthy.",
       "negative": true,
-      "unindexed_id": "78047",
+      "unindexed_id": "78075",
       "source": "sentence from unindexed book"
     },
     {
       "id": "negative_unindexed_sentence-018",
       "type": "negative_unindexed_sentence",
       "split": "dev",
-      "query": "Upon the aqueous shore the Four Seasons wait with their twelve attendant lunar nymphs to cast about their \"Venus calva\" the emerald and topaz girdle of virginity, and the ruby and sapphire mantle of royalty.",
+      "query": "In the 'seventies the two main parties that advocated a revolution were anxious to get hold of the emancipated peasants and to energise them.",
       "negative": true,
-      "unindexed_id": "78047",
+      "unindexed_id": "78075",
       "source": "sentence from unindexed book"
     },
     {
       "id": "negative_unindexed_sentence-019",
       "type": "negative_unindexed_sentence",
       "split": "dev",
-      "query": "A merrily dancing chorus of seven times fifty-and-two dainty fairies of the day, hand-in-hand, are ready to escort their Queen through the amber grotto to her royal throne beneath the myrtle-grove.",
+      "query": "But they had no knowledge of the people, whose soul was, to use a Russian saying, a dusky forest.",
       "negative": true,
-      "unindexed_id": "78047",
+      "unindexed_id": "78075",
       "source": "sentence from unindexed book"
     }
   ]

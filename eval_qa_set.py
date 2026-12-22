@@ -72,7 +72,8 @@ def evaluate(idx: QuoteIndex, qa: dict, brain=None, use_memory: bool = False):
     for t in sorted(set(r["type"] for r in rows)):
         by_type[t] = summarize([r for r in rows if r["type"] == t])
     overall = summarize(rows)
-    splits = {s: summarize([r for r in rows if r["split"] == s]) for s in ("dev", "test")}
+    splits = {s: summarize([r for r in rows if r["split"] == s])
+              for s in sorted(set(r["split"] for r in rows))}
     return {
         "mode": "hybrid" if use_memory and brain is not None else "lexical",
         "overall": overall,
@@ -91,7 +92,19 @@ def main(argv=None):
     ap.add_argument("--out", default=str(ROOT / "qa_set_results.json"))
     args = ap.parse_args(argv)
     qa = json.loads(Path(args.qa_set).read_text(encoding="utf-8"))
-    idx = QuoteIndex.from_store(args.store, stream_dir=args.stream_dir)
+    if qa.get("meta", {}).get("index_mode") == "unseen_stream":
+        from build_qa_set import AUTHORS
+        docs = {}
+        for i, bid in enumerate(qa["meta"]["book_ids"]):
+            a = AUTHORS[bid]
+            docs[str(i)] = {
+                "source": "corpus_v2", "id": bid, "title": a["title"],
+                "url": f"https://www.gutenberg.org/ebooks/{bid}", "license": "public domain",
+                "text": "",
+            }
+        idx = QuoteIndex(docs, stream_dir=args.stream_dir)
+    else:
+        idx = QuoteIndex.from_store(args.store, stream_dir=args.stream_dir)
     out = {"lexical": evaluate(idx, qa, use_memory=False)}
     if args.hybrid:
         from cortex_v2 import OwnBrain, OwnCortex
@@ -105,8 +118,7 @@ def main(argv=None):
         print(f"\n[{mode}] overall {o['overall_pass']}/{o['n']} ({o['overall_acc']:.1%}) | "
               f"pos pass {o['pos_pass']}/{o['positives']} (doc {o['pos_doc_top1']}, kw {o['pos_kw_in_quote']}, "
               f"answered {o['pos_answered']}) | neg abstain {o['neg_abstained']}/{o['negatives']}")
-        for s in ("dev", "test"):
-            x = res["splits"][s]
+        for s, x in res["splits"].items():
             print(f"  {s}: {x['overall_pass']}/{x['n']} ({x['overall_acc']:.1%}) | "
                   f"pos {x['pos_pass']}/{x['positives']} | neg {x['neg_abstained']}/{x['negatives']}")
         print("  by type:")

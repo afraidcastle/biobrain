@@ -2,8 +2,15 @@
   "meta": {
     "name": "biobrain_extractive_qa_v1",
     "seed": 20261222,
-    "source": "4 indexed stored books (Bleak House, The Three Musketeers, Middlemarch, Beowulf)",
-    "negatives_source": "12 unindexed stream books + absent-term vocabulary",
+    "index_mode": "active_store",
+    "book_ids": [
+      "1023",
+      "1257",
+      "145",
+      "16328"
+    ],
+    "source": "4 indexed books: Bleak House (pg1023), The three musketeers (pg1257), Middlemarch (pg145), Beowulf: An Anglo-Saxon Epic Poem (pg16328)",
+    "negatives_source": "12 non-indexed stream books + absent-term vocabulary",
     "split_rule": "per-type rounded 70/30 (test when counter % 10 in {0,3,7})",
     "counts": {
       "total": 163,
@@ -1506,15 +1513,15 @@
       "id": "cloze-010",
       "type": "cloze",
       "split": "test",
-      "query": "It was plain that this mode of proceeding piqued the lady in the black hood, for she bit her lips till they bled, ____ the end of her nose, and could not sit still in her seat.",
+      "query": "\" \"Alas, my dear Aramis,\" said D'Artagnan, in his turn heaving a ____ sigh, \"that is my story you are relating!",
       "doc_id": "1",
       "doc_title": "The three musketeers",
       "id_": "1257",
       "answer_keywords": [
-        "scratched"
+        "profound"
       ],
-      "answer_span": "It was plain that this mode of proceeding piqued the lady in the black hood, for she bit her lips till they bled, scratched the end of her nose, and could not sit still in her seat.",
-      "answer_word": "scratched",
+      "answer_span": "\" \"Alas, my dear Aramis,\" said D'Artagnan, in his turn heaving a profound sigh, \"that is my story you are relating!",
+      "answer_word": "profound",
       "negative": false,
       "source": "masked content word"
     },
@@ -1522,15 +1529,15 @@
       "id": "cloze-011",
       "type": "cloze",
       "split": "dev",
-      "query": "She tried to be agreeable, and she was charming, winning the good ____ by her varied conversation and by the graces of her whole personality.",
+      "query": "He ____ back the ring, but put it in his pocket and not on his finger.",
       "doc_id": "1",
       "doc_title": "The three musketeers",
       "id_": "1257",
       "answer_keywords": [
-        "superior"
+        "took"
       ],
-      "answer_span": "She tried to be agreeable, and she was charming, winning the good superior by her varied conversation and by the graces of her whole personality.",
-      "answer_word": "superior",
+      "answer_span": "He took back the ring, but put it in his pocket and not on his finger.",
+      "answer_word": "took",
       "negative": false,
       "source": "masked content word"
     },
@@ -1538,15 +1545,15 @@
       "id": "cloze-012",
       "type": "cloze",
       "split": "dev",
-      "query": "I may ____ tell the cardinal, with respect to this little woman—\" \"That he may be at ease.",
+      "query": "\"I was hipped to death; and still ____, upon my honor, I don't like English horses.",
       "doc_id": "1",
       "doc_title": "The three musketeers",
       "id_": "1257",
       "answer_keywords": [
-        "then"
+        "further"
       ],
-      "answer_span": "I may then tell the cardinal, with respect to this little woman—\" \"That he may be at ease.",
-      "answer_word": "then",
+      "answer_span": "\"I was hipped to death; and still further, upon my honor, I don't like English horses.",
+      "answer_word": "further",
       "negative": false,
       "source": "masked content word"
     },
@@ -1554,15 +1561,15 @@
       "id": "cloze-013",
       "type": "cloze",
       "split": "test",
-      "query": "Buckingham could not under any pretense be admitted into France as an ambassador; he wished to ____ it as a conqueror.",
+      "query": "____, prisoners were interrogated in their cells; but they did not do so with M.",
       "doc_id": "1",
       "doc_title": "The three musketeers",
       "id_": "1257",
       "answer_keywords": [
-        "enter"
+        "ordinarily"
       ],
-      "answer_span": "Buckingham could not under any pretense be admitted into France as an ambassador; he wished to enter it as a conqueror.",
-      "answer_word": "enter",
+      "answer_span": "Ordinarily, prisoners were interrogated in their cells; but they did not do so with M.",
+      "answer_word": "Ordinarily",
       "negative": false,
       "source": "masked content word"
     },
@@ -1570,15 +1577,15 @@
       "id": "cloze-014",
       "type": "cloze",
       "split": "dev",
-      "query": "\"If he only ____ here a fortnight, and pays for what he drinks, I shall soon re-establish my business.",
+      "query": "de Tréville; but a fresh allusion soon brought back the conversation to his Eminence, and then the laughter recovered its ____ and the light was not withheld from any of his actions.",
       "doc_id": "1",
       "doc_title": "The three musketeers",
       "id_": "1257",
       "answer_keywords": [
-        "remains"
+        "loudness"
       ],
-      "answer_span": "\"If he only remains here a fortnight, and pays for what he drinks, I shall soon re-establish my business.",
-      "answer_word": "remains",
+      "answer_span": "de Tréville; but a fresh allusion soon brought back the conversation to his Eminence, and then the laughter recovered its loudness and the light was not withheld from any of his actions.",
+      "answer_word": "loudness",
       "negative": false,
       "source": "masked content word"
     },
@@ -1586,15 +1593,15 @@
       "id": "cloze-015",
       "type": "cloze",
       "split": "dev",
-      "query": "Honoré, and in the Place du Palais-Cardinal they found the twelve invited Musketeers, ____ about in expectation of their comrades.",
+      "query": "At the end of a hundred paces, the ground began to decline, and he could only see the mast of the ____.",
       "doc_id": "1",
       "doc_title": "The three musketeers",
       "id_": "1257",
       "answer_keywords": [
-        "walking"
+        "sloop"
       ],
-      "answer_span": "Honoré, and in the Place du Palais-Cardinal they found the twelve invited Musketeers, walking about in expectation of their comrades.",
-      "answer_word": "walking",
+      "answer_span": "At the end of a hundred paces, the ground began to decline, and he could only see the mast of the sloop.",
+      "answer_word": "sloop",
       "negative": false,
       "source": "masked content word"
     },
@@ -1602,15 +1609,15 @@
       "id": "cloze-016",
       "type": "cloze",
       "split": "dev",
-      "query": "As ____ as she heard the cannon which announced the fatal event, she had ordered the anchor to be weighed.",
+      "query": "\" At these words she opened the door of the corridor, and ____ D'Artagnan out of the room.",
       "doc_id": "1",
       "doc_title": "The three musketeers",
       "id_": "1257",
       "answer_keywords": [
-        "soon"
+        "pushed"
       ],
-      "answer_span": "As soon as she heard the cannon which announced the fatal event, she had ordered the anchor to be weighed.",
-      "answer_word": "soon",
+      "answer_span": "\" At these words she opened the door of the corridor, and pushed D'Artagnan out of the room.",
+      "answer_word": "pushed",
       "negative": false,
       "source": "masked content word"
     },
@@ -1618,15 +1625,15 @@
       "id": "cloze-017",
       "type": "cloze",
       "split": "test",
-      "query": "Both went into the bedroom, and as the door of communication ____ open, D'Artagnan could hear Milady for some time scolding her maid.",
+      "query": "I requested him to call, and when I came to the ____ I left orders if he came, to desire him to wait.",
       "doc_id": "1",
       "doc_title": "The three musketeers",
       "id_": "1257",
       "answer_keywords": [
-        "remained"
+        "louvre"
       ],
-      "answer_span": "Both went into the bedroom, and as the door of communication remained open, D'Artagnan could hear Milady for some time scolding her maid.",
-      "answer_word": "remained",
+      "answer_span": "I requested him to call, and when I came to the Louvre I left orders if he came, to desire him to wait.",
+      "answer_word": "Louvre",
       "negative": false,
       "source": "masked content word"
     },
@@ -1634,15 +1641,15 @@
       "id": "cloze-018",
       "type": "cloze",
       "split": "dev",
-      "query": "Bonacieux; and ____ was almost foreign to this commencement of love, which had been the consequence of it.",
+      "query": "\" \"Ah, like the ____ journey the other day, when it rained bullets and produced a crop of steel traps!",
       "doc_id": "1",
       "doc_title": "The three musketeers",
       "id_": "1257",
       "answer_keywords": [
-        "interest"
+        "charming"
       ],
-      "answer_span": "Bonacieux; and interest was almost foreign to this commencement of love, which had been the consequence of it.",
-      "answer_word": "interest",
+      "answer_span": "\" \"Ah, like the charming journey the other day, when it rained bullets and produced a crop of steel traps!",
+      "answer_word": "charming",
       "negative": false,
       "source": "masked content word"
     },
@@ -1650,15 +1657,15 @@
       "id": "cloze-019",
       "type": "cloze",
       "split": "dev",
-      "query": "\" \"Well, then, I wish that order of which you are ____, seeing that I have not one of my own and must have one.",
+      "query": "\" \"I had been warned by the authorities that a celebrated coiner of bad money would arrive at my inn, with several of his companions, all ____ as Guards or Musketeers.",
       "doc_id": "1",
       "doc_title": "The three musketeers",
       "id_": "1257",
       "answer_keywords": [
-        "bearer"
+        "disguised"
       ],
-      "answer_span": "\" \"Well, then, I wish that order of which you are bearer, seeing that I have not one of my own and must have one.",
-      "answer_word": "bearer",
+      "answer_span": "\" \"I had been warned by the authorities that a celebrated coiner of bad money would arrive at my inn, with several of his companions, all disguised as Guards or Musketeers.",
+      "answer_word": "disguised",
       "negative": false,
       "source": "masked content word"
     },
@@ -1666,15 +1673,15 @@
       "id": "cloze-020",
       "type": "cloze",
       "split": "test",
-      "query": "\"If I love him too much it is because he has been used so ill:\"—there was a voice within her saying this to some imagined audience in the library, when the door was opened, and she saw Will ____ her.",
+      "query": "Farebrother: he had too much on his hands already, especially considering how much time he spent on ____ occupations.",
       "doc_id": "2",
       "doc_title": "Middlemarch",
       "id_": "145",
       "answer_keywords": [
-        "before"
+        "non-clerical"
       ],
-      "answer_span": "\"If I love him too much it is because he has been used so ill:\"—there was a voice within her saying this to some imagined audience in the library, when the door was opened, and she saw Will before her.",
-      "answer_word": "before",
+      "answer_span": "Farebrother: he had too much on his hands already, especially considering how much time he spent on non-clerical occupations.",
+      "answer_word": "non-clerical",
       "negative": false,
       "source": "masked content word"
     },
@@ -1682,15 +1689,15 @@
       "id": "cloze-021",
       "type": "cloze",
       "split": "dev",
-      "query": "Urged into some effort at comforting her, he said— \"There is another means, ____, by which I might do a service to your brother's family, if you like to act in it.",
+      "query": "\"Think of this ____ brought up in luxury—in too worldly a way, I am sorry to say—what will she do on a small income?",
       "doc_id": "2",
       "doc_title": "Middlemarch",
       "id_": "145",
       "answer_keywords": [
-        "harriet"
+        "girl"
       ],
-      "answer_span": "Urged into some effort at comforting her, he said— \"There is another means, Harriet, by which I might do a service to your brother's family, if you like to act in it.",
-      "answer_word": "Harriet",
+      "answer_span": "\"Think of this girl brought up in luxury—in too worldly a way, I am sorry to say—what will she do on a small income?",
+      "answer_word": "girl",
       "negative": false,
       "source": "masked content word"
     },
@@ -1698,15 +1705,15 @@
       "id": "cloze-022",
       "type": "cloze",
       "split": "dev",
-      "query": "Men outlive their ____, but they don't outlive the consequences of their recklessness.",
+      "query": "It is no wonder, then, that the ____ were poor, and \"lived in a small way.",
       "doc_id": "2",
       "doc_title": "Middlemarch",
       "id_": "145",
       "answer_keywords": [
-        "love"
+        "garths"
       ],
-      "answer_span": "Men outlive their love, but they don't outlive the consequences of their recklessness.",
-      "answer_word": "love",
+      "answer_span": "It is no wonder, then, that the Garths were poor, and \"lived in a small way.",
+      "answer_word": "Garths",
       "negative": false,
       "source": "masked content word"
     },
@@ -1714,15 +1721,15 @@
       "id": "cloze-023",
       "type": "cloze",
       "split": "test",
-      "query": "Poor Rosamond's vagrant fancy had come ____ terribly scourged—meek enough to nestle under the old despised shelter.",
+      "query": "He had done nothing exceptional in marrying—nothing but what society sanctions, and considers an occasion for ____ and bouquets.",
       "doc_id": "2",
       "doc_title": "Middlemarch",
       "id_": "145",
       "answer_keywords": [
-        "back"
+        "wreaths"
       ],
-      "answer_span": "Poor Rosamond's vagrant fancy had come back terribly scourged—meek enough to nestle under the old despised shelter.",
-      "answer_word": "back",
+      "answer_span": "He had done nothing exceptional in marrying—nothing but what society sanctions, and considers an occasion for wreaths and bouquets.",
+      "answer_word": "wreaths",
       "negative": false,
       "source": "masked content word"
     },
@@ -1730,15 +1737,15 @@
       "id": "cloze-024",
       "type": "cloze",
       "split": "dev",
-      "query": "This was a delightfully reassuring idea supposing that Lydgate died, but in the mean time not a ____ idea.",
+      "query": "I will not speak to her about your ____—that she may not connect it with my wishes at all.",
       "doc_id": "2",
       "doc_title": "Middlemarch",
       "id_": "145",
       "answer_keywords": [
-        "self-supporting"
+        "coming"
       ],
-      "answer_span": "This was a delightfully reassuring idea supposing that Lydgate died, but in the mean time not a self-supporting idea.",
-      "answer_word": "self-supporting",
+      "answer_span": "I will not speak to her about your coming—that she may not connect it with my wishes at all.",
+      "answer_word": "coming",
       "negative": false,
       "source": "masked content word"
     },
@@ -1746,15 +1753,15 @@
       "id": "cloze-025",
       "type": "cloze",
       "split": "dev",
-      "query": "If you go upon ____, they are never wanting, when a man has no constancy of mind.",
+      "query": "Perhaps a mere task was the best ____—something to which she must go doggedly.",
       "doc_id": "2",
       "doc_title": "Middlemarch",
       "id_": "145",
       "answer_keywords": [
-        "arguments"
+        "means"
       ],
-      "answer_span": "If you go upon arguments, they are never wanting, when a man has no constancy of mind.",
-      "answer_word": "arguments",
+      "answer_span": "Perhaps a mere task was the best means—something to which she must go doggedly.",
+      "answer_word": "means",
       "negative": false,
       "source": "masked content word"
     },
@@ -1762,15 +1769,15 @@
       "id": "cloze-026",
       "type": "cloze",
       "split": "dev",
-      "query": "I forgot what a great service you think it if any one ____ a candle for you.",
+      "query": "\"We might perhaps ____ a direction that would allow us to see them as we returned.",
       "doc_id": "2",
       "doc_title": "Middlemarch",
       "id_": "145",
       "answer_keywords": [
-        "snuffs"
+        "take"
       ],
-      "answer_span": "I forgot what a great service you think it if any one snuffs a candle for you.",
-      "answer_word": "snuffs",
+      "answer_span": "\"We might perhaps take a direction that would allow us to see them as we returned.",
+      "answer_word": "take",
       "negative": false,
       "source": "masked content word"
     },
@@ -1778,15 +1785,15 @@
       "id": "cloze-027",
       "type": "cloze",
       "split": "test",
-      "query": "The Garths were very fond of Fred, as he was of ____; for when he and Rosamond were little ones, and the Garths were better off, the slight connection between the two families through Mr.",
+      "query": "We have gone through several rounds of purgatory since you ____, and I have lately got on to a worse ledge of it than ever.",
       "doc_id": "2",
       "doc_title": "Middlemarch",
       "id_": "145",
       "answer_keywords": [
-        "them"
+        "left"
       ],
-      "answer_span": "The Garths were very fond of Fred, as he was of them; for when he and Rosamond were little ones, and the Garths were better off, the slight connection between the two families through Mr.",
-      "answer_word": "them",
+      "answer_span": "We have gone through several rounds of purgatory since you left, and I have lately got on to a worse ledge of it than ever.",
+      "answer_word": "left",
       "negative": false,
       "source": "masked content word"
     },
@@ -1794,15 +1801,15 @@
       "id": "cloze-028",
       "type": "cloze",
       "split": "dev",
-      "query": "But,\" he added, incisively, \"I have to ____ what I shall do without it, not with it.",
+      "query": "I should have ____ Chettam; and I should have said Chettam was the man any girl would have chosen.",
       "doc_id": "2",
       "doc_title": "Middlemarch",
       "id_": "145",
       "answer_keywords": [
-        "consider"
+        "preferred"
       ],
-      "answer_span": "But,\" he added, incisively, \"I have to consider what I shall do without it, not with it.",
-      "answer_word": "consider",
+      "answer_span": "I should have preferred Chettam; and I should have said Chettam was the man any girl would have chosen.",
+      "answer_word": "preferred",
       "negative": false,
       "source": "masked content word"
     },
@@ -1810,15 +1817,15 @@
       "id": "cloze-029",
       "type": "cloze",
       "split": "dev",
-      "query": "\" \"It is quite true that I might be a wiser person, ____,\" said Dorothea, \"and that I might have done something better, if I had been better.",
+      "query": "He was experimenting in tunes to suit some words of his own, sometimes trying a ____ melody, sometimes improvising.",
       "doc_id": "2",
       "doc_title": "Middlemarch",
       "id_": "145",
       "answer_keywords": [
-        "celia"
+        "ready-made"
       ],
-      "answer_span": "\" \"It is quite true that I might be a wiser person, Celia,\" said Dorothea, \"and that I might have done something better, if I had been better.",
-      "answer_word": "Celia",
+      "answer_span": "He was experimenting in tunes to suit some words of his own, sometimes trying a ready-made melody, sometimes improvising.",
+      "answer_word": "ready-made",
       "negative": false,
       "source": "masked content word"
     },
@@ -1826,15 +1833,15 @@
       "id": "cloze-030",
       "type": "cloze",
       "split": "test",
-      "query": "Now shall ____ edge make war for the treasure, And hand and firm-sword.",
+      "query": "The ____ of the barrow[2] I'll not flee from a foot-length, the foeman uncanny.",
       "doc_id": "3",
       "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
       "id_": "16328",
       "answer_keywords": [
-        "weapon's"
+        "ward"
       ],
-      "answer_span": "Now shall weapon's edge make war for the treasure, And hand and firm-sword.",
-      "answer_word": "weapon's",
+      "answer_span": "The ward of the barrow[2] I'll not flee from a foot-length, the foeman uncanny.",
+      "answer_word": "ward",
       "negative": false,
       "source": "masked content word"
     },
@@ -1842,15 +1849,15 @@
       "id": "cloze-031",
       "type": "cloze",
       "split": "dev",
-      "query": "Then again as before were the famous-for-prowess, Hall-inhabiters, handsomely banqueted, Feasted ____.",
+      "query": "The ____ rose then; The gray-haired was anxious to go to his slumbers, The hoary old Scylding.",
       "doc_id": "3",
       "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
       "id_": "16328",
       "answer_keywords": [
-        "anew"
+        "courtiers"
       ],
-      "answer_span": "Then again as before were the famous-for-prowess, Hall-inhabiters, handsomely banqueted, Feasted anew.",
-      "answer_word": "anew",
+      "answer_span": "The courtiers rose then; The gray-haired was anxious to go to his slumbers, The hoary old Scylding.",
+      "answer_word": "courtiers",
       "negative": false,
       "source": "masked content word"
     },
@@ -1858,15 +1865,15 @@
       "id": "cloze-032",
       "type": "cloze",
       "split": "dev",
-      "query": "____ do I know 'tisn't Earned by his exploits, he only of Geatmen Sorrow should suffer, sink in the battle: 55 Brand and helmet to us both shall be common, [1]Shield-cover, burnie.",
+      "query": "In the first place, some eminent ____ assume a gap of at least two half-verses.",
       "doc_id": "3",
       "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
       "id_": "16328",
       "answer_keywords": [
-        "well"
+        "critics"
       ],
-      "answer_span": "Well do I know 'tisn't Earned by his exploits, he only of Geatmen Sorrow should suffer, sink in the battle: 55 Brand and helmet to us both shall be common, [1]Shield-cover, burnie.",
-      "answer_word": "Well",
+      "answer_span": "In the first place, some eminent critics assume a gap of at least two half-verses.",
+      "answer_word": "critics",
       "negative": false,
       "source": "masked content word"
     },
@@ -1874,15 +1881,15 @@
       "id": "cloze-033",
       "type": "cloze",
       "split": "test",
-      "query": "The comer-from-far-land had cleansed then of evil, 35 ____ and valiant, the war-hall of Hrothgar, Saved it from violence.",
+      "query": "Thence the friends from of old backward turned them, And ____ a younker from merry adventure, Striding their stallions, stout from the seaward, 20 Heroes on horses.",
       "doc_id": "3",
       "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
       "id_": "16328",
       "answer_keywords": [
-        "wise"
+        "many"
       ],
-      "answer_span": "The comer-from-far-land had cleansed then of evil, 35 Wise and valiant, the war-hall of Hrothgar, Saved it from violence.",
-      "answer_word": "Wise",
+      "answer_span": "Thence the friends from of old backward turned them, And many a younker from merry adventure, Striding their stallions, stout from the seaward, 20 Heroes on horses.",
+      "answer_word": "many",
       "negative": false,
       "source": "masked content word"
     },
@@ -1890,15 +1897,15 @@
       "id": "cloze-034",
       "type": "cloze",
       "split": "dev",
-      "query": "Here each of the nobles Is true unto other, ____ in spirit, Loyal to leader.",
+      "query": "The ____ are peaceful, The war-troops ready: well-drunken heroes,[3] 40 Do as I bid ye.",
       "doc_id": "3",
       "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
       "id_": "16328",
       "answer_keywords": [
-        "gentle"
+        "liegemen"
       ],
-      "answer_span": "Here each of the nobles Is true unto other, gentle in spirit, Loyal to leader.",
-      "answer_word": "gentle",
+      "answer_span": "The liegemen are peaceful, The war-troops ready: well-drunken heroes,[3] 40 Do as I bid ye.",
+      "answer_word": "liegemen",
       "negative": false,
       "source": "masked content word"
     },
@@ -1906,15 +1913,15 @@
       "id": "cloze-035",
       "type": "cloze",
       "split": "dev",
-      "query": "The ____ of the house then 15 I killed in the conflict (when occasion was given me).",
+      "query": "Then the battle-sword burned, the brand that was lifted,[1] As the ____ sprang, hottest of war-sweats; Seizing the hilt, from my foes I offbore it; I avenged as I ought to their acts of malignity, 20 The murder of Danemen.",
       "doc_id": "3",
       "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
       "id_": "16328",
       "answer_keywords": [
-        "wards"
+        "blood-current"
       ],
-      "answer_span": "The wards of the house then 15 I killed in the conflict (when occasion was given me).",
-      "answer_word": "wards",
+      "answer_span": "Then the battle-sword burned, the brand that was lifted,[1] As the blood-current sprang, hottest of war-sweats; Seizing the hilt, from my foes I offbore it; I avenged as I ought to their acts of malignity, 20 The murder of Danemen.",
+      "answer_word": "blood-current",
       "negative": false,
       "source": "masked content word"
     },
@@ -1922,15 +1929,15 @@
       "id": "cloze-036",
       "type": "cloze",
       "split": "dev",
-      "query": "[2] 'Bróden-mæl' is ____ by most scholars as meaning a damaskeened sword.",
+      "query": "we blithely have brought thee, bairn of Healfdene, Prince of the Scyldings, these presents from ocean Which ____ eye looketh on, for an emblem of glory.",
       "doc_id": "3",
       "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
       "id_": "16328",
       "answer_keywords": [
-        "regarded"
+        "thine"
       ],
-      "answer_span": "[2] 'Bróden-mæl' is regarded by most scholars as meaning a damaskeened sword.",
-      "answer_word": "regarded",
+      "answer_span": "we blithely have brought thee, bairn of Healfdene, Prince of the Scyldings, these presents from ocean Which thine eye looketh on, for an emblem of glory.",
+      "answer_word": "thine",
       "negative": false,
       "source": "masked content word"
     },
@@ -1938,15 +1945,15 @@
       "id": "cloze-037",
       "type": "cloze",
       "split": "test",
-      "query": "'Oft' frequently means 'constantly,' 'continually,' not ____ 'often.",
+      "query": "'--Why 'an (on) wíg gearwe' should be written 'ánwíg-gearwe' (= ready for single combat), I ____ see.",
       "doc_id": "3",
       "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
       "id_": "16328",
       "answer_keywords": [
-        "always"
+        "cannot"
       ],
-      "answer_span": "'Oft' frequently means 'constantly,' 'continually,' not always 'often.",
-      "answer_word": "always",
+      "answer_span": "'--Why 'an (on) wíg gearwe' should be written 'ánwíg-gearwe' (= ready for single combat), I cannot see.",
+      "answer_word": "cannot",
       "negative": false,
       "source": "masked content word"
     },
@@ -1954,15 +1961,15 @@
       "id": "cloze-038",
       "type": "cloze",
       "split": "dev",
-      "query": "Of those translators who have used ____, several have written from what would seem a mistaken point of view.",
+      "query": "Is it proper, for instance, that the ____ and solemn speeches of Beowulf and Hrothgar be put in ballad measures, tripping lightly and airily along?",
       "doc_id": "3",
       "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
       "id_": "16328",
       "answer_keywords": [
-        "verse"
+        "grave"
       ],
-      "answer_span": "Of those translators who have used verse, several have written from what would seem a mistaken point of view.",
-      "answer_word": "verse",
+      "answer_span": "Is it proper, for instance, that the grave and solemn speeches of Beowulf and Hrothgar be put in ballad measures, tripping lightly and airily along?",
+      "answer_word": "grave",
       "negative": false,
       "source": "masked content word"
     },
@@ -1970,15 +1977,15 @@
       "id": "cloze-039",
       "type": "cloze",
       "split": "dev",
-      "query": "The coming of Beowulf Was announced in a message quickly to Higelac, 10 That the folk-troop's defender forth to the palace The linden-companion alive was advancing, ____ from the combat courtward a-going.",
+      "query": "The building was early inward made ready For the foot-going ____ as the good one had ordered.",
       "doc_id": "3",
       "doc_title": "Beowulf: An Anglo-Saxon Epic Poem",
       "id_": "16328",
       "answer_keywords": [
-        "secure"
+        "guests"
       ],
-      "answer_span": "The coming of Beowulf Was announced in a message quickly to Higelac, 10 That the folk-troop's defender forth to the palace The linden-companion alive was advancing, Secure from the combat courtward a-going.",
-      "answer_word": "Secure",
+      "answer_span": "The building was early inward made ready For the foot-going guests as the good one had ordered.",
+      "answer_word": "guests",
       "negative": false,
       "source": "masked content word"
     },
