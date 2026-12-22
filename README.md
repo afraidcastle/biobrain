@@ -457,6 +457,12 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    (Path 2) passed retention (val +0.0056) and improved heldout with-note top-1 (indist .592→.742; unseen
    paraphrase .733→.783), with a +1.7 pt within-adapter note benefit (NLL .849→.758 / .770→.709). Positive proof
    of concept on an easy-distractor task; not yet wired into chat.
+   **Distractor suppressor** (`distractor_suppressor.py`; optional `token_gate` in `arch_v2.BlockV2/CortexLMv2`):
+   query-conditioned per-token key/value gate for memory notes using query-token overlap + local smoothing. Hard
+   multi-note task (4 notes; distractor candidates drawn from distractor notes): base with-note .344, LoRA-only
+   .396 (val +.0091), **suppressor on .458** (val +.0008; gate gold .979 vs distractor .472); unseen paraphrase
+   with-note .302 vs .292 LoRA-only. Selective attention works in-distribution; unseen paraphrase still partial and
+   NLL slightly worse (2.319 vs 2.223); not default-wired.
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage

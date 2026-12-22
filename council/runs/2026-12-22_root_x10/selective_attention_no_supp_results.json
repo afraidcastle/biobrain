@@ -1,0 +1,91 @@
+{
+  "tag": "no_supp",
+  "suppressor": "off",
+  "train_n": 280,
+  "test_ind_n": 96,
+  "test_para_n": 96,
+  "rank": 64,
+  "layers": [
+    6,
+    7
+  ],
+  "steps": 60,
+  "monitor": 20,
+  "trainable_params": 1052672,
+  "suppressor_params": 0,
+  "checkpoints": [
+    {
+      "step": 20,
+      "val_delta": 0.0027,
+      "indist_with_note": 0.375,
+      "loss_m": 2.506,
+      "loss_r": 3.112
+    },
+    {
+      "step": 40,
+      "val_delta": 0.0113,
+      "indist_with_note": 0.3958,
+      "loss_m": 2.548,
+      "loss_r": 3.138
+    },
+    {
+      "step": 60,
+      "val_delta": 0.0364,
+      "indist_with_note": 0.3542,
+      "loss_m": 1.983,
+      "loss_r": 3.236
+    }
+  ],
+  "accepted": true,
+  "best_step": 40,
+  "val_full_delta": 0.0091,
+  "base": {
+    "indist_with_note": {
+      "n": 96,
+      "top1": 0.3438,
+      "nll": 2.58
+    },
+    "indist_no_note": {
+      "n": 96,
+      "top1": 0.3854,
+      "nll": 2.488
+    },
+    "paraphrase_with_note": {
+      "n": 96,
+      "top1": 0.2917,
+      "nll": 4.2582
+    },
+    "paraphrase_no_note": {
+      "n": 96,
+      "top1": 0.3229,
+      "nll": 4.1469
+    }
+  },
+  "after": {
+    "indist_with_note": {
+      "n": 96,
+      "top1": 0.3958,
+      "nll": 2.2225
+    },
+    "indist_no_note": {
+      "n": 96,
+      "top1": 0.4271,
+      "nll": 2.1156
+    },
+    "paraphrase_with_note": {
+      "n": 96,
+      "top1": 0.2917,
+      "nll": 3.456
+    },
+    "paraphrase_no_note": {
+      "n": 96,
+      "top1": 0.3438,
+      "nll": 3.3261
+    }
+  },
+  "gate_report": null,
+  "elapsed_s": 73.7,
+  "errors": [],
+  "lora_saved": "C:\\Users\\User\\OneDrive\\Desktop\\Experiment\\runs\\metal_16k\\selective_attention_no_supp_lora.pt",
+  "suppressor_saved": null
+}

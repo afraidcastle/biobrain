@@ -87,7 +87,7 @@ class BlockV2(nn.Module):
         self.ln2 = make_norm(norm, d)
         self.mlp = GELUMLP(d, d_ff) if str(mlp).lower() == "gelu" else SwiGLU(d, d_ff)
 
-    def forward(self, x, cos, sin):
+    def forward(self, x, cos, sin, token_gate=None):
         B, T, C = x.shape
         h = self.ln1(x)
         q, k, v = self.qkv(h).split([C, self.d_kv, self.d_kv], dim=2)
@@ -97,6 +97,14 @@ class BlockV2(nn.Module):
         if self.use_rope:
             q = apply_rope(q, cos, sin)
             k = apply_rope(k, cos, sin)
+        if token_gate is not None:
+            g = token_gate.to(k.dtype)
+            if g.dim() == 2:
+                g = g[:, None, :, None]
+            elif g.dim() == 3:
+                g = g[:, :, :, None]
+            k = k * g
+            v = v * g
         if self.n_kv_heads != self.n_heads:
             a = F.scaled_dot_product_attention(q, k, v, is_causal=True, enable_gqa=True)
         else:
@@ -151,14 +159,20 @@ class CortexLMv2(nn.Module):
         elif isinstance(m, nn.Embedding):
             nn.init.normal_(m.weight, mean=0.0, std=0.02)
 
-    def forward(self, ids, targets=None):
+    def forward(self, ids, targets=None, note_mask=None):
         B, T = ids.shape
         if T > self.ctx:
             ids = ids[:, -self.ctx:]
             if targets is not None:
                 targets = targets[:, -self.ctx:]
+            if note_mask is not None:
+                note_mask = note_mask[:, -self.ctx:]
             T = self.ctx
         x = self.tok_emb(ids)
+        token_gate = None
+        supp = getattr(self, "suppressor", None)
+        if supp is not None and note_mask is not None:
+            token_gate = supp(x, note_mask)
         if self.use_rope:
             x = self.drop(x)
             cos, sin = self.rope_cos, self.rope_sin
@@ -167,7 +181,7 @@ class CortexLMv2(nn.Module):
             x = self.drop(x + self.pos_emb(pos)[None, :, :])
             cos = sin = None
         for blk in self.blocks:
-            x = blk(x, cos, sin)
+            x = blk(x, cos, sin, token_gate=token_gate)
         h = self.ln_f(x)
         logits = self.head(h)
         loss = None
