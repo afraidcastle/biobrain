@@ -16,6 +16,21 @@ compressing experience into reusable memory without catastrophic forgetting.
 `runs/INDEX.md`. Rental bundles: `dist/`. Superseded checkpoints: `_archive/superseded_runs/`. Static portfolio
 site: `docs/` (GitHub Pages-ready; publish from `main` → `/docs`).
 
+**Latest additions (2026-12-22):**
+- **10× memory root + SpanStore**: 318,680 raw eps / 22.32 MB, 160,864 surprise-50 / 11.44 MB, 40 docs,
+  0.75 MB SpanStore; 10× heldout midblock 598/600, long300 320/320, chained 39/40, false triggers 0/2000.
+- **Gate v2 + learned bridge wired into chat**: 18-feature bridge (bridge∧gate-v2) NLL **1.963** vs 2.308
+  gate-only, top-1 .653 vs .639, 0 unseen-val harm; single MetalCortex LoRA bank (base/sleep/task) + router +
+  bridge + merged 10× root in `chat.py`.
+- **Retention-safe episodic→LoRA distillation** (v6 tuned, last-2 rank-64): val Δ +.0014, heldout stored
+  .4667→.4917, memory-active .0588→.0784 vs teacher .961; modest, not default-wired.
+- **Memory-conditioned reading + selective attention prototypes**: Path 1/2 reading (with-note .592→.742
+  in-dist, .733→.783 unseen paraphrase); distractor suppressor .458 vs .396 LoRA-only on hard multi-note;
+  dopamine/cortisol/hypnagogic/subject-head/divided-attention/associative-search/hysteresis controllers
+  (experimental; full numbers and negative results in roadmap below).
+- **Working memory (>256 state) is still not built** — ~25–30% of architecture priority 4 (consolidation
+  half ~50–60%, long-context state ~5–10%). Corrected 10× general cloze remains null (`158/280`, p=1.0).
+
 ---
 
 ## 1. What is biologically inspired vs. modern-standard
