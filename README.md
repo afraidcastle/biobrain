@@ -151,6 +151,14 @@ Protocol v2: BPB (bits/byte) primary; 200k val tokens; n-gram baselines fit on 5
   (6/9 author, 0/2 passage, 4/5 negatives abstain; `paraphrase_qa_results.json`). Remaining misses are semantic
   collisions (e.g., generic vocabulary matching the wrong book; orphan-boy negative matching Middlemarch) — evidence
   that deeper paraphrase QA needs embeddings or a trained span/QA readout, not more lexical rules.
+- **Trained span readout prototype (P46)**: `train_span_readout.py` builds a 46,770-span memory from `QuoteIndex`
+  snippets, pools frozen cortex `tok_emb` means (centered), and trains a two-tower MLP readout with a learned null/abstain
+  vector on QA seeds 10101–10104 + 1,500 masked-sentence augmentation items; dev seed 10105 selects epochs/threshold.
+  Dev-selected 50-epoch run (~108 s incl. eval): main **90/163 (55.2%)**, holdout **88/163 (54.0%)**, unseen books
+  **64/164 (39.0%)**, paraphrase **2/16 (12.5%)**; 30-epoch run: 81/163, 77/163, 71/164, 4/16. Lexical `QuoteIndex`
+  reference remains 100%/100%/100%/10/16. Result: negative/weak prototype — trained readout over frozen mean token
+  embeddings helps some template QA but does not beat lexical search and overfits stored-book vocabulary; next needs
+  contextual span encoders/cross-attention or richer supervision, not just more epochs.
 
 ### Migrated brain layer for `rental_8k` (`migrate_cortex.py --tag 8k`)
 - **Episodic store**: raw `cortex_v2/episodic_memory_8k.pt` = 31,872 SDR episodes / 4 stream books, 2.14 MB;
