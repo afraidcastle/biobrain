@@ -476,6 +476,13 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    State machine/tests pass (91 total); the bottleneck is a subject-association representation that can separate
    heldout subject vs distractor tokens — static embeddings/hidden states/hand overlap are too weak on arbitrary
    books. Needs a learned subject-relevance head (or title/entity + memory-key representation) next.
+   **Learned subject-relevance head** (`subject_head.py`, `divided_attention.py`, `subject_relevance_eval.py`):
+   MLP on full hidden states overfit heldout docs (AUC .483); a compact **local-pooled cosine head** (features:
+   token cosine, 8-token and 16-token local cosine) trained on 26 fit docs / calibrated on 6 / tested on 8 reached
+   test **AUC .635 vs .599 cosine baseline**. Hypnagogic snap precision improved only to **.526 vs .500 chance**
+   (threshold transfer from 6 calib docs noisy). **Divided attention** (2 subject vectors + background): three-way
+   accuracy **.467 vs .333 chance**, but severe interference/winner-take-all — subject B recall ~1.0 while subject A
+   mean recall .358; split attention is unstable. Head artifact: `runs/metal_16k/subject_relevance_head.pt`.
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage

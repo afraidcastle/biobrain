@@ -1,0 +1,224 @@
+{
+  "n_fit_docs": 26,
+  "n_calib_docs": 6,
+  "n_test_docs": 8,
+  "head_params": 4,
+  "head": {
+    "train_loss": 0.655,
+    "best_calib_auc": 0.7944,
+    "best_step": 80,
+    "calib_threshold": 0.487,
+    "calib_balanced_accuracy": 0.7113,
+    "test_auc": 0.63525703125,
+    "test_at_threshold": {
+      "threshold": 0.487,
+      "precision": 0.5059,
+      "recall": 0.7987,
+      "accuracy": 0.5094,
+      "balanced_accuracy": 0.5094,
+      "tp": 639,
+      "fp": 624,
+      "fn": 161,
+      "tn": 176
+    },
+    "test_acc_at_0.5": {
+      "threshold": 0.5,
+      "precision": 0.5335,
+      "recall": 0.7275,
+      "accuracy": 0.5456,
+      "balanced_accuracy": 0.5456,
+      "tp": 582,
+      "fp": 509,
+      "fn": 218,
+      "tn": 291
+    }
+  },
+  "cosine": {
+    "calib_threshold": 0.271,
+    "calib_balanced_accuracy": 0.6533,
+    "test_auc": 0.5988625,
+    "test_at_threshold": {
+      "threshold": 0.271,
+      "precision": 0.6199,
+      "recall": 0.42,
+      "accuracy": 0.5813,
+      "balanced_accuracy": 0.5813,
+      "tp": 336,
+      "fp": 206,
+      "fn": 464,
+      "tn": 594
+    }
+  },
+  "hypnagogic": {
+    "snap_threshold": 0.487,
+    "snaps": 361,
+    "snap_hits_subject": 190,
+    "snap_precision": 0.5263,
+    "chance_precision": 0.5,
+    "daydream_frac": 0.2894,
+    "daydream_entries": 361,
+    "pivots": 1263,
+    "per_doc": [
+      {
+        "doc": 39,
+        "snaps": 50,
+        "snap_hits": 31,
+        "snap_precision": 0.62,
+        "daydream_steps": 50
+      },
+      {
+        "doc": 30,
+        "snaps": 50,
+        "snap_hits": 29,
+        "snap_precision": 0.58,
+        "daydream_steps": 50
+      },
+      {
+        "doc": 32,
+        "snaps": 29,
+        "snap_hits": 5,
+        "snap_precision": 0.1724,
+        "daydream_steps": 92
+      },
+      {
+        "doc": 31,
+        "snaps": 38,
+        "snap_hits": 38,
+        "snap_precision": 1.0,
+        "daydream_steps": 67
+      },
+      {
+        "doc": 5,
+        "snaps": 44,
+        "snap_hits": 11,
+        "snap_precision": 0.25,
+        "daydream_steps": 54
+      },
+      {
+        "doc": 33,
+        "snaps": 50,
+        "snap_hits": 26,
+        "snap_precision": 0.52,
+        "daydream_steps": 50
+      },
+      {
+        "doc": 24,
+        "snaps": 50,
+        "snap_hits": 28,
+        "snap_precision": 0.56,
+        "daydream_steps": 50
+      },
+      {
+        "doc": 26,
+        "snaps": 50,
+        "snap_hits": 22,
+        "snap_precision": 0.44,
+        "daydream_steps": 50
+      }
+    ]
+  },
+  "divided_attention": {
+    "pairs": [
+      {
+        "docs": [
+          39,
+          30
+        ],
+        "n_per_stream": 60,
+        "three_way_accuracy": 0.6611,
+        "subjectA": {
+          "recall": 1.0,
+          "precision": 0.5128
+        },
+        "subjectB": {
+          "recall": 0.9833,
+          "precision": 0.9365
+        },
+        "background": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "single_focus_A": {
+          "recall": 1.0,
+          "precision": 0.5
+        }
+      },
+      {
+        "docs": [
+          32,
+          31
+        ],
+        "n_per_stream": 60,
+        "three_way_accuracy": 0.4444,
+        "subjectA": {
+          "recall": 0.15,
+          "precision": 0.1607
+        },
+        "subjectB": {
+          "recall": 1.0,
+          "precision": 0.9231
+        },
+        "background": {
+          "recall": 0.1833,
+          "precision": 0.1864
+        },
+        "single_focus_A": {
+          "recall": 0.1333,
+          "precision": 0.1404
+        }
+      },
+      {
+        "docs": [
+          5,
+          33
+        ],
+        "n_per_stream": 60,
+        "three_way_accuracy": 0.3333,
+        "subjectA": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "subjectB": {
+          "recall": 1.0,
+          "precision": 0.3333
+        },
+        "background": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "single_focus_A": {
+          "recall": 0.1833,
+          "precision": 0.7857
+        }
+      },
+      {
+        "docs": [
+          24,
+          26
+        ],
+        "n_per_stream": 60,
+        "three_way_accuracy": 0.4278,
+        "subjectA": {
+          "recall": 0.2833,
+          "precision": 1.0
+        },
+        "subjectB": {
+          "recall": 1.0,
+          "precision": 0.3681
+        },
+        "background": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "single_focus_A": {
+          "recall": 1.0,
+          "precision": 0.5085
+        }
+      }
+    ],
+    "mean_three_way_accuracy": 0.4667,
+    "single_focus_binary_accuracy": 0.4354
+  },
+  "elapsed_s": 14.3,
+  "errors": []
+}
