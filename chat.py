@@ -144,7 +144,7 @@ def task_solve(prompt, kind):
     return None
 
 
-def run_task_adapter(tb, prompt, kind):
+def _run_task_adapter_impl(tb, prompt, kind):
     """Propose -> verify -> select with the task adapter; returns (answer_text, verified, how)."""
     from verifier import propose_verify, extract_last_number, normalize_answer
     gold = task_solve(prompt, kind)
@@ -173,6 +173,54 @@ def run_task_adapter(tb, prompt, kind):
         return str(res.get("greedy", "")).split("\n")[0].strip(), False, "fallback"
     out = tb.generate_text(prompt, tokens=12, temperature=0.0, use_memory=False, alpha=0.0)
     return out.split("\n")[0].strip(), False, "greedy"
+
+def run_task_adapter(tb, prompt, kind):
+    """Wrap task calls: use the shared LoRA bank's task expert, then restore."""
+    c = getattr(tb, "cortex", None)
+    shared = hasattr(c, "set_expert") and hasattr(c, "adapters")
+    prev = getattr(c, "active_expert", None) if shared else None
+    if shared and "task" in c.adapters:
+        c.set_expert("task")
+    try:
+        return _run_task_adapter_impl(tb, prompt, kind)
+    finally:
+        if shared and prev in c.adapters:
+            c.set_expert(prev)
+
+
+def generate_own_bridged(b, prompt, tokens=48, temperature=0.75, top_k=40,
+                         use_memory=True, use_span=True, **kw):
+    """Prose generation: sleep expert + learned biology->metal bridge gate."""
+    cortex = b.cortex
+    adapters = getattr(cortex, "adapters", None)
+    if adapters and "sleep" in adapters:
+        cortex.set_expert("sleep")
+    gate_decision = None
+    alpha = b.alpha
+    info = None
+    bg = getattr(b, "bridge_gate", None)
+    if use_memory and getattr(b, "episodes", 0) > 0 and bg is not None:
+        try:
+            from bridge_readout import extract_bridge_features
+            ids = (cortex.encode(prompt) if isinstance(prompt, str)
+                   else [int(x) for x in prompt])
+            f, payload = extract_bridge_features(cortex, b, ids, return_payload=True)
+            prob = float(bg.predict_proba(f)[0])
+            gate_ok = bool(payload.get("gate_ok", False))
+            use = bool(prob >= float(bg.threshold) and gate_ok)
+            alpha = float(bg.alpha_max * prob) if use else 0.0
+            gate_decision = (use, prob)
+            info = {"use": use, "prob": prob, "alpha": alpha, "gate_ok": gate_ok}
+        except Exception:
+            gate_decision = None
+            alpha = b.alpha
+            info = None
+    txt = b.generate_text(
+        prompt, tokens=tokens, temperature=temperature, top_k=top_k,
+        use_memory=use_memory, alpha=alpha, gate_decision=gate_decision,
+        use_span=use_span, span_min_suffix=b.span_min_suffix, **kw)
+    return txt, info
+
 
 def is_question_prompt(text):
     s = (text or "").strip()
@@ -547,7 +595,18 @@ def main():
         nonlocal ob, own_mon
         if ob is None:
             from cortex_v2 import OwnCortex, OwnBrain
-            cortex = OwnCortex(OWN_CKPT)
+            try:
+                from metal_stack import MetalCortex
+                adapters = {"base": None}
+                _sp = OWN_CKPT.parent / "sleep_lora.pt"
+                if _sp.exists():
+                    adapters["sleep"] = str(_sp)
+                if OWN_TASK_LORA.exists():
+                    adapters["task"] = str(OWN_TASK_LORA)
+                cortex = MetalCortex(OWN_CKPT, adapters, tokenizer_path=None)
+                cortex.set_expert("sleep" if "sleep" in cortex.adapters else "base")
+            except Exception:
+                cortex = OwnCortex(OWN_CKPT)
             gate_thr = 0.65
             gate_feat = "top1_mean"
             gate_by_len = None
@@ -636,18 +695,40 @@ def main():
                     own_mon = ConfidenceMonitor.load(OWN_CONF)
                 except Exception:
                     own_mon = None
+            # Metal stack bridge: learned router + biology->metal readout gate
+            try:
+                from metal_stack import MetalRouter
+                _rp = Path("runs/metal_16k/router.pt")
+                if _rp.exists():
+                    ob.metal_router = MetalRouter.load(_rp)
+            except Exception:
+                pass
+            try:
+                from bridge_readout import BridgeGate
+                _bp = Path("runs/metal_16k/bridge_gate.pt")
+                if _bp.exists():
+                    ob.bridge_gate = BridgeGate.load(_bp)
+            except Exception:
+                ob.bridge_gate = None
         return ob
 
     def ensure_task_brain():
         nonlocal task_brain, task_error, task_load_failed
         if task_brain is None and not task_load_failed and OWN_TASK_LORA.exists():
             try:
-                from cortex_v2 import OwnCortex, OwnBrain
-                tc = OwnCortex(OWN_CKPT, lora_path=OWN_TASK_LORA, auto_lora=False)
-                if not tc.lora_loaded:
-                    raise RuntimeError(tc.lora_error or "task LoRA did not load")
-                task_brain = OwnBrain(tc, memory_path=None, max_items=OWN_MAX_ITEMS,
-                                      gate_feature="top1_mean")
+                oc = getattr(ob, "cortex", None) if ob is not None else None
+                if oc is not None and hasattr(oc, "adapters") and "task" in oc.adapters:
+                    # Single-bank path: share the main cortex's task expert (no second backbone)
+                    from cortex_v2 import OwnBrain
+                    task_brain = OwnBrain(oc, memory_path=None, max_items=OWN_MAX_ITEMS,
+                                          gate_feature="top1_mean")
+                else:
+                    from cortex_v2 import OwnCortex, OwnBrain
+                    tc = OwnCortex(OWN_CKPT, lora_path=OWN_TASK_LORA, auto_lora=False)
+                    if not tc.lora_loaded:
+                        raise RuntimeError(tc.lora_error or "task LoRA did not load")
+                    task_brain = OwnBrain(tc, memory_path=None, max_items=OWN_MAX_ITEMS,
+                                          gate_feature="top1_mean")
             except Exception as e:
                 task_error = f"{type(e).__name__}: {e}"
                 task_brain = None
@@ -969,6 +1050,10 @@ def main():
                     print(f"  [own] span channel: status={b.channel_status.get('span', 'none')} "
                           f"| enabled={own_span_on and b.span_memory is not None} "
                           f"| min_suffix={getattr(b, 'span_min_suffix', None)}")
+                    print(f"  [own] metal: bank={getattr(b.cortex, 'name', '?')} "
+                          f"experts={getattr(b.cortex, 'adapters', [])} active={getattr(b.cortex, 'active_expert', '?')} "
+                          f"| router={'loaded' if getattr(b, 'metal_router', None) is not None else 'none'} "
+                          f"| bridge={'loaded' if getattr(b, 'bridge_gate', None) is not None else 'none'}")
                     print(f"  [own] chat mode: {chat_mode} (honest = quote/task or abstain; raw = free continuation)")
                 elif sub == "on":
                     b = ensure_own()
@@ -1038,11 +1123,13 @@ def main():
                 elif sub == "gen":
                     b = ensure_own()
                     prompt = rest if rest else (last_word or "the")
-                    txt = b.generate_text(prompt, tokens=32, temperature=0.8, top_k=40,
-                                          use_memory=(b.episodes > 0), alpha=b.alpha,
-                                          use_span=(own_span_on and b.span_memory is not None),
-                                          span_min_suffix=b.span_min_suffix)
-                    print(f"  [own gen] {prompt} {txt}")
+                    txt, b_info = generate_own_bridged(
+                        b, prompt, tokens=32, temperature=0.8, top_k=40,
+                        use_memory=(b.episodes > 0),
+                        use_span=(own_span_on and b.span_memory is not None))
+                    print(f"  [own gen] {prompt} {txt}"
+                          + (f" | bridge use={b_info['use']} p={b_info['prob']:.3f} alpha={b_info['alpha']:.3f}"
+                             if b_info else ""))
                     last_word = prompt.split()[-1] if prompt.split() else last_word
                 elif sub == "sleep":
                     b = ensure_own()
@@ -1520,13 +1607,14 @@ def main():
                               "or continue text (/own gen <prompt>).")
                     last_word = raw.split()[-1].lower() if raw.split() else last_word
                     continue
-                txt = b.generate_text(prompt, tokens=48, temperature=0.75, top_k=40,
-                                      use_memory=(b.episodes > 0), alpha=b.alpha,
-                                      repetition_penalty=1.15,
-                                      use_span=(own_span_on and b.span_memory is not None),
-                                      span_min_suffix=b.span_min_suffix)
+                txt, b_info = generate_own_bridged(
+                    b, prompt, tokens=48, temperature=0.75, top_k=40,
+                    use_memory=(b.episodes > 0),
+                    use_span=(own_span_on and b.span_memory is not None),
+                    repetition_penalty=1.15)
                 print(f"  [own cortex] {b.cortex.name} | episodes={b.episodes} | "
-                      f"alpha={b.alpha} (use /own off for hippocampus+Broca)")
+                      f"alpha={b.alpha} (use /own off for hippocampus+Broca)"
+                      + (f" | bridge use={b_info['use']} p={b_info['prob']:.3f}" if b_info else ""))
                 print(f"Brain> {(prompt + txt).strip()}")
                 last_word = raw.split()[-1].lower() if raw.split() else last_word
             except Exception as e:
