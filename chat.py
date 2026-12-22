@@ -46,11 +46,13 @@ OWN_CKPT = Path("runs/abl_16k_fullkv_gelu_full/best.pt")
 OWN_MEM_RAW = Path("cortex_v2/episodic_memory_16k.pt")
 OWN_MEM_COMPRESSED = Path("cortex_v2/episodic_memory_16k_compressed.pt")
 OWN_MEM = OWN_MEM_COMPRESSED if OWN_MEM_COMPRESSED.exists() else OWN_MEM_RAW
+OWN_MEM_X10 = Path("cortex_v2/episodic_memory_16k_x10_compressed.pt")
 OWN_SEM = Path("cortex_v2/semantic_store_16k.pt")
 OWN_CONF = Path("cortex_v2/confidence_model_16k.json")
 OWN_GATE_RAW = Path("cortex_v2/memory_gate_16k.json")
 OWN_GATE_COMPRESSED = Path("cortex_v2/memory_gate_16k_compressed.json")
 OWN_GATE = OWN_GATE_COMPRESSED if OWN_GATE_COMPRESSED.exists() else OWN_GATE_RAW
+OWN_GATE_X10 = Path("cortex_v2/memory_gate_16k_x10_compressed_v2.json")
 OWN_TASK_LORA = Path("runs/ret_lora64_replay_16k_gelu/star_lora.pt")
 # Explicit cap for freshly-created session stores (never applied to benchmark loads).
 OWN_MAX_ITEMS = 500_000
@@ -60,6 +62,22 @@ OWN_SESSION_DIR = Path("cortex_v2/user_memory")
 OWN_SESSION_MEM = OWN_SESSION_DIR / "user_memory_16k.pt"
 # optional verbatim/span exact-recall channel alongside the gist store
 OWN_EXACT = Path("cortex_v2/episodic_memory_16k_sleepraw.pt")
+OWN_EXACT_X10 = Path("cortex_v2/episodic_memory_16k_x10_raw.pt")
+OWN_SPAN_1X = Path("cortex_v2/span_memory_16k.pt")
+OWN_SPAN_X10 = Path("cortex_v2/span_memory_16k_x10.pt")
+OWN_SPAN = None
+OWN_MODEL_TAG = "1x"
+# Merge completed works: prefer the 10x root + validated v2 gate + exact raw + span
+# when those artifacts exist. 1x remains the fallback.
+if OWN_MEM_X10.exists() and OWN_GATE_X10.exists():
+    OWN_MEM = OWN_MEM_X10
+    OWN_MEM_COMPRESSED = OWN_MEM_X10
+    OWN_GATE = OWN_GATE_X10
+    OWN_EXACT = OWN_EXACT_X10 if OWN_EXACT_X10.exists() else OWN_EXACT
+    OWN_SPAN = OWN_SPAN_X10 if OWN_SPAN_X10.exists() else None
+    OWN_MODEL_TAG = "10x_merged"
+else:
+    OWN_SPAN = OWN_SPAN_1X if OWN_SPAN_1X.exists() else None
 # fallback to the 8k arm if the 16k GELU artifacts are unavailable
 if not OWN_CKPT.exists():
     OWN_CKPT = Path("runs/rental_8k/best.pt")
@@ -74,6 +92,8 @@ if not OWN_CKPT.exists():
     OWN_TASK_LORA = Path("runs/ret_lora64_replay_8k/star_lora.pt")
     OWN_EXACT = Path("cortex_v2/episodic_memory_8k_sleepraw.pt")
     OWN_SESSION_MEM = OWN_SESSION_DIR / "user_memory_8k.pt"
+    OWN_SPAN = None
+    OWN_MODEL_TAG = "8k_fallback"
 OWN_STREAM_DIR = Path("corpus_v2/stream")
 OWN_TASK_RX = re.compile(r"(sort these numbers|from smallest to largest|answer:\s*$|"
                          r"^\s*-?\d+\s*[\+\-\*/]\s*-?\d+\s*=?\s*$)", re.I)
@@ -280,6 +300,7 @@ HELP = """Commands:
   /own task [on|off|status|<prompt>]  route arithmetic/sorting prompts to the retention task adapter (or run one)
   /own quote <query>           extractive search over stored books (quotes + citations, no generation)
   /own mode [honest|raw]       chat behaviour: honest = quote/task or abstain; raw = old free-form continuation
+  /own span [on|off|status]    context-stable verbatim SpanStore channel (merged 10x artifacts)
   /ask <question>              grounded answer: active cortex (own 16k GELU by default, else GPT-2) + episodic memory, citing docs
   /selftalk [turns] [topic]    run the two-hemisphere self-talk loop (Right memory/affect <-> Left language)
   /predict [words]             free-running thought through the recurrent predictive cortex (predict.pt)
@@ -518,6 +539,7 @@ def main():
     task_load_failed = False
     task_auto = True
     chat_mode = "honest"
+    own_span_on = True                        # use merged SpanStore channel when available
     own_mon = None                             # calibrated confidence monitor for own cortex
     own_active = (not args.no_own) and OWN_CKPT.exists() and OWN_MEM.exists()
 
@@ -554,6 +576,8 @@ def main():
                           gate_thresholds_by_len=gate_by_len,
                           exact_memory_path=(None if load_mem == OWN_SESSION_MEM
                                              else (OWN_EXACT if OWN_EXACT.exists() else None)),
+                          span_memory_path=(OWN_SPAN if (OWN_SPAN is not None and OWN_SPAN.exists())
+                                            else None),
                           allow_protected_write=False)
             if gate_schema == "gate_v2" and gate_art is not None:
                 try:
@@ -605,6 +629,7 @@ def main():
                 ob.channel_status = {"gist": f"session:{len(ob.memory)}",
                                      "exact": (f"session:{len(ob.exact_memory)}"
                                                if ob.exact_memory is not None else "none"),
+                                     "span": (ob.channel_status.get("span") or "none"),
                                      "manifest": "none"}
             if ConfidenceMonitor is not None and OWN_CONF.exists():
                 try:
@@ -648,9 +673,10 @@ def main():
 
     print("\n=== BioBrain chatbot ===")
     if own_active:
-        print(f"[own] own BPE cortex ACTIVE: {OWN_CKPT} + {OWN_MEM} "
+        print(f"[own] own BPE cortex ACTIVE: {OWN_CKPT} + {OWN_MEM} [{OWN_MODEL_TAG}] "
               f"(normal chat & /ask use it; /own off for hippocampus+Broca)")
         print(f"[own] memory store: {OWN_MEM.name} | gate: {OWN_GATE.name} | "
+              f"span: {OWN_SPAN.name if OWN_SPAN else 'none'} | "
               f"task adapter: {'available (auto-route on)' if OWN_TASK_LORA.exists() else 'missing'}")
     elif OWN_CKPT.exists() and OWN_MEM.exists():
         print("[own] own BPE cortex ready but inactive (use /own on; /own status for details)")
@@ -940,6 +966,9 @@ def main():
                     print(f"  [own] task adapter: {OWN_TASK_LORA} | exists={OWN_TASK_LORA.exists()} | "
                           f"auto={task_auto} | loaded={task_brain is not None}"
                           + (f" | error={task_error}" if task_error else ""))
+                    print(f"  [own] span channel: status={b.channel_status.get('span', 'none')} "
+                          f"| enabled={own_span_on and b.span_memory is not None} "
+                          f"| min_suffix={getattr(b, 'span_min_suffix', None)}")
                     print(f"  [own] chat mode: {chat_mode} (honest = quote/task or abstain; raw = free continuation)")
                 elif sub == "on":
                     b = ensure_own()
@@ -1010,7 +1039,9 @@ def main():
                     b = ensure_own()
                     prompt = rest if rest else (last_word or "the")
                     txt = b.generate_text(prompt, tokens=32, temperature=0.8, top_k=40,
-                                          use_memory=(b.episodes > 0), alpha=b.alpha)
+                                          use_memory=(b.episodes > 0), alpha=b.alpha,
+                                          use_span=(own_span_on and b.span_memory is not None),
+                                          span_min_suffix=b.span_min_suffix)
                     print(f"  [own gen] {prompt} {txt}")
                     last_word = prompt.split()[-1] if prompt.split() else last_word
                 elif sub == "sleep":
@@ -1175,6 +1206,17 @@ def main():
                         print(f"   {i}. [{q['title']} | {q['kind']} | score {q['score']} | "
                               f"cov {q.get('coverage', '?')} | {tag}] {q['source']} · {q['url']}")
                         print(f"      \"{q['quote']}\"")
+                elif sub == "span":
+                    arg = rest.strip().lower()
+                    b = ensure_own()
+                    if arg in ("", "status"):
+                        print(f"  [own span] enabled={own_span_on} | channel={b.channel_status.get('span', 'none')} "
+                              f"| min_suffix={b.span_min_suffix} | path={b.span_memory_path}")
+                    elif arg in ("on", "off"):
+                        own_span_on = (arg == "on")
+                        print(f"  [own span] -> {'on' if own_span_on else 'off'}")
+                    else:
+                        print("  [usage] /own span [on|off|status]")
                 elif sub == "mode":
                     arg = rest.strip().lower()
                     if arg in ("", "status"):
@@ -1480,7 +1522,9 @@ def main():
                     continue
                 txt = b.generate_text(prompt, tokens=48, temperature=0.75, top_k=40,
                                       use_memory=(b.episodes > 0), alpha=b.alpha,
-                                      repetition_penalty=1.15)
+                                      repetition_penalty=1.15,
+                                      use_span=(own_span_on and b.span_memory is not None),
+                                      span_min_suffix=b.span_min_suffix)
                 print(f"  [own cortex] {b.cortex.name} | episodes={b.episodes} | "
                       f"alpha={b.alpha} (use /own off for hippocampus+Broca)")
                 print(f"Brain> {(prompt + txt).strip()}")

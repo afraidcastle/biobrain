@@ -1,0 +1,239 @@
+{
+  "started": "2026-12-22T21:33:45",
+  "errors": [],
+  "startup": {
+    "cortex_load_s": 3.34,
+    "brain_load_s": 2.07,
+    "ctx": 256,
+    "V": 16384,
+    "d": 512,
+    "lora_loaded": true,
+    "episodes": 160864,
+    "docs": 40,
+    "exact_rows": 318680,
+    "gate_feature": "margin38",
+    "gate_threshold": 0.06750800460577012,
+    "channel_status": {
+      "gist": "loaded:160864",
+      "exact": "loaded:318680",
+      "span": "loaded:40docs/318720tok",
+      "manifest": "absent"
+    },
+    "warnings": [],
+    "vram_alloc_MB": 779.1,
+    "vram_reserved_MB": 811.6
+  },
+  "generation": {
+    "n": 64,
+    "ok": 64,
+    "latencies": [
+      1.875,
+      0.737,
+      0.717,
+      0.708,
+      0.711,
+      0.693,
+      0.702,
+      0.734,
+      0.737,
+      0.739,
+      0.728,
+      0.764,
+      0.738,
+      0.81,
+      0.796,
+      0.768,
+      0.755,
+      0.755,
+      0.759,
+      0.759,
+      0.752,
+      0.754,
+      0.771,
+      0.741,
+      0.783,
+      0.754,
+      0.841,
+      0.761,
+      0.772,
+      0.752,
+      0.746,
+      0.76,
+      0.76,
+      0.765,
+      0.784,
+      0.76,
+      0.704,
+      0.733,
+      0.742,
+      0.778,
+      0.673,
+      0.659,
+      0.674,
+      0.676,
+      0.674,
+      0.682,
+      0.671,
+      0.68,
+      0.677,
+      0.671,
+      0.624,
+      0.653,
+      0.669,
+      0.674,
+      0.698,
+      0.671,
+      0.675,
+      0.65,
+      0.701,
+      0.66,
+      0.67,
+      0.679,
+      0.652,
+      0.67
+    ],
+    "outputs_empty": 1,
+    "errors": [],
+    "deterministic_greedy": true,
+    "param_variants_ok": "4/4",
+    "p50_s": 0.734,
+    "p95_s": 0.796,
+    "max_s": 1.875,
+    "total_s": 47.28,
+    "throughput": {
+      "runs": 3,
+      "new_tokens": 64,
+      "median_s": 2.657,
+      "tokens_per_s": 24.1
+    }
+  },
+  "context": [
+    {
+      "req_tokens": 1,
+      "encoded_len": 1,
+      "sec": 0.349,
+      "out_len": 17,
+      "ok": true
+    },
+    {
+      "req_tokens": 8,
+      "encoded_len": 8,
+      "sec": 0.348,
+      "out_len": 23,
+      "ok": true
+    },
+    {
+      "req_tokens": 64,
+      "encoded_len": 64,
+      "sec": 0.39,
+      "out_len": 28,
+      "ok": true
+    },
+    {
+      "req_tokens": 128,
+      "encoded_len": 128,
+      "sec": 0.389,
+      "out_len": 17,
+      "ok": true
+    },
+    {
+      "req_tokens": 255,
+      "encoded_len": 255,
+      "sec": 0.382,
+      "out_len": 17,
+      "ok": true
+    },
+    {
+      "req_tokens": 256,
+      "encoded_len": 256,
+      "sec": 0.373,
+      "out_len": 17,
+      "ok": true
+    },
+    {
+      "req_tokens": 257,
+      "encoded_len": 257,
+      "sec": 0.383,
+      "out_len": 17,
+      "ok": true
+    },
+    {
+      "req_tokens": 512,
+      "encoded_len": 512,
+      "sec": 0.37,
+      "out_len": 14,
+      "ok": true
+    },
+    {
+      "req_tokens": 1024,
+      "encoded_len": 1024,
+      "sec": 0.378,
+      "out_len": 34,
+      "ok": true
+    },
+    {
+      "req_tokens": 2048,
+      "encoded_len": 2048,
+      "sec": 0.374,
+      "out_len": 28,
+      "ok": true
+    }
+  ],
+  "gate": {
+    "n": 85,
+    "fired": 61,
+    "errors": [],
+    "latencies": [],
+    "fire_rate": 0.718
+  },
+  "recall": {
+    "midblock_32": {
+      "n": 80,
+      "span_ok": 80,
+      "span_amb": 0,
+      "hidden_ok": 1,
+      "errors": [],
+      "sec": 4.147,
+      "qps": 19.3
+    },
+    "long_300": {
+      "n": 80,
+      "span_ok": 80,
+      "span_amb": 0,
+      "hidden_ok": 12,
+      "errors": [],
+      "sec": 3.119,
+      "qps": 25.6
+    }
+  },
+  "scratch_write_save": {
+    "read": [
+      {
+        "doc": 0,
+        "n": 4095,
+        "eps": 4095
+      },
+      {
+        "doc": 1,
+        "n": 4095,
+        "eps": 8190
+      }
+    ],
+    "read_s": 1.31,
+    "episodes": 8190,
+    "docs": 2,
+    "save_s": 0.2,
+    "load_s": 0.05,
+    "size_bytes": 582301,
+    "reload_episodes": 8190,
+    "reload_docs": 2,
+    "content_sha_match": true,
+    "manifest_loaded": "ok"
+  },
+  "peak": {
+    "vram_peak_alloc_MB": 883.8,
+    "vram_peak_reserved_MB": 943.7
+  },
+  "elapsed_s": 80.6,
+  "finished": "2026-12-22T21:35:05"
+}
