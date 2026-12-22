@@ -1,0 +1,123 @@
+{
+  "heldout_docs": [
+    26,
+    17,
+    14,
+    39,
+    23,
+    37,
+    4,
+    7
+  ],
+  "total_steps": 1920,
+  "daydream_steps": 501,
+  "daydream_frac": 0.2609,
+  "daydream_entries": 440,
+  "pivots": 1386,
+  "snaps": 438,
+  "snap_hits_subject": 229,
+  "snap_precision": 0.5228,
+  "mean_assoc_subject": 0.3028,
+  "mean_assoc_distractor": 0.2868,
+  "subject_share": 0.5,
+  "per_doc": [
+    {
+      "doc": 26,
+      "n_stream": 240,
+      "daydream_entries": 53,
+      "daydream_steps": 64,
+      "snaps": 53,
+      "snap_hits_subject": 24,
+      "snap_precision": 0.4528,
+      "pivots": 171,
+      "mean_assoc_subject": 0.2565,
+      "mean_assoc_distractor": 0.2814
+    },
+    {
+      "doc": 17,
+      "n_stream": 240,
+      "daydream_entries": 57,
+      "daydream_steps": 60,
+      "snaps": 57,
+      "snap_hits_subject": 26,
+      "snap_precision": 0.4561,
+      "pivots": 195,
+      "mean_assoc_subject": 0.3622,
+      "mean_assoc_distractor": 0.3337
+    },
+    {
+      "doc": 14,
+      "n_stream": 240,
+      "daydream_entries": 57,
+      "daydream_steps": 58,
+      "snaps": 57,
+      "snap_hits_subject": 31,
+      "snap_precision": 0.5439,
+      "pivots": 188,
+      "mean_assoc_subject": 0.2784,
+      "mean_assoc_distractor": 0.3337
+    },
+    {
+      "doc": 39,
+      "n_stream": 240,
+      "daydream_entries": 57,
+      "daydream_steps": 61,
+      "snaps": 56,
+      "snap_hits_subject": 34,
+      "snap_precision": 0.6071,
+      "pivots": 177,
+      "mean_assoc_subject": 0.3346,
+      "mean_assoc_distractor": 0.254
+    },
+    {
+      "doc": 23,
+      "n_stream": 240,
+      "daydream_entries": 47,
+      "daydream_steps": 78,
+      "snaps": 46,
+      "snap_hits_subject": 26,
+      "snap_precision": 0.5652,
+      "pivots": 123,
+      "mean_assoc_subject": 0.2314,
+      "mean_assoc_distractor": 0.1698
+    },
+    {
+      "doc": 37,
+      "n_stream": 240,
+      "daydream_entries": 57,
+      "daydream_steps": 60,
+      "snaps": 57,
+      "snap_hits_subject": 30,
+      "snap_precision": 0.5263,
+      "pivots": 182,
+      "mean_assoc_subject": 0.3164,
+      "mean_assoc_distractor": 0.3022
+    },
+    {
+      "doc": 4,
+      "n_stream": 240,
+      "daydream_entries": 55,
+      "daydream_steps": 61,
+      "snaps": 55,
+      "snap_hits_subject": 25,
+      "snap_precision": 0.4545,
+      "pivots": 157,
+      "mean_assoc_subject": 0.296,
+      "mean_assoc_distractor": 0.2501
+    },
+    {
+      "doc": 7,
+      "n_stream": 240,
+      "daydream_entries": 57,
+      "daydream_steps": 59,
+      "snaps": 57,
+      "snap_hits_subject": 33,
+      "snap_precision": 0.5789,
+      "pivots": 193,
+      "mean_assoc_subject": 0.3468,
+      "mean_assoc_distractor": 0.3697
+    }
+  ],
+  "elapsed_s": 4.8,
+  "note": "heldout diagnostic of controller mechanics; not an end-to-end task accuracy"
+}

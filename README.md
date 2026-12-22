@@ -469,6 +469,13 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    (val +.0091), gate gold .970 vs distractor .371 (stronger than .979/.472 without dopamine), heldout with-note
    top-1 .4375 (vs .3958 LoRA-only; .4583 suppressor-only), NLL improved to 2.086 in-dist / 3.172 paraphrase
    (vs 2.319 / 3.730 suppressor-only). Stronger suppression + better NLL; top-1 roughly tied with suppressor-only.
+   **Hypnagogic subject pivot** (`hypnagogic.py`): low focus enters a capped daydream (relaxed focus gain); a
+   subject-associated token snaps back, boosts focus, and nudges the subject vector toward it. Heldout diagnostic
+   (`hypnagogic_eval.py`): daydream 26.1% of steps, 438 snaps, 1,386 pivots, but **snap precision .523 vs .500
+   chance** (subject mean association .303 vs distractor .287); IDF lexical overlap also failed (.0039 vs .0050).
+   State machine/tests pass (91 total); the bottleneck is a subject-association representation that can separate
+   heldout subject vs distractor tokens — static embeddings/hidden states/hand overlap are too weak on arbitrary
+   books. Needs a learned subject-relevance head (or title/entity + memory-key representation) next.
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage
