@@ -1,0 +1,98 @@
+{
+  "results": {
+    "indist": {
+      "baseline_fixed": {
+        "n": 96,
+        "accuracy": 0.4583,
+        "nll": 2.3194,
+        "mean_focus_gain": 1.0,
+        "daydream_frac": 0.0,
+        "snaps": 0,
+        "mean_stress": 0.0,
+        "max_stress": 0.0,
+        "end_stress": 0.0,
+        "mean_assoc": 0.5883,
+        "first_half_acc": 0.4167,
+        "second_half_acc": 0.5,
+        "hp_state": {
+          "state": "focused",
+          "daydream_left": 0,
+          "focus_lock": 0,
+          "snaps": 0,
+          "daydreams": 0,
+          "pivots": 0
+        }
+      },
+      "cortisol_daydream": {
+        "n": 96,
+        "accuracy": 0.4062,
+        "nll": 2.4207,
+        "mean_focus_gain": 0.3442,
+        "daydream_frac": 0.9479,
+        "snaps": 0,
+        "mean_stress": 0.9689,
+        "max_stress": 1.0,
+        "end_stress": 0.956,
+        "mean_assoc": 0.5883,
+        "first_half_acc": 0.3125,
+        "second_half_acc": 0.5,
+        "hp_state": {
+          "state": "daydream",
+          "daydream_left": 1,
+          "focus_lock": 0,
+          "snaps": 0,
+          "daydreams": 6,
+          "pivots": 0
+        }
+      }
+    },
+    "paraphrase": {
+      "baseline_fixed": {
+        "n": 96,
+        "accuracy": 0.3021,
+        "nll": 3.73,
+        "mean_focus_gain": 1.0,
+        "daydream_frac": 0.0,
+        "snaps": 0,
+        "mean_stress": 0.0,
+        "max_stress": 0.0,
+        "end_stress": 0.0,
+        "mean_assoc": 0.5823,
+        "first_half_acc": 0.3125,
+        "second_half_acc": 0.2917,
+        "hp_state": {
+          "state": "focused",
+          "daydream_left": 0,
+          "focus_lock": 0,
+          "snaps": 0,
+          "daydreams": 0,
+          "pivots": 0
+        }
+      },
+      "cortisol_daydream": {
+        "n": 96,
+        "accuracy": 0.2917,
+        "nll": 3.7846,
+        "mean_focus_gain": 0.3439,
+        "daydream_frac": 0.9479,
+        "snaps": 0,
+        "mean_stress": 0.9703,
+        "max_stress": 1.0,
+        "end_stress": 1.0,
+        "mean_assoc": 0.5823,
+        "first_half_acc": 0.3125,
+        "second_half_acc": 0.2708,
+        "hp_state": {
+          "state": "daydream",
+          "daydream_left": 1,
+          "focus_lock": 0,
+          "snaps": 0,
+          "daydreams": 6,
+          "pivots": 0
+        }
+      }
+    }
+  },
+  "elapsed_s": 42.9,
+  "note": "real heldout multi-note 4-way task with trained suppressor+LoRA; example-level cortisol/daydream controller"
+}

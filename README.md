@@ -489,6 +489,12 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    low-accuracy→recovery diagnostic (`cortisol_eval.py`): low phase stress .15→1.0 and daydream fraction
    **0% → 91.3%** (no-stress baseline 0% because focus .32 > .30); recovery stress→0 and daydream 18.7%;
    16 daydream entries. Controller diagnostic, not yet end-to-end task accuracy.
+   **Cortisol on real heldout multi-note task** (`cortisol_heldout_eval.py`, trained suppressor+LoRA): baseline
+   fixed focus-gain 1.0 = **.4583 ind / .3021 paraphrase**; cortisol/daydream = **.4062 / .2917** (NLL 2.319→2.421,
+   3.73→3.785). Stress saturated ~.97 because threshold .60 is above heldout accuracy ~.30–.46; daydream 94.8% of
+   examples; snaps 0 (snap threshold .80 > mean association .588); mean focus-gain .344 weakened suppression.
+   Negative result: chronic daydreaming hurts; next needs adaptive accuracy threshold, capped stress/daydream
+   exposure, and calibrated snap threshold before retesting.
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage
