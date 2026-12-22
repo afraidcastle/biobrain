@@ -29,7 +29,8 @@ def _cos(a, b):
 class HypnagogicPivot:
     def __init__(self, subject_vec, low_focus=0.30, snap_threshold=0.65,
                  max_daydream=12, daydream_relax=0.55, snap_focus_gain=1.6,
-                 pivot_rate=0.08, min_focus_steps=3):
+                 pivot_rate=0.08, min_focus_steps=3,
+                 reorient_cost=0.0, reorient_required=1, reorient_decay=0.94):
         self.subject_vec = _norm([float(x) for x in subject_vec])
         self.low_focus = float(low_focus)
         self.snap_threshold = float(snap_threshold)
@@ -38,6 +39,11 @@ class HypnagogicPivot:
         self.snap_focus_gain = float(snap_focus_gain)
         self.pivot_rate = float(pivot_rate)
         self.min_focus_steps = int(min_focus_steps)
+        self.reorient_cost = float(reorient_cost)
+        self.reorient_required = max(1, int(reorient_required))
+        self.reorient_decay = float(reorient_decay)
+        self.reorient_debt = 0.0
+        self.cue_streak = 0
         self.state = "focused"
         self.daydream_left = 0
         self.focus_lock = 0
@@ -74,13 +80,22 @@ class HypnagogicPivot:
             self.state = "daydream"
             self.daydream_left = eff_max_daydream
             self.daydreams += 1
+            self.reorient_debt = 1.0
+            self.cue_streak = 0
             entered = True
         if self.state == "daydream":
-            if assoc >= self.snap_threshold:
+            eff_snap = min(0.999, self.snap_threshold
+                           + (1.0 - self.snap_threshold) * self.reorient_cost * self.reorient_debt)
+            if assoc >= eff_snap:
+                self.cue_streak += 1
+            else:
+                self.cue_streak = 0
+            if self.cue_streak >= self.reorient_required:
                 self.state = "focused"
                 self.daydream_left = 0
                 self.focus_lock = self.min_focus_steps
                 self.snaps += 1
+                self.cue_streak = 0
                 if token_vec is not None:
                     self._pivot(token_vec)
                 snap = True
@@ -91,9 +106,13 @@ class HypnagogicPivot:
                 if self.daydream_left <= 0:
                     self.state = "focused"
                     self.focus_lock = 0  # will daydream again if focus remains low
+                    self.cue_streak = 0
         else:
             if self.focus_lock > 0:
                 self.focus_lock -= 1
+            self.reorient_debt = self.reorient_debt * self.reorient_decay
+            if self.focus_lock <= 0 and self.reorient_debt < 1e-4:
+                self.reorient_debt = 0.0
             if assoc >= self.snap_threshold:
                 if token_vec is not None:
                     self._pivot(token_vec)  # strong subject word pivots thought
@@ -107,11 +126,15 @@ class HypnagogicPivot:
         rec = {"state": self.state, "association": round(assoc, 4),
                "focus_gain": round(focus_gain, 4), "entered_daydream": entered,
                "snap": snap, "pivot": pivot,
-               "daydream_left": int(self.daydream_left)}
+               "daydream_left": int(self.daydream_left),
+               "reorient_debt": round(self.reorient_debt, 4),
+               "cue_streak": int(self.cue_streak)}
         self.trace.append(rec)
         return rec
 
     def state_dict(self):
         return {"state": self.state, "daydream_left": self.daydream_left,
                 "focus_lock": self.focus_lock, "snaps": self.snaps,
-                "daydreams": self.daydreams, "pivots": self.pivots}
+                "daydreams": self.daydreams, "pivots": self.pivots,
+                "reorient_debt": round(self.reorient_debt, 4),
+                "cue_streak": self.cue_streak}

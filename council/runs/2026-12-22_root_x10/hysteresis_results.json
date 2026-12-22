@@ -1,0 +1,80 @@
+{
+  "snap_threshold_pct50": 0.5906,
+  "cue_diagnostic": {
+    "no_hysteresis": {
+      "1": {
+        "snap_rate": 1.0,
+        "mean_latency": 1.0
+      },
+      "2": {
+        "snap_rate": 1.0,
+        "mean_latency": 1.0
+      },
+      "3": {
+        "snap_rate": 1.0,
+        "mean_latency": 1.0
+      }
+    },
+    "hysteresis": {
+      "1": {
+        "snap_rate": 0.0,
+        "mean_latency": null
+      },
+      "2": {
+        "snap_rate": 1.0,
+        "mean_latency": 2.0
+      },
+      "3": {
+        "snap_rate": 1.0,
+        "mean_latency": 2.0
+      }
+    }
+  },
+  "heldout": {
+    "no_hysteresis": {
+      "indist": {
+        "n": 96,
+        "accuracy": 0.4583,
+        "nll": 2.3229,
+        "mean_focus_gain": 1.0062,
+        "daydream_frac": 0.0,
+        "snaps": 1,
+        "snap_accuracy": 0.0,
+        "reorient_debt_end": 0.003
+      },
+      "paraphrase": {
+        "n": 96,
+        "accuracy": 0.3021,
+        "nll": 3.7227,
+        "mean_focus_gain": 0.965,
+        "daydream_frac": 0.1042,
+        "snaps": 4,
+        "snap_accuracy": 0.25,
+        "reorient_debt_end": 0.3953
+      }
+    },
+    "hysteresis": {
+      "indist": {
+        "n": 96,
+        "accuracy": 0.4479,
+        "nll": 2.3237,
+        "mean_focus_gain": 0.9298,
+        "daydream_frac": 0.125,
+        "snaps": 0,
+        "snap_accuracy": null,
+        "reorient_debt_end": 0.0063
+      },
+      "paraphrase": {
+        "n": 96,
+        "accuracy": 0.3021,
+        "nll": 3.7567,
+        "mean_focus_gain": 0.7776,
+        "daydream_frac": 0.3958,
+        "snaps": 0,
+        "snap_accuracy": null,
+        "reorient_debt_end": 0.6485
+      }
+    }
+  },
+  "elapsed_s": 43.8
+}

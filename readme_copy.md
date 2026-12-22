@@ -513,6 +513,13 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    improvements only (pct90 in-dist 2.3172 vs 2.3194 baseline; pct50 paraphrase 3.7227 vs 3.7300), with daydream
    10%–40% and snap accuracy 0–.5. Threshold calibration alone cannot beat fixed focus — association quality /
    controller dynamics are the limiter.
+   **Reorienting-cost hysteresis** (`HypnagogicPivot` params `reorient_cost`, `reorient_required`,
+   `reorient_decay`; `hysteresis_eval.py`): after daydreaming, snap threshold rises and requires consecutive strong
+   cues; debt decays only while focused. Cue diagnostic: no hysteresis snaps on a 1-step transient cue 100%;
+   hysteresis 0% on 1-step, 100% on ≥2-step cues at latency 2. Heldout multi-note (snap pct50): no-hyst .4583/
+   .3021; hysteresis **.4479/.3021** with snaps 4→0 and daydream 10%→40% paraphrase (paraphrase NLL 3.723→3.757).
+   Realistic reorienting cost makes returning to focus harder, as hypothesized; on a task with no reward for
+   daydream exploration this hurts slightly — needs an associative-search task with exploration payoff to test upside.
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage
