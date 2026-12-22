@@ -318,7 +318,8 @@ class OwnBrain:
                  set_cap=False, truncate=False, strict_capacity=False,
                  allow_missing=False, strict_manifest=False,
                  gate_feature="margin38", allow_protected_write=False,
-                 gate_thresholds_by_len=None):
+                 gate_thresholds_by_len=None,
+                 span_memory_path=None, span_min_suffix=12):
         self.cortex = cortex
         self.allow_protected_write = bool(allow_protected_write)
         self.alpha = float(alpha)
@@ -361,7 +362,13 @@ class OwnBrain:
         self.manifest_path = None
         self.manifest_trusted = True
         self.load_warnings = []
-        self.channel_status = {"gist": None, "exact": None, "manifest": None}
+        self.span_memory = None
+        self.span_memory_path = None
+        self.span_min_suffix = int(span_min_suffix)
+        self.span_requested_path = (None if span_memory_path is None
+                                    else str(span_memory_path))
+        self.channel_status = {"gist": None, "exact": None, "span": None,
+                               "manifest": None}
         self.dirty = False
         self.generation = uuid.uuid4().hex
         self._load_failed_path = None
@@ -563,6 +570,69 @@ class OwnBrain:
             self.manifest_trusted = False
         if self.channel_status["exact"] is None:
             self.channel_status["exact"] = "none"
+        # Optional span channel (Phase 2): manifest companion when trusted, or
+        # explicit span_memory_path opt-in.
+        span_source = None
+        span_manifest_ch = None
+        if (manifest is not None and self.channel_status.get("manifest") == "ok"
+                and self.memory_path is not None):
+            chans = manifest.get("channels") if isinstance(manifest.get("channels"), dict) else {}
+            sp_ch = chans.get("span") if chans else manifest.get("span")
+            if isinstance(sp_ch, dict) and sp_ch.get("file"):
+                sp = Path(sp_ch["file"])
+                if not sp.is_absolute():
+                    sp = self.memory_path.parent / sp
+                if sp.exists():
+                    want = sp_ch.get("sha256")
+                    if want and _sha256_file(sp) != want:
+                        self.load_warnings.append(
+                            "manifest stale: span sha256 mismatch; span channel not loaded")
+                    else:
+                        span_source = sp
+                        span_manifest_ch = sp_ch
+                else:
+                    self.load_warnings.append(f"manifest span channel missing: {sp}")
+        if span_source is None and span_memory_path is not None:
+            sp = Path(span_memory_path)
+            if sp.exists():
+                span_source = sp
+            else:
+                self.load_warnings.append(f"span channel missing: {sp}")
+        if span_source is not None:
+            try:
+                from span_store import SpanStore, cortex_fingerprint
+                expected = cortex_fingerprint(
+                    getattr(self.cortex, "checkpoint_path", None),
+                    getattr(self.cortex, "tok_path", None))
+                ss = SpanStore.load(span_source, expected_fingerprint=expected or None)
+                if len(ss) and int(max(int(a.max()) for a in ss.tokens.values())) >= int(self.cortex.V):
+                    raise ValueError("span token ids outside cortex vocab")
+                gen_ok = True
+                if span_manifest_ch is not None and manifest is not None:
+                    gen = manifest.get("generation")
+                    if gen and str(ss.meta.get("generation") or "") != str(gen):
+                        self.load_warnings.append(
+                            "manifest stale: span generation mismatch; span channel not loaded")
+                        gen_ok = False
+                    cwant = span_manifest_ch.get("content_sha256")
+                    if gen_ok and cwant and ss.content_sha256() != cwant:
+                        self.load_warnings.append(
+                            "manifest stale: span content sha mismatch; span channel not loaded")
+                        gen_ok = False
+                if gen_ok:
+                    self.span_memory = ss
+                    self.span_memory_path = str(span_source)
+                    self.channel_status["span"] = (
+                        "empty:0" if len(ss) == 0 else f"loaded:{ss.n_docs}docs/{len(ss)}tok")
+                else:
+                    self.channel_status["span"] = "stale:not_loaded"
+            except Exception as e:
+                self.load_warnings.append(f"span channel load failed: {type(e).__name__}: {e}")
+                self.span_memory = None
+                self.span_memory_path = None
+                self.channel_status["span"] = "failed:load"
+        if self.channel_status.get("span") is None:
+            self.channel_status["span"] = "none"
         if self.channel_status["gist"] is None:
             self.channel_status["gist"] = f"loaded:{len(self.memory)}" if self.loaded_from_disk else "empty"
         if self.channel_status["manifest"] is None:
@@ -649,6 +719,54 @@ class OwnBrain:
         except Exception:
             return None
         return None
+
+    @torch.inference_mode()
+    def _exact_hidden_token(self, ids):
+        """Return one hidden-state exact token id, or None."""
+        if self.exact_memory is None or len(self.exact_memory) == 0 or not ids:
+            return None
+        try:
+            cur = list(ids)[-int(self.cortex.max_ctx):]
+            h, _ = self.cortex.hidden_logits(cur)
+            mp, ex = self.exact_memory.query_probs(
+                h[-1:], self.cortex.V, k=self.k, temp=self.temp,
+                exact_thresh=self.exact_sim_thresh)
+            if bool(ex[0]):
+                return int(torch.argmax(mp[0]).item())
+        except Exception:
+            return None
+        return None
+
+    @torch.inference_mode()
+    def exact_recall(self, prompt, max_tokens=32, use_span=True,
+                     min_suffix=None, prefer_doc=None):
+        """Exact verbatim recall: hidden-exact first, then span channel.
+
+        Returns reason in {hidden_exact, span, ambiguous, none}.
+        """
+        ids = (self.cortex.encode(prompt) if isinstance(prompt, str)
+               else [int(x) for x in prompt])
+        if not ids:
+            return {"reason": "none", "tokens": [], "doc_id": None, "end_pos": None,
+                    "matched_suffix": 0, "n_matches": 0, "ambiguous": False, "ties": []}
+        tok = self._exact_hidden_token(ids)
+        if tok is not None:
+            return {"reason": "hidden_exact", "tokens": [tok], "doc_id": None,
+                    "end_pos": None, "matched_suffix": 0, "n_matches": 1,
+                    "ambiguous": False, "ties": []}
+        if use_span and getattr(self, "span_memory", None) is not None:
+            ms = self.span_min_suffix if min_suffix is None else int(min_suffix)
+            r = self.span_memory.recall(ids, max_tokens=int(max_tokens),
+                                        min_suffix=ms, prefer_doc=prefer_doc)
+            if r.get("reason") in ("span", "ambiguous"):
+                return r
+        return {"reason": "none", "tokens": [], "doc_id": None, "end_pos": None,
+                "matched_suffix": 0, "n_matches": 0, "ambiguous": False, "ties": []}
+
+    def span_continue(self, prompt, tokens=32, min_suffix=None, prefer_doc=None):
+        """Opt-in span-store continuation (chained beyond the 256-token ctx)."""
+        return self.exact_recall(prompt, max_tokens=int(tokens), use_span=True,
+                                 min_suffix=min_suffix, prefer_doc=prefer_doc)
 
     @property
     def episodes(self):
@@ -904,15 +1022,18 @@ class OwnBrain:
                         "cortex": cortex_meta, "role": "span", "generation": gen})
                     created_tmp.append(tmp_span)
                     span_mem.save(tmp_span, meta=span_meta, allow_protected_write=True)
+                    chash = (span_mem.content_sha256() if hasattr(span_mem, "content_sha256")
+                             else store_content_sha256(span_mem))
+                    pdrows = (span_mem.per_doc_rows() if hasattr(span_mem, "per_doc_rows")
+                              else _per_doc_rows(span_mem))
                     channels["span"] = _channel_info(
                         tmp_span, rows=len(span_mem), kind="span",
-                        key_mode=getattr(span_mem, "key_mode", None),
+                        key_mode=getattr(span_mem, "key_mode", "span"),
                         sdr_k=getattr(span_mem, "sdr_k", None),
                         max_items=getattr(span_mem, "max_items", None),
                         dim=getattr(span_mem, "dim", None),
-                        content_sha256=store_content_sha256(span_mem),
-                        generation=gen,
-                        per_doc_rows=_per_doc_rows(span_mem))
+                        content_sha256=chash, generation=gen,
+                        per_doc_rows=pdrows)
                     channels["span"]["file"] = spath.name
                 except Exception as e:
                     self.load_warnings.append(f"span channel save failed: {type(e).__name__}: {e}")
@@ -1170,9 +1291,16 @@ class OwnBrain:
     @torch.inference_mode()
     def generate_text(self, prompt, tokens=32, temperature=0.8, top_k=40,
                       use_memory=True, alpha=0.2, repetition_penalty=1.0,
-                      gate_decision=None):
+                      gate_decision=None, use_span=False,
+                      span_min_suffix=None, span_prefer_doc=None):
         c = self.cortex
         ids = c.encode(prompt)
+        if use_span and int(tokens) > 0 and getattr(self, "span_memory", None) is not None:
+            ms = self.span_min_suffix if span_min_suffix is None else int(span_min_suffix)
+            r = self.span_memory.recall(list(ids), max_tokens=int(tokens),
+                                        min_suffix=ms, prefer_doc=span_prefer_doc)
+            if r.get("reason") == "span" and r.get("tokens"):
+                return c.decode(r["tokens"][:int(tokens)])
         cur = list(ids)[-c.max_ctx:] if ids else [0]
         # Canonical gate: evaluate once on prompt hidden states (last <=64)
         # and freeze the decision for the whole generation.

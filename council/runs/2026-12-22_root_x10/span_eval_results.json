@@ -1,0 +1,123 @@
+{
+  "version": 4,
+  "val_tokens": 147575,
+  "1x": {
+    "path": "cortex_v2\\span_memory_16k.pt",
+    "bytes": 78317,
+    "docs": 4,
+    "tokens": 31872,
+    "content_sha256": "8c7880eef024ba2add454cb27bea51768695bc984e81281698c338fde50eefc5",
+    "load_s": 0.417,
+    "index_s": 0.078,
+    "index_keys": 31638,
+    "version": 4,
+    "midblock_32": {
+      "n": 60,
+      "exact": 60,
+      "rate": 1.0,
+      "ambiguous": 0,
+      "exact_with_prefer_doc": 60,
+      "rate_with_prefer_doc": 1.0
+    },
+    "long_300_prompt": {
+      "n": 32,
+      "exact": 32,
+      "rate": 1.0
+    },
+    "chained_420": {
+      "n": 4,
+      "exact": 4,
+      "rate": 1.0,
+      "ambiguous_steps": 0,
+      "prompt_len": 120,
+      "min_len": 420,
+      "prefer_doc": true
+    },
+    "val_false_trigger": {
+      "L12": {
+        "n": 2000,
+        "hits": 0,
+        "rate": 0.0,
+        "seconds": 0.01
+      },
+      "L8": {
+        "n": 2000,
+        "hits": 0,
+        "rate": 0.0,
+        "seconds": 0.009
+      }
+    }
+  },
+  "10x": {
+    "path": "cortex_v2\\span_memory_16k_x10.pt",
+    "bytes": 770669,
+    "docs": 40,
+    "tokens": 318720,
+    "content_sha256": "ddddb0594937ecb111632921c9f48454c6cbc6e34b56a0d7073dd359dd4cc9fb",
+    "load_s": 0.447,
+    "index_s": 0.331,
+    "index_keys": 316106,
+    "version": 4,
+    "midblock_32": {
+      "n": 600,
+      "exact": 598,
+      "rate": 0.9967,
+      "ambiguous": 2,
+      "exact_with_prefer_doc": 599,
+      "rate_with_prefer_doc": 0.9983
+    },
+    "long_300_prompt": {
+      "n": 320,
+      "exact": 320,
+      "rate": 1.0
+    },
+    "chained_420": {
+      "n": 40,
+      "exact": 40,
+      "rate": 1.0,
+      "ambiguous_steps": 0,
+      "prompt_len": 120,
+      "min_len": 420,
+      "prefer_doc": true
+    },
+    "val_false_trigger": {
+      "L12": {
+        "n": 2000,
+        "hits": 0,
+        "rate": 0.0,
+        "seconds": 0.01
+      },
+      "L8": {
+        "n": 2000,
+        "hits": 0,
+        "rate": 0.0,
+        "seconds": 0.01
+      }
+    }
+  },
+  "roundtrip": {
+    "content_sha_equal": true,
+    "tokens_equal": true
+  },
+  "cortex_compare_1x": {
+    "cortex": "runs/abl_16k_fullkv_gelu_full/best.pt",
+    "channel_status": {
+      "gist": "loaded:15936",
+      "exact": "loaded:31868",
+      "span": "loaded:4docs/31872tok",
+      "manifest": "absent"
+    },
+    "midblock_32": {
+      "n": 24,
+      "hidden_exact": 0,
+      "span": 24,
+      "span_exact": 24
+    },
+    "long_300": {
+      "n": 24,
+      "hidden_exact": 4,
+      "span": 20,
+      "span_exact": 20
+    }
+  }
+}
