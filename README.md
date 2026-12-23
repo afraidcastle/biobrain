@@ -36,21 +36,30 @@ site: `docs/` (GitHub Pages-ready; publish from `main` → `/docs`).
   and no-note .20–.25 / 2.35–2.41; decoy/recent/salient controls .217–.25; retrieval gold-in-note **1.000**. By kind
   (D/E): single **.806**, hard-distractor **.833**, multi-hop .333/.500 (weak — honest). KV cache exact equivalence
   (max logit diff 1.81e-5, greedy match) but 0.93–0.99× greedy-microbenchmark (launch-bound at 33M/110 tokens); cache
-  4.39 MB. Wired opt-in as `/own wm on|off|status|clear` in `chat.py`; 136 tests OK.
+  4.39 MB. Wired opt-in as `/own wm on|off|status|clear` in `chat.py`; 145 tests OK.
 - **Reward/neuromod × working-memory buffer wired + tested** (`WorkingMemoryBuffer.feedback`, `working_memory_reward_eval.py`,
   `/own wm reward good|bad`): per-note utility eligibility trace + `MixedNeuromod` (dopamine/cortisol) coupling. Positive/negative
   feedback credits/debits the last retrieved notes and weights BM25/salient ranking; low accuracy raises cortisol / lowers effective
   dopamine → stricter cutoff + fewer active notes; static behavior is unchanged until the first feedback event (no-harm check).
   Synthetic ambiguous-retrieval feedback test: static **0.00**, reward-coupled **0.90** (first success ep 3, 2nd half 1.00),
   inverted-feedback control 0.00; neuromod schedule cortisol .15→1.0→0.0, cutoff .80→.98→.80. Chat reward flow smoke-tested
-  (note injected, `credited_orders=[0]`, neuro state updated); **136 tests OK**.
+  (note injected, `credited_orders=[0]`, neuro state updated); **145 tests OK**.
 - **Two-step/scratchpad readout for multi-hop** (`evidence_aligned_query`, `evidence_copy_index`; eval policies
   `bm25_scratchpad`, `bm25_scratchpad_copy`): alignment-only retargets the query prefix to the retrieved relation
   sentence (`Clara's map opens the` → `The map opens the`); multi-hop top-1 D **.333→.417**, E **.500→.500**, overall
   D .717→.733 / E .750→.750 (small NLL gain). Adding an **extractive copy/pointer** from the aligned evidence
   continuation solves the planted-fact benchmark **60/60** (single/hard/multihop all 1.0; NLL ~.0018; copy_used 1.0).
   Honest scope: this is verbatim copy from a synthetic evidence sentence, not model reasoning — an upper-bound readout
-  scaffold that would need a learned copy head / paraphrase tests for real generality. 136 tests OK.
+  scaffold that would need a learned copy head / paraphrase tests for real generality. 145 tests OK.
+- **Learned copy/pointer head + harder multi-hop readout suite** (`copy_pointer_head.py`,
+  `working_memory_hard_eval.py`, `working_memory_hard_results.json`, `working_memory_hard_tasks.jsonl`): 15-feature
+  pointer reranker (409 params, listwise CE) trained on 144 tasks from 3 train books (8 train templates), validated on
+  48 tasks from 1 book; tested on **216 tasks** from 6 unseen books with disjoint names/objects/places/phrases and
+  unseen templates, including lure sentences where **all candidates appear in the note** with equal lexical overlap.
+  Test top-1: rule exact copy **.667**, naive overlap heuristic **.542**, **learned pointer 1.000** (unseen single /
+  paraphrase / lure single / lure multi / lure phrase / role-binding all 1.0); train/val 1.000; checkpoint
+  `runs/metal_16k/copy_pointer_head.pt`. Honest scope: readout-level synthetic benchmark with evidence supplied; no
+  cortex weights changed; feature-based alignment/copy reranker, not a token-level pointer over arbitrary text.
 - **Working memory status**: explicit parameter-free buffer now works for >256 reading; learned recurrent /
   memory-token state still not built; architecture priority 4 ~35–40% (consolidation ~50–60%). Corrected 10× general
   cloze remains null (`158/280`, p=1.0).
@@ -584,7 +593,7 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    retrieval gold-in-note 100%. By kind (D/E): single **.8056**, hard-distractor **.8333**, multi-hop .3333/.5000
    (weak). KV cache equivalence max |Δlogit| 1.81e-5, greedy match true; greedy speed 0.93–0.99× (slower: 33M/110-token
    microbenchmark is launch-bound, cache copies 4.39 MB). Wired as opt-in `/own wm on|off|status|clear` in `chat.py`
-   (observes chat/read text, injects BM25 notes into `/own gen` and raw chat); 136 tests OK. Still missing: learned
+   (observes chat/read text, injects BM25 notes into `/own gen` and raw chat); 145 tests OK. Still missing: learned
    recurrent/memory-token state inside the cortex; multi-hop readout (weak) is the clear next target.
    **Reward + neuromod coupling** (`WorkingMemoryBuffer.feedback`, `working_memory_reward_eval.py`): per-note utility
    eligibility trace (`utility += lr * outcome`, clipped [-1,1]) now weights BM25/salient ranking; feedback also drives
@@ -596,7 +605,7 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    inverted-feedback control **0.00**. Low-accuracy schedule (12 events) cortisol **.15→1.0**, effective cutoff
    **.80→.98**, max_notes 3→1; recovery (30 events) cortisol **→0.0**, cutoff **→.80**. Chat: `/own wm reward good|bad`
    credits/debits the last retrieved notes and updates neuromod state; smoke-tested (note injected, credited [0],
-   feedback_events 1). 136 tests OK. Honest scope: synthetic feedback mechanism check — no LM weights changed; multi-hop
+   feedback_events 1). 145 tests OK. Honest scope: synthetic feedback mechanism check — no LM weights changed; multi-hop
    readout of the static benchmark is still weak (.333/.500), and reward utility could ossify misattributed notes.
    **Two-step/scratchpad readout (tried)**: `evidence_aligned_query` aligns the query suffix to the retrieved evidence
    sentence and rewrites the completion prefix (`Clara's map opens the` → `The map opens the`); alignment-only improves
@@ -605,7 +614,18 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    top-1 (single/hard/multihop all 1.0; NLL .0017/.0018; copy used 100%). Honest interpretation: the copy channel is
    an upper-bound verbatim-readout scaffold on synthetic planted facts, not a reasoning win; the base cortex still
    ignores even a verbatim note when candidate token priors are strong, and real multi-hop/paraphrase would need a
-   learned copy/pointer head. 136 tests OK.
+   learned copy/pointer head. 145 tests OK.
+   **Learned copy/pointer head + hard readout suite (done)**: `copy_pointer_head.py` implements a 15-feature
+   evidence-alignment/copy feature extractor and a tiny 15→24→1 MLP (409 params) trained listwise over 4 candidate
+   choices. Train/val/test split by books AND disjoint lexical pools (train/val names/objects/places/phrases never in
+   test); test templates are unseen wordings. Harder lures put every candidate in the note with equal query
+   subject/object overlap, so pure lexical heuristics fail and the head must weight candidate-aligned suffix/stem
+   alignment and copy features. Dataset: 144 train + 48 val + 216 test tasks (6 unseen test books, 6 unseen test
+   templates). Test top-1: rule_copy **.6667**, heuristic_overlap **.5417**, learned_pointer **1.0000** (all six unseen
+   test kinds 1.0; train/val 1.0; val NLL ~0). Checkpoint saved at `runs/metal_16k/copy_pointer_head.pt` (8 KB);
+   artifacts `working_memory_hard_results.json`, `working_memory_hard_tasks.jsonl`; 145 tests OK. Honest scope:
+   readout-level synthetic benchmark with evidence supplied, no cortex weights trained; the head is a learned
+   alignment/copy reranker, not a token-level pointer into arbitrary prose and not a general reasoning claim.
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage

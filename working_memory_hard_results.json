@@ -1,0 +1,764 @@
+{
+  "schema": "working_memory_hard_eval_v1",
+  "created_utc": "2026-12-23T01:17:52Z",
+  "elapsed_seconds": 28.46,
+  "feature_names": [
+    "cand_in_note",
+    "cand_phrase_words_frac",
+    "best_exact_suffix_frac",
+    "best_stem_suffix_frac",
+    "cand_sent_exact_suffix_frac",
+    "cand_sent_stem_suffix_frac",
+    "cand_after_exact_match",
+    "cand_after_stem_match",
+    "cand_sent_query_content_overlap",
+    "cand_sent_subject_match",
+    "cand_pos_rel",
+    "cand_gap_after_qstem",
+    "cand_in_best_aligned_sentence",
+    "cand_occurrence_frac",
+    "cand_sent_len_rel"
+  ],
+  "feature_dim": 15,
+  "head_path": "runs\\metal_16k\\copy_pointer_head.pt",
+  "head_sha256": "b0260ed738e98675813abd68bb261be242b8b192416eccf407ddc688dc252ee9",
+  "head_meta": {
+    "train_n": 144,
+    "val_n": 48,
+    "test_n": 216,
+    "train_books": [
+      10,
+      42,
+      74
+    ],
+    "val_books": [
+      60
+    ],
+    "test_books": [
+      11,
+      16,
+      35,
+      41,
+      46,
+      55
+    ],
+    "train_kinds": [
+      "single",
+      "lure_single",
+      "verbatim_multi",
+      "paraphrase_multi",
+      "phrase_multi",
+      "distractor_multi",
+      "lure_multi",
+      "lure_phrase"
+    ],
+    "test_kinds": [
+      "unseen_single",
+      "unseen_paraphrase_multi",
+      "unseen_lure_single",
+      "unseen_lure_multi",
+      "unseen_lure_phrase",
+      "unseen_role_multi"
+    ]
+  },
+  "train_stats": {
+    "hidden": 24,
+    "params": 409,
+    "epochs": 300,
+    "best_epoch": 70,
+    "train": {
+      "n": 144,
+      "top1": 1.0,
+      "nll": 0.0002
+    },
+    "val": {
+      "n": 48,
+      "top1": 1.0,
+      "nll": 0.0
+    },
+    "train_n": 144,
+    "val_n": 48,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.4163,
+        "train_top1": 0.9444,
+        "val_top1": 0.9792,
+        "val_nll": 1.0743
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.0625,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0256
+      },
+      {
+        "epoch": 20,
+        "train_loss": 0.0081,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.002
+      },
+      {
+        "epoch": 30,
+        "train_loss": 0.0013,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0003
+      },
+      {
+        "epoch": 40,
+        "train_loss": 0.0004,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0001
+      },
+      {
+        "epoch": 50,
+        "train_loss": 0.0002,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0001
+      },
+      {
+        "epoch": 60,
+        "train_loss": 0.0002,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0001
+      },
+      {
+        "epoch": 70,
+        "train_loss": 0.0002,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 80,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 90,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 100,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 110,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 120,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 130,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 140,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 150,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 160,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 170,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 180,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 190,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 200,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 210,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 220,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 230,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 240,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 250,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 260,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 270,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 280,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 290,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      },
+      {
+        "epoch": 300,
+        "train_loss": 0.0001,
+        "train_top1": 1.0,
+        "val_top1": 1.0,
+        "val_nll": 0.0
+      }
+    ]
+  },
+  "splits": {
+    "train_books": [
+      10,
+      42,
+      74
+    ],
+    "val_books": [
+      60
+    ],
+    "test_books": [
+      11,
+      16,
+      35,
+      41,
+      46,
+      55
+    ],
+    "train_kinds": [
+      "single",
+      "lure_single",
+      "verbatim_multi",
+      "paraphrase_multi",
+      "phrase_multi",
+      "distractor_multi",
+      "lure_multi",
+      "lure_phrase"
+    ],
+    "test_kinds": [
+      "unseen_single",
+      "unseen_paraphrase_multi",
+      "unseen_lure_single",
+      "unseen_lure_multi",
+      "unseen_lure_phrase",
+      "unseen_role_multi"
+    ],
+    "train_tasks": 144,
+    "val_tasks": 48,
+    "test_tasks": 216,
+    "vocab_disjoint": {
+      "train_places": [
+        "chest",
+        "box",
+        "drawer",
+        "bag",
+        "room",
+        "gate",
+        "door",
+        "wall",
+        "road",
+        "river",
+        "mountain",
+        "village",
+        "castle",
+        "tower",
+        "bridge",
+        "garden"
+      ],
+      "test_places": [
+        "market",
+        "island",
+        "house",
+        "church",
+        "school",
+        "table",
+        "chair",
+        "window"
+      ],
+      "train_objects": [
+        "key",
+        "map",
+        "book",
+        "ring",
+        "coin",
+        "cup",
+        "hat",
+        "coat",
+        "letter"
+      ],
+      "test_objects": [
+        "stone",
+        "clock",
+        "lamp",
+        "glass",
+        "ship"
+      ],
+      "train_names": [
+        "Mira",
+        "John",
+        "Mary",
+        "Alice",
+        "Henry",
+        "Clara",
+        "Peter",
+        "Ellen",
+        "David",
+        "Sarah"
+      ],
+      "test_names": [
+        "Anna",
+        "James",
+        "Robert",
+        "Edith",
+        "Frank",
+        "Grace"
+      ],
+      "train_phrases": [
+        "red door",
+        "stone bridge",
+        "green hill",
+        "white house",
+        "dark wood",
+        "high road",
+        "long river",
+        "small room",
+        "great hall",
+        "iron chest"
+      ],
+      "test_phrases": [
+        "north gate",
+        "south tower",
+        "east market",
+        "west garden",
+        "gold box",
+        "old mill"
+      ]
+    }
+  },
+  "eval": {
+    "train": {
+      "rule_copy": {
+        "n": 144,
+        "top1": 0.8889,
+        "by_kind": {
+          "distractor_multi": {
+            "n": 18,
+            "top1": 0.8889
+          },
+          "lure_multi": {
+            "n": 18,
+            "top1": 1.0
+          },
+          "lure_phrase": {
+            "n": 18,
+            "top1": 1.0
+          },
+          "lure_single": {
+            "n": 18,
+            "top1": 1.0
+          },
+          "paraphrase_multi": {
+            "n": 18,
+            "top1": 0.2222
+          },
+          "phrase_multi": {
+            "n": 18,
+            "top1": 1.0
+          },
+          "single": {
+            "n": 18,
+            "top1": 1.0
+          },
+          "verbatim_multi": {
+            "n": 18,
+            "top1": 1.0
+          }
+        },
+        "rule_used_rate": 0.875
+      },
+      "heuristic_overlap": {
+        "n": 144,
+        "top1": 0.75,
+        "by_kind": {
+          "distractor_multi": {
+            "n": 18,
+            "top1": 1.0
+          },
+          "lure_multi": {
+            "n": 18,
+            "top1": 0.0
+          },
+          "lure_phrase": {
+            "n": 18,
+            "top1": 0.0
+          },
+          "lure_single": {
+            "n": 18,
+            "top1": 1.0
+          },
+          "paraphrase_multi": {
+            "n": 18,
+            "top1": 1.0
+          },
+          "phrase_multi": {
+            "n": 18,
+            "top1": 1.0
+          },
+          "single": {
+            "n": 18,
+            "top1": 1.0
+          },
+          "verbatim_multi": {
+            "n": 18,
+            "top1": 1.0
+          }
+        }
+      },
+      "learned_pointer": {
+        "n": 144,
+        "top1": 1.0,
+        "by_kind": {
+          "distractor_multi": {
+            "n": 18,
+            "top1": 1.0
+          },
+          "lure_multi": {
+            "n": 18,
+            "top1": 1.0
+          },
+          "lure_phrase": {
+            "n": 18,
+            "top1": 1.0
+          },
+          "lure_single": {
+            "n": 18,
+            "top1": 1.0
+          },
+          "paraphrase_multi": {
+            "n": 18,
+            "top1": 1.0
+          },
+          "phrase_multi": {
+            "n": 18,
+            "top1": 1.0
+          },
+          "single": {
+            "n": 18,
+            "top1": 1.0
+          },
+          "verbatim_multi": {
+            "n": 18,
+            "top1": 1.0
+          }
+        }
+      }
+    },
+    "val": {
+      "rule_copy": {
+        "n": 48,
+        "top1": 0.9375,
+        "by_kind": {
+          "distractor_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_phrase": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_single": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "paraphrase_multi": {
+            "n": 6,
+            "top1": 0.5
+          },
+          "phrase_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "single": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "verbatim_multi": {
+            "n": 6,
+            "top1": 1.0
+          }
+        },
+        "rule_used_rate": 0.875
+      },
+      "heuristic_overlap": {
+        "n": 48,
+        "top1": 0.75,
+        "by_kind": {
+          "distractor_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_multi": {
+            "n": 6,
+            "top1": 0.0
+          },
+          "lure_phrase": {
+            "n": 6,
+            "top1": 0.0
+          },
+          "lure_single": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "paraphrase_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "phrase_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "single": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "verbatim_multi": {
+            "n": 6,
+            "top1": 1.0
+          }
+        }
+      },
+      "learned_pointer": {
+        "n": 48,
+        "top1": 1.0,
+        "by_kind": {
+          "distractor_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_phrase": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_single": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "paraphrase_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "phrase_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "single": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "verbatim_multi": {
+            "n": 6,
+            "top1": 1.0
+          }
+        }
+      }
+    },
+    "test": {
+      "rule_copy": {
+        "n": 216,
+        "top1": 0.6667,
+        "by_kind": {
+          "unseen_lure_multi": {
+            "n": 36,
+            "top1": 0.3611
+          },
+          "unseen_lure_phrase": {
+            "n": 36,
+            "top1": 1.0
+          },
+          "unseen_lure_single": {
+            "n": 36,
+            "top1": 1.0
+          },
+          "unseen_paraphrase_multi": {
+            "n": 36,
+            "top1": 0.1389
+          },
+          "unseen_role_multi": {
+            "n": 36,
+            "top1": 0.5
+          },
+          "unseen_single": {
+            "n": 36,
+            "top1": 1.0
+          }
+        },
+        "rule_used_rate": 0.6667
+      },
+      "heuristic_overlap": {
+        "n": 216,
+        "top1": 0.5417,
+        "by_kind": {
+          "unseen_lure_multi": {
+            "n": 36,
+            "top1": 0.0
+          },
+          "unseen_lure_phrase": {
+            "n": 36,
+            "top1": 0.0
+          },
+          "unseen_lure_single": {
+            "n": 36,
+            "top1": 0.25
+          },
+          "unseen_paraphrase_multi": {
+            "n": 36,
+            "top1": 1.0
+          },
+          "unseen_role_multi": {
+            "n": 36,
+            "top1": 1.0
+          },
+          "unseen_single": {
+            "n": 36,
+            "top1": 1.0
+          }
+        }
+      },
+      "learned_pointer": {
+        "n": 216,
+        "top1": 1.0,
+        "by_kind": {
+          "unseen_lure_multi": {
+            "n": 36,
+            "top1": 1.0
+          },
+          "unseen_lure_phrase": {
+            "n": 36,
+            "top1": 1.0
+          },
+          "unseen_lure_single": {
+            "n": 36,
+            "top1": 1.0
+          },
+          "unseen_paraphrase_multi": {
+            "n": 36,
+            "top1": 1.0
+          },
+          "unseen_role_multi": {
+            "n": 36,
+            "top1": 1.0
+          },
+          "unseen_single": {
+            "n": 36,
+            "top1": 1.0
+          }
+        }
+      }
+    }
+  },
+  "notes": [
+    "Readout-level benchmark: evidence note is supplied; retrieval is tested separately.",
+    "Train/val/test are disjoint by books and (train/val vs test) by names/objects/places/phrases.",
+    "Test uses unseen task templates/wording; no test tasks are used for training or checkpoint selection.",
+    "Learned pointer is a tiny feature-based MLP (~400 params); no cortex weights are trained or modified.",
+    "Rule_copy and heuristic_overlap are deterministic baselines; rule_copy falls back to candidate 0 when no exact >=2-word suffix+continuation match exists."
+  ]
+}
