@@ -1,0 +1,287 @@
+{
+ "schema": "plastic_8k_ext_config_v1",
+ "note": "documentation mirror of the extension constants in episodes_8k_ext.py / plastic_8k_ext.py",
+ "card": "t_b6002d79",
+ "parent_card": "t_b68d52d0",
+ "arms": {
+  "p1_literal_only": "parent p1 run (parent episodes.npz, 100% literal) \u2014 reused, not retrained",
+  "p1_mixed": {
+   "model_arm": "p1",
+   "ep_plan": "mixed",
+   "desc": "p1 plastic architecture + literal/paraphrase/abstract episodes (50/25/25)"
+  },
+  "p1_random_episodes": {
+   "model_arm": "p1",
+   "ep_plan": "random",
+   "desc": "p1 architecture + random-target control episodes (no in-context support)"
+  },
+  "p2_mixed": {
+   "model_arm": "p2",
+   "ep_plan": "mixed",
+   "optional": true,
+   "desc": "optional: p2 generic fast-weight ablation + mixed episodes"
+  }
+ },
+ "dose": {
+  "steps": 68359,
+  "tokens_per_step": 4096,
+  "tokens_total": 279998464,
+  "seed": 20261224,
+  "ep_beta": 1.0,
+  "ntp_slots": 8,
+  "ep_slots": 2,
+  "ep_len": 1024
+ },
+ "episodes_ext": {
+  "schema": "plastic_8k_episodes_ext_v1",
+  "data_seed_ext": 20261235,
+  "variants": [
+   "literal",
+   "paraphrase",
+   "abstract",
+   "random"
+  ],
+  "mix_keep": [
+   0,
+   0,
+   1,
+   2
+  ],
+  "mix_probs_doc": {
+   "literal": 0.5,
+   "paraphrase": 0.25,
+   "abstract": 0.25
+  },
+  "role_ids": [
+   2,
+   61,
+   27,
+   3,
+   29,
+   59
+  ],
+  "role_strs": [
+   "#",
+   "^",
+   "<",
+   "$",
+   ">",
+   "\\"
+  ],
+  "k_roles": 6,
+  "sep_id": 198,
+  "sentinel_id": 93,
+  "para_short_band": [
+   8,
+   240
+  ],
+  "ab_long_back": 300,
+  "ab_bind_gap": 8,
+  "ab_short_back": 200,
+  "n_irregular_families": 59,
+  "n_synonym_groups": 93,
+  "mixed_plan": {
+   "variant_counts": {
+    "literal": 68378,
+    "paraphrase": 34180,
+    "abstract": 34160,
+    "random": 0
+   },
+   "n_fallback": 8895,
+   "n_fallback_by_variant": {
+    "literal": 430,
+    "paraphrase": 7422,
+    "abstract": 1043,
+    "random": 0
+   },
+   "n_wide_region_abstract": 80,
+   "kind_counts": {
+    "long": 68359,
+    "short": 68359
+   }
+  },
+  "random_plan": {
+   "variant_counts": {
+    "literal": 0,
+    "paraphrase": 0,
+    "abstract": 0,
+    "random": 136718
+   },
+   "n_fallback": 0
+  }
+ },
+ "dev_ruler_v2": {
+  "schema": "general_semantics_8k_dev_v2",
+  "tasks_sha256": "51bc21c9cd86caac440ed905269cd1f425f1e66d1fde8b92f2d2cb33b6d92f35",
+  "v1_tasks_sha256": "013f9f75d411f01fb5218759ef5675bc351937d7bbd8359751aa841fc98c408c",
+  "n_tasks": 1102,
+  "families": {
+   "cloze_open": 174,
+   "cloze_mc": 174,
+   "recall_far": 232,
+   "recall_near": 87,
+   "lm_block": 29,
+   "recall_para": 232,
+   "recall_role": 174
+  },
+  "primary_family": "recall_far",
+  "extension_primary_family": "recall_para",
+  "para_relation_counts": {
+   "morphological": 167,
+   "orthographic_case": 19,
+   "synonym": 46,
+   "other": 0
+  },
+  "constants": {
+   "para_per_book": 8,
+   "role_per_book": 6,
+   "para_band": [
+    300,
+    1000
+   ],
+   "role_min_back": 300,
+   "role_stream": 1024,
+   "role_prefix_pad": 24,
+   "role_ids": [
+    2,
+    61,
+    27,
+    3,
+    29,
+    59
+   ],
+   "role_strs": [
+    "#",
+    "^",
+    "<",
+    "$",
+    ">",
+    "\\"
+   ],
+   "k_roles": 6,
+   "sep_id": 198,
+   "sentinel_id": 93,
+   "max_answer_tokens": 3,
+   "recall_max_stream": 1024,
+   "recall_min_stream": 160,
+   "recall_prefix_pad": 24
+  },
+  "mde": {
+   "formula": "MDE_pp ~= 2.8 * sqrt(2*p*(1-p)/n) * 100 (paired alpha=.05, power=.8)",
+   "by_family": {
+    "cloze_open": {
+     "n": 174,
+     "mde_pp_at_rates": {
+      "p_0.01": 2.99,
+      "p_0.03": 5.12,
+      "p_0.05": 6.54,
+      "p_0.10": 9.01,
+      "p_0.20": 12.01,
+      "p_0.50": 15.01,
+      "p_0.70": 13.76
+     }
+    },
+    "cloze_mc": {
+     "n": 174,
+     "mde_pp_at_rates": {
+      "p_0.01": 2.99,
+      "p_0.03": 5.12,
+      "p_0.05": 6.54,
+      "p_0.10": 9.01,
+      "p_0.20": 12.01,
+      "p_0.50": 15.01,
+      "p_0.70": 13.76
+     }
+    },
+    "recall_far": {
+     "n": 232,
+     "mde_pp_at_rates": {
+      "p_0.01": 2.59,
+      "p_0.03": 4.43,
+      "p_0.05": 5.67,
+      "p_0.10": 7.8,
+      "p_0.20": 10.4,
+      "p_0.50": 13.0,
+      "p_0.70": 11.91
+     }
+    },
+    "recall_near": {
+     "n": 87,
+     "mde_pp_at_rates": {
+      "p_0.01": 4.22,
+      "p_0.03": 7.24,
+      "p_0.05": 9.25,
+      "p_0.10": 12.74,
+      "p_0.20": 16.98,
+      "p_0.50": 21.23,
+      "p_0.70": 19.45
+     }
+    },
+    "lm_block": {
+     "n": 29,
+     "mde_pp_at_rates": {
+      "p_0.01": 7.32,
+      "p_0.03": 12.54,
+      "p_0.05": 16.03,
+      "p_0.10": 22.06,
+      "p_0.20": 29.41,
+      "p_0.50": 36.77,
+      "p_0.70": 33.7
+     }
+    },
+    "recall_para": {
+     "n": 232,
+     "mde_pp_at_rates": {
+      "p_0.01": 2.59,
+      "p_0.03": 4.43,
+      "p_0.05": 5.67,
+      "p_0.10": 7.8,
+      "p_0.20": 10.4,
+      "p_0.50": 13.0,
+      "p_0.70": 11.91
+     }
+    },
+    "recall_role": {
+     "n": 174,
+     "mde_pp_at_rates": {
+      "p_0.01": 2.99,
+      "p_0.03": 5.12,
+      "p_0.05": 6.54,
+      "p_0.10": 9.01,
+      "p_0.20": 12.01,
+      "p_0.50": 15.01,
+      "p_0.70": 13.76
+     }
+    }
+   }
+  }
+ },
+ "confirmatory_comparisons": [
+  [
+   "p1_mixed",
+   "p1_literal_only",
+   "recall_para",
+   "c1_primary_paraphrase_vs_literal"
+  ],
+  [
+   "p1_mixed",
+   "p1_random_episodes",
+   "recall_para",
+   "c2_primary_paraphrase_vs_random"
+  ],
+  [
+   "p1_mixed",
+   "p1_literal_only",
+   "recall_role",
+   "c3_abstract_vs_literal"
+  ],
+  [
+   "p1_mixed",
+   "p1_literal_only",
+   "recall_far",
+   "c4_literal_recall_retention"
+  ]
+ ],
+ "ext_primary_family": "recall_para",
+ "abstract_family": "recall_role"
+}

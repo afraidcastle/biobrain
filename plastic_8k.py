@@ -901,8 +901,13 @@ def _mean_stats(acc):
     return {k: round(float(np.mean(v)), 6) for k, v in acc.items()}
 
 
-def train_step_loss(model, mm, win_row, eps, step, device, flags=None):
-    """One optimisation step -> (total_loss, info dict). Identical data for every arm."""
+def train_step_loss(model, mm, win_row, eps, step, device, flags=None, ep_streams=None):
+    """One optimisation step -> (total_loss, info dict). Identical data for every arm.
+
+    `ep_streams` (optional, extension card t_b6002d79): explicit list of EP_SLOTS tuples
+    (x int64 (1024,), loss_pos list, gold list, kind int) used instead of `make_episode_stream`
+    on the parent episode plan; everything else is unchanged.
+    """
     # 1) 8 NTP windows (independent 256-token windows)
     xs, ys = [], []
     for j in range(NTP_SLOTS):
@@ -922,10 +927,16 @@ def train_step_loss(model, mm, win_row, eps, step, device, flags=None):
     ep_counts = []
     ep_types = []
     streams = []
-    for slot in range(EP_SLOTS):
-        idx = step * EP_SLOTS + slot
-        sx, lpos, sgold = make_episode_stream(mm, eps, idx)
-        streams.append((sx, lpos, sgold, int(eps["kind"][idx])))
+    if ep_streams is not None:
+        if len(ep_streams) != EP_SLOTS:
+            raise ValueError(f"ep_streams must have {EP_SLOTS} entries")
+        for st in ep_streams:
+            streams.append((np.asarray(st[0], dtype=np.int64), list(st[1]), list(st[2]), int(st[3])))
+    else:
+        for slot in range(EP_SLOTS):
+            idx = step * EP_SLOTS + slot
+            sx, lpos, sgold = make_episode_stream(mm, eps, idx)
+            streams.append((sx, lpos, sgold, int(eps["kind"][idx])))
     xb = torch.from_numpy(np.stack([s[0] for s in streams])).to(device)      # (2,1024)
     state = None
     ep_logits_last = None
@@ -939,7 +950,7 @@ def train_step_loss(model, mm, win_row, eps, step, device, flags=None):
     # gather scored positions (all in the final chunk)
     tot = 0.0
     n_sc = 0
-    per_kind = {0: [0.0, 0], 1: [0.0, 0]}
+    per_kind = {}
     for b, (sx, lpos, sgold, kind_b) in enumerate(streams):
         for i, p in enumerate(lpos):
             local = p - (EP_CHUNKS - 1) * CTX
@@ -948,16 +959,19 @@ def train_step_loss(model, mm, win_row, eps, step, device, flags=None):
             lp = ep_logits_last[b, local]
             ce = F.cross_entropy(lp.unsqueeze(0), torch.tensor([sgold[i]], device=device))
             tot = tot + ce
-            per_kind[int(kind_b)][0] += float(ce.detach())
-            per_kind[int(kind_b)][1] += 1
+            pk = per_kind.setdefault(int(kind_b), [0.0, 0])
+            pk[0] += float(ce.detach())
+            pk[1] += 1
             n_sc += 1
         ep_types.append(kind_b)
     ce_ep = tot / max(n_sc, 1)
     info["ce_ep"] = float(ce_ep.detach())
     info["ep_n_scored"] = int(n_sc)
     info["ep_types"] = ep_types
-    info["ce_long"] = (per_kind[0][0] / per_kind[0][1]) if per_kind[0][1] else None
-    info["ce_short"] = (per_kind[1][0] / per_kind[1][1]) if per_kind[1][1] else None
+    info["ce_long"] = (per_kind[0][0] / per_kind[0][1]) if per_kind.get(0, [0, 0])[1] else None
+    info["ce_short"] = (per_kind[1][0] / per_kind[1][1]) if per_kind.get(1, [0, 0])[1] else None
+    info["per_kind"] = {str(k): {"ce": round(v[0] / max(v[1], 1), 6), "n_scored": int(v[1])}
+                        for k, v in sorted(per_kind.items())}
     loss = ce_ntp + EP_BETA * ce_ep
     info["loss"] = float(loss.detach())
     info["stats"] = _mean_stats(st_acc)
@@ -1276,7 +1290,7 @@ def eval_family(scorer, tasks, fam):
         summary = {"n": n, "correct": int(sum(r["correct"] for r in rows)),
                    "acc": round(sum(r["correct"] for r in rows) / max(n, 1), 4),
                    "mean_gold_nll_per_token": round(float(np.mean([r["nll_per_token"] for r in rows])), 5)}
-    elif fam in ("recall_far", "recall_near"):
+    elif fam.startswith("recall_"):
         for t in tasks:
             r = scorer.score_span(t["ids"], t["answer_ids"])
             rows.append({"id": t["id"], "book": t["book"], "correct": r["span_exact_top1"],

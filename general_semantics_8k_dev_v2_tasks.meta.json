@@ -1,0 +1,351 @@
+{
+ "schema": "general_semantics_8k_dev_v2",
+ "created_utc": "2026-12-23T18:43:17Z",
+ "card": "t_b6002d79",
+ "note": "8k-tier DEVELOPMENT ruler v2: frozen v1 ruler (unchanged, sha verified) plus two pre-registered mechanism families (recall_para, recall_role); eval-only, never trained on",
+ "seed": 20261224,
+ "vocab_size": 8192,
+ "tokenizer": "corpus_v2/bpe_8k.json",
+ "tokenizer_sha256": "93cd5fe47d18486e630a3596e3c95b97d68db59273d453ca9a250a2487d232f9",
+ "v1_tasks_sha256": "013f9f75d411f01fb5218759ef5675bc351937d7bbd8359751aa841fc98c408c",
+ "v1_n_tasks": 696,
+ "tasks_sha256": "51bc21c9cd86caac440ed905269cd1f425f1e66d1fde8b92f2d2cb33b6d92f35",
+ "tasks_bytes": 3712123,
+ "n_tasks": 1102,
+ "families": {
+  "cloze_open": 174,
+  "cloze_mc": 174,
+  "recall_far": 232,
+  "recall_near": 87,
+  "lm_block": 29,
+  "recall_para": 232,
+  "recall_role": 174
+ },
+ "primary_family": "recall_far",
+ "extension_primary_family": "recall_para",
+ "new_families": [
+  "recall_para",
+  "recall_role"
+ ],
+ "per_book_new": {
+  "pg3253": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg45": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg61262": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg708": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg36": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg1259": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg78103": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg78120": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg223": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg393": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg10007": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg23": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg78118": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg145": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg2147": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg78075": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg2465": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg78091": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg3296": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg78047": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg78053": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg78032": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg1257": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg1661": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg1023": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg78025": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg16328": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg5122": {
+   "recall_para": 8,
+   "recall_role": 6
+  },
+  "pg59892": {
+   "recall_para": 8,
+   "recall_role": 6
+  }
+ },
+ "para_relation_counts": {
+  "morphological": 167,
+  "orthographic_case": 19,
+  "synonym": 46,
+  "other": 0
+ },
+ "split": {
+  "held_out_ids": [
+   3253,
+   45,
+   61262,
+   708,
+   36,
+   1259,
+   78103,
+   78120,
+   223,
+   393,
+   10007,
+   23,
+   78118,
+   145,
+   2147,
+   78075,
+   2465,
+   78091,
+   3296,
+   78047,
+   78053,
+   78032,
+   1257,
+   1661,
+   1023,
+   78025,
+   16328,
+   5122,
+   59892
+  ],
+  "val_ids": [
+   3253,
+   45,
+   61262,
+   708,
+   36,
+   1259,
+   78103,
+   78120,
+   223,
+   393,
+   10007,
+   23,
+   78118
+  ],
+  "stream_ids": [
+   145,
+   2147,
+   78075,
+   2465,
+   78091,
+   3296,
+   78047,
+   78053,
+   78032,
+   1257,
+   1661,
+   1023,
+   78025,
+   16328,
+   5122,
+   59892
+  ],
+  "n_train_books": 232,
+  "overlap_forbidden": []
+ },
+ "mde": {
+  "formula": "MDE_pp ~= 2.8 * sqrt(2*p*(1-p)/n) * 100 (paired alpha=.05, power=.8)",
+  "by_family": {
+   "cloze_open": {
+    "n": 174,
+    "mde_pp_at_rates": {
+     "p_0.01": 2.99,
+     "p_0.03": 5.12,
+     "p_0.05": 6.54,
+     "p_0.10": 9.01,
+     "p_0.20": 12.01,
+     "p_0.50": 15.01,
+     "p_0.70": 13.76
+    }
+   },
+   "cloze_mc": {
+    "n": 174,
+    "mde_pp_at_rates": {
+     "p_0.01": 2.99,
+     "p_0.03": 5.12,
+     "p_0.05": 6.54,
+     "p_0.10": 9.01,
+     "p_0.20": 12.01,
+     "p_0.50": 15.01,
+     "p_0.70": 13.76
+    }
+   },
+   "recall_far": {
+    "n": 232,
+    "mde_pp_at_rates": {
+     "p_0.01": 2.59,
+     "p_0.03": 4.43,
+     "p_0.05": 5.67,
+     "p_0.10": 7.8,
+     "p_0.20": 10.4,
+     "p_0.50": 13.0,
+     "p_0.70": 11.91
+    }
+   },
+   "recall_near": {
+    "n": 87,
+    "mde_pp_at_rates": {
+     "p_0.01": 4.22,
+     "p_0.03": 7.24,
+     "p_0.05": 9.25,
+     "p_0.10": 12.74,
+     "p_0.20": 16.98,
+     "p_0.50": 21.23,
+     "p_0.70": 19.45
+    }
+   },
+   "lm_block": {
+    "n": 29,
+    "mde_pp_at_rates": {
+     "p_0.01": 7.32,
+     "p_0.03": 12.54,
+     "p_0.05": 16.03,
+     "p_0.10": 22.06,
+     "p_0.20": 29.41,
+     "p_0.50": 36.77,
+     "p_0.70": 33.7
+    }
+   },
+   "recall_para": {
+    "n": 232,
+    "mde_pp_at_rates": {
+     "p_0.01": 2.59,
+     "p_0.03": 4.43,
+     "p_0.05": 5.67,
+     "p_0.10": 7.8,
+     "p_0.20": 10.4,
+     "p_0.50": 13.0,
+     "p_0.70": 11.91
+    }
+   },
+   "recall_role": {
+    "n": 174,
+    "mde_pp_at_rates": {
+     "p_0.01": 2.99,
+     "p_0.03": 5.12,
+     "p_0.05": 6.54,
+     "p_0.10": 9.01,
+     "p_0.20": 12.01,
+     "p_0.50": 15.01,
+     "p_0.70": 13.76
+    }
+   }
+  }
+ },
+ "bytes_per_token": 3.705,
+ "heldout_books_sha256": "2d8b89703cfa3c175675af2b5a9168f9c9be3b681aeb276427d9228906e09d69",
+ "train_bin_sha256": "e53f54f0a191d613ac806053e10dc1f43237997fab4c77cbceeb2af608ccf8b6",
+ "constants": {
+  "para_per_book": 8,
+  "role_per_book": 6,
+  "para_band": [
+   300,
+   1000
+  ],
+  "role_min_back": 300,
+  "role_stream": 1024,
+  "role_prefix_pad": 24,
+  "role_ids": [
+   2,
+   61,
+   27,
+   3,
+   29,
+   59
+  ],
+  "role_strs": [
+   "#",
+   "^",
+   "<",
+   "$",
+   ">",
+   "\\"
+  ],
+  "k_roles": 6,
+  "sep_id": 198,
+  "sentinel_id": 93,
+  "max_answer_tokens": 3,
+  "recall_max_stream": 1024,
+  "recall_min_stream": 160,
+  "recall_prefix_pad": 24
+ },
+ "v2_only_overlap_with_v1_families": {
+  "note": "new families are independent items added after v1; v1 items unchanged"
+ }
+}

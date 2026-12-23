@@ -1176,6 +1176,83 @@ no full-budget local training.**
   ≈ US$3–6; resumable every 1,000 steps). Suite v2 stays blind; frozen 16k v1 is the later 16k
   confirmation ruler.
 
+### 8k plastic pilot extension — episode/objective reform: paraphrased + abstract (role-binding) episodes, `p1_mixed` vs `p1_literal_only` ablation, 8k development ruler v2 (`recall_para` / `recall_role`) (card `t_b6002d79`) — bundle built & smoke-tested; rental execution pending
+
+`episodes_8k_ext.py` (`episodes`/`episodes-random`/`leakage`: deterministic extension episode
+plans + audit), `plastic_8k_ext.py` (`train`/`val`/`eval`/`summarize`/`smoke`/`sanity`),
+`build_gs_8k_dev_v2.py` (frozen 8k development ruler v2 + `--check`), protocol addendum
+`plastic_8k_ext_protocol.md`, runbook `PLASTIC_EXT_RUNBOOK.md`, one-shot runner
+`rental_plastic_ext_run.sh`, bundle builder `build_plastic_ext_bundle.py`, config mirrors
+`configs/plastic_8k_ext.json` + `configs/gs8k_dev_v2.json`, bundle
+`dist/plastic_8k_ext_episodes.tgz` (80.6 MB, 49 files, sha `2029b8a2154a…`) +
+`dist/plastic_8k_ext_manifest.json` (parent `dist/plastic_8k.tgz` untouched, sha `c3e6ae34…`),
+tests `tests/test_plastic_8k_episodes.py` (19 tests). Parent `plastic_8k.py` is extended only by
+an optional `ep_streams` argument to `train_step_loss` and `recall_*` family dispatch in
+`eval_family`; parent p1 architecture, block math, episode plan and frozen 8k dev ruler v1
+(sha `013f9f75…`) are unchanged and the parent tests still pass. Gitignored artifacts under
+`runs/gs8k_dev/ext/` (`episodes_ext.npz`, `episodes_ext_random.npz`, `leakage_ext.json`) and
+`runs/plastic_8k_ext/` (`smoke/`, `sanity.json`). **v2 task file never opened; no rental spend;
+no full-budget local training.**
+
+- **Question / episode reform** (`plastic_8k_ext_protocol.md`): the parent episode objective is
+  *literal* (gold span occurs identically earlier). This extension tests whether paraphrased and
+  abstract episodes buy semantic generalisation beyond literal copy, and what they cost, at the
+  parent budget (280.0M tokens = 68,359×4,096, seed 20261224, 8 NTP windows + 2×1,024-token
+  episodes/step; p1 architecture unchanged). Plans are built ONLY from `v2_8k/train.bin` tokens +
+  pre-registered markers (no v1/v2 book/task/template, no external text or model):
+  **literal** (parent construction, long 300–1000 / short 8–186), **paraphrase** (gold word at
+  `q`; earlier span is a *paraphrase variant* under `para_forms` = regular inflection rules
+  forward+backward ∪ 59-family irregular table ∪ case variants ∪ 93-group synonym table; the
+  exact gold token span is absent from the memory/attention region `[q−1000,q)` / `[q−256,q)`,
+  so literal copy is impossible; slot-0 band 300–1000, slot-1 band 8–240 inside the final
+  chunk), **abstract / role-binding** (6 pre-registered single-token role glyphs `# ^ < $ > \`
+  bound as `glyph value \n` at permuted positions, K=6, value = unique non-STOP word span ≤3
+  tokens; query `glyph ~` at `q−1`; long slot all bindings ≥300 tokens before `q`, short slot
+  inside the final chunk), **random** control (gold = random train-only span absent from the
+  stream). Mixed plan = stratified per slot `{literal×2, paraphrase×1, abstract×1}` per 4 steps:
+  as built **literal 68,378 / paraphrase 34,180 / abstract 34,160** (136,718; 7,422 paraphrase
+  episodes = 21.7 % are recorded degenerate literal fallbacks, 1,043 = 3.1 % abstract relaxed/wide,
+  18 emergency fallbacks → effective 50.0 % literal / 19.6 % genuine paraphrase / 24.0 % strict
+  role-binding / 5.8 % literal fallback).
+- **Arms**: `p1_literal_only` = the **parent p1 run** (parent `episodes.npz`, 100 % literal;
+  reused, not retrained); `p1_mixed` = p1 + mixed episodes; `p1_random_episodes` = p1 +
+  random-target control; `p2_mixed` optional (p2 generic fast weights + mixed).
+- **Ruler v2** (`build_gs_8k_dev_v2.py`; v1 read-only, sha-verified, copied verbatim; v1 file
+  untouched): 1,102 tasks = v1's 696 + **`recall_para`** 232 (gold word at `q`; a paraphrase
+  variant 300–1000 tokens earlier; gold absent from the 1000-token region and the whole stream;
+  relations: morphological 167 / synonym 46 / orthographic-case 19; gold length 1/2/3 = 196/26/10;
+  stream 329–1021 tokens) + **`recall_role`** 174 (role-binding construction on held-out book
+  streams: 1,024-token stream, 6 bindings ≥300 tokens before the query at position 1023, unique
+  target value; gold length 1/2/3 = 111/43/20; distance 328–1006). Both families are eval-only,
+  exact token-boundary checked, no fallbacks.
+- **Pre-registered bar**: confirmatory family Holm m=4 on top-1 (book-cluster + task bootstrap
+  95 % CIs exclude 0 and exact McNemar Holm p<.05): c1 `p1_mixed−p1_literal_only` on `recall_para`
+  (PRIMARY), c2 `p1_mixed−p1_random_episodes` on `recall_para`, c3 `p1_mixed−p1_literal_only` on
+  `recall_role` (abstract mechanism), c4 `p1_mixed−p1_literal_only` on `recall_far` (retention);
+  H1 cleared iff c1 and c2 clear; H2 iff c3; no-harm on cloze_open/cloze_mc/recall_near/recall_far
+  (Holm m=2 per family) and lm_block BPB (block-bootstrap CI lower bound not >0); verdicts
+  `PILOT_POSITIVE_PENDING_REPLICATION` / `PILOT_POSITIVE_WITH_HARM` / `HARM` / `NULL`; single
+  seed (replication seed 20261225 before any claim); MDE `recall_para` n=232 ≈ 4.4–13 pp,
+  `recall_role` n=174 ≈ 5.1–15 pp. `recall_role` is a format-transfer/mechanism family (the
+  grammar is introduced by the reform, so literal-only/p0/p2 are at chance by design);
+  `recall_para` is the primary endpoint.
+- **Local verification**: plans audited (`leakage_ext.json`: 0/136,718 mixed + 0/136,718 random
+  16-token shingles vs all 29 dev books, 0 boundary violations, 0 integrity failures, frozen
+  v1/v2 template disjointness 0 role-glyph hits, no template string); **19 new CPU tests**
+  (`tests/test_plastic_8k_episodes.py`, 36 s) + parent 16 tests + full suite pass; tiny p1 robust
+  (`sanity.json`: loss 18.06 → 15.36, all 3 variants seen, gate grads non-zero); 2-step GPU smoke
+  per arm on the RTX 3050 4 GB (bf16, from scratch): `p1_mixed` 18.69 → 18.05, `p1_random_episodes`
+  18.21 → 17.31, `p2_mixed` 18.69 → 18.04; steady **0.41 / 0.42 / 0.33 s** per 4,096-token step
+  (= parent p1 0.38 s / p2 0.33 s), peak VRAM 0.92–1.01 GB; extracted bundle `build_gs_8k_dev.py
+  --check` + `build_gs_8k_dev_v2.py --check` + tests OK.
+- **Status**: **no results yet** — the extension runs need the rented GPU
+  (`PLASTIC_EXT_RUNBOOK.md`: unpack `dist/plastic_8k_ext_episodes.tgz` beside the already-run
+  parent bundle, `bash rental_plastic_ext_run.sh`; core = 2×280M-token runs + v2 evals of
+  `p1_literal_only`/`p1_mixed`/`p1_random_episodes` (+optional p0/p0b/p2) + plug-ins + summarize
+  ≈ 2.5–3.7 h ≈ US$1.3–3.3, cap 4 h; with optional `p2_mixed` ≈ 3.5–5 h ≈ US$1.8–4.5, cap 5.5 h;
+  resumable every 1,000 steps). Suite v2 stays blind; frozen 16k v1 is the later confirmation
+  ruler.
+
 ### Meta-learning pilot — episodic first-order MAML readout head (card `t_ee4b5ba4`) — honest negative
 
 `meta_learning_pilot.py` (results `meta_learning_pilot_results.json` + `.md`, protocol
@@ -1612,6 +1689,7 @@ Key files: `corpus_v2.py`, `tokenize_v2.py`, `train_cortex.py` (`configs/`), `be
 `plastic_8k.py` / `build_gs_8k_dev.py` / `build_plastic_bundle.py` / `rental_plastic_run.sh` / `PLASTIC_RUNBOOK.md` / `plastic_8k_protocol.md` (8k from-scratch plastic-pathway pilot: excitatory glutamatergic fast-weight block vs plain baseline vs param-matched baseline vs generic fast-weight ablation; frozen 8k dev ruler; rental bundle),
 `plastic_8k_arch.py` / `build_plastic_8k_arch_bundle.py` / `rental_plastic_arch_run.sh` / `PLASTIC_ARCH_RUNBOOK.md` / `plastic_8k_arch_protocol.md` (8k plastic pilot architecture-reform extension: attention→plastic replacement in blocks 1&4, window-32 attention-minimal backbone + plastic after every block, generic fast-weight ablations; rental bundle),
 `plastic_8k_async.py` / `plastic_8k_audit.py` / `build_plastic_async_bundle.py` / `rental_plastic_async_run.sh` / `PLASTIC_ASYNC_RUNBOOK.md` / `plastic_8k_async_protocol.md` (8k plastic pilot addendum: chunk-commit C=64 async/delayed plasticity vs exact sync control, chunkwise-parallel validation, VRAM/CUDA-async audit; rental bundle),
+`plastic_8k_ext.py` / `episodes_8k_ext.py` / `build_gs_8k_dev_v2.py` / `build_plastic_ext_bundle.py` / `rental_plastic_ext_run.sh` / `PLASTIC_EXT_RUNBOOK.md` / `plastic_8k_ext_protocol.md` (8k plastic pilot episode/objective-reform extension: paraphrased + abstract role-binding + random episodes, `p1_mixed` vs parent `p1_literal_only` ablation, frozen 8k development ruler v2 with `recall_para` / `recall_role`; rental bundle),
 `cortex_v2.py`, `migrate_cortex.py`, `lora_sleep.py`, `verifier.py`, `tasks_v1.py`, `think_eval.py`,
 `live.py`, `confidence.py`, `chat.py`, `RENTAL_RUNBOOK.md`, `lab_log.jsonl`, `lab_state.json`.
 See `bio-brain-project` skill for module map, invariants and hard-won gotchas.
