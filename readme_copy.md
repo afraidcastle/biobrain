@@ -560,8 +560,39 @@ natural text with **no shared answer pool** and **no generic query template**
   `eval_general_semantics.py` (all baselines/controls), `configs/general_semantics_suite.json`,
   `general_semantics_tasks.meta.json`, `general_semantics_baseline_results.json`,
   `tests/test_general_semantics.py` (17 tests + 1 slow opt-in; 180 total tests pass).
-- Next card (`t_813d5bba`): use this frozen suite for retrieval/readout/representation diagnosis
-  (in-store vs unseen-context vs shuffled memory, TokenBridgeStore transfer, oracle headroom).
+
+#### Diagnosis v1 (card `t_813d5bba`) — readout, not in-store retrieval, is the bottleneck
+
+`diagnose_general_semantics.py` (~8 s CPU analysis + ~73 s GPU pass) → `general_semantics_diagnosis.json`
++ `.md`; tests `tests/test_general_semantics_diagnosis.py`. Error tables, failure taxonomy, priors,
+TokenBridgeStore audit, and a real episodic-store experiment (SDR k=64 store of **all six unseen
+books**, 865,754 rows aligned to the frozen tokenization; `cortex_v2/session/` store is gitignored
+and rebuilt by 4 `--stage build-store` calls, ~3 min GPU total).
+
+- **Oracle / representation headroom**: MC oracle right-context **124/144 = 86.1%** (net +13.9 pp;
+  22 context-supply-gap flips, 2 base-correct flips down, **18/144 = 12.5% wrong even with the
+  sentence suffix** = representation/ambiguity residue). Open gold rank under base LM: top-1 2.8%,
+  top-5 9.7%, top-50 40.3%, top-500 74.3%, top-2000 90.3%, **median rank 91** (multi-token spans
+  median 383; 2–3-token spans 0/30 exact) — coarse distribution sense, no sharp readout.
+- **Priors / shortcuts**: unigram frequency-prior MC **29.2%** (near 25% chance); copy predictions
+  0/27 correct; base 86% when bigram right vs 64% when bigram wrong; gold option never in prompt;
+  `TokenBridgeStore` = train-only top-16 transitions: open top-1 0/144 (gold top-16 3.5%), MC 26.4%
+  vs full bigram 38.9%, paraphrase wrapper last token `:` → one prediction (`\n`), 0% top-16 →
+  stored token transitions only, no context/paraphrase transfer.
+- **In-store vs unseen-context vs shuffled memory** (in_store / leave-one-book-out / permuted
+  targets; ungated fixed-α mixing): MC acc base 72.2%, in_store 71.5% (α.2) / 72.9% (α.5), LOBO
+  72.2%, shuffled 72.2%; MC NLL/token Δ in_store **−0.74 / −0.56**, LOBO +0.14 / +0.57, shuffled
+  +0.22 / +0.69. Open-vocab: span-exact base 4/144 → in_store **57/144** (α.2) → **102/144** (α.5,
+  first-token 72.2%, NLL 1.53); LOBO 2.8%/2.1%. In-store gains are memorisation of the read books
+  (not generalisation); LOBO/shuffled/BM25 controls add nothing.
+- **Retrieval vs readout**: in_store top-1 neighbour in task book **99.3%**; the **exact target row**
+  (row storing the gold next-token target) is top-1 **93.8%** / in top-16 **97.2%** (median top-1
+  SDR sim 0.828); gate margin38 AUC in-store vs LOBO **0.9997** (but AUC 0.44 for base correctness).
+  **Ideal exact-copy readout ceiling = 99.3% MC (39/40 base-wrong fixed), 140/144 open first-token**,
+  yet additive mixing fixes only **2/40 base-wrong MC at α.2** (harm 3/104 base-correct) → **37/40
+  exact-hit-but-mixing-not-fixed**. Verdict: **#1 readout / memory-to-logits interface (episodic copy
+  + instruction formats), #2 33.7M representation/capacity (12.5% MC residue, median rank 91),
+  #3 retrieval (not binding in-store; empty out-of-store by design)**.
 
 ### Beyond parameter scaling — prioritized non-parameter roadmap (start here)
 Scaling parameters is only one lever; the current evidence points to the following higher-leverage work at the

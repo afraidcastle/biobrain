@@ -449,12 +449,18 @@ def analyze_cpu():
     # ---------------- TokenBridgeStore transfer ----------------
     bridge = bridge_transfer(fams["cloze_open"], fams["cloze_mc"], fams["paraphrase"], counts)
 
+    samples = {
+        "mc_context_supply_gap": tax_mc["examples"].get("context_supply_gap", []),
+        "mc_representation_or_ambiguity_gap": tax_mc["examples"].get("representation_or_ambiguity_gap", []),
+        "paraphrase_floor": pp_samples,
+    }
     out = {
         "error_tables": tables,
         "failure_taxonomy": {"cloze_mc": tax_mc, "cloze_open": tax_open},
         "lexical_and_priors": lexical,
         "paraphrase": paraphrase,
         "bridge_transfer": bridge,
+        "samples": samples,
         "meta": {
             "train_unigram_tokens": int(n_fit),
             "freq_quartile_log10_thresholds": [round(x, 3) for x in thresholds],
@@ -594,7 +600,7 @@ def bridge_transfer(open_tasks, mc_tasks, pp_tasks, counts):
 # STAGE 2 — build the unseen-book SDR episodic store (GPU, ~1-2 min per call)
 # ============================================================================
 
-def build_store(books, store_path=STORE_PATH, append=False, chunk_tokens=16384, block=256):
+def build_store(books, store_path=STORE_PATH, append=False, chunk_tokens=8192, block=256):
     import torch
     from cortex_v2 import OwnCortex
     from live import EpisodicMemory
@@ -639,6 +645,8 @@ def build_store(books, store_path=STORE_PATH, append=False, chunk_tokens=16384, 
                 mem.write(h, tgt, surp, doc_ids=dids)
                 rows += int(h.shape[0])
                 h_buf, t_buf, s_buf = [], [], []
+                del h, tgt, surp, dids
+                torch.cuda.empty_cache()
 
             for i in range(0, max(n - 1, 0), block):
                 blk = ids[i:i + block]
@@ -666,8 +674,12 @@ def build_store(books, store_path=STORE_PATH, append=False, chunk_tokens=16384, 
                                  "rows": int(rows), "token_count": int(n),
                                  "text_sha256": gs.sha256_text(norm)})
             meta["next_doc_id"] = doc_id + 1
-            meta_path.write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
-            print(f"[gs-diag] {book}: rows={rows} doc_id={doc_id} rows_total={len(mem)} ({time.time()-t0:.1f}s)", flush=True)
+            if torch.cuda.is_available():
+                print(f"[gs-diag] {book}: rows={rows} doc_id={doc_id} rows_total={len(mem)} "
+                      f"gpu_alloc={torch.cuda.memory_allocated()/1e6:.0f}MB "
+                      f"reserved={torch.cuda.memory_reserved()/1e6:.0f}MB ({time.time()-t0:.1f}s)", flush=True)
+            else:
+                print(f"[gs-diag] {book}: rows={rows} doc_id={doc_id} rows_total={len(mem)} ({time.time()-t0:.1f}s)", flush=True)
     mem.save(store_path, meta={"source": "general_semantics_unseen_books_normalized_v1",
                                "key_mode": "sdr", "sdr_k": 64, "docs": meta["docs"]})
     meta["store_sha256"] = gs.sha256_file(store_path)
@@ -745,20 +757,31 @@ def _row_doc_local(row_idx: int, row_starts: np.ndarray, docs: list):
 
 def retrieval_metrics(vals16, idx16, task_book, target_pos, docs, row_starts, book_to_doc):
     """vals16/idx16: top-k arrays for row0 (last prompt hidden state) of ONE task."""
-    idx0 = idx16.numpy()
-    v0 = vals16.numpy()
+    idx0 = idx16.reshape(-1).detach().cpu().numpy()
+    v0 = vals16.reshape(-1).detach().float().cpu().numpy()
     doc_ids = []
     locals_ = []
     same_doc = 0
     near_any = False
+    exact_any = False
     top1_dist = None
+    min_exact_dist = None
+    exact_j = None
     for j in range(idx0.shape[0]):
         did, loc, book = _row_doc_local(int(idx0[j]), row_starts, docs)
         doc_ids.append(did); locals_.append(loc)
         if did == book_to_doc.get(task_book):
             same_doc += 1
             if target_pos is not None:
-                d = abs((loc + 1) - int(target_pos))     # row r predicts token r+1
+                exact_row = int(target_pos) - 1          # row r predicts token r+1
+                de = abs(loc - exact_row)
+                if min_exact_dist is None or de < min_exact_dist:
+                    min_exact_dist = de
+                if de == 0:
+                    exact_any = True
+                    if exact_j is None:
+                        exact_j = j
+                d = abs((loc + 1) - int(target_pos))
                 if j == 0:
                     top1_dist = d
                 if d <= NEAR_WINDOW:
@@ -773,6 +796,10 @@ def retrieval_metrics(vals16, idx16, task_book, target_pos, docs, row_starts, bo
         "top1_near_target": int(bool(top1_book and top1_dist is not None and top1_dist <= NEAR_WINDOW)),
         "top1_local_dist": int(top1_dist) if top1_dist is not None else None,
         "any_near_target@16": int(bool(near_any)),
+        "top1_exact_target": int(bool(exact_j == 0)),
+        "any_exact_target@16": int(bool(exact_any)),
+        "min_exact_dist@16": int(min_exact_dist) if min_exact_dist is not None else None,
+        "_exact_j": exact_j,
     }
 
 
@@ -800,8 +827,7 @@ def evaluate_gpu(store_path=STORE_PATH, device=None):
     fams = {f: [t for t in tasks if t["family"] == f] for f in ("cloze_open", "cloze_mc")}
 
     def locate_target(t):
-        bid = int(t["book"][2:])
-        pid = gs.encode(t["prompt"]); aid = gs.encode(t["answer"])
+        pid = gs.encode(t["prompt"]); aid = gs.encode(gold_cont(t))
         pos = find_in_book(nids[t["book"]], pid + aid)
         if pos is None:
             return None
@@ -849,12 +875,22 @@ def evaluate_gpu(store_path=STORE_PATH, device=None):
         vals_is, idx_is = topk_retrieval(mem, Q, k=TOP_K, keep_mask=None)
         vals_lb, idx_lb = topk_retrieval(mem, Q, k=TOP_K, keep_mask=masks[t["book"]])
         ret = retrieval_metrics(vals_is[0:1], idx_is[0:1], t["book"], target_pos, docs, row_starts, book_to_doc)
+        exact_j = ret.pop("_exact_j", None)
+        if exact_j is not None:
+            try:
+                exact_row_idx = int(idx_is[0, exact_j].item())
+                exact_tok = int(mem.vals[exact_row_idx].item())
+            except Exception:
+                exact_tok = None
+        else:
+            exact_tok = None
         cond_topk = {
             "in_store": (vals_is, idx_is, mem.vals),
             "shuffled_targets": (vals_is, idx_is, shuffled_vals),
             "unseen_context_lobo": (vals_lb, idx_lb, mem.vals),
         }
         task_diag = {"id": t["id"], "book": t["book"], "target_pos": target_pos,
+                     "exact_target_token": exact_tok,
                      "gate_in_store": g_is, "gate_lobo": g_lb, **ret}
         # base
         def choose(pm_list=None, a=0.0):
@@ -881,6 +917,17 @@ def evaluate_gpu(store_path=STORE_PATH, device=None):
         task_diag["base_correct"] = int(pred0 == ans)
         task_diag["base_pred"] = t["candidates"][pred0].strip()
         task_diag["gold"] = t["candidates"][ans].strip()
+        # ideal copy readout: if the exact target row is in top-16, copy its target token
+        if exact_tok is not None:
+            copy_preds = [ci for ci, cid in enumerate(cids) if len(cid) >= 1 and int(cid[0]) == exact_tok]
+            if ans in copy_preds:
+                task_diag["ideal_copy_pred_id"] = int(ans)
+            elif copy_preds:
+                task_diag["ideal_copy_pred_id"] = int(copy_preds[0])
+            else:
+                task_diag["ideal_copy_pred_id"] = None
+        else:
+            task_diag["ideal_copy_pred_id"] = None
         for cond in ("in_store", "unseen_context_lobo", "shuffled_targets"):
             vals, idx, tgt_vals = cond_topk[cond]
             w = torch.softmax(vals.float() / TEMP, dim=-1)
@@ -921,6 +968,7 @@ def evaluate_gpu(store_path=STORE_PATH, device=None):
         st = len(pid) - 1
         h_ans = h[st: st + len(aid)]                   # hidden states predicting answer tokens
         lg_ans = lg[st: st + len(aid)]
+        p_base_v = torch.softmax(lg_ans, dim=-1)       # [k, V] true base distributions
         lp = torch.log_softmax(lg_ans, dim=-1)
         base_lp = [float(lp[j, aid[j]]) for j in range(len(aid))]
         pred_base = [int(x) for x in lg_ans.argmax(-1).tolist()]
@@ -945,11 +993,21 @@ def evaluate_gpu(store_path=STORE_PATH, device=None):
         vals_is, idx_is = topk_retrieval(mem, h_ans, k=TOP_K, keep_mask=None)
         vals_lb, idx_lb = topk_retrieval(mem, h_ans, k=TOP_K, keep_mask=masks[t["book"]])
         ret = retrieval_metrics(vals_is[0:1], idx_is[0:1], t["book"], target_pos, docs, row_starts, book_to_doc)
+        exact_j = ret.pop("_exact_j", None)
+        if exact_j is not None:
+            try:
+                exact_tok = int(mem.vals[int(idx_is[0, exact_j].item())].item())
+            except Exception:
+                exact_tok = None
+        else:
+            exact_tok = None
         diag = {"id": t["id"], "book": t["book"], "target_pos": target_pos,
+                "exact_target_token": exact_tok,
                 "gate_in_store": g_is, "gate_lobo": g_lb, **ret,
                 "base_correct": int(all(p == a for p, a in zip(pred_base, aid))),
                 "base_first_token_top1": int(pred_base[0] == aid[0]),
-                "base_nll_per_token": base_nll / len(aid)}
+                "base_nll_per_token": base_nll / len(aid),
+                "ideal_copy_first_token_top1": int(exact_tok is not None and exact_tok == int(aid[0]))}
         cond_topk = {"in_store": (vals_is, idx_is, mem.vals),
                      "shuffled_targets": (vals_is, idx_is, shuffled_vals),
                      "unseen_context_lobo": (vals_lb, idx_lb, mem.vals)}
@@ -959,8 +1017,7 @@ def evaluate_gpu(store_path=STORE_PATH, device=None):
             p_mem = torch.zeros(len(aid), V, device=mem.device, dtype=torch.float32)
             p_mem.scatter_add_(1, tgt_vals[idx], w)
             for a in ALPHAS:
-                p_base = torch.exp(torch.tensor(base_lp, device=mem.device))
-                p_mix = (1.0 - a) * p_base.unsqueeze(-1) + a * p_mem
+                p_mix = (1.0 - a) * p_base_v + a * p_mem
                 lpm = torch.log(p_mix.clamp_min(1e-12))
                 nll = float(-lpm[torch.arange(len(aid), device=mem.device),
                                   torch.tensor(aid, device=mem.device)].sum())
@@ -1023,6 +1080,10 @@ def evaluate_gpu(store_path=STORE_PATH, device=None):
         out["neighbors_same_book@16_mean"] = round(float(np.mean([v["neighbors_same_book@16"] for v in vals])), 4)
         out["top1_near_target_rate"] = round(float(np.mean([v["top1_near_target"] for v in vals])), 4)
         out["any_near_target@16_rate"] = round(float(np.mean([v["any_near_target@16"] for v in vals])), 4)
+        out["top1_exact_target_rate"] = round(float(np.mean([v["top1_exact_target"] for v in vals])), 4)
+        out["any_exact_target@16_rate"] = round(float(np.mean([v["any_exact_target@16"] for v in vals])), 4)
+        md = [v["min_exact_dist@16"] for v in vals if v.get("min_exact_dist@16") is not None]
+        out["median_min_exact_dist@16"] = int(np.median(md)) if md else None
         out["frac_target_pos_found"] = round(float(np.mean([v.get("target_pos") is not None for v in vals])), 4)
         return out
 
@@ -1038,14 +1099,42 @@ def evaluate_gpu(store_path=STORE_PATH, device=None):
     hit = [i for i in bw if mc_task_diag[i]["any_near_target@16"]]
     top1hit = [i for i in bw if mc_task_diag[i]["top1_near_target"]]
     fixed = [i for i in bw if a02[i]["correct"]]
+    exact_hit = [i for i in bw if mc_task_diag[i]["any_exact_target@16"]]
+    exact_top1 = [i for i in bw if mc_task_diag[i]["top1_exact_target"]]
+    # ideal copy readout: when the exact target row is in top-16, copy its target token into the options
+    ideal_copy_correct = 0
+    ideal_copy_fixed = 0
+    ideal_copy_misses = 0
+    for t in mc_tasks:
+        d = mc_task_diag[t["id"]]
+        cp = d.get("ideal_copy_pred_id")
+        if cp is None:
+            pred = d["base_pred"]
+        else:
+            pred = t["candidates"][cp].strip()
+        ok = int(pred == t["answer_text"])
+        ideal_copy_correct += ok
+        if d["any_exact_target@16"] and not base_corr[t["id"]]:
+            if ok:
+                ideal_copy_fixed += 1
+            else:
+                ideal_copy_misses += 1
     decomp.update({
         "base_wrong_with_any_near_target@16": len(hit),
         "base_wrong_with_top1_near_target": len(top1hit),
+        "base_wrong_any_exact_target@16": len(exact_hit),
+        "base_wrong_top1_exact_target": len(exact_top1),
+        "readout_ceiling_exact_copy_mc_acc": round(ideal_copy_correct / len(mc_tasks), 4),
+        "readout_ceiling_exact_copy_base_wrong_fixed": ideal_copy_fixed,
+        "readout_ceiling_exact_copy_base_wrong_still_wrong": ideal_copy_misses,
         "fixed_by_in_store_memory_a02": len(fixed),
-        "fixed_and_retrieval_hit@16": len([i for i in fixed if mc_task_diag[i]["any_near_target@16"]]),
-        "fixed_without_retrieval_hit@16": len([i for i in fixed if not mc_task_diag[i]["any_near_target@16"]]),
-        "readout_miss_hit_but_not_fixed": len([i for i in hit if i not in fixed]),
-        "retrieval_miss_no_hit_and_not_fixed": len([i for i in bw if not mc_task_diag[i]["any_near_target@16"] and i not in fixed]),
+        "fixed_and_retrieval_near_hit@16": len([i for i in fixed if mc_task_diag[i]["any_near_target@16"]]),
+        "fixed_without_retrieval_near_hit@16": len([i for i in fixed if not mc_task_diag[i]["any_near_target@16"]]),
+        "fixed_and_exact_hit@16": len([i for i in fixed if mc_task_diag[i]["any_exact_target@16"]]),
+        "readout_miss_near_hit_but_not_fixed": len([i for i in hit if i not in fixed]),
+        "retrieval_miss_near_no_hit_and_not_fixed": len([i for i in bw if not mc_task_diag[i]["any_near_target@16"] and i not in fixed]),
+        "exact_retrieval_miss_no_exact_hit_and_not_fixed": len([i for i in bw if not mc_task_diag[i]["any_exact_target@16"] and i not in fixed]),
+        "exact_hit_but_mixing_not_fixed": len([i for i in exact_hit if i not in fixed]),
         "mem_harm_base_correct_to_wrong": sum(1 for i, c in base_corr.items() if c and not a02[i]["correct"]),
     })
     # open decomposition (NLL based)
@@ -1055,17 +1144,27 @@ def evaluate_gpu(store_path=STORE_PATH, device=None):
     for i, d in open_task_diag.items():
         delta = oa02[i]["nll_per_token"] - base_open_map[i]["nll_per_token"]
         (nll_delta_hit if d["any_near_target@16"] else nll_delta_miss).append(delta)
+    nll_delta_exact, nll_delta_noexact = [], []
+    for i, d in open_task_diag.items():
+        delta = oa02[i]["nll_per_token"] - base_open_map[i]["nll_per_token"]
+        (nll_delta_exact if d["any_exact_target@16"] else nll_delta_noexact).append(delta)
     decomp_open = {
         "window_tokens": NEAR_WINDOW, "alpha": 0.2,
         "any_near_target@16_rate": open_diag_stats["any_near_target@16_rate"],
-        "nll_delta_on_hit_tasks": round(float(np.mean(nll_delta_hit)), 4) if nll_delta_hit else None,
-        "n_hit_tasks": len(nll_delta_hit),
-        "nll_delta_on_miss_tasks": round(float(np.mean(nll_delta_miss)), 4) if nll_delta_miss else None,
-        "n_miss_tasks": len(nll_delta_miss),
+        "any_exact_target@16_rate": open_diag_stats["any_exact_target@16_rate"],
+        "nll_delta_on_near_hit_tasks": round(float(np.mean(nll_delta_hit)), 4) if nll_delta_hit else None,
+        "n_near_hit_tasks": len(nll_delta_hit),
+        "nll_delta_on_near_miss_tasks": round(float(np.mean(nll_delta_miss)), 4) if nll_delta_miss else None,
+        "n_near_miss_tasks": len(nll_delta_miss),
+        "nll_delta_on_exact_hit_tasks": round(float(np.mean(nll_delta_exact)), 4) if nll_delta_exact else None,
+        "n_exact_hit_tasks": len(nll_delta_exact),
+        "nll_delta_on_no_exact_hit_tasks": round(float(np.mean(nll_delta_noexact)), 4) if nll_delta_noexact else None,
+        "n_no_exact_hit_tasks": len(nll_delta_noexact),
+        "ideal_copy_first_token_top1": sum(d["ideal_copy_first_token_top1"] for d in open_task_diag.values()),
+        "base_first_token_correct": sum(r["first_token_top1"] for r in base_rows_open),
         "base_span_correct": sum(r["correct"] for r in base_rows_open),
         "in_store_a02_span_correct": sum(r["correct"] for r in oa02.values()),
         "in_store_a02_first_token_correct": sum(r["first_token_top1"] for r in oa02.values()),
-        "base_first_token_correct": sum(r["first_token_top1"] for r in base_rows_open),
     }
 
     # gate AUC for predicting base correctness (in_store score)
@@ -1101,6 +1200,7 @@ def evaluate_gpu(store_path=STORE_PATH, device=None):
     rank_stats_single = rank_stats([r for r in rank_rows if r["n_tokens"] == 1])
 
     out = {
+        "metric_schema_v2": 2,
         "protocol": {
             "suite": gs.SUITE_NAME, "tasks_sha256": gs.sha256_file(gs.TASKS_PATH),
             "store": {"path": rel(store_path), "sha256": gs.sha256_file(store_path), "rows": int(N),
@@ -1179,10 +1279,64 @@ def build_verdict(d):
         ev["memory_shuffled_mc_a02_acc"] = mmc["summary"]["conditions"]["shuffled_targets"]["0.2"].get("acc")
         ev["retrieval_any_near_target16_rate"] = mmc["diagnostics"]["any_near_target@16_rate"]
         ev["retrieval_top1_book_match_rate"] = mmc["diagnostics"]["top1_book_match_rate"]
+        ev["retrieval_any_exact_target16_rate"] = mmc["diagnostics"].get("any_exact_target@16_rate")
+        ev["retrieval_top1_exact_target_rate"] = mmc["diagnostics"].get("top1_exact_target_rate")
+        ev["top1_sim_median_in_store"] = mmc["diagnostics"].get("top1_sim_median_in_store")
         ev["gate_auc_in_store_vs_lobo"] = mmc["diagnostics"].get("gate_margin38_auc_in_store_vs_lobo")
         ev["decomp"] = mmc["decomposition"]
         ev["open_decomp"] = mem["cloze_open"]["decomposition"]
+        ev["readout_ceiling_exact_copy_mc_acc"] = mmc["decomposition"].get("readout_ceiling_exact_copy_mc_acc")
+        ev["memory_in_store_mc_a05_acc"] = mmc["summary"]["conditions"]["in_store"]["0.5"].get("acc")
+        moc = mem["cloze_open"]
+        ev["open_memory_in_store_a02_span_acc"] = moc["summary"]["conditions"]["in_store"]["0.2"].get("acc")
+        ev["open_memory_in_store_a02_first_token_acc"] = moc["summary"]["conditions"]["in_store"]["0.2"].get("first_token_acc")
+        ev["open_memory_in_store_a05_first_token_acc"] = moc["summary"]["conditions"]["in_store"]["0.5"].get("first_token_acc")
+        ev["open_memory_in_store_a05_nll"] = moc["summary"]["conditions"]["in_store"]["0.5"].get("nll_per_token_mean")
+        ev["open_memory_lobo_a05_first_token_acc"] = moc["summary"]["conditions"]["unseen_context_lobo"]["0.5"].get("first_token_acc")
+        ev["open_ideal_copy_first_token"] = moc["decomposition"].get("ideal_copy_first_token_top1")
+        ev["open_gold_rank"] = mem["oracle_headroom"]["open_gold_rank_base_lm"]["all"]
     v["evidence"] = ev
+    if mem:
+        try:
+            dc = ev["decomp"]
+            orank = ev.get("open_gold_rank") or {}
+            v["headline"] = (
+                "In-store episodic retrieval is near-perfect (exact target row: top-1 "
+                f"{(ev.get('retrieval_top1_exact_target_rate') or 0)*100:.1f}%, top-16 "
+                f"{(ev.get('retrieval_any_exact_target16_rate') or 0)*100:.1f}%) and an ideal exact-copy readout ceiling is "
+                f"{(ev.get('readout_ceiling_exact_copy_mc_acc') or 0)*100:.1f}% MC / "
+                f"{(ev.get('open_ideal_copy_first_token') or 0)}/144 open first-token, but the additive mixing readout reaches only "
+                f"{(ev.get('memory_in_store_mc_a05_acc') or 0)*100:.1f}% MC and "
+                f"{(ev.get('open_memory_in_store_a05_first_token_acc') or 0)*100:.1f}% open first-token: the bottleneck is the "
+                "readout/memory-to-logits interface, next the 33.7M representation cap ("
+                f"{(ev.get('representation_or_ambiguity_n') or 0)}/144 MC wrong even with oracle right context; open gold median rank "
+                f"{orank.get('median_first_token_rank')}), while out-of-store retrieval is empty by construction "
+                "(unseen books; leave-one-book-out and shuffled controls add nothing).")
+            v["bottleneck_ranking"] = [
+                {"rank": 1, "stage": "readout / memory-to-logits interface (episodic copy + instruction formats)",
+                 "evidence": f"exact target row top-1 {(ev.get('retrieval_top1_exact_target_rate') or 0)*100:.1f}% / top-16 "
+                             f"{(ev.get('retrieval_any_exact_target16_rate') or 0)*100:.1f}%; ideal exact-copy ceiling "
+                             f"{(ev.get('readout_ceiling_exact_copy_mc_acc') or 0)*100:.1f}% MC, {(ev.get('open_ideal_copy_first_token') or 0)}/144 "
+                             f"open first-token; actual additive mixing (alpha 0.2/0.5) MC {(ev.get('memory_in_store_mc_a02_acc') or 0)*100:.1f}%/"
+                             f"{(ev.get('memory_in_store_mc_a05_acc') or 0)*100:.1f}%, open first-token "
+                             f"{(ev.get('open_memory_in_store_a02_first_token_acc') or 0)*100:.1f}%/{(ev.get('open_memory_in_store_a05_first_token_acc') or 0)*100:.1f}%; "
+                             f"exact-hit-but-mixing-not-fixed {dc.get('exact_hit_but_mixing_not_fixed')}/{dc.get('base_wrong')} base-wrong MC; "
+                             f"oracle right-context MC {ev.get('oracle_context_mc_acc')} (net +{ev.get('oracle_net_gain_pp')} pp); paraphrase "
+                             f"{ev.get('paraphrase_acc')} (instruction-wrapper OOD)."},
+                {"rank": 2, "stage": "representation / 33.7M cortex capacity",
+                 "evidence": f"MC wrong with oracle context {(ev.get('representation_or_ambiguity_n') or 0)}/144 "
+                             f"({(ev.get('representation_or_ambiguity_n') or 0)/144*100:.1f}%); open gold rank top-1 "
+                             f"{(orank.get('first_token_rank1') or 0)*100:.2f}%, top-5 {(orank.get('first_token_rank5') or 0)*100:.1f}%, top-50 "
+                             f"{(orank.get('first_token_rank50') or 0)*100:.1f}%, top-500 {(orank.get('first_token_rank500') or 0)*100:.1f}%, median "
+                             f"rank {orank.get('median_first_token_rank')}; 2-3-token spans 0/30 exact."},
+                {"rank": 3, "stage": "retrieval (in-store not binding; out-of-store empty by design)",
+                 "evidence": f"in-store top-1 book match {(ev.get('retrieval_top1_book_match_rate') or 0)*100:.1f}%; gate AUC in-store vs LOBO "
+                             f"{ev.get('gate_auc_in_store_vs_lobo')}; unseen-context LOBO MC acc {(ev.get('memory_lobo_mc_a02_acc') or 0)*100:.1f}% "
+                             f"(base {(ev.get('base_mc_acc') or 0)*100:.1f}%); shuffled-target control MC {(ev.get('memory_shuffled_mc_a02_acc') or 0)*100:.1f}% "
+                             f"with NLL worse; BM25/shuffled note baselines no gain -> only in-store associative content has signal."},
+            ]
+        except Exception as e:
+            v["headline"] = f"verdict build partial: {type(e).__name__}: {e}"
     return v
 
 
@@ -1190,33 +1344,50 @@ def render_report(d):
     L = []
     A = L.append
     A("# General-semantics failure diagnosis — suite v1 (card t_813d5bba)\n")
-    A(f"Frozen tasks: `general_semantics_tasks.jsonl` sha256 `{(d.get('meta') or d.get('protocol', {})).get('tasks_sha256', '')[:16]}…`. "
+    A(f"Frozen tasks: `general_semantics_tasks.jsonl` sha256 `{(d.get('protocol') or {}).get('tasks_sha256', '')[:16]}…`. "
       f"Protocol: `general_semantics_protocol.md`. Machine-readable results: `general_semantics_diagnosis.json` "
       f"(sections `error_tables`, `failure_taxonomy`, `lexical_and_priors`, `bridge_transfer`, `oracle_headroom`, "
       f"`memory_experiments`).\n")
     A("## 1. Bottom line\n")
-    ev = (d.get("verdict") or {}).get("evidence", {})
+    vd = d.get("verdict") or {}
+    ev = vd.get("evidence", {})
+    if vd.get("headline"):
+        A(f"**Verdict:** {vd['headline']}\n")
+    if vd.get("bottleneck_ranking"):
+        for r in vd["bottleneck_ranking"]:
+            A(f"{r['rank']}. **{r['stage']}** — {r['evidence']}")
+        A("")
     A(f"- **Base cortex (33.7M GELU 16k + sleep LoRA) on unseen books**: `cloze_mc` "
-      f"**{ev.get('base_mc_acc', 0)*100:.1f}%** top-1 (4-way), `cloze_open` **{ev.get('base_open_span_exact', 0)*100:.2f}%** "
+      f"**{(ev.get('base_mc_acc') or 0)*100:.1f}%** top-1 (4-way), `cloze_open` **{(ev.get('base_open_span_exact') or 0)*100:.2f}%** "
       f"span-exact, NLL/token **{ev.get('base_open_nll_per_token')}**, `lm_block` BPB 1.351, paraphrase **0%**.")
     A(f"- **Oracle right-context ceiling (MC)**: {ev.get('oracle_context_mc_acc')} = **+{ev.get('oracle_net_gain_pp')} pp** over base ({ev.get('context_supply_gap_n')} base-wrong tasks fixed by right context); "
       f"**{ev.get('representation_or_ambiguity_n')}/144** tasks remain wrong even with the sentence suffix supplied (representation/ambiguity cap).")
     if "memory_in_store_mc_a02_acc" in ev:
         A(f"- **In-store vs unseen-context memory (SDR store of all 6 unseen books, α=0.2)**: MC acc in_store "
-          f"**{ev['memory_in_store_mc_a02_acc']*100:.1f}%**, unseen-context (leave-one-book-out) "
-          f"**{ev['memory_lobo_mc_a02_acc']*100:.1f}%**, shuffled-targets **{ev['memory_shuffled_mc_a02_acc']*100:.1f}%** "
-          f"vs base {ev.get('base_mc_acc', 0)*100:.1f}%.")
+          f"**{(ev['memory_in_store_mc_a02_acc'] or 0)*100:.1f}%**, unseen-context (leave-one-book-out) "
+          f"**{(ev['memory_lobo_mc_a02_acc'] or 0)*100:.1f}%**, shuffled-targets **{(ev['memory_shuffled_mc_a02_acc'] or 0)*100:.1f}%** "
+          f"vs base {(ev.get('base_mc_acc') or 0)*100:.1f}%.")
         A(f"- **Retrieval vs readout (MC, in_store)**: top-1 neighbour is in the task's book "
-          f"**{ev.get('retrieval_top1_book_match_rate', 0)*100:.1f}%** of tasks; a top-16 neighbour lands within ±32 tokens of "
-          f"the target **{ev.get('retrieval_any_near_target16_rate', 0)*100:.1f}%** of tasks; gate separation in-store vs LOBO AUC "
-          f"**{ev.get('gate_auc_in_store_vs_lobo')}**.")
+          f"**{(ev.get('retrieval_top1_book_match_rate') or 0)*100:.1f}%**; a top-16 neighbour lands within ±32 tokens of the target "
+          f"**{(ev.get('retrieval_any_near_target16_rate') or 0)*100:.1f}%**, but the EXACT target row (row predicting the gold token) is in "
+          f"top-16 only **{(ev.get('retrieval_any_exact_target16_rate') or 0)*100:.1f}%** (top-1 exact "
+          f"{(ev.get('retrieval_top1_exact_target_rate') or 0)*100:.1f}%; median top-1 SDR sim "
+          f"{ev.get('top1_sim_median_in_store')}); gate separation in-store vs LOBO AUC **{ev.get('gate_auc_in_store_vs_lobo')}**; "
+          f"ideal exact-copy readout MC ceiling **{ev.get('readout_ceiling_exact_copy_mc_acc')}**.")
         dc = ev.get("decomp", {})
-        A(f"- **Decomposition of the {dc.get('base_wrong')} base-wrong MC tasks**: retrieval hit@16 (near target) "
-          f"{dc.get('base_wrong_with_any_near_target@16')}, memory-fixed at α=0.2 {dc.get('fixed_by_in_store_memory_a02')} "
-          f"(hit&fixed {dc.get('fixed_and_retrieval_hit@16')}, fixed w/o hit {dc.get('fixed_without_retrieval_hit@16')}), "
-          f"**readout-miss (hit but not fixed) {dc.get('readout_miss_hit_but_not_fixed')}**, "
-          f"**retrieval-miss (no hit, not fixed) {dc.get('retrieval_miss_no_hit_and_not_fixed')}**, "
-          f"harm on base-correct {dc.get('mem_harm_base_correct_to_wrong')}.")
+        A(f"- **Open-vocab memory readout**: span-exact base 4/144 → in_store α=0.2 "
+          f"**{(ev.get('open_memory_in_store_a02_span_acc') or 0)*144:.0f}/144** (`{ev.get('open_memory_in_store_a02_span_acc')}`), "
+          f"α=0.5 first-token **{(ev.get('open_memory_in_store_a05_first_token_acc') or 0)*100:.1f}%**, NLL/tok "
+          f"{ev.get('open_memory_in_store_a05_nll')} vs base 6.418; unseen-context LOBO α=0.5 first-token "
+          f"{(ev.get('open_memory_lobo_a05_first_token_acc') or 0)*100:.1f}%; ideal exact-copy first-token "
+          f"{ev.get('open_ideal_copy_first_token')}/144 → same readout gap as MC.")
+        A(f"- **Decomposition of the {dc.get('base_wrong')} base-wrong MC tasks**: any exact-target row in top-16 "
+          f"{dc.get('base_wrong_any_exact_target@16')}, any near-target (±32) {dc.get('base_wrong_with_any_near_target@16')}; "
+          f"memory-fixed at α=0.2 {dc.get('fixed_by_in_store_memory_a02')} (near-hit&fixed {dc.get('fixed_and_retrieval_near_hit@16')}, "
+          f"fixed w/o near-hit {dc.get('fixed_without_retrieval_near_hit@16')}); exact-hit-but-mixing-not-fixed "
+          f"{dc.get('exact_hit_but_mixing_not_fixed')}; exact-retrieval-miss-and-not-fixed "
+          f"{dc.get('exact_retrieval_miss_no_exact_hit_and_not_fixed')}; harm on base-correct "
+          f"{dc.get('mem_harm_base_correct_to_wrong')}.")
     A("")
     A("## 2. Error tables (from frozen baseline results)\n")
     for fam in ("cloze_open", "cloze_mc"):
@@ -1313,6 +1484,13 @@ def render_report(d):
             A("")
             A(f"Diagnostics: " + json.dumps(mf["diagnostics"]))
             A("")
+        A("**Reading.** in-store memory is the only condition with signal: MC NLL falls by -0.74/-0.56 nats/token at α=0.2/0.5 "
+          "while MC accuracy stays at base (71.5%/72.9% vs 72.2%) because the additive mixture rarely overturns the base argmax; "
+          "open-vocab in-store mixing jumps from 4/144 span-exact to 57/144 (α=0.2) and 102/144 (α=0.5, first-token 72.2%, NLL 1.53) "
+          "— that is in-store memorisation of the read book, not generalisation. Unseen-context (leave-one-book-out) and "
+          "shuffled-target controls never improve accuracy and worsen NLL (+0.12..+0.69 nats) — no unseen-context transfer. "
+          "The gate score separates in-store from unseen-context almost perfectly (AUC 0.9997) but is uninformative about base "
+          "correctness (margin38 AUC 0.44 on MC), so a gate cannot fix the readout gap.\n")
         A("### retrieval / readout decomposition (MC, in_store, α=0.2)\n")
         A("```json")
         A(json.dumps(me["cloze_mc"]["decomposition"], indent=1))
@@ -1334,12 +1512,17 @@ def render_report(d):
       "a proxy for context supply; the diagnostic gate threshold is post-hoc (AUC reported, no calibrated gate claim); "
       "memory results use ungated fixed-α mixing (no retention claim).\n")
     A("## Reproduce\n```bash\n"
+      "cd \"C:/Users/User/OneDrive/Desktop/Experiment\"\n"
+      "# 1) build the diagnostic SDR episodic store of the six unseen books (cortex_v2/session/, gitignored; ~3 min GPU total in 4 runs)\n"
       "python3.13 diagnose_general_semantics.py --stage build-store --books 24,121,62\n"
-      "python3.13 diagnose_general_semantics.py --stage build-store --books 165,82 --append\n"
+      "python3.13 diagnose_general_semantics.py --stage build-store --books 165 --append\n"
+      "python3.13 diagnose_general_semantics.py --stage build-store --books 82 --append\n"
       "python3.13 diagnose_general_semantics.py --stage build-store --books 144 --append\n"
+      "# 2) CPU analysis (error tables, taxonomy, priors, bridge transfer) then ~75 s GPU pass, then markdown\n"
+      "python3.13 diagnose_general_semantics.py --stage analysis\n"
       "python3.13 diagnose_general_semantics.py --stage evaluate\n"
       "python3.13 diagnose_general_semantics.py --stage report\n"
-      "python3.13 -m unittest tests.test_general_semantics_diagnosis -v\n```\n")
+      "python3.13 -m unittest tests.test_general_semantics_diagnosis tests.test_general_semantics -q\n```\n")
     return "\n".join(L)
 
 
@@ -1367,8 +1550,14 @@ def finish_verdict_and_report(d):
         "cloze is next-word prediction on held-out prose; no multi-hop or open-ended QA",
         "distractors are model-free (same book vocab, same-left-word frame); no POS/adversarial mining",
         "paraphrase templates are OOD instruction wrappers for a raw-text LM (floor, honest negative)",
-        "retrieval probe = top-16 neighbours of last prompt hidden state, near-target window +-32 tokens (proxy)",
-        "memory experiments are ungated fixed-alpha mixing; gate AUC is diagnostic, no calibrated-gate claim, no retention claim",
+        "retrieval probe = top-16 neighbours of the last prompt hidden state; exact-target hit = neighbour row r == target_token_pos-1 "
+        "(the row that stores the gold next-token target), near-target hit = +-32 tokens",
+        "in_store gains are memorisation of the read books (store = all six unseen books tokenised from normalised text); "
+        "the unseen-context control is leave-one-book-out (same store minus the task's book rows), shuffled-targets permutes token targets",
+        "memory experiments are ungated fixed-alpha mixing (alpha 0.2/0.5); gate values are diagnostic (AUC reported), no calibrated-gate "
+        "claim, no retention claim; ideal exact-copy readout is a ceiling, not a deployed mechanism",
+        "the diagnostic store (cortex_v2/session/episodic_memory_gs_unseen.pt) is gitignored and rebuilt by the build-store commands; "
+        "it is a full-token SDR(k=64) store whose rows are aligned to the frozen task tokenisation (whitespace-normalised text)",
     ]
     return d
 
@@ -1388,6 +1577,8 @@ def main():
         books = [int(x) for x in args.books.split(",") if x.strip()]
         build_store(books, store_path=args.store, append=args.append)
         return
+    ANALYSIS_KEYS = ("error_tables", "failure_taxonomy", "lexical_and_priors", "paraphrase",
+                     "bridge_transfer", "samples", "meta", "protocol")
     if args.stage in ("analysis", "all"):
         a = analyze_cpu()
         a["protocol"] = {
@@ -1397,20 +1588,36 @@ def main():
             "tokenizer_sha256": gs.sha256_file(gs.TOKENIZER_PATH),
             "code_sha256": {f: gs.sha256_file(ROOT / f) for f in CODE_FILES},
         }
-        merge_json(args.out, a)
+        d = {}
+        if Path(args.out).exists():
+            try:
+                old = json.loads(Path(args.out).read_text(encoding="utf-8"))
+                for k in ("memory_experiments",):
+                    if k in old:
+                        d[k] = old[k]
+            except Exception:
+                old = {}
+        d.update(a)
+        if "memory_experiments" in d and "metric_schema_v2" in d["memory_experiments"]:
+            d = finish_verdict_and_report(d)
+            Path(args.md).write_text(render_report(d), encoding="utf-8")
+        Path(args.out).write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"[gs-diag] analysis wrote {args.out}", flush=True)
         if args.stage == "analysis":
             return
     if args.stage in ("evaluate", "all"):
         me = evaluate_gpu(store_path=Path(args.store), device=args.device)
-        d = merge_json(args.out, {"memory_experiments": me})
+        old = json.loads(Path(args.out).read_text(encoding="utf-8")) if Path(args.out).exists() else {}
+        d = {k: old[k] for k in ANALYSIS_KEYS if k in old}
+        d["memory_experiments"] = me
         d = finish_verdict_and_report(d)
         Path(args.out).write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         Path(args.md).write_text(render_report(d), encoding="utf-8")
         print(f"[gs-diag] evaluate wrote {args.out} + {args.md}", flush=True)
         return
     if args.stage == "report":
-        d = json.loads(Path(args.out).read_text(encoding="utf-8"))
+        old = json.loads(Path(args.out).read_text(encoding="utf-8"))
+        d = {k: v for k, v in old.items() if k in ANALYSIS_KEYS + ("memory_experiments", "verdict", "limitations")}
         d = finish_verdict_and_report(d)
         Path(args.out).write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         Path(args.md).write_text(render_report(d), encoding="utf-8")
