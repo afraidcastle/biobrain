@@ -1,0 +1,1450 @@
+{
+ "error_tables": {
+  "cloze_open": {
+   "all": {
+    "n": 144,
+    "k": 4,
+    "acc": 0.0278,
+    "wilson": [
+     0.0109,
+     0.0692
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0139,
+    "nll_per_token_mean": 6.4178,
+    "oracle_nll_per_token_mean": 4.0824,
+    "nll_gap_to_oracle": 2.3354,
+    "first_token_k": 4,
+    "first_token_acc": 0.0278
+   },
+   "book:pg24": {
+    "n": 24,
+    "k": 0,
+    "acc": 0.0,
+    "wilson": [
+     0.0,
+     0.138
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0,
+    "nll_per_token_mean": 6.5396,
+    "oracle_nll_per_token_mean": 4.1279,
+    "nll_gap_to_oracle": 2.4117,
+    "first_token_k": 0,
+    "first_token_acc": 0.0
+   },
+   "plen:<30": {
+    "n": 86,
+    "k": 2,
+    "acc": 0.0233,
+    "wilson": [
+     0.0064,
+     0.0809
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0116,
+    "nll_per_token_mean": 6.2891,
+    "oracle_nll_per_token_mean": 4.0477,
+    "nll_gap_to_oracle": 2.2414,
+    "first_token_k": 2,
+    "first_token_acc": 0.0233
+   },
+   "alen:1+": {
+    "n": 114,
+    "k": 4,
+    "acc": 0.0351,
+    "wilson": [
+     0.0137,
+     0.0868
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0175,
+    "nll_per_token_mean": 6.6664,
+    "oracle_nll_per_token_mean": 4.0704,
+    "nll_gap_to_oracle": 2.596,
+    "first_token_k": 4,
+    "first_token_acc": 0.0351
+   },
+   "prev:False": {
+    "n": 81,
+    "k": 2,
+    "acc": 0.0247,
+    "wilson": [
+     0.0068,
+     0.0856
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0,
+    "nll_per_token_mean": 6.1632,
+    "oracle_nll_per_token_mean": 4.1351,
+    "nll_gap_to_oracle": 2.0281,
+    "first_token_k": 2,
+    "first_token_acc": 0.0247
+   },
+   "freq:Q1": {
+    "n": 36,
+    "k": 0,
+    "acc": 0.0,
+    "wilson": [
+     0.0,
+     0.0964
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0,
+    "nll_per_token_mean": 7.6774,
+    "oracle_nll_per_token_mean": 4.1891,
+    "nll_gap_to_oracle": 3.4883,
+    "first_token_k": 0,
+    "first_token_acc": 0.0
+   },
+   "inbook_freq:5+": {
+    "n": 101,
+    "k": 4,
+    "acc": 0.0396,
+    "wilson": [
+     0.0155,
+     0.0974
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0198,
+    "nll_per_token_mean": 6.3611,
+    "oracle_nll_per_token_mean": 4.0251,
+    "nll_gap_to_oracle": 2.336,
+    "first_token_k": 4,
+    "first_token_acc": 0.0396
+   },
+   "inbook_freq:2-4": {
+    "n": 27,
+    "k": 0,
+    "acc": 0.0,
+    "wilson": [
+     0.0,
+     0.1246
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0,
+    "nll_per_token_mean": 6.9212,
+    "oracle_nll_per_token_mean": 4.3808,
+    "nll_gap_to_oracle": 2.5404,
+    "first_token_k": 0,
+    "first_token_acc": 0.0
+   },
+   "plen:30-59": {
+    "n": 43,
+    "k": 2,
+    "acc": 0.0465,
+    "wilson": [
+     0.0128,
+     0.1546
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0233,
+    "nll_per_token_mean": 6.4007,
+    "oracle_nll_per_token_mean": 4.2256,
+    "nll_gap_to_oracle": 2.1751,
+    "first_token_k": 2,
+    "first_token_acc": 0.0465
+   },
+   "freq:Q3": {
+    "n": 36,
+    "k": 2,
+    "acc": 0.0556,
+    "wilson": [
+     0.0154,
+     0.1814
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0278,
+    "nll_per_token_mean": 5.8388,
+    "oracle_nll_per_token_mean": 3.8584,
+    "nll_gap_to_oracle": 1.9804,
+    "first_token_k": 2,
+    "first_token_acc": 0.0556
+   },
+   "plen:60+": {
+    "n": 15,
+    "k": 0,
+    "acc": 0.0,
+    "wilson": [
+     0.0,
+     0.2039
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0,
+    "nll_per_token_mean": 7.2043,
+    "oracle_nll_per_token_mean": 3.871,
+    "nll_gap_to_oracle": 3.3333,
+    "first_token_k": 0,
+    "first_token_acc": 0.0
+   },
+   "alen:2+": {
+    "n": 30,
+    "k": 0,
+    "acc": 0.0,
+    "wilson": [
+     0.0,
+     0.1135
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0,
+    "nll_per_token_mean": 5.4729,
+    "oracle_nll_per_token_mean": 4.1281,
+    "nll_gap_to_oracle": 1.3448,
+    "first_token_k": 0,
+    "first_token_acc": 0.0
+   },
+   "prev:True": {
+    "n": 63,
+    "k": 2,
+    "acc": 0.0317,
+    "wilson": [
+     0.0087,
+     0.1086
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0317,
+    "nll_per_token_mean": 6.7451,
+    "oracle_nll_per_token_mean": 4.0147,
+    "nll_gap_to_oracle": 2.7304,
+    "first_token_k": 2,
+    "first_token_acc": 0.0317
+   },
+   "freq:Q4": {
+    "n": 36,
+    "k": 1,
+    "acc": 0.0278,
+    "wilson": [
+     0.0049,
+     0.1417
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0278,
+    "nll_per_token_mean": 5.3334,
+    "oracle_nll_per_token_mean": 4.185,
+    "nll_gap_to_oracle": 1.1484,
+    "first_token_k": 1,
+    "first_token_acc": 0.0278
+   },
+   "inbook_freq:1": {
+    "n": 16,
+    "k": 0,
+    "acc": 0.0,
+    "wilson": [
+     0.0,
+     0.1936
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0,
+    "nll_per_token_mean": 5.926,
+    "oracle_nll_per_token_mean": 3.9405,
+    "nll_gap_to_oracle": 1.9855,
+    "first_token_k": 0,
+    "first_token_acc": 0.0
+   },
+   "freq:Q2": {
+    "n": 36,
+    "k": 1,
+    "acc": 0.0278,
+    "wilson": [
+     0.0049,
+     0.1417
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0,
+    "nll_per_token_mean": 6.8215,
+    "oracle_nll_per_token_mean": 4.0971,
+    "nll_gap_to_oracle": 2.7244,
+    "first_token_k": 1,
+    "first_token_acc": 0.0278
+   },
+   "book:pg82": {
+    "n": 24,
+    "k": 0,
+    "acc": 0.0,
+    "wilson": [
+     0.0,
+     0.138
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0,
+    "nll_per_token_mean": 6.5653,
+    "oracle_nll_per_token_mean": 4.1136,
+    "nll_gap_to_oracle": 2.4518,
+    "first_token_k": 0,
+    "first_token_acc": 0.0
+   },
+   "book:pg121": {
+    "n": 24,
+    "k": 0,
+    "acc": 0.0,
+    "wilson": [
+     0.0,
+     0.138
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0417,
+    "nll_per_token_mean": 6.3422,
+    "oracle_nll_per_token_mean": 4.0672,
+    "nll_gap_to_oracle": 2.275,
+    "first_token_k": 0,
+    "first_token_acc": 0.0
+   },
+   "book:pg144": {
+    "n": 24,
+    "k": 2,
+    "acc": 0.0833,
+    "wilson": [
+     0.0232,
+     0.2585
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0417,
+    "nll_per_token_mean": 5.9968,
+    "oracle_nll_per_token_mean": 4.0467,
+    "nll_gap_to_oracle": 1.9501,
+    "first_token_k": 2,
+    "first_token_acc": 0.0833
+   },
+   "book:pg62": {
+    "n": 24,
+    "k": 0,
+    "acc": 0.0,
+    "wilson": [
+     0.0,
+     0.138
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0,
+    "nll_per_token_mean": 7.0748,
+    "oracle_nll_per_token_mean": 4.245,
+    "nll_gap_to_oracle": 2.8298,
+    "first_token_k": 0,
+    "first_token_acc": 0.0
+   },
+   "book:pg165": {
+    "n": 24,
+    "k": 2,
+    "acc": 0.0833,
+    "wilson": [
+     0.0232,
+     0.2585
+    ],
+    "bigram_acc": 0.0,
+    "trigram_acc": 0.0,
+    "nll_per_token_mean": 5.9879,
+    "oracle_nll_per_token_mean": 3.8941,
+    "nll_gap_to_oracle": 2.0938,
+    "first_token_k": 2,
+    "first_token_acc": 0.0833
+   }
+  },
+  "cloze_mc": {
+   "all": {
+    "n": 144,
+    "k": 104,
+    "acc": 0.7222,
+    "wilson": [
+     0.644,
+     0.7889
+    ],
+    "bigram_acc": 0.3889,
+    "trigram_acc": 0.4653,
+    "oracle_k": 124,
+    "oracle_acc": 0.8611,
+    "oracle_headroom_pp": 13.89,
+    "nll_per_token_mean": 6.4178
+   },
+   "book:pg24": {
+    "n": 24,
+    "k": 17,
+    "acc": 0.7083,
+    "wilson": [
+     0.5083,
+     0.8509
+    ],
+    "bigram_acc": 0.3333,
+    "trigram_acc": 0.5,
+    "oracle_k": 21,
+    "oracle_acc": 0.875,
+    "oracle_headroom_pp": 16.67,
+    "nll_per_token_mean": 6.5396
+   },
+   "plen:<30": {
+    "n": 86,
+    "k": 65,
+    "acc": 0.7558,
+    "wilson": [
+     0.6554,
+     0.8344
+    ],
+    "bigram_acc": 0.407,
+    "trigram_acc": 0.5116,
+    "oracle_k": 74,
+    "oracle_acc": 0.8605,
+    "oracle_headroom_pp": 10.47,
+    "nll_per_token_mean": 6.2891
+   },
+   "alen:1+": {
+    "n": 114,
+    "k": 84,
+    "acc": 0.7368,
+    "wilson": [
+     0.6492,
+     0.809
+    ],
+    "bigram_acc": 0.4298,
+    "trigram_acc": 0.4912,
+    "oracle_k": 100,
+    "oracle_acc": 0.8772,
+    "oracle_headroom_pp": 14.04,
+    "nll_per_token_mean": 6.6664
+   },
+   "dsrc:same_left_word_frame": {
+    "n": 106,
+    "k": 72,
+    "acc": 0.6792,
+    "wilson": [
+     0.5855,
+     0.7605
+    ],
+    "bigram_acc": 0.3302,
+    "trigram_acc": 0.4245,
+    "oracle_k": 89,
+    "oracle_acc": 0.8396,
+    "oracle_headroom_pp": 16.04,
+    "nll_per_token_mean": 6.2821
+   },
+   "freq:Q1": {
+    "n": 36,
+    "k": 22,
+    "acc": 0.6111,
+    "wilson": [
+     0.4486,
+     0.7522
+    ],
+    "bigram_acc": 0.1944,
+    "trigram_acc": 0.25,
+    "oracle_k": 29,
+    "oracle_acc": 0.8056,
+    "oracle_headroom_pp": 19.45,
+    "nll_per_token_mean": 7.6774
+   },
+   "plen:30-59": {
+    "n": 43,
+    "k": 30,
+    "acc": 0.6977,
+    "wilson": [
+     0.5489,
+     0.814
+    ],
+    "bigram_acc": 0.3488,
+    "trigram_acc": 0.3953,
+    "oracle_k": 38,
+    "oracle_acc": 0.8837,
+    "oracle_headroom_pp": 18.6,
+    "nll_per_token_mean": 6.4007
+   },
+   "dsrc:random_book_vocab": {
+    "n": 38,
+    "k": 32,
+    "acc": 0.8421,
+    "wilson": [
+     0.6958,
+     0.9256
+    ],
+    "bigram_acc": 0.5526,
+    "trigram_acc": 0.5789,
+    "oracle_k": 35,
+    "oracle_acc": 0.9211,
+    "oracle_headroom_pp": 7.9,
+    "nll_per_token_mean": 6.7962
+   },
+   "freq:Q3": {
+    "n": 36,
+    "k": 27,
+    "acc": 0.75,
+    "wilson": [
+     0.5893,
+     0.8625
+    ],
+    "bigram_acc": 0.4167,
+    "trigram_acc": 0.5278,
+    "oracle_k": 31,
+    "oracle_acc": 0.8611,
+    "oracle_headroom_pp": 11.11,
+    "nll_per_token_mean": 5.8388
+   },
+   "plen:60+": {
+    "n": 15,
+    "k": 9,
+    "acc": 0.6,
+    "wilson": [
+     0.3575,
+     0.8018
+    ],
+    "bigram_acc": 0.4,
+    "trigram_acc": 0.4,
+    "oracle_k": 12,
+    "oracle_acc": 0.8,
+    "oracle_headroom_pp": 20.0,
+    "nll_per_token_mean": 7.2043
+   },
+   "alen:2+": {
+    "n": 30,
+    "k": 20,
+    "acc": 0.6667,
+    "wilson": [
+     0.4878,
+     0.8077
+    ],
+    "bigram_acc": 0.2333,
+    "trigram_acc": 0.3667,
+    "oracle_k": 24,
+    "oracle_acc": 0.8,
+    "oracle_headroom_pp": 13.33,
+    "nll_per_token_mean": 5.4729
+   },
+   "freq:Q4": {
+    "n": 36,
+    "k": 30,
+    "acc": 0.8333,
+    "wilson": [
+     0.6811,
+     0.9213
+    ],
+    "bigram_acc": 0.6111,
+    "trigram_acc": 0.6667,
+    "oracle_k": 33,
+    "oracle_acc": 0.9167,
+    "oracle_headroom_pp": 8.34,
+    "nll_per_token_mean": 5.3334
+   },
+   "freq:Q2": {
+    "n": 36,
+    "k": 25,
+    "acc": 0.6944,
+    "wilson": [
+     0.5314,
+     0.82
+    ],
+    "bigram_acc": 0.3333,
+    "trigram_acc": 0.4167,
+    "oracle_k": 31,
+    "oracle_acc": 0.8611,
+    "oracle_headroom_pp": 16.67,
+    "nll_per_token_mean": 6.8215
+   },
+   "book:pg82": {
+    "n": 24,
+    "k": 17,
+    "acc": 0.7083,
+    "wilson": [
+     0.5083,
+     0.8509
+    ],
+    "bigram_acc": 0.3333,
+    "trigram_acc": 0.375,
+    "oracle_k": 19,
+    "oracle_acc": 0.7917,
+    "oracle_headroom_pp": 8.34,
+    "nll_per_token_mean": 6.5653
+   },
+   "book:pg121": {
+    "n": 24,
+    "k": 19,
+    "acc": 0.7917,
+    "wilson": [
+     0.5953,
+     0.9076
+    ],
+    "bigram_acc": 0.4167,
+    "trigram_acc": 0.5833,
+    "oracle_k": 23,
+    "oracle_acc": 0.9583,
+    "oracle_headroom_pp": 16.66,
+    "nll_per_token_mean": 6.3422
+   },
+   "book:pg144": {
+    "n": 24,
+    "k": 18,
+    "acc": 0.75,
+    "wilson": [
+     0.551,
+     0.88
+    ],
+    "bigram_acc": 0.5833,
+    "trigram_acc": 0.5833,
+    "oracle_k": 21,
+    "oracle_acc": 0.875,
+    "oracle_headroom_pp": 12.5,
+    "nll_per_token_mean": 5.9968
+   },
+   "book:pg62": {
+    "n": 24,
+    "k": 14,
+    "acc": 0.5833,
+    "wilson": [
+     0.3883,
+     0.7553
+    ],
+    "bigram_acc": 0.3333,
+    "trigram_acc": 0.2917,
+    "oracle_k": 19,
+    "oracle_acc": 0.7917,
+    "oracle_headroom_pp": 20.84,
+    "nll_per_token_mean": 7.0748
+   },
+   "book:pg165": {
+    "n": 24,
+    "k": 19,
+    "acc": 0.7917,
+    "wilson": [
+     0.5953,
+     0.9076
+    ],
+    "bigram_acc": 0.3333,
+    "trigram_acc": 0.4583,
+    "oracle_k": 21,
+    "oracle_acc": 0.875,
+    "oracle_headroom_pp": 8.33,
+    "nll_per_token_mean": 5.9879
+   }
+  }
+ },
+ "failure_taxonomy": {
+  "cloze_mc": {
+   "n": 144,
+   "buckets": {
+    "representation_or_ambiguity_gap": 18,
+    "context_supply_gap": 22,
+    "base_correct": 104
+   },
+   "base_wrong": 40,
+   "context_gap_fraction_of_base_wrong": 0.55,
+   "oracle_headroom_pp": 15.28,
+   "by_book": {
+    "pg24": {
+     "representation_or_ambiguity_gap": 3,
+     "context_supply_gap": 4,
+     "base_correct": 17
+    },
+    "pg82": {
+     "base_correct": 17,
+     "representation_or_ambiguity_gap": 4,
+     "context_supply_gap": 3
+    },
+    "pg121": {
+     "base_correct": 19,
+     "context_supply_gap": 4,
+     "representation_or_ambiguity_gap": 1
+    },
+    "pg144": {
+     "context_supply_gap": 3,
+     "representation_or_ambiguity_gap": 3,
+     "base_correct": 18
+    },
+    "pg62": {
+     "representation_or_ambiguity_gap": 5,
+     "base_correct": 14,
+     "context_supply_gap": 5
+    },
+    "pg165": {
+     "context_supply_gap": 3,
+     "base_correct": 19,
+     "representation_or_ambiguity_gap": 2
+    }
+   },
+   "by_answer_tokens": {
+    "1": {
+     "representation_or_ambiguity_gap": 13,
+     "context_supply_gap": 17,
+     "base_correct": 84
+    },
+    "2": {
+     "base_correct": 17,
+     "representation_or_ambiguity_gap": 4,
+     "context_supply_gap": 5
+    },
+    "3": {
+     "base_correct": 3,
+     "representation_or_ambiguity_gap": 1
+    }
+   },
+   "by_distractor_source": {
+    "same_left_word_frame": {
+     "representation_or_ambiguity_gap": 15,
+     "context_supply_gap": 19,
+     "base_correct": 72
+    },
+    "random_book_vocab": {
+     "base_correct": 32,
+     "representation_or_ambiguity_gap": 3,
+     "context_supply_gap": 3
+    }
+   },
+   "by_train_freq_quartile": {
+    "Q1": {
+     "representation_or_ambiguity_gap": 7,
+     "context_supply_gap": 7,
+     "base_correct": 22
+    },
+    "Q3": {
+     "base_correct": 27,
+     "context_supply_gap": 5,
+     "representation_or_ambiguity_gap": 4
+    },
+    "Q4": {
+     "base_correct": 30,
+     "context_supply_gap": 3,
+     "representation_or_ambiguity_gap": 3
+    },
+    "Q2": {
+     "context_supply_gap": 7,
+     "base_correct": 25,
+     "representation_or_ambiguity_gap": 4
+    }
+   },
+   "examples": {
+    "representation_or_ambiguity_gap": [
+     {
+      "id": "cloze_mc:gs1:24:000",
+      "book": "pg24",
+      "prompt_tail": " The old man wore his buffalo-skin coat, and occasionally stopped to warm his fingers at the",
+      "candidates": [
+       "lantern",
+       "divide",
+       "breast",
+       "window"
+      ],
+      "gold": "lantern",
+      "gold_index": 0,
+      "base_pred": "window",
+      "base_choice_nll": [
+       10.749,
+       12.892,
+       6.426,
+       6.183
+      ],
+      "oracle_correct": 0,
+      "oracle_pred": "window",
+      "distractor_source": "same_left_word_frame",
+      "answer_tokens": 1
+     },
+     {
+      "id": "cloze_mc:gs1:24:015",
+      "book": "pg24",
+      "prompt_tail": " Marie was standing on a chair, building a little tent of shawls where she was to tell fortunes. She sprang down and ran",
+      "candidates": [
+       "forward",
+       "across",
+       "toward",
+       "through"
+      ],
+      "gold": "toward",
+      "gold_index": 2,
+      "base_pred": "across",
+      "base_choice_nll": [
+       3.607,
+       2.892,
+       5.221,
+       5.833
+      ],
+      "oracle_correct": 0,
+      "oracle_pred": "across",
+      "distractor_source": "same_left_word_frame",
+      "answer_tokens": 1
+     },
+     {
+      "id": "cloze_mc:gs1:24:020",
+      "book": "pg24",
+      "prompt_tail": " There was a shiver and a giggle, and every one looked toward the red blur that Marie’s",
+      "candidates": [
+       "candle",
+       "mouth",
+       "folks",
+       "friends"
+      ],
+      "gold": "candle",
+      "gold_index": 0,
+      "base_pred": "mouth",
+      "base_choice_nll": [
+       9.283,
+       6.278,
+       12.06,
+       8.826
+      ],
+      "oracle_correct": 0,
+      "oracle_pred": "mouth",
+      "distractor_source": "same_left_word_frame",
+      "answer_tokens": 1
+     },
+     {
+      "id": "cloze_mc:gs1:82:002",
+      "book": "pg82",
+      "prompt_tail": " DOUGLAS While the scenes we have described were passing in other parts of the castle, the Jewess Rebecca awaited her fate in a distant and sequestered",
+      "candidates": [
+       "pharaoh",
+       "genial",
+       "twines",
+       "turret"
+      ],
+      "gold": "turret",
+      "gold_index": 3,
+      "base_pred": "genial",
+      "base_choice_nll": [
+       24.183,
+       12.089,
+       21.184,
+       14.202
+      ],
+      "oracle_correct": 0,
+      "oracle_pred": "genial",
+      "distractor_source": "random_book_vocab",
+      "answer_tokens": 2
+     },
+     {
+      "id": "cloze_mc:gs1:82:005",
+      "book": "pg82",
+      "prompt_tail": "l upon their swarthy arms and legs, of which the former were naked from the elbow, and the latter from mid-leg to ankle. Silk and embroidery distinguished their",
+      "candidates": [
+       "bodies",
+       "passions",
+       "dresses",
+       "guards"
+      ],
+      "gold": "dresses",
+      "gold_index": 2,
+      "base_pred": "bodies",
+      "base_choice_nll": [
+       6.683,
+       7.286,
+       8.269,
+       9.919
+      ],
+      "oracle_correct": 0,
+      "oracle_pred": "passions",
+      "distractor_source": "same_left_word_frame",
+      "answer_tokens": 1
+     },
+     {
+      "id": "cloze_mc:gs1:82:019",
+      "book": "pg82",
+      "prompt_tail": " Marriage were an enduring crime on the part of a Templar; but what lesser folly I may",
+      "candidates": [
+       "relieve",
+       "practise",
+       "discover",
+       "encourage"
+      ],
+      "gold": "practise",
+      "gold_index": 1,
+      "base_pred": "discover",
+      "base_choice_nll": [
+       11.476,
+       9.46,
+       7.085,
+       9.259
+      ],
+      "oracle_correct": 0,
+      "oracle_pred": "discover",
+      "distractor_source": "same_left_word_frame",
+      "answer_tokens": 1
+     },
+     {
+      "id": "cloze_mc:gs1:82:020",
+      "book": "pg82",
+      "prompt_tail": " Meanwhile the travellers continued to press on their journey with a dispatch which argued the extremity of the Jew’s",
+      "candidates": [
+       "mouth",
+       "birth",
+       "grasp",
+       "fears"
+      ],
+      "gold": "fears",
+      "gold_index": 3,
+      "base_pred": "grasp",
+      "base_choice_nll": [
+       9.173,
+       8.464,
+       7.642,
+       8.352
+      ],
+      "oracle_correct": 0,
+      "oracle_pred": "grasp",
+      "distractor_source": "same_left_word_frame",
+      "answer_tokens": 1
+     },
+     {
+      "id": "cloze_mc:gs1:121:007",
+      "book": "pg121",
+      "prompt_tail": " Allen were sorry to lose their young friend, whose good humour and cheerfulness had made her a valuable companion, and in the promotion of whose",
+      "candidates": [
+       "features",
+       "judgment",
+       "enjoyment",
+       "fidelity"
+      ],
+      "gold": "enjoyment",
+      "gold_index": 2,
+      "base_pred": "fidelity",
+      "base_choice_nll": [
+       7.968,
+       6.08,
+       6.416,
+       5.275
+      ],
+      "oracle_correct": 0,
+      "oracle_pred": "judgment",
+      "distractor_source": "same_left_word_frame",
+      "answer_tokens": 1
+     }
+    ],
+    "context_supply_gap": [
+     {
+      "id": "cloze_mc:gs1:24:001",
+      "book": "pg24",
+      "prompt_tail": " Several of the French girls, Marie knew, were hoping that Emil would take them to supper, and she was",
+      "candidates": [
+       "possible",
+       "handsome",
+       "relieved",
+       "getting"
+      ],
+      "gold": "relieved",
+      "gold_index": 2,
+      "base_pred": "getting",
+      "base_choice_nll": [
+       12.926,
+       10.71,
+       7.747,
+       7.723
+      ],
+      "oracle_correct": 1,
+      "oracle_pred": "relieved",
+      "distractor_source": "same_left_word_frame",
+      "answer_tokens": 1
+     },
+     {
+      "id": "cloze_mc:gs1:24:006",
+      "book": "pg24",
+      "prompt_tail": " Though she was bent almost double, she was as spry as a gopher. Her face was as",
+      "candidates": [
+       "still",
+       "clean",
+       "people",
+       "brown"
+      ],
+      "gold": "brown",
+      "gold_index": 3,
+      "base_pred": "still",
+      "base_choice_nll": [
+       5.711,
+       8.327,
+       13.126,
+       6.317
+      ],
+      "oracle_correct": 1,
+      "oracle_pred": "brown",
+      "distractor_source": "same_left_word_frame",
+      "answer_tokens": 1
+     },
+     {
+      "id": "cloze_mc:gs1:24:008",
+      "book": "pg24",
+      "prompt_tail": " Get them off the old stinking ground, and do not let them go back there until winter. Give them only",
+      "candidates": [
+       "right",
+       "grain",
+       "issue",
+       "stand"
+      ],
+      "gold": "grain",
+      "gold_index": 1,
+      "base_pred": "right",
+      "base_choice_nll": [
+       7.311,
+       11.049,
+       14.417,
+       10.982
+      ],
+      "oracle_correct": 1,
+      "oracle_pred": "grain",
+      "distractor_source": "same_left_word_frame",
+      "answer_tokens": 1
+     },
+     {
+      "id": "cloze_mc:gs1:24:010",
+      "book": "pg24",
+      "prompt_tail": " “Now go into the store with her, Emil, and get warm.” He opened the door for the child. “Wait a minute, Alexandra. Why can’t I",
+      "candidates": [
+       "meant",
+       "always",
+       "drive",
+       "heard"
+      ],
+      "gold": "drive",
+      "gold_index": 2,
+      "base_pred": "always",
+      "base_choice_nll": [
+       15.698,
+       6.807,
+       7.119,
+       12.934
+      ],
+      "oracle_correct": 1,
+      "oracle_pred": "drive",
+      "distractor_source": "same_left_word_frame",
+      "answer_tokens": 1
+     },
+     {
+      "id": "cloze_mc:gs1:82:007",
+      "book": "pg82",
+      "prompt_tail": " Yet this demure affectation of extreme penitence was whimsically belied by a ludicrous",
+      "candidates": [
+       "polished",
+       "prompt",
+       "meaning",
+       "breast"
+      ],
+      "gold": "meaning",
+      "gold_index": 2,
+      "base_pred": "prompt",
+      "base_choice_nll": [
+       13.888,
+       9.61,
+       10.499,
+       13.541
+      ],
+      "oracle_correct": 1,
+      "oracle_pred": "meaning",
+      "distractor_source": "random_book_vocab",
+      "answer_tokens": 1
+     },
+     {
+      "id": "cloze_mc:gs1:82:018",
+      "book": "pg82",
+      "prompt_tail": " “It means,” he added, in a faltering voice, “that my brother Richard has obtained his freedom.” “This may be a false alarm, or a",
+      "candidates": [
+       "hopeful",
+       "forged",
+       "perch",
+       "speedy"
+      ],
+      "gold": "forged",
+      "gold_index": 1,
+      "base_pred": "speedy",
+      "base_choice_nll": [
+       13.04,
+       11.337,
+       14.39,
+       10.321
+      ],
+      "oracle_correct": 1,
+      "oracle_pred": "forged",
+      "distractor_source": "same_left_word_frame",
+      "answer_tokens": 2
+     },
+     {
+      "id": "cloze_mc:gs1:82:021",
+      "book": "pg82",
+      "prompt_tail": " “By the bald scalp of Abraham,” said Prince John, “yonder Jewess must be the very model of that perfection, whose charms",
+      "candidates": [
+       "engage",
+       "drove",
+       "fruits",
+       "spite"
+      ],
+      "gold": "drove",
+      "gold_index": 1,
+      "base_pred": "engage",
+      "base_choice_nll": [
+       10.655,
+       12.246,
+       16.252,
+       12.606
+      ],
+      "oracle_correct": 1,
+      "oracle_pred": "drove",
+      "distractor_source": "random_book_vocab",
+      "answer_tokens": 1
+     },
+     {
+      "id": "cloze_mc:gs1:121:005",
+      "book": "pg121",
+      "prompt_tail": " Isabella—no wonder _now_ I have not heard from her—Isabella has deserted my brother, and is to marry yours! could you have",
+      "candidates": [
+       "believed",
+       "embraced",
+       "courage",
+       "guessed"
+      ],
+      "gold": "believed",
+      "gold_index": 0,
+      "base_pred": "guessed",
+      "base_choice_nll": [
+       5.435,
+       7.469,
+       8.634,
+       4.941
+      ],
+      "oracle_correct": 1,
+      "oracle_pred": "believed",
+      "distractor_source": "same_left_word_frame",
+      "answer_tokens": 1
+     }
+    ]
+   }
+  },
+  "cloze_open": {
+   "n": 144,
+   "base_span_correct": 4,
+   "base_span_wrong": 140,
+   "first_token_correct": 4,
+   "by_answer_tokens": {
+    "1": {
+     "n": 114,
+     "first_token_top1": 4,
+     "span_exact": 4,
+     "nll_per_token_mean": 6.6664,
+     "bigram_span_exact": 0,
+     "trigram_span_exact": 2,
+     "oracle_nll_per_token_mean": 4.0704
+    },
+    "2": {
+     "n": 26,
+     "first_token_top1": 0,
+     "span_exact": 0,
+     "nll_per_token_mean": 5.7179,
+     "bigram_span_exact": 0,
+     "trigram_span_exact": 0,
+     "oracle_nll_per_token_mean": 4.2223
+    },
+    "3": {
+     "n": 4,
+     "first_token_top1": 0,
+     "span_exact": 0,
+     "nll_per_token_mean": 3.8799,
+     "bigram_span_exact": 0,
+     "trigram_span_exact": 0,
+     "oracle_nll_per_token_mean": 3.5158
+    }
+   },
+   "oracle_gold_pseudo_nll": {
+    "base_wrong_subset": {
+     "n": 140,
+     "base_nll_per_token": 6.5555,
+     "oracle_nll_per_token": 4.1261
+    },
+    "base_right_subset": {
+     "n": 4,
+     "base_nll_per_token": 1.5959,
+     "oracle_nll_per_token": 2.5537
+    }
+   },
+   "vocab_rank_note": "see oracle_headroom.open_gold_rank (GPU stage)"
+  }
+ },
+ "lexical_and_priors": {
+  "open_copy_rate": {
+   "base_lm": {
+    "n": 144,
+    "copy_rate": 0.1875,
+    "acc": 0.0278,
+    "acc_when_copy": 0.0,
+    "n_copy": 27,
+    "n_correct_and_copy": 0
+   },
+   "bigram": {
+    "n": 144,
+    "copy_rate": 0.1528,
+    "acc": 0.0,
+    "acc_when_copy": 0.0,
+    "n_copy": 22,
+    "n_correct_and_copy": 0
+   },
+   "trigram": {
+    "n": 144,
+    "copy_rate": 0.1042,
+    "acc": 0.0139,
+    "acc_when_copy": 0.0,
+    "n_copy": 15,
+    "n_correct_and_copy": 0
+   }
+  },
+  "mc": {
+   "gold_in_prompt_verified": 0,
+   "option_overlap_mean": 0.0,
+   "bigram_correct": {
+    "n": 56,
+    "base_also_correct": 48,
+    "base_acc_when_bigram_right": 0.8571,
+    "base_acc_when_bigram_wrong": 0.6364,
+    "n_bigram_wrong": 88
+   },
+   "unigram_prior": {
+    "acc": 0.2917,
+    "k": 42,
+    "n": 144,
+    "nll_per_token_mean": 10.0729,
+    "reference": {
+     "base_lm": 0.7222,
+     "bigram": 0.3889,
+     "trigram": 0.4653
+    }
+   }
+  },
+  "open_unigram_top1_acc": 0.0
+ },
+ "paraphrase": {
+  "base_span_acc": 0.0,
+  "base_nll_per_token": 11.5577,
+  "bigram_nll_per_token": 11.7177,
+  "trigram_nll_per_token": 12.297,
+  "agreement": {
+   "n_items_both": 72,
+   "agreement": 1.0,
+   "agreement_ci": [
+    0.9493,
+    1.0
+   ]
+  },
+  "bare_prefix_nll_per_token": 6.4178,
+  "nll_inflation_vs_bare_prefix": 5.1399,
+  "samples": [
+   {
+    "id": "paraphraseA:gs1:24:000",
+    "prompt_tail": "completes this passage?\nPassage: \" The old man wore his buffalo-skin coat, and occasionally stopped to warm his fingers at the ____\"\nAnswer:",
+    "gold": "lantern",
+    "pred": " \"",
+    "nll": 17.207
+   },
+   {
+    "id": "paraphraseA:gs1:24:001",
+    "prompt_tail": "this passage?\nPassage: \" Several of the French girls, Marie knew, were hoping that Emil would take them to supper, and she was ____\"\nAnswer:",
+    "gold": "relieved",
+    "pred": " \"",
+    "nll": 13.562
+   },
+   {
+    "id": "paraphraseA:gs1:24:002",
+    "prompt_tail": "passage?\nPassage: \" Well, with the money we buy a half-section from Linstrum and a half from Crow, and a quarter from Struble, ____\"\nAnswer:",
+    "gold": "maybe",
+    "pred": " \"",
+    "nll": 12.821
+   },
+   {
+    "id": "paraphraseA:gs1:24:003",
+    "prompt_tail": "etes this passage?\nPassage: \" But the great fact was the land itself, which seemed to overwhelm the little beginnings of human ____\"\nAnswer:",
+    "gold": "society",
+    "pred": " \"",
+    "nll": 13.028
+   }
+  ]
+ },
+ "bridge_transfer": {
+  "bridge_path": "cortex_v2/semantic_store_16k.pt",
+  "bridge_sha256": "2deb09f5ed14c5fa4628e06b097c64ae96a82dfbf96249c10e8202f2093e37a8",
+  "bridge_meta": {
+   "k": 16,
+   "fit_tokens": 5000000,
+   "val_top1_20k": 0.14215
+  },
+  "bridge_k": 16,
+  "n_seen_vocab_tokens": 15737,
+  "open": {
+   "n": 144,
+   "seen_last_token": 144,
+   "top1_correct": 0,
+   "gold_in_top4": 0,
+   "gold_in_top8": 2,
+   "gold_in_top16": 5,
+   "nll_per_token_top16_only": null,
+   "bigram_ref": null,
+   "top1_acc": 0.0,
+   "gold_in_top4_rate": 0.0,
+   "gold_in_top8_rate": 0.0139,
+   "gold_in_top16_rate": 0.0347,
+   "seen_last_token_rate": 1.0,
+   "nll_per_token_on_covered": 3.8004,
+   "n_covered": 5,
+   "strict_nll_per_token_eps_floor": 12.5914
+  },
+  "cloze_mc": {
+   "n": 144,
+   "correct": 38,
+   "correct_on_seen_last": 38,
+   "n_seen_last": 144,
+   "acc": 0.2639,
+   "seen_last_token_rate": 1.0,
+   "acc_on_seen_last": 0.2639,
+   "bigram_full_vocab_ref": 0.3889
+  },
+  "paraphrase": {
+   "n": 144,
+   "distinct_last_prompt_tokens": 1,
+   "last_prompt_token_top": {
+    "id": 25,
+    "text": ":",
+    "count": 144
+   },
+   "distinct_predictions": 1,
+   "top1_pred": "\n",
+   "gold_in_top16_rate": 0.0,
+   "acc": 0.0
+  },
+  "honest_read": "train-only top-16 token transitions: transfers only as a bigram-style prior; literally context-blind on question-wrapped prompts (single last token -> single prediction)."
+ },
+ "meta": {
+  "train_unigram_tokens": 12000000,
+  "freq_quartile_log10_thresholds": [
+   2.242,
+   2.699,
+   3.107
+  ],
+  "analysis_seconds": 6.1
+ },
+ "protocol": {
+  "suite": "general_semantics_v1",
+  "tasks_sha256": "d427378d7d3525d5145d4fb91984acab7837e7a4a6f578b94b44c7b19ce0195c",
+  "results_sha256": "45856e758898c01f3c14eeaae055d0744a0b2f6e2dd89f14caaba9a3a9953c89",
+  "tokenizer_sha256": "dadd4e5a473a2df782ec92e82b011013e531da120a3acbd59209a97006452110",
+  "code_sha256": {
+   "general_semantics.py": "c09fdc3fdd79b2cfb91b70ba889a862f79d81a707b041d5da186ea8f53deeeac",
+   "diagnose_general_semantics.py": "8fe3bdd3f3be4af2d378a010232d83f9ae733dce1fe549630f84f0d242cc6d87",
+   "live.py": "9b2dd9b5f69e87b351f68266bb77ae5782a66539460da8a0d48d78046c7cb63d",
+   "cortex_v2.py": "53c55715f852dcdd00d28fe29fe024ac5f6ea2c9d228428dd91df6ce8030522a",
+   "verifier.py": "c511c127c310dc778a20f4ffa221a3374f90aee3f5b4f26e578a0ee9e68b94ec"
+  }
+ },
+ "verdict": {
+  "headline": "Bottleneck is primarily open-vocab readout/generation and missing grounded context supply, plus paraphrase-template OOD readout; residual ~18/144 MC both-wrong (12.5%) and far-rank open failures bound 33.7M cortex representation/capacity.",
+  "bottleneck_ranking": [
+   {
+    "rank": 1,
+    "stage": "readout / open-vocab generation",
+    "evidence": "same items: MC 72.2% vs open 2.8%; oracle_context MC -; paraphrase 0.0%"
+   },
+   {
+    "rank": 2,
+    "stage": "retrieval / context supply",
+    "evidence": "protocol excludes gold-containing sentences from BM25 notes (0 answer-bearing notes); bm25 vs shuffled vs base shows no retrieval-specific gain"
+   },
+   {
+    "rank": 3,
+    "stage": "representation / 33.7M capacity",
+    "evidence": "MC both-wrong under oracle context = 18/144; open BPB/ NLL better than trigram but span-exact near floor"
+   }
+  ],
+  "honest_controls": [
+   "frozen task/baseline files read only (sha256 recorded in protocol/meta)",
+   "shuffled-memory wrong-book note control; oracle_context right-suffix ceiling",
+   "paraphrase family reported as template-OOD negative control (0/144 at floor)",
+   "no shared answer pool; gold words unique 144/144"
+  ]
+ },
+ "headroom": {
+  "cloze_mc": {
+   "base_acc": 0.7222,
+   "oracle_context_acc": null,
+   "oracle_context_k": null,
+   "headroom_over_base_pp": 15.28,
+   "context_supply_gap_tasks": 22,
+   "representation_or_ambiguity_gap_tasks": 18,
+   "oracle_answer_ceiling": 1.0
+  },
+  "cloze_open": {
+   "base_acc": 0.0278,
+   "base_nll_per_token": 6.4178,
+   "oracle_context_gold_pseudo_nll_per_token": 4.0824,
+   "oracle_nll_gap": 2.3354,
+   "bigram_acc": 0.0,
+   "trigram_acc": 0.0139
+  },
+  "paraphrase": {
+   "base_span_acc": 0.0,
+   "base_nll_per_token": 11.5577,
+   "bare_prefix_nll_per_token": 6.4178,
+   "verdict": "template OOD readout floor"
+  }
+ },
+ "memory_source_comparison": {
+  "unseen_context_base_lm": {
+   "open": {
+    "n": 144,
+    "k": 4,
+    "acc": 0.0278,
+    "nll_per_token_mean": 6.4178
+   },
+   "mc": {
+    "n": 144,
+    "k": 104,
+    "acc": 0.7222,
+    "nll_per_token_mean": 6.4178
+   }
+  },
+  "same_book_bm25_note": {
+   "open": {
+    "n": 144,
+    "k": 3,
+    "acc": 0.0208,
+    "nll_per_token_mean": 6.1662
+   },
+   "mc": {
+    "n": 144,
+    "k": 103,
+    "acc": 0.7153,
+    "nll_per_token_mean": 6.1662
+   }
+  },
+  "shuffled_wrong_book_note": {
+   "open": {
+    "n": 144,
+    "k": 6,
+    "acc": 0.0417,
+    "nll_per_token_mean": 6.2023
+   },
+   "mc": {
+    "n": 144,
+    "k": 102,
+    "acc": 0.7083,
+    "nll_per_token_mean": 6.2259
+   }
+  },
+  "oracle_right_context_ceiling": {
+   "open_pseudo_nll": {
+    "n": 144,
+    "k": null,
+    "acc": null,
+    "nll_per_token_mean": 4.0824
+   },
+   "mc": {
+    "n": 144,
+    "k": 124,
+    "acc": 0.8611,
+    "nll_per_token_mean": 4.0824
+   }
+  },
+  "in_store_note_health": {
+   "bm25_note_excludes_gold_and_task_sentence": true,
+   "answer_bearing_note_recall": 0,
+   "note": "by frozen protocol the deployed BM25 note excludes every sentence containing the gold word and the task sentence; its prepending gives no retrieval-specific benefit over base or shuffled (MC 71.5% vs 70.8% vs 72.2%; open NLL 6.166 vs 6.202 vs 6.418). The oracle right-context ceiling (MC 86.1%) quantifies headroom if the right sentence context were supplied; TokenBridgeStore (see bridge_transfer) only stores train-token transitions and is context-blind on wrappers (open top16 5/144; paraphrase 0/144). No episodic-memory store run is included in this fallback report; the in-store vs unseen-context vs shuffled comparison is therefore the frozen-baseline pool-condition triad + bridge transfer audit."
+  }
+ },
+ "provenance": {
+  "protocol": {
+   "suite": "general_semantics_v1",
+   "tasks_sha256": "d427378d7d3525d5145d4fb91984acab7837e7a4a6f578b94b44c7b19ce0195c",
+   "results_sha256": "45856e758898c01f3c14eeaae055d0744a0b2f6e2dd89f14caaba9a3a9953c89",
+   "tokenizer_sha256": "dadd4e5a473a2df782ec92e82b011013e531da120a3acbd59209a97006452110",
+   "code_sha256": {
+    "general_semantics.py": "c09fdc3fdd79b2cfb91b70ba889a862f79d81a707b041d5da186ea8f53deeeac",
+    "diagnose_general_semantics.py": "8fe3bdd3f3be4af2d378a010232d83f9ae733dce1fe549630f84f0d242cc6d87",
+    "live.py": "9b2dd9b5f69e87b351f68266bb77ae5782a66539460da8a0d48d78046c7cb63d",
+    "cortex_v2.py": "53c55715f852dcdd00d28fe29fe024ac5f6ea2c9d228428dd91df6ce8030522a",
+    "verifier.py": "c511c127c310dc778a20f4ffa221a3374f90aee3f5b4f26e578a0ee9e68b94ec"
+   }
+  },
+  "frozen_files_mutated": false,
+  "note": "diagnosis read frozen tasks/baselines; fallback_report emitted markdown from analysis JSON"
+ }
+}
