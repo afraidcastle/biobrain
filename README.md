@@ -779,6 +779,66 @@ windows; frozen six books disjoint, asserted); cortex frozen (no adapter, retent
   coverage caps the family (0/30 v1, 19/211 v2); MC secondary is a consistent negative. Not
   general semantics; in-store copy remains memorization.
 
+### Meta-learning pilot — episodic first-order MAML readout head (card `t_ee4b5ba4`) — honest negative
+
+`meta_learning_pilot.py` (results `meta_learning_pilot_results.json` + `.md`, protocol
+`meta_learning_pilot_protocol.md`, artifacts under gitignored
+`runs/metal_16k/meta_learning/` (`meta_head.pt`, `static_head.pt`, train/eval caches,
+`train_boundaries.json`, `lr_selection.json`), partial evals in `meta_learning_results/`,
+tests `tests/test_meta_learning_pilot.py`, 13 tests). Frozen suite v1 sha verified
+before/after (`d427378d…`); base reproduced exactly from the cached forwards (open 4/144,
+NLL 6.4178; MC 104/144; paraphrase 0/144, NLL 11.5577). v2 not evaluated. Cortex + sleep
+LoRA shas unchanged (head is query-time only): val.bin retention ΔNLL = **0.0**.
+
+- **Train-only episodes/hygiene**: 1,400 train + 140 internal-val natural single-token
+  cloze episodes mined only from `corpus_v2/v2_16k/train.bin` (prompt 20–180 tokens,
+  content word ≥5 chars, gold word absent from prompt); 20 train books held out as
+  book-disjoint internal validation; train-book boundaries recomputed from
+  `corpus_v2/meta.json` + `bpe_16k` (232 books, drift −584 tokens) and episodes sampled
+  ≥2,000 tokens from boundaries. Leakage: book-id overlap `[]`, 16-token shingle overlap
+  vs v1+v2 books **0/55,716**.
+- **Mechanism**: readout head `head_logits(h) = (h(I+ΔA)+b)E^T = base_logits + (hΔA+b)E^T`
+  (ΔA 512×512 + b 512 = **262,656 params**, init ΔA=b=0 = base LM). Support = last K=32
+  causal prompt positions (`h_t → p_{t+1}`). Inner loop = k=3 SGD steps on support CE;
+  `lr_inner` chosen on internal-val episodes by pre-registered rule: grid
+  {0.02,0.05,0.2,1.0} gave support NLL 3.476→1.855 / 0.906 / 13.88 / 128.47 → selected
+  **0.02**. Outer loop = first-order MAML over 1,400 train episodes (batch 16, Adam 3e-4,
+  3 epochs, 264 steps, 8 s; 1e-3/3e-3 overfit internal val). Static control = same head
+  trained directly on train query CE (2.6 s). Internal-val query NLL/top-1: base
+  6.224/5.0%, meta 5.617/12.9%, static 5.408/15.0%.
+- **v1 frozen suite** (acc / NLL per token; book-bootstrap CIs vs base, exact McNemar):
+
+| condition | cloze_open | NLL/tok | cloze_mc | paraphrase |
+|---|---|---|---|---|
+| base | 4/144 (2.78%) | 6.418 | 104/144 (72.2%) | 0/144, 11.558 |
+| **meta** (first-order MAML) | **8/144 (5.56%)** | **6.280** | **95/144 (66.0%)** | 0/144, 10.172 |
+| static (same head, no inner loop) | 11/144 (7.64%) | 5.964 | 97/144 (67.4%) | 0/144, 9.545 |
+| shuffled_support | 9/144 (6.25%) | 6.262 | 95/144 (66.0%) | 0/144, 10.234 |
+| wrong_support | 8/144 (5.56%) | 7.104 | 100/144 (69.4%) | 0/144, 10.669 |
+| random_init + inner loop | 5/144 (3.47%) | 6.442 | 98/144 (68.1%) | 0/144, 12.129 |
+| blank_support (no inner steps) | 0/144 | 29.406 | 81/144 (56.3%) | 0/144, 45.990 |
+
+- **Open**: meta top-1 4→8/144, paired book-bootstrap CI [1.39, 4.17]pp excludes 0, but
+  **NLL CI [−0.402, +0.108] includes 0** and exact McNemar is **p=0.289** (6 up / 2 down).
+  **Not content-specific**: shuffled-support matches/exceeds it (9/144, NLL 6.262;
+  meta−shuffled NLL CI [−0.065, +0.092], acc CI [−2.08, 0.0]pp); wrong-support NLL CI
+  [−2.056, −0.032] only because wrong support hurts NLL (7.104) while top-1 ties; blank
+  support is badly calibrated (29.4) so meta-init alone is meaningless. Static beats meta
+  (meta−static NLL CI [+0.150, +0.465], acc CI [−3.47, −0.69]pp). Gain is composed
+  entirely of one-token items (8/114 vs base 4/114; 2–3-token 0/30 both; freq Q4 6/36 vs
+  base 1/36), i.e. generic support-adaptation/calibration from 32 prompt tokens.
+- **MC regresses**: meta 104→95 (CI [−11.8, −0.69]pp, McNemar p=0.049); shuffled identical
+  95; static 97 (p=0.092). **Paraphrase** stays 0/144 everywhere; NLL drops (meta −1.39,
+  shuffled −1.32, wrong −0.89, static −2.01) are generic wrapper calibration.
+- **Verdict**: bar not cleared (`open_top1_ci_excl_0` True; `open_nll_ci_excl_0` False;
+  `content_specific_vs_shuffled` False; retention True) → `honest_negative_not_cleared`.
+  No v2 evaluation. Arm B (Reptile/MAML-LoRA consolidation rule) not implemented — card
+  allows at least one arm; recorded as untested follow-up. Lesson: a meta-learned readout
+  initialization + inner-loop support adaptation at this scale acts as a generic
+  calibration/adaptation rule and does not add content-specific unseen-context semantics;
+  the diagnosed readout bottleneck #1 is not fixed by episodic head meta-learning alone
+  (static training of the same head is stronger on open and better on MC).
+
 ### Beyond parameter scaling — prioritized non-parameter roadmap (start here)
 Scaling parameters is only one lever; the current evidence points to the following higher-leverage work at the
 same 33.7M size (parameter scaling remains a later controlled rung):

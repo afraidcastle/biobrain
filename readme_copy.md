@@ -688,6 +688,26 @@ large-store probability-space kNN readout over a **train-only** context datastor
 - Files: `retrieval_readout.py`, `retrieval_readout_protocol.md`, `retrieval_readout_results.json`,
   `retrieval_readout_results.md`, `tests/test_retrieval_readout.py` (21 tests).
 
+### Meta-learning pilot — episodic first-order MAML readout head (card `t_ee4b5ba4`, honest negative)
+
+`meta_learning_pilot.py` (protocol `meta_learning_pilot_protocol.md`, results
+`meta_learning_pilot_results.json`/`.md`, tests `tests/test_meta_learning_pilot.py`,
+artifacts under gitignored `runs/metal_16k/meta_learning/`). Train-only: 1,400 train + 140
+internal-val natural single-token cloze episodes from `corpus_v2/v2_16k/train.bin`; 20
+train books held out as book-disjoint internal validation; leakage 0/55,716 shingles, no
+v1/v2 book ids in corpus. Head 262,656 params: `(h(I+ΔA)+b)E^T = base + (hΔA+b)E^T`; inner
+loop k=3 SGD on last K=32 prompt causal positions (`lr_inner=0.02` selected by
+pre-registered train-only rule); outer loop first-order MAML batch 16, Adam 3e-4, 3
+epochs. Frozen v1 (base reproduced exactly: open 4/144 NLL 6.418, MC 104/144, paraphrase
+0/144; sha `d427378d…`; cortex/LoRA unchanged, retention ΔNLL 0): **open 4→8/144 meta**
+(NLL 6.280; acc CI [1.39,4.17]pp but NLL CI [−0.402,+0.108] includes 0; McNemar p=0.289),
+**matched by shuffled-support 9/144 (6.262)** and **beaten by static same-head 11/144
+(5.964)**; wrong-support 8/144 (7.104), random-init 5/144 (6.442), blank-support 0/144
+(29.4, meta-init uncalibrated without inner steps). MC regresses 104→95 (p=0.049);
+paraphrase 0/144 everywhere with generic NLL drops matched by controls. Verdict
+`honest_negative_not_cleared`: episodic support adaptation is generic calibration, not
+content-specific semantics; no v2 run; Arm B (consolidation rule) not implemented.
+
 ### Beyond parameter scaling — prioritized non-parameter roadmap (start here)
 Scaling parameters is only one lever; the current evidence points to the following higher-leverage work at the
 same 33.7M size (parameter scaling remains a later controlled rung):
