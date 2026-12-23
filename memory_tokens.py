@@ -19,6 +19,7 @@ class MemoryTokenBank(nn.Module):
         self.d_model = int(d_model)
         self.n_tokens = int(n_tokens)
         self.rank = int(rank)
+        self.max_pos = int(max_pos)
         self.pool_query = nn.Linear(self.d_model, 1, bias=False)
         self.pool_pos = nn.Parameter(torch.zeros(int(max_pos)))
         self.down = nn.Linear(self.d_model, self.rank)
@@ -112,7 +113,7 @@ def save_memory_token_bank(path, bank, meta=None):
     torch.save({
         "kind": "memory_token_bank_v1",
         "d_model": int(bank.d_model), "n_tokens": int(bank.n_tokens),
-        "rank": int(bank.rank),
+        "rank": int(bank.rank), "max_pos": int(getattr(bank, "max_pos", 64)),
         "state_dict": {k: v.detach().cpu().clone() for k, v in bank.state_dict().items()},
         "params": int(bank.num_params()),
         "meta": dict(meta or {}),
@@ -125,7 +126,7 @@ def load_memory_token_bank(path, device="cpu"):
     if payload.get("kind") != "memory_token_bank_v1":
         raise ValueError(f"unexpected memory token bank kind: {payload.get('kind')}")
     bank = MemoryTokenBank(int(payload["d_model"]), int(payload["n_tokens"]),
-                           int(payload["rank"]))
+                           int(payload["rank"]), max_pos=int(payload.get("max_pos", 64)))
     bank.load_state_dict(payload["state_dict"])
     bank.to(device)
     bank.eval()
