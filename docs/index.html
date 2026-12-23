@@ -37,7 +37,7 @@
 
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
-      <p class="meta-line">last updated 2026-12-22 · independent research · windows laptop · 4 GB gpu</p>
+      <p class="meta-line">last updated 2026-12-23 · independent research · windows laptop · 4 GB gpu</p>
       <div class="hero-grid">
         <div>
           <h1 id="hero-title">A small cortex<br><span>with a long memory.</span></h1>
@@ -58,7 +58,7 @@
             <div><dt>verbatim</dt><dd>SpanStore 598/600 midblock · 320/320 long</dd></div>
             <div><dt>reading</dt><dd>LoRA + note .742 in-dist / .783 unseen paraphrase</dd></div>
             <div><dt>honest null</dt><dd>corrected 10× cloze = base 158/280, p=1.0</dd></div>
-            <div><dt>working memory</dt><dd>not built yet — ~25–30% of roadmap item 4</dd></div>
+            <div><dt>working memory</dt><dd>buffer works: .717/.750 top-1 vs .217/.25 truncated (60 tasks); learned state still missing</dd></div>
           </dl>
           <p class="stamp">hand-written html · no trackers · no build step</p>
         </aside>
@@ -141,6 +141,7 @@
             <li><b>MetalCortex LoRA bank</b> — base / sleep / task; no second backbone</li>
             <li><b>bridge + router</b> — learned readout gate and metal router loaded at startup</li>
             <li><b>/own span on|off</b> — verbatim span recall toggle; status prints channels</li>
+            <li><b>/own wm on|off|status|clear</b> — opt-in parameter-free working-memory note buffer (BM25 over observed chat/read text)</li>
           </ul>
         </div>
         <div class="flat-box">
@@ -148,7 +149,7 @@
           <ul class="plain-list">
             <li><b>selective attention / neuromod</b> — tested on synthetic heldout reading + associative-search tasks, not broad tasks</li>
             <li><b>episodic→LoRA distillation</b> — retention-safe adapter is modest; not default-wired</li>
-            <li><b>working memory &gt;256</b> — cortex still truncates; no recurrent state or KV cache yet</li>
+            <li><b>working memory &gt;256</b> — parameter-free note buffer + KV cache work; learnt recurrent state still missing; cortex truncates without the buffer</li>
             <li><b>honesty rule</b> — synthetic oracle-note results are never cited as general memory gain</li>
           </ul>
         </div>
@@ -181,6 +182,8 @@
             <tr><td><b>Distractor suppressor</b><br><span class="dim">hard multi-note: 4 notes, distractor candidates</span></td><td>base .344 · LoRA-only .396 · <b>suppressor .458</b><br>gate gold .979 vs distractor .472</td><td>selective attention works in-dist; unseen paraphrase partial</td></tr>
             <tr><td><b>Dopamine / cortisol / daydream</b><br><span class="dim">mixed neuromod controller</span></td><td>mixed heldout <b>.448 / .302</b> vs baseline .458 / .302<br>cortisol-only .406 / .292</td><td>coupling rescues cortisol damage; does not beat fixed focus</td></tr>
             <tr><td><b>Associative search + hysteresis</b><br><span class="dim">heldout docs · note-level AUC .646</span></td><td>sustained precision <b>.318→.545</b> · false alerts .625→.208<br>transient success .375→.083</td><td>reorienting cost trades recall for precision; threshold-gated on cortisol/low dopamine</td></tr>
+            <tr><td><b>Parameter-free working memory</b><br><span class="dim">60 planted-fact tasks · 6 heldout books · facts outside ctx256 60/60</span></td><td>BM25 buffer top-1 <b>.717 / .750</b> · NLL <b>.756 / .745</b><br>truncated ctx256 .217 / 2.592 · no-note .20–.25 / 2.35–2.41<br>retrieval gold-in-note <b>1.000</b> · single .806 · hard .833 · multihop .333/.500</td><td>strong on single-fact + distractor-selective reading; multi-hop readout weak; controls &lt;= .25</td></tr>
+            <tr><td><b>KV cache decode</b><br><span class="dim">arch_v2 · no new params</span></td><td>max |Δlogit| <b>1.81e-5</b> · greedy match <b>true</b><br>greedy speed 0.97× (launch-bound) · cache 4.39 MB</td><td>exactly equivalent; speed win not yet visible at 33M / 110-token microbenchmark</td></tr>
           </tbody>
         </table>
       </div>
@@ -201,10 +204,11 @@
           <h3>working memory, honestly</h3>
           <p class="small-prose">README architecture priority 4 is <b>working memory + consolidation</b>: a gated recurrent state / linear-attention state or memory-token bank for &gt;256 context, plus episodic→LoRA sleep distillation.</p>
           <ul class="plain-list">
-            <li><b>&gt;256 state: ~5–10%</b> — not built; ctx is 256, no KV cache or recurrent state</li>
-            <li><b>consolidation: ~50–60%</b> — Lora/replay/guard + v6 distillation prototypes exist; still modest and not automatic</li>
-            <li><b>overall priority 4: ~25–30%</b></li>
-            <li>selected attention/neuromodulation improves <em>readout/control</em>, not persistent working memory</li>
+            <li><b>parameter-free buffer: done</b> — 60-task heldout benchmark: BM25 buffer <b>.717/.750</b> top-1 vs .217/.25 truncated; retrieval 100%; controls near chance; KV cache exact</li>
+            <li><b>learned state: still ~5–10%</b> — no recurrent/linear-attention state or memory-token bank inside the cortex yet</li>
+            <li><b>consolidation: ~50–60%</b> — LoRA/replay/guard + v6 distillation prototypes exist; still modest and not automatic</li>
+            <li><b>overall priority 4: ~35–40%</b> · weak point: multi-hop readout (.333/.500)</li>
+            <li>selective attention/neuromodulation improves <em>readout/control</em>, not persistent working memory</li>
           </ul>
         </div>
       </div>
@@ -219,6 +223,11 @@
       <p class="prose">Recent additions, newest first. This is the honest worklog: experiments, measurements, and dead ends.</p>
 
       <div class="log-list">
+        <article class="log-entry">
+          <div class="log-meta"><span class="date">2026-12-23</span><span class="tag">working memory</span></div>
+          <h3>Parameter-free working-memory buffer + KV cache + 60-task benchmark</h3>
+          <p>Built a bounded active note buffer (56-token budget, max 3 notes, BM25 with 0.8 relative-score cutoff; plus recent/salient/decoy controls) and an exact KV-cache forward for the metal cortex. On 60 planted-fact tasks across 6 unseen books — facts 300–700 tokens back, verified outside ctx256 (60/60) — direct-prefix BM25 notes lift top-1 to <b>.717 / .750</b> (NLL <b>.756 / .745</b>) versus truncated ctx256 <b>.217 / 2.592</b> and no-note .20–.25; retrieval gold-in-note <b>100%</b>; decoy/recent/salient controls stay at .217–.25. By kind: single <b>.806</b>, hard-distractor <b>.833</b>, multi-hop .333/.500 (still weak). KV cache is exactly equivalent (max |Δlogit| <b>1.81e-5</b>, greedy match) but only 0.97× on the tiny 33M/110-token microbenchmark (launch-bound). Wired opt-in as <code>/own wm</code>; 121 tests pass.</p>
+        </article>
         <article class="log-entry">
           <div class="log-meta"><span class="date">2026-12-22</span><span class="tag">memory root</span></div>
           <h3>10× memory root + SpanStore v4</h3>
@@ -294,7 +303,7 @@
           <ul class="plain-list neg-list">
             <li><b>No general assistant.</b> Free-form generation is weak; open-ended arithmetic/sorting sits near floor without verifier scaffolding. This is a 34M next-token cortex, not a chat model.</li>
             <li><b>No general reasoning claim.</b> BPB ≠ thinking. Corrected 10× memory cloze is null; synthetic note-reading and associative-search results are proof-of-concept, not broad reasoning.</li>
-            <li><b>No working memory beyond 256.</b> Context truncates; no KV cache, recurrence, or memory-token bank yet.</li>
+            <li><b>No learned working memory beyond 256.</b> Context truncates without the buffer; there is no in-model recurrent state or memory-token bank yet. The parameter-free buffer works on planted-fact reading but multi-hop readout is weak (.333/.500).</li>
             <li><b>Cross-attention memory lost.</b> Trainable memory cross-attention scored 2.76 NLL in-store vs 1.32 for sharp retrieval; sparse retrieval + learned gates stayed.</li>
           </ul>
         </div>
@@ -319,10 +328,10 @@
         <div class="flat-box">
           <h3>priority 4 — working memory + consolidation</h3>
           <ol class="plain-list num-list">
-            <li><b>parameter-free first:</b> KV cache + rolling memory-token / scratchpad buffer; no new training, test &gt;256 heldout tracking.</li>
+            <li><b>parameter-free buffer — done:</b> bounded note buffer + KV cache + 60-task benchmark (.717/.750 top-1 vs .217/.25 truncated; multihop weak).</li>
             <li><b>tiny learned state:</b> gated recurrent state or memory-token bank (&lt;1M params, &lt;3% of cortex); train 8k prototype first, then continue 16k.</li>
             <li><b>close consolidation loop:</b> log retrieval successes in chat → sleep LoRA → replay + val guard → router expert; evaluate on genuinely heldout tasks.</li>
-            <li><b>real working-memory benchmark:</b> facts placed 300–1000 tokens back, distractors, multi-hop recall — not just next-token cloze.</li>
+            <li><b>real working-memory benchmark:</b> facts placed 300–1000 tokens back, distractors, multi-hop recall — current 60-task suite exists; expand multi-hop and readout.</li>
           </ol>
         </div>
         <div class="flat-box">
@@ -354,7 +363,7 @@
         </div>
       </div>
       <div class="foot-bottom">
-        <span>BioBrain research notebook · last updated 2026-12-22</span>
+        <span>BioBrain research notebook · last updated 2026-12-23</span>
         <span>hand-written static page · no trackers · no build step</span>
       </div>
     </footer>

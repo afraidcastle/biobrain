@@ -28,8 +28,18 @@ site: `docs/` (GitHub Pages-ready; publish from `main` → `/docs`).
   in-dist, .733→.783 unseen paraphrase); distractor suppressor .458 vs .396 LoRA-only on hard multi-note;
   dopamine/cortisol/hypnagogic/subject-head/divided-attention/associative-search/hysteresis controllers
   (experimental; full numbers and negative results in roadmap below).
-- **Working memory (>256 state) is still not built** — ~25–30% of architecture priority 4 (consolidation
-  half ~50–60%, long-context state ~5–10%). Corrected 10× general cloze remains null (`158/280`, p=1.0).
+- **Parameter-free working-memory buffer + KV cache + benchmark** (`working_memory.py`, `working_memory_eval.py`,
+  `working_memory_results.json`, `working_memory_tasks.jsonl`): bounded active note buffer (BM25 / recent / salient /
+  decoy policies) + exact KV-cache forward for `CortexLMv2`; 60 synthetic planted-fact tasks across 6 held-out Gutenberg
+  books disjoint from the 10× root and x10 splits (facts 300–700 tokens back; outside ctx256 60/60). Direct-prefix
+  continuation: BM25 buffer top-1 **.717 (D) / .750 (E)** and NLL **.756 / .745** vs truncated ctx256 **.217 / 2.592**
+  and no-note .20–.25 / 2.35–2.41; decoy/recent/salient controls .217–.25; retrieval gold-in-note **1.000**. By kind
+  (D/E): single **.806**, hard-distractor **.833**, multi-hop .333/.500 (weak — honest). KV cache exact equivalence
+  (max logit diff 1.81e-5, greedy match) but 0.97× greedy-microbenchmark (launch-bound at 33M/110 tokens); cache
+  4.39 MB. Wired opt-in as `/own wm on|off|status|clear` in `chat.py`; 121 tests OK.
+- **Working memory status**: explicit parameter-free buffer now works for >256 reading; learned recurrent /
+  memory-token state still not built; architecture priority 4 ~35–40% (consolidation ~50–60%). Corrected 10× general
+  cloze remains null (`158/280`, p=1.0).
 
 ---
 
@@ -335,7 +345,8 @@ Priority order:
    multi-token/open QA, not just single-token cloze.
 3. **Sparse conditional compute (GPU-native)**: top-2-of-4/8 MoE FFN with shared expert + load balancing at 60M+; first,
    a **LoRA expert bank + router** (sleep/task/domain adapters selected by context) — retention by construction.
-4. **Working memory + consolidation**: linear-attention/gated recurrent state or memory-token bank for >256 context;
+4. **Working memory + consolidation**: parameter-free buffer + KV cache done (`working_memory.py`, see benchmark below);
+   next learned linear-attention/gated recurrent state or memory-token bank for in-model >256 context;
    distill episodic retrieval successes into LoRA sleep adapters (episodic→cortical consolidation) with replay/guard.
 5. **System-2 control loop**: propose→verify→select wired into generation, STaR on verifiable tasks with retention
    (LoRA r64 + 50% replay), scratchpad traces; optional meta-learned routing/plasticity.
@@ -549,6 +560,18 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    weren't crossed). Associative search: **gated_normal = no-hysteresis** (transient success .375 / sustained .292,
    precision .409/.318) while **gated_stressed = 2-cue hysteresis** (sustained precision .545, false .208, success
    .25; transient .083). Gate reserves reorienting cost for stressed/low-dopamine drift only.
+   **Parameter-free working memory + benchmark** (`working_memory.py`, `working_memory_eval.py`): bounded active note
+   buffer (budget 56 tokens, max 3 notes, BM25 relative-score cutoff 0.8; plus recent/salient/decoy/none policies) and
+   an exact KV-cache forward pass for `arch_v2.CortexLMv2`. Benchmark: 60 deterministic planted-fact tasks across 6
+   held-out Gutenberg books (11, 16, 35, 41, 46, 55; all disjoint from the 10× root, x10 unseen, and gate-calibration
+   books), 36 single-fact + 12 hard 4-fact distractors + 12 two-hop; all facts verified outside the last-256 baseline
+   window (60/60). Direct-prefix templates D/E: BM25 buffer top-1 **.7167 / .7500**, NLL **.7555 / .7452** vs truncated
+   ctx256 **.2167 / 2.5916** and no-note .2000–.2500 / 2.35–2.41; decoy .2167, recent .2333/.2500, salient .2167/.2500;
+   retrieval gold-in-note 100%. By kind (D/E): single **.8056**, hard-distractor **.8333**, multi-hop .3333/.5000
+   (weak). KV cache equivalence max |Δlogit| 1.81e-5, greedy match true; greedy speed 0.97× (slower: 33M/110-token
+   microbenchmark is launch-bound, cache copies 4.39 MB). Wired as opt-in `/own wm on|off|status|clear` in `chat.py`
+   (observes chat/read text, injects BM25 notes into `/own gen` and raw chat); 121 tests OK. Still missing: learned
+   recurrent/memory-token state inside the cortex; multi-hop readout (weak) is the clear next target.
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage

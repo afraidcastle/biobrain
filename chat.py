@@ -349,6 +349,7 @@ HELP = """Commands:
   /own quote <query>           extractive search over stored books (quotes + citations, no generation)
   /own mode [honest|raw]       chat behaviour: honest = quote/task or abstain; raw = old free-form continuation
   /own span [on|off|status]    context-stable verbatim SpanStore channel (merged 10x artifacts)
+  /own wm [on|off|status|clear] parameter-free working-memory note buffer (BM25 over observed chat/read text; notes injected into /own gen & raw chat)
   /ask <question>              grounded answer: active cortex (own 16k GELU by default, else GPT-2) + episodic memory, citing docs
   /selftalk [turns] [topic]    run the two-hemisphere self-talk loop (Right memory/affect <-> Left language)
   /predict [words]             free-running thought through the recurrent predictive cortex (predict.pt)
@@ -590,6 +591,28 @@ def main():
     own_span_on = True                        # use merged SpanStore channel when available
     own_mon = None                             # calibrated confidence monitor for own cortex
     own_active = (not args.no_own) and OWN_CKPT.exists() and OWN_MEM.exists()
+    own_wm_on = False                        # parameter-free working-memory note buffer
+    wm_buffer = None
+
+    def ensure_wm(b):
+        nonlocal wm_buffer
+        if wm_buffer is None:
+            from working_memory import WorkingMemoryBuffer
+            wm_buffer = WorkingMemoryBuffer(b.cortex.encode, b.cortex.decode,
+                                            budget_tokens=56, max_notes=3)
+        return wm_buffer
+
+    def wm_observe(text):
+        if own_wm_on and wm_buffer is not None and text:
+            wm_buffer.observe(text)
+
+    def wm_note_for(query):
+        if not own_wm_on or wm_buffer is None or not wm_buffer.archive:
+            return ""
+        try:
+            return wm_buffer.retrieve(query, policy="bm25")
+        except Exception:
+            return ""
 
     def ensure_own():
         nonlocal ob, own_mon
@@ -695,6 +718,7 @@ def main():
                     own_mon = ConfidenceMonitor.load(OWN_CONF)
                 except Exception:
                     own_mon = None
+            ensure_wm(ob)
             # Metal stack bridge: learned router + biology->metal readout gate
             try:
                 from metal_stack import MetalRouter
@@ -1050,6 +1074,11 @@ def main():
                     print(f"  [own] span channel: status={b.channel_status.get('span', 'none')} "
                           f"| enabled={own_span_on and b.span_memory is not None} "
                           f"| min_suffix={getattr(b, 'span_min_suffix', None)}")
+                    wm_sents = len(wm_buffer.archive) if wm_buffer is not None else 0
+                    wm_toks = wm_buffer.ingested_tokens if wm_buffer is not None else 0
+                    print(f"  [own] working memory: enabled={own_wm_on} | sentences={wm_sents} "
+                          f"| tokens={wm_toks} | budget={getattr(wm_buffer, 'budget_tokens', 56)} "
+                          f"| max_notes={getattr(wm_buffer, 'max_notes', 3)} | policy=bm25")
                     print(f"  [own] metal: bank={getattr(b.cortex, 'name', '?')} "
                           f"experts={getattr(b.cortex, 'adapters', [])} active={getattr(b.cortex, 'active_expert', '?')} "
                           f"| router={'loaded' if getattr(b, 'metal_router', None) is not None else 'none'} "
@@ -1104,6 +1133,8 @@ def main():
                           f"mean surprise {rr['mean_surprise']:.3f}")
                     saved = b.save(OWN_SESSION_MEM)
                     invalidate_quote_index()
+                    if own_wm_on:
+                        wm_observe(b.cortex.decode(b.cortex.encode(text)[:max_tok]))
                     print(f"  [own] saved -> {saved} (session store; benchmark stores read-only) | try: /own recall <cue> | /own ask <question>")
                 elif sub == "recall":
                     if not rest:
@@ -1123,13 +1154,17 @@ def main():
                 elif sub == "gen":
                     b = ensure_own()
                     prompt = rest if rest else (last_word or "the")
+                    wm_note = wm_note_for(prompt)
+                    gen_prompt = (f"Memory note: {wm_note}\n{prompt}") if wm_note else prompt
                     txt, b_info = generate_own_bridged(
-                        b, prompt, tokens=32, temperature=0.8, top_k=40,
+                        b, gen_prompt, tokens=32, temperature=0.8, top_k=40,
                         use_memory=(b.episodes > 0),
                         use_span=(own_span_on and b.span_memory is not None))
                     print(f"  [own gen] {prompt} {txt}"
+                          + (f" | wm note ({len(wm_note.split())}w)" if wm_note else "")
                           + (f" | bridge use={b_info['use']} p={b_info['prob']:.3f} alpha={b_info['alpha']:.3f}"
                              if b_info else ""))
+                    wm_observe(prompt); wm_observe(txt)
                     last_word = prompt.split()[-1] if prompt.split() else last_word
                 elif sub == "sleep":
                     b = ensure_own()
@@ -1293,6 +1328,23 @@ def main():
                         print(f"   {i}. [{q['title']} | {q['kind']} | score {q['score']} | "
                               f"cov {q.get('coverage', '?')} | {tag}] {q['source']} · {q['url']}")
                         print(f"      \"{q['quote']}\"")
+                elif sub == "wm":
+                    arg = rest.strip().lower()
+                    b = ensure_own()
+                    if arg in ("", "status"):
+                        print(f"  [own wm] enabled={own_wm_on} | sentences={len(wm_buffer.archive)} "
+                              f"| ingested_tokens={wm_buffer.ingested_tokens} "
+                              f"| budget={wm_buffer.budget_tokens} | max_notes={wm_buffer.max_notes} "
+                              f"| policy=bm25 | archive_size={len(wm_buffer.archive)}")
+                    elif arg in ("on", "off"):
+                        own_wm_on = (arg == "on")
+                        print(f"  [own wm] -> {'on' if own_wm_on else 'off'}"
+                              " (observes chat/read text; injects BM25 notes into /own gen & raw chat)")
+                    elif arg in ("clear", "reset"):
+                        wm_buffer.reset()
+                        print("  [own wm] cleared active buffer + archive")
+                    else:
+                        print("  [usage] /own wm [on|off|status|clear]")
                 elif sub == "span":
                     arg = rest.strip().lower()
                     b = ensure_own()
@@ -1330,8 +1382,8 @@ def main():
                 else:
                     print("  [usage] /own [status|on|off | read <N|path> [max_tokens] | "
                           "recall <cue> | gen <prompt> | ask <question> | quote <query> | "
-                          "mode [honest|raw] | sem <token_id> [k] | sleep [N|path] [steps] | "
-                          "task [on|off|status|<prompt>]]")
+                          "mode [honest|raw] | wm [on|off|status|clear] | sem <token_id> [k] | "
+                          "sleep [N|path] [steps] | task [on|off|status|<prompt>]]")
             except Exception as e:
                 print(f"  [own] error: {type(e).__name__}: {e}")
             continue
@@ -1607,15 +1659,20 @@ def main():
                               "or continue text (/own gen <prompt>).")
                     last_word = raw.split()[-1].lower() if raw.split() else last_word
                     continue
+                wm_note = wm_note_for(prompt)
+                gen_prompt = (f"Memory note: {wm_note}\n{prompt}") if wm_note else prompt
                 txt, b_info = generate_own_bridged(
-                    b, prompt, tokens=48, temperature=0.75, top_k=40,
+                    b, gen_prompt, tokens=48, temperature=0.75, top_k=40,
                     use_memory=(b.episodes > 0),
                     use_span=(own_span_on and b.span_memory is not None),
                     repetition_penalty=1.15)
                 print(f"  [own cortex] {b.cortex.name} | episodes={b.episodes} | "
                       f"alpha={b.alpha} (use /own off for hippocampus+Broca)"
+                      + (f" | wm note ({len(wm_note.split())}w)" if wm_note else "")
                       + (f" | bridge use={b_info['use']} p={b_info['prob']:.3f}" if b_info else ""))
                 print(f"Brain> {(prompt + txt).strip()}")
+                wm_observe(prompt)
+                wm_observe(txt)
                 last_word = raw.split()[-1].lower() if raw.split() else last_word
             except Exception as e:
                 print(f"  [own] error: {type(e).__name__}: {e}")
