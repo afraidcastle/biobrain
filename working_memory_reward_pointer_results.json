@@ -1,0 +1,653 @@
+{
+  "schema": "working_memory_reward_pointer_eval_v1",
+  "created_utc": "2026-12-23T01:53:35Z",
+  "elapsed_seconds": 19.49,
+  "pointer_head_path": "runs\\metal_16k\\copy_pointer_head_reward.pt",
+  "pointer_head_sha256": "38d1ab66c420a1fdc1315a6dda707477a2317d5fb14d04391770c31c32614d23",
+  "head_meta": {
+    "trained_with": "reward_utility_sample_weights",
+    "clean_utility_mean": 1.0,
+    "noisy_utility_mean": -1.0,
+    "n_clean": 144,
+    "n_noisy": 96
+  },
+  "data": {
+    "clean_train": 144,
+    "noisy_train": 96,
+    "val": 48,
+    "test": 216
+  },
+  "round1_unweighted": {
+    "train": {
+      "n": 240,
+      "top1": 0.6,
+      "by_kind": {
+        "distractor_multi": {
+          "n": 28,
+          "top1": 0.6429
+        },
+        "lure_multi": {
+          "n": 32,
+          "top1": 0.5625
+        },
+        "lure_phrase": {
+          "n": 30,
+          "top1": 0.6
+        },
+        "lure_single": {
+          "n": 29,
+          "top1": 0.6207
+        },
+        "paraphrase_multi": {
+          "n": 29,
+          "top1": 0.6207
+        },
+        "phrase_multi": {
+          "n": 30,
+          "top1": 0.6
+        },
+        "single": {
+          "n": 31,
+          "top1": 0.5806
+        },
+        "verbatim_multi": {
+          "n": 31,
+          "top1": 0.5806
+        }
+      }
+    },
+    "val": {
+      "rule_copy": {
+        "n": 48,
+        "top1": 0.9375,
+        "by_kind": {
+          "distractor_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_phrase": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_single": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "paraphrase_multi": {
+            "n": 6,
+            "top1": 0.5
+          },
+          "phrase_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "single": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "verbatim_multi": {
+            "n": 6,
+            "top1": 1.0
+          }
+        },
+        "rule_used_rate": 0.875
+      },
+      "heuristic_overlap": {
+        "n": 48,
+        "top1": 0.75,
+        "by_kind": {
+          "distractor_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_multi": {
+            "n": 6,
+            "top1": 0.0
+          },
+          "lure_phrase": {
+            "n": 6,
+            "top1": 0.0
+          },
+          "lure_single": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "paraphrase_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "phrase_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "single": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "verbatim_multi": {
+            "n": 6,
+            "top1": 1.0
+          }
+        }
+      },
+      "learned_pointer": {
+        "n": 48,
+        "top1": 1.0,
+        "by_kind": {
+          "distractor_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_phrase": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_single": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "paraphrase_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "phrase_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "single": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "verbatim_multi": {
+            "n": 6,
+            "top1": 1.0
+          }
+        }
+      }
+    },
+    "clean_train_top1": 1.0,
+    "noisy_train_top1": 0.0,
+    "test": {
+      "pointer": {
+        "n": 216,
+        "top1": 1.0,
+        "by_kind": {
+          "unseen_lure_multi": {
+            "n": 36,
+            "top1": 1.0
+          },
+          "unseen_lure_phrase": {
+            "n": 36,
+            "top1": 1.0
+          },
+          "unseen_lure_single": {
+            "n": 36,
+            "top1": 1.0
+          },
+          "unseen_paraphrase_multi": {
+            "n": 36,
+            "top1": 1.0
+          },
+          "unseen_role_multi": {
+            "n": 36,
+            "top1": 1.0
+          },
+          "unseen_single": {
+            "n": 36,
+            "top1": 1.0
+          }
+        }
+      }
+    }
+  },
+  "reward_utilities": {
+    "clean_mean": 1.0,
+    "clean_positive_rate": 1.0,
+    "noisy_mean": -1.0,
+    "noisy_positive_rate": 0.0,
+    "sample_weight_rule": "1.0 if utility>=0 else 0.05"
+  },
+  "round2_reward_weighted": {
+    "train": {
+      "n": 240,
+      "top1": 0.6,
+      "by_kind": {
+        "distractor_multi": {
+          "n": 28,
+          "top1": 0.6429
+        },
+        "lure_multi": {
+          "n": 32,
+          "top1": 0.5625
+        },
+        "lure_phrase": {
+          "n": 30,
+          "top1": 0.6
+        },
+        "lure_single": {
+          "n": 29,
+          "top1": 0.6207
+        },
+        "paraphrase_multi": {
+          "n": 29,
+          "top1": 0.6207
+        },
+        "phrase_multi": {
+          "n": 30,
+          "top1": 0.6
+        },
+        "single": {
+          "n": 31,
+          "top1": 0.5806
+        },
+        "verbatim_multi": {
+          "n": 31,
+          "top1": 0.5806
+        }
+      }
+    },
+    "val": {
+      "rule_copy": {
+        "n": 48,
+        "top1": 0.9375,
+        "by_kind": {
+          "distractor_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_phrase": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_single": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "paraphrase_multi": {
+            "n": 6,
+            "top1": 0.5
+          },
+          "phrase_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "single": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "verbatim_multi": {
+            "n": 6,
+            "top1": 1.0
+          }
+        },
+        "rule_used_rate": 0.875
+      },
+      "heuristic_overlap": {
+        "n": 48,
+        "top1": 0.75,
+        "by_kind": {
+          "distractor_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_multi": {
+            "n": 6,
+            "top1": 0.0
+          },
+          "lure_phrase": {
+            "n": 6,
+            "top1": 0.0
+          },
+          "lure_single": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "paraphrase_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "phrase_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "single": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "verbatim_multi": {
+            "n": 6,
+            "top1": 1.0
+          }
+        }
+      },
+      "learned_pointer": {
+        "n": 48,
+        "top1": 1.0,
+        "by_kind": {
+          "distractor_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_phrase": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "lure_single": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "paraphrase_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "phrase_multi": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "single": {
+            "n": 6,
+            "top1": 1.0
+          },
+          "verbatim_multi": {
+            "n": 6,
+            "top1": 1.0
+          }
+        }
+      }
+    },
+    "clean_train_top1": 1.0,
+    "noisy_train_top1": 0.0,
+    "test": {
+      "pointer": {
+        "n": 216,
+        "top1": 1.0,
+        "by_kind": {
+          "unseen_lure_multi": {
+            "n": 36,
+            "top1": 1.0
+          },
+          "unseen_lure_phrase": {
+            "n": 36,
+            "top1": 1.0
+          },
+          "unseen_lure_single": {
+            "n": 36,
+            "top1": 1.0
+          },
+          "unseen_paraphrase_multi": {
+            "n": 36,
+            "top1": 1.0
+          },
+          "unseen_role_multi": {
+            "n": 36,
+            "top1": 1.0
+          },
+          "unseen_single": {
+            "n": 36,
+            "top1": 1.0
+          }
+        }
+      }
+    },
+    "train_stats": {
+      "hidden": 24,
+      "params": 409,
+      "epochs": 300,
+      "best_epoch": 20,
+      "train": {
+        "n": 240,
+        "top1": 0.6,
+        "nll": 2.8933
+      },
+      "val": {
+        "n": 48,
+        "top1": 1.0,
+        "nll": 0.007
+      },
+      "train_n": 240,
+      "val_n": 48,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.4155,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 1.075
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.2417,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.0295
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.2564,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.007
+        },
+        {
+          "epoch": 30,
+          "train_loss": 0.1978,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.08
+        },
+        {
+          "epoch": 40,
+          "train_loss": 0.1872,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.0196
+        },
+        {
+          "epoch": 50,
+          "train_loss": 0.1816,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.0454
+        },
+        {
+          "epoch": 60,
+          "train_loss": 0.1797,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.0272
+        },
+        {
+          "epoch": 70,
+          "train_loss": 0.1787,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.0342
+        },
+        {
+          "epoch": 80,
+          "train_loss": 0.1784,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.0337
+        },
+        {
+          "epoch": 90,
+          "train_loss": 0.1784,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.0315
+        },
+        {
+          "epoch": 100,
+          "train_loss": 0.1783,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.0336
+        },
+        {
+          "epoch": 110,
+          "train_loss": 0.1782,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.0328
+        },
+        {
+          "epoch": 120,
+          "train_loss": 0.1781,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.0326
+        },
+        {
+          "epoch": 130,
+          "train_loss": 0.1781,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.033
+        },
+        {
+          "epoch": 140,
+          "train_loss": 0.178,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.033
+        },
+        {
+          "epoch": 150,
+          "train_loss": 0.178,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.0329
+        },
+        {
+          "epoch": 160,
+          "train_loss": 0.1779,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.0329
+        },
+        {
+          "epoch": 170,
+          "train_loss": 0.1779,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.0329
+        },
+        {
+          "epoch": 180,
+          "train_loss": 0.1779,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.033
+        },
+        {
+          "epoch": 190,
+          "train_loss": 0.1778,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.033
+        },
+        {
+          "epoch": 200,
+          "train_loss": 0.1778,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.033
+        },
+        {
+          "epoch": 210,
+          "train_loss": 0.1778,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.033
+        },
+        {
+          "epoch": 220,
+          "train_loss": 0.1778,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.033
+        },
+        {
+          "epoch": 230,
+          "train_loss": 0.1777,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.033
+        },
+        {
+          "epoch": 240,
+          "train_loss": 0.1777,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.033
+        },
+        {
+          "epoch": 250,
+          "train_loss": 0.1777,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.033
+        },
+        {
+          "epoch": 260,
+          "train_loss": 0.1777,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.033
+        },
+        {
+          "epoch": 270,
+          "train_loss": 0.1777,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.033
+        },
+        {
+          "epoch": 280,
+          "train_loss": 0.1777,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.0331
+        },
+        {
+          "epoch": 290,
+          "train_loss": 0.1777,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.0331
+        },
+        {
+          "epoch": 300,
+          "train_loss": 0.1777,
+          "train_top1": 0.6,
+          "val_top1": 1.0,
+          "val_nll": 0.0331
+        }
+      ]
+    }
+  },
+  "test_gain_round2_minus_round1": 0.0,
+  "notes": [
+    "Synthetic noisy-label experiment (96 of 240 train tasks have flipped labels marked negative by reward feedback).",
+    "No test tasks are used for training, weighting or checkpoint selection.",
+    "Reward feedback is simulated from training-task correctness; real chat feedback plugs into WorkingMemoryBuffer.feedback -> utility trace.",
+    "Feature-based pointer head only; no cortex weights changed."
+  ]
+}

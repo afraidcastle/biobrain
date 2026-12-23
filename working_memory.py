@@ -651,6 +651,28 @@ class WorkingMemoryBuffer:
                                      policy=policy, max_notes=max_notes,
                                      decoy_archive=decoy_archive)["note"]
 
+    def readout(self, query, candidates, head, mean, std, note=None, policy="bm25",
+                lm_scores=None, alpha=0.5, max_notes=None):
+        """Pick one candidate using the learned pointer head (optionally hybrid LM).
+
+        If ``note`` is None, retrieves BM25 notes from the active buffer first
+        (which also sets ``last_retrieved_orders`` for later feedback).
+        Returns a details dict with index/candidate/scores/note.
+        """
+        if not candidates:
+            raise ValueError("candidates must be non-empty")
+        if note is None:
+            det = self.retrieve_details(query, policy=policy, max_notes=max_notes)
+            note = det["note"]
+        else:
+            det = {"note": note, "selected": [], "policy": "explicit"}
+        from copy_pointer_head import readout_choice
+        idx, info = readout_choice(head, mean, std, query, note, candidates,
+                                   lm_scores=lm_scores, alpha=alpha)
+        return {"index": int(idx), "candidate": candidates[int(idx)],
+                "note": note, "selected": det.get("selected", []),
+                "policy": det.get("policy", policy), **info}
+
 
 def evidence_aligned_query(query, note, min_match_tokens=2):
     """Two-step scratchpad readout helper.

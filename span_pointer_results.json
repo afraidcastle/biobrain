@@ -1,0 +1,634 @@
+{
+  "schema": "span_pointer_eval_v1",
+  "created_utc": "2026-12-23T01:25:02Z",
+  "elapsed_seconds": 36.64,
+  "feature_names": [
+    "in_best_sentence",
+    "exact_before_frac",
+    "stem_before_frac",
+    "after_exact_match",
+    "after_stem_match",
+    "q_stem_match",
+    "q_first_stem_match",
+    "is_number",
+    "is_capitalized",
+    "is_stopword",
+    "pos_rel",
+    "sentence_overlap",
+    "sentence_subject_match",
+    "in_negated_sentence",
+    "near_sentence_end",
+    "sentence_len_rel",
+    "gap_after_stem_match",
+    "followed_by_boundary"
+  ],
+  "feature_dim": 18,
+  "head_path": "runs\\metal_16k\\span_pointer.pt",
+  "head_sha256": "eaab7c67ed8599e83ca6770808cbddadaa263b35c3e5fd0623e4ad91f23b9037",
+  "head_meta": {
+    "train_n": 120,
+    "val_n": 40,
+    "test_n": 288,
+    "train_kinds": [
+      "single_span",
+      "phrase_span",
+      "number_span",
+      "negation_span",
+      "lure_span"
+    ],
+    "test_kinds": [
+      "unseen_single_span",
+      "unseen_phrase_span",
+      "unseen_number_span",
+      "unseen_negation_span",
+      "unseen_lure_span",
+      "unseen_bridge_span"
+    ],
+    "train_books": [
+      10,
+      42,
+      74
+    ],
+    "val_books": [
+      60
+    ],
+    "test_books": [
+      11,
+      16,
+      35,
+      41,
+      46,
+      55
+    ]
+  },
+  "train_stats": {
+    "hidden": 32,
+    "params": 674,
+    "epochs": 250,
+    "best_epoch": 250,
+    "train": {
+      "n": 120,
+      "exact_span": 0.975,
+      "loss_start": 0.0765,
+      "loss_end": 0.0786
+    },
+    "val": {
+      "n": 40,
+      "exact_span": 0.975,
+      "loss_start": 0.0652,
+      "loss_end": 0.0676
+    },
+    "train_n": 120,
+    "val_n": 40,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 4.2692,
+        "train_exact": 0.0,
+        "val_exact": 0.0
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.7148,
+        "train_exact": 0.775,
+        "val_exact": 0.775
+      },
+      {
+        "epoch": 20,
+        "train_loss": 0.2855,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 30,
+        "train_loss": 0.1783,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 40,
+        "train_loss": 0.1478,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 50,
+        "train_loss": 0.1317,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 60,
+        "train_loss": 0.1214,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 70,
+        "train_loss": 0.1141,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 80,
+        "train_loss": 0.1086,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 90,
+        "train_loss": 0.1038,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 100,
+        "train_loss": 0.1003,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 110,
+        "train_loss": 0.0975,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 120,
+        "train_loss": 0.0953,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 130,
+        "train_loss": 0.0925,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 140,
+        "train_loss": 0.0906,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 150,
+        "train_loss": 0.0889,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 160,
+        "train_loss": 0.087,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 170,
+        "train_loss": 0.0853,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 180,
+        "train_loss": 0.084,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 190,
+        "train_loss": 0.0827,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 200,
+        "train_loss": 0.0817,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 210,
+        "train_loss": 0.0803,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 220,
+        "train_loss": 0.0794,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 230,
+        "train_loss": 0.0786,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 240,
+        "train_loss": 0.0781,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      },
+      {
+        "epoch": 250,
+        "train_loss": 0.0776,
+        "train_exact": 0.975,
+        "val_exact": 0.975
+      }
+    ]
+  },
+  "splits": {
+    "train_books": [
+      10,
+      42,
+      74
+    ],
+    "val_books": [
+      60
+    ],
+    "test_books": [
+      11,
+      16,
+      35,
+      41,
+      46,
+      55
+    ],
+    "train_kinds": [
+      "single_span",
+      "phrase_span",
+      "number_span",
+      "negation_span",
+      "lure_span"
+    ],
+    "test_kinds": [
+      "unseen_single_span",
+      "unseen_phrase_span",
+      "unseen_number_span",
+      "unseen_negation_span",
+      "unseen_lure_span",
+      "unseen_bridge_span"
+    ],
+    "train_tasks": 120,
+    "val_tasks": 40,
+    "test_tasks": 288,
+    "lexical_pools_disjoint_train_val_vs_test": {
+      "names": [
+        [
+          "Mira",
+          "John",
+          "Mary",
+          "Alice",
+          "Henry",
+          "Clara",
+          "Peter",
+          "Ellen",
+          "David",
+          "Sarah"
+        ],
+        [
+          "Anna",
+          "James",
+          "Robert",
+          "Edith",
+          "Frank",
+          "Grace"
+        ]
+      ],
+      "places": [
+        [
+          "chest",
+          "box",
+          "drawer",
+          "bag",
+          "room",
+          "gate",
+          "door",
+          "wall",
+          "road",
+          "river",
+          "mountain",
+          "village",
+          "castle",
+          "tower",
+          "bridge",
+          "garden"
+        ],
+        [
+          "market",
+          "island",
+          "house",
+          "church",
+          "school",
+          "table",
+          "chair",
+          "window"
+        ]
+      ],
+      "objects": [
+        [
+          "key",
+          "map",
+          "book",
+          "ring",
+          "coin",
+          "cup",
+          "hat",
+          "coat",
+          "letter"
+        ],
+        [
+          "stone",
+          "clock",
+          "lamp",
+          "glass",
+          "ship"
+        ]
+      ],
+      "phrases": [
+        [
+          "red door",
+          "stone bridge",
+          "green hill",
+          "white house",
+          "dark wood",
+          "high road",
+          "long river",
+          "small room",
+          "great hall",
+          "iron chest"
+        ],
+        [
+          "north gate",
+          "south tower",
+          "east market",
+          "west garden",
+          "gold box",
+          "old mill"
+        ]
+      ]
+    }
+  },
+  "eval": {
+    "train": {
+      "rule_span_1": {
+        "n": 120,
+        "exact_span": 0.7083,
+        "by_kind": {
+          "lure_span": {
+            "n": 24,
+            "exact_span": 1.0
+          },
+          "negation_span": {
+            "n": 24,
+            "exact_span": 1.0
+          },
+          "number_span": {
+            "n": 24,
+            "exact_span": 1.0
+          },
+          "phrase_span": {
+            "n": 24,
+            "exact_span": 0.0
+          },
+          "single_span": {
+            "n": 24,
+            "exact_span": 0.5417
+          }
+        }
+      },
+      "rule_span_2": {
+        "n": 120,
+        "exact_span": 0.7083,
+        "by_kind": {
+          "lure_span": {
+            "n": 24,
+            "exact_span": 1.0
+          },
+          "negation_span": {
+            "n": 24,
+            "exact_span": 1.0
+          },
+          "number_span": {
+            "n": 24,
+            "exact_span": 0.0
+          },
+          "phrase_span": {
+            "n": 24,
+            "exact_span": 1.0
+          },
+          "single_span": {
+            "n": 24,
+            "exact_span": 0.5417
+          }
+        }
+      },
+      "learned_span": {
+        "n": 120,
+        "exact_span": 1.0,
+        "by_kind": {
+          "lure_span": {
+            "n": 24,
+            "exact_span": 1.0
+          },
+          "negation_span": {
+            "n": 24,
+            "exact_span": 1.0
+          },
+          "number_span": {
+            "n": 24,
+            "exact_span": 1.0
+          },
+          "phrase_span": {
+            "n": 24,
+            "exact_span": 1.0
+          },
+          "single_span": {
+            "n": 24,
+            "exact_span": 1.0
+          }
+        }
+      }
+    },
+    "val": {
+      "rule_span_1": {
+        "n": 40,
+        "exact_span": 0.775,
+        "by_kind": {
+          "lure_span": {
+            "n": 8,
+            "exact_span": 1.0
+          },
+          "negation_span": {
+            "n": 8,
+            "exact_span": 1.0
+          },
+          "number_span": {
+            "n": 8,
+            "exact_span": 1.0
+          },
+          "phrase_span": {
+            "n": 8,
+            "exact_span": 0.0
+          },
+          "single_span": {
+            "n": 8,
+            "exact_span": 0.875
+          }
+        }
+      },
+      "rule_span_2": {
+        "n": 40,
+        "exact_span": 0.775,
+        "by_kind": {
+          "lure_span": {
+            "n": 8,
+            "exact_span": 1.0
+          },
+          "negation_span": {
+            "n": 8,
+            "exact_span": 1.0
+          },
+          "number_span": {
+            "n": 8,
+            "exact_span": 0.0
+          },
+          "phrase_span": {
+            "n": 8,
+            "exact_span": 1.0
+          },
+          "single_span": {
+            "n": 8,
+            "exact_span": 0.875
+          }
+        }
+      },
+      "learned_span": {
+        "n": 40,
+        "exact_span": 1.0,
+        "by_kind": {
+          "lure_span": {
+            "n": 8,
+            "exact_span": 1.0
+          },
+          "negation_span": {
+            "n": 8,
+            "exact_span": 1.0
+          },
+          "number_span": {
+            "n": 8,
+            "exact_span": 1.0
+          },
+          "phrase_span": {
+            "n": 8,
+            "exact_span": 1.0
+          },
+          "single_span": {
+            "n": 8,
+            "exact_span": 1.0
+          }
+        }
+      }
+    },
+    "test": {
+      "rule_span_1": {
+        "n": 288,
+        "exact_span": 0.5625,
+        "by_kind": {
+          "unseen_bridge_span": {
+            "n": 48,
+            "exact_span": 0.2917
+          },
+          "unseen_lure_span": {
+            "n": 48,
+            "exact_span": 1.0
+          },
+          "unseen_negation_span": {
+            "n": 48,
+            "exact_span": 0.4375
+          },
+          "unseen_number_span": {
+            "n": 48,
+            "exact_span": 1.0
+          },
+          "unseen_phrase_span": {
+            "n": 48,
+            "exact_span": 0.0
+          },
+          "unseen_single_span": {
+            "n": 48,
+            "exact_span": 0.6458
+          }
+        }
+      },
+      "rule_span_2": {
+        "n": 288,
+        "exact_span": 0.5625,
+        "by_kind": {
+          "unseen_bridge_span": {
+            "n": 48,
+            "exact_span": 0.2917
+          },
+          "unseen_lure_span": {
+            "n": 48,
+            "exact_span": 1.0
+          },
+          "unseen_negation_span": {
+            "n": 48,
+            "exact_span": 0.4375
+          },
+          "unseen_number_span": {
+            "n": 48,
+            "exact_span": 0.0
+          },
+          "unseen_phrase_span": {
+            "n": 48,
+            "exact_span": 1.0
+          },
+          "unseen_single_span": {
+            "n": 48,
+            "exact_span": 0.6458
+          }
+        }
+      },
+      "learned_span": {
+        "n": 288,
+        "exact_span": 0.7917,
+        "by_kind": {
+          "unseen_bridge_span": {
+            "n": 48,
+            "exact_span": 0.2917
+          },
+          "unseen_lure_span": {
+            "n": 48,
+            "exact_span": 1.0
+          },
+          "unseen_negation_span": {
+            "n": 48,
+            "exact_span": 0.4583
+          },
+          "unseen_number_span": {
+            "n": 48,
+            "exact_span": 1.0
+          },
+          "unseen_phrase_span": {
+            "n": 48,
+            "exact_span": 1.0
+          },
+          "unseen_single_span": {
+            "n": 48,
+            "exact_span": 1.0
+          }
+        }
+      }
+    }
+  },
+  "notes": [
+    "Open-ended token-span readout with evidence supplied; not a full generative LM.",
+    "Test uses unseen books, disjoint names/objects/places/phrases, and unseen templates.",
+    "Includes multi-token phrases, numbers, negation/contradiction, lures, irrelevant sentences, and a deeper bridge-chain stress test.",
+    "No cortex weights trained; pointer is a tiny per-token start/end MLP."
+  ]
+}

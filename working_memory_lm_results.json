@@ -1,0 +1,175 @@
+{
+  "schema": "working_memory_lm_eval_v1",
+  "created_utc": "2026-12-23T01:27:02Z",
+  "elapsed_seconds": 48.25,
+  "device": "cuda",
+  "checkpoint": "runs\\abl_16k_fullkv_gelu_full\\best.pt",
+  "checkpoint_sha256": "9ccb5a81e314582152def9ac11abdd6d3d719d9ac2f2a2698d720cd0d9b578c8",
+  "pointer_head": "runs\\metal_16k\\copy_pointer_head.pt",
+  "pointer_head_sha256": "b0260ed738e98675813abd68bb261be242b8b192416eccf407ddc688dc252ee9",
+  "split_counts": {
+    "val": 48,
+    "test": 216
+  },
+  "hybrid_alpha_grid_val": {
+    "0.0": {
+      "lm_no_note": 0.3125,
+      "lm_note": 0.625,
+      "pointer": 1.0,
+      "hybrid": 0.625
+    },
+    "0.25": {
+      "lm_no_note": 0.3125,
+      "lm_note": 0.625,
+      "pointer": 1.0,
+      "hybrid": 0.7083
+    },
+    "0.5": {
+      "lm_no_note": 0.3125,
+      "lm_note": 0.625,
+      "pointer": 1.0,
+      "hybrid": 0.9583
+    },
+    "0.75": {
+      "lm_no_note": 0.3125,
+      "lm_note": 0.625,
+      "pointer": 1.0,
+      "hybrid": 1.0
+    },
+    "1.0": {
+      "lm_no_note": 0.3125,
+      "lm_note": 0.625,
+      "pointer": 1.0,
+      "hybrid": 1.0
+    }
+  },
+  "best_alpha": 1.0,
+  "test": {
+    "lm_no_note": {
+      "n": 216,
+      "top1": 0.2685,
+      "by_kind": {
+        "unseen_lure_multi": {
+          "n": 36,
+          "top1": 0.1389
+        },
+        "unseen_lure_phrase": {
+          "n": 36,
+          "top1": 0.25
+        },
+        "unseen_lure_single": {
+          "n": 36,
+          "top1": 0.25
+        },
+        "unseen_paraphrase_multi": {
+          "n": 36,
+          "top1": 0.3333
+        },
+        "unseen_role_multi": {
+          "n": 36,
+          "top1": 0.3889
+        },
+        "unseen_single": {
+          "n": 36,
+          "top1": 0.25
+        }
+      }
+    },
+    "lm_note": {
+      "n": 216,
+      "top1": 0.4306,
+      "by_kind": {
+        "unseen_lure_multi": {
+          "n": 36,
+          "top1": 0.2778
+        },
+        "unseen_lure_phrase": {
+          "n": 36,
+          "top1": 0.3889
+        },
+        "unseen_lure_single": {
+          "n": 36,
+          "top1": 0.3611
+        },
+        "unseen_paraphrase_multi": {
+          "n": 36,
+          "top1": 0.5556
+        },
+        "unseen_role_multi": {
+          "n": 36,
+          "top1": 0.3333
+        },
+        "unseen_single": {
+          "n": 36,
+          "top1": 0.6667
+        }
+      }
+    },
+    "pointer": {
+      "n": 216,
+      "top1": 1.0,
+      "by_kind": {
+        "unseen_lure_multi": {
+          "n": 36,
+          "top1": 1.0
+        },
+        "unseen_lure_phrase": {
+          "n": 36,
+          "top1": 1.0
+        },
+        "unseen_lure_single": {
+          "n": 36,
+          "top1": 1.0
+        },
+        "unseen_paraphrase_multi": {
+          "n": 36,
+          "top1": 1.0
+        },
+        "unseen_role_multi": {
+          "n": 36,
+          "top1": 1.0
+        },
+        "unseen_single": {
+          "n": 36,
+          "top1": 1.0
+        }
+      }
+    },
+    "hybrid": {
+      "n": 216,
+      "top1": 1.0,
+      "by_kind": {
+        "unseen_lure_multi": {
+          "n": 36,
+          "top1": 1.0
+        },
+        "unseen_lure_phrase": {
+          "n": 36,
+          "top1": 1.0
+        },
+        "unseen_lure_single": {
+          "n": 36,
+          "top1": 1.0
+        },
+        "unseen_paraphrase_multi": {
+          "n": 36,
+          "top1": 1.0
+        },
+        "unseen_role_multi": {
+          "n": 36,
+          "top1": 1.0
+        },
+        "unseen_single": {
+          "n": 36,
+          "top1": 1.0
+        }
+      }
+    }
+  },
+  "notes": [
+    "Hard readout tasks (supplied evidence; unseen books/vocab/templates; lures/paraphrase/phrases).",
+    "Candidate mean log-probability scoring of the base 16k cortex; not open-ended generation.",
+    "No model weights were trained or changed in this evaluation; retention is unchanged by construction.",
+    "Hybrid alpha was tuned on val only; test uses the selected alpha."
+  ]
+}

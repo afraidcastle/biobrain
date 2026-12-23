@@ -318,9 +318,17 @@ def _eval_groups(head, groups, answers):
 
 
 def train_pointer_head(train_tasks, val_tasks=None, hidden=24, epochs=300,
-                       lr=0.02, weight_decay=0.01, seed=7, verbose=False):
+                       lr=0.02, weight_decay=0.01, seed=7, verbose=False,
+                       sample_weights=None):
     torch.manual_seed(int(seed))
     tr_g, tr_a, mean, std = prepare_train_groups(train_tasks, "train")
+    if sample_weights is None:
+        weights = [1.0] * len(tr_g)
+    else:
+        weights = [max(1e-4, float(w)) for w in sample_weights]
+        if len(weights) != len(tr_g):
+            raise ValueError("sample_weights length must match train_tasks")
+    wsum = max(sum(weights), 1e-6)
     if val_tasks:
         va_g, va_a, _, _ = prepare_train_groups(val_tasks, "val")
         # Re-normalize val with train stats.
@@ -332,15 +340,27 @@ def train_pointer_head(train_tasks, val_tasks=None, hidden=24, epochs=300,
     opt = torch.optim.AdamW(head.parameters(), lr=float(lr), weight_decay=float(weight_decay))
     best = None  # (val_top1, -val_nll, epoch, state)
     history = []
+    # Vectorized full-batch path when candidate counts match (common case: 4).
+    same_k = len({tuple(g.shape) for g in tr_g}) == 1
+    if same_k:
+        G = torch.stack(tr_g, dim=0)
+        A = torch.tensor([int(a) for a in tr_a], dtype=torch.long)
+        W = torch.tensor(weights, dtype=torch.float32)
+        W = W / W.sum()
     for epoch in range(1, int(epochs) + 1):
         head.train()
         opt.zero_grad(set_to_none=True)
-        loss = 0.0
-        for g, a in zip(tr_g, tr_a):
-            logits = head(g)
-            loss = loss + F.cross_entropy(logits.unsqueeze(0),
-                                          torch.tensor([int(a)], dtype=torch.long))
-        loss = loss / max(len(tr_g), 1)
+        if same_k:
+            logits = head(G)  # [N, K]
+            ce = F.cross_entropy(logits, A, reduction="none")
+            loss = (ce * W).sum()
+        else:
+            loss = 0.0
+            for g, a, w in zip(tr_g, tr_a, weights):
+                lg = head(g)
+                ce = F.cross_entropy(lg.unsqueeze(0),
+                                     torch.tensor([int(a)], dtype=torch.long))
+                loss = loss + (float(w) / wsum) * ce
         loss.backward()
         opt.step()
         if epoch % 10 == 0 or epoch == 1 or epoch == int(epochs):
@@ -382,6 +402,41 @@ def predict_with_head(head, mean, std, query, note, candidates):
     scores = pointer_scores(head, mean, std, feats)
     idx = int(max(range(len(scores)), key=lambda i: scores[i]))
     return idx, scores, feats
+
+
+def _zscore(vals):
+    n = len(vals)
+    if n <= 1:
+        return [0.0] * n
+    m = sum(vals) / n
+    var = sum((v - m) ** 2 for v in vals) / n
+    std = max(var ** 0.5, 1e-6)
+    return [(v - m) / std for v in vals]
+
+
+def combine_candidate_scores(pointer_scores, lm_scores=None, alpha=0.5):
+    """Combine learned pointer scores with optional LM scores (standardized).
+
+    ``alpha=1`` is pointer-only; ``alpha=0`` is LM-only.  Returns hybrid scores.
+    """
+    if lm_scores is None:
+        return [float(x) for x in pointer_scores]
+    p = _zscore([float(x) for x in pointer_scores])
+    l = _zscore([float(x) for x in lm_scores])
+    a = float(alpha)
+    return [a * pi + (1.0 - a) * li for pi, li in zip(p, l)]
+
+
+def readout_choice(head, mean, std, query, note, candidates, lm_scores=None,
+                   alpha=0.5):
+    """Score candidates with the learned head (+ optional LM scores)."""
+    idx, pscores, feats = predict_with_head(head, mean, std, query, note, candidates)
+    scores = combine_candidate_scores(pscores, lm_scores=lm_scores, alpha=alpha)
+    chosen = int(max(range(len(scores)), key=lambda i: scores[i]))
+    return chosen, {"pointer_scores": [float(x) for x in pscores],
+                    "lm_scores": None if lm_scores is None else [float(x) for x in lm_scores],
+                    "scores": [float(x) for x in scores],
+                    "alpha": float(alpha), "features": feats}
 
 
 def save_pointer_head(path, head, mean, std, meta=None):

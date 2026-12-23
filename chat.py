@@ -65,6 +65,7 @@ OWN_EXACT = Path("cortex_v2/episodic_memory_16k_sleepraw.pt")
 OWN_EXACT_X10 = Path("cortex_v2/episodic_memory_16k_x10_raw.pt")
 OWN_SPAN_1X = Path("cortex_v2/span_memory_16k.pt")
 OWN_SPAN_X10 = Path("cortex_v2/span_memory_16k_x10.pt")
+OWN_POINTER_HEAD = Path("runs/metal_16k/copy_pointer_head.pt")
 OWN_SPAN = None
 OWN_MODEL_TAG = "1x"
 # Merge completed works: prefer the 10x root + validated v2 gate + exact raw + span
@@ -349,7 +350,7 @@ HELP = """Commands:
   /own quote <query>           extractive search over stored books (quotes + citations, no generation)
   /own mode [honest|raw]       chat behaviour: honest = quote/task or abstain; raw = old free-form continuation
   /own span [on|off|status]    context-stable verbatim SpanStore channel (merged 10x artifacts)
-  /own wm [on|off|status|clear|reward good|bad] parameter-free working-memory note buffer (BM25 + reward utility trace + mixed neuromod; notes injected into /own gen & raw chat)
+  /own wm [on|off|status|clear|reward good|bad|pick <query> :: <a> | <b> ...] parameter-free working-memory note buffer (BM25 + reward utility trace + mixed neuromod + learned pointer readout)
   /ask <question>              grounded answer: active cortex (own 16k GELU by default, else GPT-2) + episodic memory, citing docs
   /selftalk [turns] [topic]    run the two-hemisphere self-talk loop (Right memory/affect <-> Left language)
   /predict [words]             free-running thought through the recurrent predictive cortex (predict.pt)
@@ -593,6 +594,23 @@ def main():
     own_active = (not args.no_own) and OWN_CKPT.exists() and OWN_MEM.exists()
     own_wm_on = False                        # parameter-free working-memory note buffer
     wm_buffer = None
+    pointer_head_cache = {"head": None, "mean": None, "std": None, "error": None}
+
+    def ensure_pointer_head():
+        if pointer_head_cache["head"] is not None:
+            return (pointer_head_cache["head"], pointer_head_cache["mean"],
+                    pointer_head_cache["std"])
+        try:
+            from copy_pointer_head import load_pointer_head
+            if not OWN_POINTER_HEAD.exists():
+                raise FileNotFoundError(f"pointer head missing: {OWN_POINTER_HEAD}")
+            head, mean, std, meta = load_pointer_head(OWN_POINTER_HEAD)
+            pointer_head_cache.update({"head": head, "mean": mean, "std": std,
+                                       "error": None, "meta": meta})
+            return head, mean, std
+        except Exception as e:
+            pointer_head_cache["error"] = f"{type(e).__name__}: {e}"
+            raise
 
     def ensure_wm(b):
         nonlocal wm_buffer
@@ -1371,6 +1389,30 @@ def main():
                     elif arg in ("clear", "reset"):
                         wm_buffer.reset()
                         print("  [own wm] cleared active buffer + archive")
+                    elif arg.startswith("pick"):
+                        body = rest[len("pick"):].strip()
+                        if "::" not in body:
+                            print("  [usage] /own wm pick <query> :: <candidate1> | <candidate2> | ...")
+                            continue
+                        qpart, cpart = body.split("::", 1)
+                        query = qpart.strip()
+                        candidates = [c.strip() for c in cpart.split("|") if c.strip()]
+                        if not query or len(candidates) < 2:
+                            print("  [usage] /own wm pick <query> :: <candidate1> | <candidate2> | ...")
+                            continue
+                        try:
+                            head, mean, std = ensure_pointer_head()
+                        except Exception as e:
+                            print(f"  [own wm pick] pointer head unavailable: {e}")
+                            continue
+                        res = wm_buffer.readout(query, candidates, head, mean, std)
+                        note_preview = res["note"][:140] + ("..." if len(res["note"]) > 140 else "")
+                        print(f"  [own wm pick] query={query!r} | note={note_preview!r}")
+                        for c, sc in zip(candidates, res["scores"]):
+                            mark = "*" if sc == max(res["scores"]) else " "
+                            print(f"    {mark} {c!r}: score={sc:.3f}")
+                        print(f"  [own wm pick] -> {res['candidate']} (index {res['index']}, "
+                              f"note_orders={[int(r['order']) for r in res.get('selected', [])]})")
                     elif arg.startswith("reward") or arg.startswith("feedback"):
                         toks = rest.split()
                         label = toks[1].lower() if len(toks) > 1 else ""
@@ -1392,7 +1434,7 @@ def main():
                         if not fb["updated_orders"]:
                             print("  [own wm reward] no retrieved notes credited yet — run /own gen or a raw chat turn first")
                     else:
-                        print("  [usage] /own wm [on|off|status|clear|reward good|bad]")
+                        print("  [usage] /own wm [on|off|status|clear|reward good|bad|pick <query> :: <a> | <b> ...]")
                 elif sub == "span":
                     arg = rest.strip().lower()
                     b = ensure_own()
@@ -1430,7 +1472,7 @@ def main():
                 else:
                     print("  [usage] /own [status|on|off | read <N|path> [max_tokens] | "
                           "recall <cue> | gen <prompt> | ask <question> | quote <query> | "
-                          "mode [honest|raw] | wm [on|off|status|clear|reward good|bad] | sem <token_id> [k] | "
+                          "mode [honest|raw] | wm [on|off|status|clear|reward good|bad|pick <query> :: <a> | <b> ...] | sem <token_id> [k] | "
                           "sleep [N|path] [steps] | task [on|off|status|<prompt>]]")
             except Exception as e:
                 print(f"  [own] error: {type(e).__name__}: {e}")

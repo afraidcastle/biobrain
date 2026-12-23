@@ -1,0 +1,505 @@
+{
+  "schema": "memory_state_eval_v1",
+  "created_utc": "2026-12-23T01:47:39Z",
+  "elapsed_seconds": 60.7,
+  "device": "cuda",
+  "base_checkpoint": "runs\\rental_8k\\best.pt",
+  "base_params": 13870848,
+  "state_params": 628048,
+  "state_path": "runs\\rental_8k\\memory_state.pt",
+  "state_sha256": "76422e83d7d56a42824cd8bec7aa6f01aaac6a324ff333abe4fcbe7ba9a0653c",
+  "config": {
+    "n_slots": 8,
+    "rank": 96,
+    "epochs": 40,
+    "epochs_run": 40,
+    "batch": 4,
+    "lr": 0.02,
+    "stopped_early_time_cap": false,
+    "use_input_bias": false,
+    "write_mask": "write on fact chunk A; carry through filler and query"
+  },
+  "zero_state_equivalence_max_abs_logit_diff": 0.0,
+  "fast_vs_full_wrapper_max_abs_logit_diff": 0.0,
+  "chunk_tokens": {
+    "A": "fact sentence",
+    "B": 250,
+    "C": "query prefix",
+    "stream_total": "~275 > ctx 256; baseline truncates to last 256"
+  },
+  "splits": {
+    "train_books": [
+      10,
+      42,
+      74
+    ],
+    "val_books": [
+      60
+    ],
+    "test_books": [
+      11,
+      16,
+      35,
+      41,
+      46,
+      55
+    ],
+    "train_template": "possessive",
+    "val_template": "for",
+    "test_template": "for",
+    "train_places": [
+      "chest",
+      "box",
+      "bag",
+      "room",
+      "gate",
+      "door",
+      "wall",
+      "road",
+      "river",
+      "mountain",
+      "village",
+      "castle"
+    ],
+    "test_places": [
+      "chest",
+      "box",
+      "bag",
+      "room",
+      "gate",
+      "door",
+      "wall",
+      "road",
+      "river",
+      "mountain",
+      "village",
+      "castle"
+    ],
+    "answer_vocab_shared": true,
+    "train_names": [
+      "Mira",
+      "John",
+      "Mary",
+      "Alice",
+      "Henry",
+      "Clara",
+      "Peter",
+      "Ellen",
+      "David",
+      "Sarah"
+    ],
+    "test_names": [
+      "Anna",
+      "James",
+      "Robert",
+      "Edith",
+      "Frank",
+      "Grace"
+    ],
+    "train_objects": [
+      "key",
+      "map",
+      "book",
+      "ring",
+      "coin",
+      "cup",
+      "hat",
+      "coat",
+      "letter"
+    ],
+    "test_objects": [
+      "stone",
+      "clock",
+      "lamp",
+      "glass",
+      "ship"
+    ],
+    "train_tasks": 96,
+    "val_tasks": 16,
+    "test_tasks": 192
+  },
+  "train": {
+    "n": 96,
+    "memory_top1": 1.0,
+    "baseline_no_state_top1": 0.2292
+  },
+  "val": {
+    "n": 16,
+    "memory_top1": 1.0,
+    "baseline_no_state_top1": 0.25
+  },
+  "test": {
+    "n": 192,
+    "memory_top1": 0.9896,
+    "baseline_no_state_top1": 0.2656
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.9881,
+      "val_memory_top1": 0.1875,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": 0.2083,
+      "test_baseline_top1": 0.2656,
+      "elapsed_s": 20.9
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.7179,
+      "val_memory_top1": 0.1875,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 21.9
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.2675,
+      "val_memory_top1": 0.625,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 22.8
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6205,
+      "val_memory_top1": 0.8125,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 23.8
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.289,
+      "val_memory_top1": 0.8125,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": 0.875,
+      "test_baseline_top1": 0.2656,
+      "elapsed_s": 25.2
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.075,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 26.1
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.0316,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 27.0
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0108,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 27.9
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0063,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 28.8
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0043,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": 0.9896,
+      "test_baseline_top1": 0.2656,
+      "elapsed_s": 30.2
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.0035,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 31.1
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.003,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 31.9
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.0026,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 32.8
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.0024,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 33.7
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.0021,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": 0.9896,
+      "test_baseline_top1": 0.2656,
+      "elapsed_s": 34.9
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.0019,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 35.9
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.0017,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 36.8
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.0016,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 37.6
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.0014,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 38.5
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.0013,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": 0.9896,
+      "test_baseline_top1": 0.2656,
+      "elapsed_s": 39.8
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.0012,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 40.7
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.0011,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 41.5
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.001,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 42.4
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.001,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 43.3
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.0009,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": 0.9896,
+      "test_baseline_top1": 0.2656,
+      "elapsed_s": 44.7
+    },
+    {
+      "epoch": 26,
+      "train_loss": 0.0009,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 45.6
+    },
+    {
+      "epoch": 27,
+      "train_loss": 0.0008,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 46.5
+    },
+    {
+      "epoch": 28,
+      "train_loss": 0.0008,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 47.4
+    },
+    {
+      "epoch": 29,
+      "train_loss": 0.0007,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 48.3
+    },
+    {
+      "epoch": 30,
+      "train_loss": 0.0007,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": 0.9896,
+      "test_baseline_top1": 0.2656,
+      "elapsed_s": 49.9
+    },
+    {
+      "epoch": 31,
+      "train_loss": 0.0006,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 50.8
+    },
+    {
+      "epoch": 32,
+      "train_loss": 0.0006,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 51.7
+    },
+    {
+      "epoch": 33,
+      "train_loss": 0.0006,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 52.6
+    },
+    {
+      "epoch": 34,
+      "train_loss": 0.0005,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 53.5
+    },
+    {
+      "epoch": 35,
+      "train_loss": 0.0005,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": 0.9896,
+      "test_baseline_top1": 0.2656,
+      "elapsed_s": 54.9
+    },
+    {
+      "epoch": 36,
+      "train_loss": 0.0005,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 55.8
+    },
+    {
+      "epoch": 37,
+      "train_loss": 0.0005,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 56.6
+    },
+    {
+      "epoch": 38,
+      "train_loss": 0.0005,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 57.5
+    },
+    {
+      "epoch": 39,
+      "train_loss": 0.0004,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": null,
+      "test_baseline_top1": null,
+      "elapsed_s": 58.4
+    },
+    {
+      "epoch": 40,
+      "train_loss": 0.0004,
+      "val_memory_top1": 1.0,
+      "val_baseline_top1": 0.25,
+      "test_memory_top1": 0.9896,
+      "test_baseline_top1": 0.2656,
+      "elapsed_s": 59.8
+    }
+  ],
+  "notes": [
+    "Frozen 8k CortexLM (13.87M) + trainable gated memory bank (~0.62M params incl. low-rank vocab readout).",
+    "Fact chunk A is outside the last-256-token baseline window; baseline sees only filler tail + query.",
+    "Val/test use an unseen wording template ('For NAME, ...') vs train possessive template.",
+    "Test uses unseen books, unseen names/object pools and an unseen wording template; answer-token vocabulary is shared across splits (memory-carry task, not lexical generalization).",
+    "Synthetic key-value recall task; not a general long-context language modeling result."
+  ]
+}

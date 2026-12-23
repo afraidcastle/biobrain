@@ -36,21 +36,21 @@ site: `docs/` (GitHub Pages-ready; publish from `main` → `/docs`).
   and no-note .20–.25 / 2.35–2.41; decoy/recent/salient controls .217–.25; retrieval gold-in-note **1.000**. By kind
   (D/E): single **.806**, hard-distractor **.833**, multi-hop .333/.500 (weak — honest). KV cache exact equivalence
   (max logit diff 1.81e-5, greedy match) but 0.93–0.99× greedy-microbenchmark (launch-bound at 33M/110 tokens); cache
-  4.39 MB. Wired opt-in as `/own wm on|off|status|clear` in `chat.py`; 145 tests OK.
+  4.39 MB. Wired opt-in as `/own wm on|off|status|clear` in `chat.py`; 157 tests OK.
 - **Reward/neuromod × working-memory buffer wired + tested** (`WorkingMemoryBuffer.feedback`, `working_memory_reward_eval.py`,
   `/own wm reward good|bad`): per-note utility eligibility trace + `MixedNeuromod` (dopamine/cortisol) coupling. Positive/negative
   feedback credits/debits the last retrieved notes and weights BM25/salient ranking; low accuracy raises cortisol / lowers effective
   dopamine → stricter cutoff + fewer active notes; static behavior is unchanged until the first feedback event (no-harm check).
   Synthetic ambiguous-retrieval feedback test: static **0.00**, reward-coupled **0.90** (first success ep 3, 2nd half 1.00),
   inverted-feedback control 0.00; neuromod schedule cortisol .15→1.0→0.0, cutoff .80→.98→.80. Chat reward flow smoke-tested
-  (note injected, `credited_orders=[0]`, neuro state updated); **145 tests OK**.
+  (note injected, `credited_orders=[0]`, neuro state updated); **157 tests OK**.
 - **Two-step/scratchpad readout for multi-hop** (`evidence_aligned_query`, `evidence_copy_index`; eval policies
   `bm25_scratchpad`, `bm25_scratchpad_copy`): alignment-only retargets the query prefix to the retrieved relation
   sentence (`Clara's map opens the` → `The map opens the`); multi-hop top-1 D **.333→.417**, E **.500→.500**, overall
   D .717→.733 / E .750→.750 (small NLL gain). Adding an **extractive copy/pointer** from the aligned evidence
   continuation solves the planted-fact benchmark **60/60** (single/hard/multihop all 1.0; NLL ~.0018; copy_used 1.0).
   Honest scope: this is verbatim copy from a synthetic evidence sentence, not model reasoning — an upper-bound readout
-  scaffold that would need a learned copy head / paraphrase tests for real generality. 145 tests OK.
+  scaffold that would need a learned copy head / paraphrase tests for real generality. 157 tests OK.
 - **Learned copy/pointer head + harder multi-hop readout suite** (`copy_pointer_head.py`,
   `working_memory_hard_eval.py`, `working_memory_hard_results.json`, `working_memory_hard_tasks.jsonl`): 15-feature
   pointer reranker (409 params, listwise CE) trained on 144 tasks from 3 train books (8 train templates), validated on
@@ -60,9 +60,32 @@ site: `docs/` (GitHub Pages-ready; publish from `main` → `/docs`).
   paraphrase / lure single / lure multi / lure phrase / role-binding all 1.0); train/val 1.000; checkpoint
   `runs/metal_16k/copy_pointer_head.pt`. Honest scope: readout-level synthetic benchmark with evidence supplied; no
   cortex weights changed; feature-based alignment/copy reranker, not a token-level pointer over arbitrary text.
-- **Working memory status**: explicit parameter-free buffer now works for >256 reading; learned recurrent /
-  memory-token state still not built; architecture priority 4 ~35–40% (consolidation ~50–60%). Corrected 10× general
-  cloze remains null (`158/280`, p=1.0).
+- **Pointer readout path + LM-level hard benchmark** (`WorkingMemoryBuffer.readout`, hybrid scores in
+  `copy_pointer_head.py`, chat `/own wm pick <query> :: <a> | <b> ...`, `working_memory_lm_eval.py`,
+  `working_memory_lm_results.json`): base 16k cortex on 216 unseen hard tasks gets **.2685** without a note and
+  **.4306** with a note; learned pointer **1.0000**; hybrid LM+pointer alpha tuned on val selected **1.0 (pointer
+  only)**, so hybrid = 1.0000. Chat smoke verified `/own wm pick` retrieved note and chose `village`.
+- **Token-level span pointer (open-ended, no candidates)** (`span_pointer.py`, `span_pointer_eval.py`,
+  `span_pointer_results.json`, `span_pointer_tasks.jsonl`): 18 token features + 674-param start/end MLP; 288 unseen
+  test tasks from 6 unseen books with disjoint vocab/templates. Exact span: learned **.7917** vs fixed copy-length
+  rules **.5625**; by kind: unseen single/phrase/number/lure **1.000**, negation **.4583**, deeper bridge chain
+  **.2917** (honest remaining failures).
+- **Learned gated in-cortex memory state at 8k** (`memory_state.py`, `memory_state_train.py`,
+  `memory_state_results.json`, `runs/rental_8k/memory_state.pt`): **628,048 trainable params** (<1M) on frozen
+  13.87M 8k CortexLM; >256-token stream where baseline last-256 window cannot see the early fact chunk. On 192
+  unseen test tasks (unseen books/names/objects/template, shared answer tokens): **.9896** vs no-state **.2656**;
+  train/val 1.000; zero-state wrapper equivalence 0.0, fast-vs-full wrapper 0.0. Honest scope: synthetic key-value
+  recall, state written on fact chunk and carried through filler, shared answer vocab, low-rank vocab readout.
+- **Reward/utility pointer feedback + pointer-teacher LoRA consolidation** (`working_memory_reward_pointer_eval.py`,
+  `working_memory_consolidation.py`): reward utility separated clean (+1) vs noisy-label (−1) train tasks; reward
+  weighted sample weighting added, but clean test 1.0 in both rounds (ceiling effect; noisy train 0.0). Pointer
+  teacher traces (144 train successes) into last-2-layer rank-16 LoRA (98,304 params): two stronger runs rejected by
+  the retention guard (val NLL +0.0118 / +0.0303); accepted 20-step replay-heavy run val NLL delta **−0.0005**,
+  held-out test top-1 **.4306→.4306**, gold mean log-prob **−5.9219→−5.8593** (+0.0626); adapter saved
+  `runs/metal_16k/pointer_teacher_lora.pt`. Honest scope: modest consolidation signal, no top-1 gain yet.
+- **Working memory status**: explicit parameter-free buffer + learned pointer readout + token-span pointer + 8k
+  learned memory-state prototype exist; architecture priority 4 **~50–55%** (consolidation ~50–60%, still short of
+  general >256 language modeling). Corrected 10× general cloze remains null (`158/280`, p=1.0).
 
 ---
 
@@ -593,7 +616,7 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    retrieval gold-in-note 100%. By kind (D/E): single **.8056**, hard-distractor **.8333**, multi-hop .3333/.5000
    (weak). KV cache equivalence max |Δlogit| 1.81e-5, greedy match true; greedy speed 0.93–0.99× (slower: 33M/110-token
    microbenchmark is launch-bound, cache copies 4.39 MB). Wired as opt-in `/own wm on|off|status|clear` in `chat.py`
-   (observes chat/read text, injects BM25 notes into `/own gen` and raw chat); 145 tests OK. Still missing: learned
+   (observes chat/read text, injects BM25 notes into `/own gen` and raw chat); 157 tests OK. Still missing: learned
    recurrent/memory-token state inside the cortex; multi-hop readout (weak) is the clear next target.
    **Reward + neuromod coupling** (`WorkingMemoryBuffer.feedback`, `working_memory_reward_eval.py`): per-note utility
    eligibility trace (`utility += lr * outcome`, clipped [-1,1]) now weights BM25/salient ranking; feedback also drives
@@ -605,7 +628,7 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    inverted-feedback control **0.00**. Low-accuracy schedule (12 events) cortisol **.15→1.0**, effective cutoff
    **.80→.98**, max_notes 3→1; recovery (30 events) cortisol **→0.0**, cutoff **→.80**. Chat: `/own wm reward good|bad`
    credits/debits the last retrieved notes and updates neuromod state; smoke-tested (note injected, credited [0],
-   feedback_events 1). 145 tests OK. Honest scope: synthetic feedback mechanism check — no LM weights changed; multi-hop
+   feedback_events 1). 157 tests OK. Honest scope: synthetic feedback mechanism check — no LM weights changed; multi-hop
    readout of the static benchmark is still weak (.333/.500), and reward utility could ossify misattributed notes.
    **Two-step/scratchpad readout (tried)**: `evidence_aligned_query` aligns the query suffix to the retrieved evidence
    sentence and rewrites the completion prefix (`Clara's map opens the` → `The map opens the`); alignment-only improves
@@ -614,7 +637,7 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    top-1 (single/hard/multihop all 1.0; NLL .0017/.0018; copy used 100%). Honest interpretation: the copy channel is
    an upper-bound verbatim-readout scaffold on synthetic planted facts, not a reasoning win; the base cortex still
    ignores even a verbatim note when candidate token priors are strong, and real multi-hop/paraphrase would need a
-   learned copy/pointer head. 145 tests OK.
+   learned copy/pointer head. 157 tests OK.
    **Learned copy/pointer head + hard readout suite (done)**: `copy_pointer_head.py` implements a 15-feature
    evidence-alignment/copy feature extractor and a tiny 15→24→1 MLP (409 params) trained listwise over 4 candidate
    choices. Train/val/test split by books AND disjoint lexical pools (train/val names/objects/places/phrases never in
@@ -623,9 +646,24 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    alignment and copy features. Dataset: 144 train + 48 val + 216 test tasks (6 unseen test books, 6 unseen test
    templates). Test top-1: rule_copy **.6667**, heuristic_overlap **.5417**, learned_pointer **1.0000** (all six unseen
    test kinds 1.0; train/val 1.0; val NLL ~0). Checkpoint saved at `runs/metal_16k/copy_pointer_head.pt` (8 KB);
-   artifacts `working_memory_hard_results.json`, `working_memory_hard_tasks.jsonl`; 145 tests OK. Honest scope:
+   artifacts `working_memory_hard_results.json`, `working_memory_hard_tasks.jsonl`; 157 tests OK. Honest scope:
    readout-level synthetic benchmark with evidence supplied, no cortex weights trained; the head is a learned
    alignment/copy reranker, not a token-level pointer into arbitrary prose and not a general reasoning claim.
+   **Readout path + harder open-ended + state + consolidation (done)**: `WorkingMemoryBuffer.readout` and chat
+   `/own wm pick <query> :: <a> | <b> ...` now use the learned pointer head (hybrid LM+pointer score supported);
+   smoke test chose `village` from a retrieved note. LM-level hard benchmark (`working_memory_lm_eval.py`, 216 unseen
+   test tasks): base LM no-note **.2685**, with-note **.4306**, pointer **1.0000**, hybrid val-selected alpha=1.0
+   (pointer only) **1.0000**. Token-level span pointer (`span_pointer.py`, 674 params, 18 features, 288 unseen test
+   tasks): exact span **.7917** vs fixed-length rule **.5625**; solves unseen single/phrase/number/lure 1.0, fails
+   negation .4583 and deeper bridge .2917 — clear next target for deeper composition. Learned 8k in-cortex memory
+   state (`memory_state.py`, **628,048 params** on frozen 13.87M 8k cortex): >256 stream (fact chunk outside last-256
+   baseline), 192 unseen test tasks **.9896** vs baseline **.2656**, train/val 1.0, zero-state and fast/full wrapper
+   equivalence ~0; caveats: synthetic key-value recall, write on fact chunk only, shared answer vocabulary, low-rank
+   readout. Reward/utility pointer weighting (`working_memory_reward_pointer_eval.py`): clean utility +1, noisy-label
+   −1; sample-weighting added; held-out test at 1.0 ceiling both rounds (no measured gain; honest negative). Pointer
+   teacher→last-2-layer rank-16 LoRA (`working_memory_consolidation.py`, 98,304 params): two long runs rejected by
+   retention guard (+.0118/+ .0303 val NLL); replay-heavy 20-step run accepted (val NLL delta **−.0005**, test top-1
+   .4306→.4306, gold logprob −5.9219→−5.8593, +.0626), adapter `runs/metal_16k/pointer_teacher_lora.pt`. 157 tests OK.
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage

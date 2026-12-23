@@ -1,0 +1,57 @@
+{
+  "schema": "working_memory_consolidation_v1",
+  "created_utc": "2026-12-23T01:56:40Z",
+  "elapsed_seconds": 27.58,
+  "device": "cuda",
+  "base_checkpoint": "runs\\abl_16k_fullkv_gelu_full\\best.pt",
+  "teacher_pointer_head": "runs\\metal_16k\\copy_pointer_head.pt",
+  "teacher_traces": 144,
+  "lora": {
+    "layers": 2,
+    "rank": 16,
+    "modules": 4,
+    "params": 98304,
+    "steps": 20,
+    "steps_run": 20,
+    "lr": 0.0001,
+    "anchor": 0.01,
+    "batch_trace": 1,
+    "batch_replay": 3,
+    "stopped_early_time_cap": false
+  },
+  "retention_guard": {
+    "val_tokens": 2048,
+    "before_nll": 3.8438,
+    "after_nll": 3.8433,
+    "delta_nll": -0.0005,
+    "tolerance": 0.01,
+    "accepted": true,
+    "rolled_back": false
+  },
+  "test_eval": {
+    "n": 72,
+    "before": {
+      "n": 72,
+      "top1": 0.4306,
+      "gold_mean_logprob": -5.9219
+    },
+    "after": {
+      "n": 72,
+      "top1": 0.4306,
+      "gold_mean_logprob": -5.8593
+    },
+    "after_raw_before_rollback": null,
+    "top1_delta": 0.0,
+    "gold_logprob_delta": 0.0626
+  },
+  "adapter_path": "runs\\metal_16k\\pointer_teacher_lora.pt",
+  "adapter_sha256": "9c7429458a4078346666429fbfa691d127d54501c061219b578fd8a4ebbedc4a",
+  "trace_loss_first": 10.34375,
+  "trace_loss_last10": 8.5984,
+  "notes": [
+    "Teacher traces are pointer-head successes on hard TRAIN tasks only; test tasks are never trained on.",
+    "Last-2-layer rank-16 LoRA; frozen base cortex; pointer head itself is unchanged.",
+    "Retention guard: val NLL delta must be <= tolerance; otherwise adapters roll back to zero (identity).",
+    "This tests whether readout-level pointer traces transfer into frozen-cortex LM weights; a modest or null result is an honest finding."
+  ]
+}

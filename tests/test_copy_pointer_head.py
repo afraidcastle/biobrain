@@ -14,14 +14,17 @@ from copy_pointer_head import (
     FEATURE_DIM,
     FEATURE_NAMES,
     PointerHead,
+    combine_candidate_scores,
     exact_copy_candidate_index,
     extract_pointer_features,
     extract_task_features,
     load_pointer_head,
     predict_with_head,
+    readout_choice,
     save_pointer_head,
     train_pointer_head,
 )
+from working_memory import WorkingMemoryBuffer
 import working_memory_hard_eval as H
 
 
@@ -139,6 +142,57 @@ class TestPointerHead(unittest.TestCase):
                 tasks[0]["candidates"])[0], pred)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_reward_sample_weights_train(self):
+        tasks = []
+        for i in range(10):
+            note = (f"For Name{i}, the key opens the chest. "
+                    f"For Name{i}, the key was seen near the box.")
+            tasks.append({"query": f"Name{i}'s key opens the",
+                          "note": note,
+                          "candidates": ["box", "chest", "gate", "wall"],
+                          "answer": 1})
+            t = tasks[-1]
+            t["features"] = extract_task_features(t)
+        head, mean, std, stats = train_pointer_head(
+            tasks, tasks, hidden=8, epochs=30, lr=0.05,
+            sample_weights=[1.0] * len(tasks))
+        self.assertGreaterEqual(stats["train"]["top1"], 0.8)
+        with self.assertRaises(ValueError):
+            train_pointer_head(tasks, tasks, hidden=8, epochs=2,
+                               sample_weights=[1.0])
+
+    def test_hybrid_and_buffer_readout_api(self):
+        # train tiny head
+        tasks = []
+        for i in range(8):
+            t = {"query": "Clara's map opens the",
+                 "note": "Clara keeps the map. The map opens the village.",
+                 "candidates": ["box", "village", "garden", "room"],
+                 "answer": 1}
+            t["features"] = extract_task_features(t)
+            tasks.append(t)
+        head, mean, std, _ = train_pointer_head(
+            tasks, tasks, hidden=8, epochs=30, lr=0.05)
+        from tests.test_working_memory import DummyTok
+        buf = WorkingMemoryBuffer(DummyTok.encode, DummyTok.decode,
+                                  budget_tokens=56, max_notes=3)
+        buf.observe("Clara keeps the map. The map opens the village.")
+        res = buf.readout("Clara's map opens the", ["box", "village", "garden", "room"],
+                          head, mean, std)
+        self.assertEqual(res["candidate"], "village")
+        self.assertEqual(res["index"], 1)
+        self.assertIn("scores", res)
+        # Hybrid score combination is standardized; alpha=1 equals pointer z-scores.
+        ps = [0.1, 0.9, 0.2, 0.4]
+        lm = [-2.0, -1.0, -3.0, -1.5]
+        h = combine_candidate_scores(ps, lm_scores=lm, alpha=0.5)
+        self.assertEqual(len(h), 4)
+        self.assertEqual(max(range(4), key=lambda i: h[i]), 1)
+        chosen, info = readout_choice(head, mean, std, tasks[0]["query"],
+                                      tasks[0]["note"], tasks[0]["candidates"],
+                                      lm_scores=[0.0, 0.0, 0.0, 0.0], alpha=1.0)
+        self.assertEqual(chosen, 1)
 
 
 class TestHardBenchmark(unittest.TestCase):
