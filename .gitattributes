@@ -1,0 +1,2 @@
+# Keep the large frozen JSONL task file byte-exact (LF) so its recorded sha256 survives checkout.
+general_semantics_tasks.jsonl -text

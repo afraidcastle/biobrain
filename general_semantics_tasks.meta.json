@@ -1,0 +1,143 @@
+{
+ "suite": "general_semantics_v1",
+ "tasks_sha256": "d427378d7d3525d5145d4fb91984acab7837e7a4a6f578b94b44c7b19ce0195c",
+ "counts": {
+  "cloze_open": 144,
+  "cloze_mc": 144,
+  "paraphrase": 144,
+  "lm_block": 12
+ },
+ "n_tasks": 444,
+ "config_sha256": "f784d77c5f83dc363cac9c1f3ccce8ed4d5a4f902afcf08f25e47196f2793946",
+ "tokenizer_sha256": "dadd4e5a473a2df782ec92e82b011013e531da120a3acbd59209a97006452110",
+ "books": [
+  {
+   "id": 24,
+   "book": "pg24",
+   "title": "O Pioneers!",
+   "author": "Cather, Willa",
+   "url": "https://www.gutenberg.org/cache/epub/24/pg24.txt",
+   "clean_title": "O Pioneers!",
+   "raw_sha256": "0bc23f5b916792d8dbefac034c2fbf06810ff82b1e780a393d61f1c7a69fcfd3",
+   "clean_sha256": "ef7d715e5a853a0679f8dadec94e6a1f7aaad6c9ee118b7ed84f534c84831b11",
+   "clean_chars": 299525,
+   "tokens": 80375,
+   "pg_markers": true
+  },
+  {
+   "id": 82,
+   "book": "pg82",
+   "title": "Ivanhoe: A Romance",
+   "author": "Scott, Walter",
+   "url": "https://www.gutenberg.org/cache/epub/82/pg82.txt",
+   "clean_title": "Ivanhoe: A Romance",
+   "raw_sha256": "188187a4af0956b01ccb0a9f8fb50587ffa4fca0b2d12d8ff5a82fc6f05f15e0",
+   "clean_sha256": "a8ecef0a5cb7bd3e303f7ef8a18f7e8d3c0bc59852dc6deb452c24c7d4e91257",
+   "clean_chars": 1103246,
+   "tokens": 291341,
+   "pg_markers": true
+  },
+  {
+   "id": 121,
+   "book": "pg121",
+   "title": "Northanger Abbey",
+   "author": "Austen, Jane",
+   "url": "https://www.gutenberg.org/cache/epub/121/pg121.txt",
+   "clean_title": "Northanger Abbey",
+   "raw_sha256": "273d7d35f8cc0286812bdb26ccc17f362b4f2d0d69a2ec96ca403fac8505b709",
+   "clean_sha256": "02c9ec751899b808dc1822196cc7dc3ef0245b25b0b438d19f48b3f7b503b9bb",
+   "clean_chars": 433603,
+   "tokens": 107715,
+   "pg_markers": true
+  },
+  {
+   "id": 144,
+   "book": "pg144",
+   "title": "The Voyage Out",
+   "author": "Woolf, Virginia",
+   "url": "https://www.gutenberg.org/cache/epub/144/pg144.txt",
+   "clean_title": "The Voyage Out",
+   "raw_sha256": "c54be5a6ce683b41c070f3e5727bcbbb3be5938cc8be339711c110ba4ae63858",
+   "clean_sha256": "b0f4b854fe2b7acd1b3c79c85a2934c4b9ad48cd109764ae3b73527ff4ee6dc3",
+   "clean_chars": 763960,
+   "tokens": 199180,
+   "pg_markers": true
+  },
+  {
+   "id": 62,
+   "book": "pg62",
+   "title": "A Princess of Mars",
+   "author": "Burroughs, Edgar Rice",
+   "url": "https://www.gutenberg.org/cache/epub/62/pg62.txt",
+   "clean_title": "A princess of Mars",
+   "raw_sha256": "d35d09d2b9b7691822909636085c6a01903bae375e51ee10b45377021b122b66",
+   "clean_sha256": "8a11ec94f91c84dd9bf138d02e01cfbb524deae451900389c1e9a149590d3d8e",
+   "clean_chars": 370920,
+   "tokens": 93424,
+   "pg_markers": true
+  },
+  {
+   "id": 165,
+   "book": "pg165",
+   "title": "McTeague: A Story of San Francisco",
+   "author": "Norris, Frank",
+   "url": "https://www.gutenberg.org/cache/epub/165/pg165.txt",
+   "clean_title": "McTeague: A Story of San Francisco",
+   "raw_sha256": "8a6d157190da426705691d0c861c78fc3bdc1a1933f3c2aa9f4834ef12a6cae1",
+   "clean_sha256": "7f9d013b4c738f8aefb859fe76b0a1867b471ee6ae090684f8c1abc78b006b54",
+   "clean_chars": 636586,
+   "tokens": 174708,
+   "pg_markers": true
+  }
+ ],
+ "leakage": {
+  "method": "16-token shingle 64-bit polynomial hash overlap vs corpus_v2 v2_16k train+val+stream",
+  "corpus_tokens": 51640161,
+  "corpus_windows": 51639891,
+  "books": {
+   "pg24": {
+    "windows": 80360,
+    "matched": 10,
+    "rate": 0.000124
+   },
+   "pg82": {
+    "windows": 291326,
+    "matched": 259,
+    "rate": 0.000889
+   },
+   "pg121": {
+    "windows": 107700,
+    "matched": 0,
+    "rate": 0.0
+   },
+   "pg144": {
+    "windows": 199165,
+    "matched": 108,
+    "rate": 0.000542
+   },
+   "pg62": {
+    "windows": 93409,
+    "matched": 0,
+    "rate": 0.0
+   },
+   "pg165": {
+    "windows": 174693,
+    "matched": 1,
+    "rate": 6e-06
+   }
+  },
+  "total_windows": 946653,
+  "matched": 378,
+  "rate": 0.000399
+ },
+ "code_sha256": {
+  "general_semantics.py": "c09fdc3fdd79b2cfb91b70ba889a862f79d81a707b041d5da186ea8f53deeeac",
+  "build_general_semantics.py": "4af57596feaf4ca24f3f801804d01b4fa986f78a9f9fe6588bbf390c455023e7"
+ },
+ "unique_golds": 144,
+ "files_untouched": [
+  "eval_x10_tasks.jsonl",
+  "eval_x10_tasks.meta.json",
+  "configs/x10_eval_splits.json"
+ ]
+}

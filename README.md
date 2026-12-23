@@ -517,6 +517,52 @@ Next prototype steps: (a) extend `arch_v2` to ctx 512 and train longer at 35M wi
 - **Not yet measured/optimized:** power per token, KV-cache incremental decoding, quantization (bf16/int8/4-bit),
   batched generation. These are straightforward efficiency wins.
 
+### Frozen general-semantics suite v1 (`general_semantics_*`, 2026-12-23)
+
+Addresses roadmap gap **#3 Measurement**: frozen held-out general-semantics benchmark built from
+natural text with **no shared answer pool** and **no generic query template**
+(`general_semantics_protocol.md` is the authoritative protocol; all files frozen + sha-checked).
+
+- **Unseen split**: the requested Gutenberg ids `[11,16,35,41,46,55]` are all in `corpus_v2`
+  **train** (not held out), so six fresh English Gutenberg books were downloaded that appear in no
+  corpus split/raw cache: `pg24` O Pioneers!, `pg82` Ivanhoe, `pg121` Northanger Abbey, `pg144` The
+  Voyage Out, `pg62` A Princess of Mars, `pg165` McTeague (`data/general_semantics_books/`, raw
+  sha256 in meta). 16-token shingle overlap vs `corpus_v2/v2_16k` train+val+stream = **0.0399%**
+  (378/946,653 windows, boilerplate-level).
+- **Tasks** (`general_semantics_tasks.jsonl`, 444, seed 20261223, token-aligned on the 16k BPE):
+  `cloze_open` 144 (bare natural continuation, arbitrary 1–3-token span answers, **144 unique gold
+  words**, prompts 20–169 tokens, 63 prepend previous sentence), `cloze_mc` 144 (same items, 4
+  options; distractors from the SAME unseen book, token-length matched, 106/144 follow the same
+  left word elsewhere in the book, 38 fallback random book vocab), `paraphrase` 144 (72 items × two
+  unseen question templates A/B), `lm_block` 12 (2 × 1024-token mid-book blocks for BPB/top-1).
+- **Frozen legacy baseline kept untouched**: corrected 10× natural cloze `eval_x10_tasks.jsonl`
+  (sha256 `981a539d…`), recorded NULL: base **158/280 = .5643**, memory-gated **158/280 = .5643**
+  (p=1.0, CI [−.0143, .0143]), LOBO 156, unseen 92→93/180.
+- **Baseline pass** (`general_semantics_baseline_results.json`; eval 124 s GPU incl. load; checkpoint
+  + LoRA sha in provenance; all baselines report Wilson CI, McNemar, 2,000-resample book-cluster
+  bootstrap CI, MDE):
+  - `base_lm` (33.7M GELU 16k + sleep LoRA; == last-256 truncated since ctx=256): `cloze_open`
+    span-exact **4/144 = 2.78%**, NLL/token **6.418**; `cloze_mc` **104/144 = 72.2%** (per book
+    58–79%); `lm_block` **BPB 1.3507**, top-1 **32.95%**; `paraphrase` **0/144**, NLL 11.56.
+  - bigram / trigram (Witten-Bell fit on 12M `v2_16k/train.bin` tokens): open 0% / 1.39%, NLL 8.26 /
+    8.25; MC 38.9% / 46.5%; lm_block BPB 1.938 / 1.883, top-1 15.7% / 20.4%.
+  - `bm25_note` vs `shuffled_memory` (note slot, gold-word sentences excluded): MC **71.5%** vs
+    **70.8%** (both ≈ base 72.2%, CIs span 0); open NLL 6.166 vs 6.202 (both ~−0.2 nats vs base,
+    shuffled nearly as much as BM25) → **no retrieval-specific memory benefit yet**; treat note
+    NLL shifts as domain/position priming, not memory.
+  - `oracle_context` (left + right context fill-in-the-blank ceiling, MC only): **86.1% (124/144)
+    = +13.9 pp over base** → real readout headroom if a mechanism supplies context; per-task rows
+    carry oracle correctness.
+  - Paraphrase templates floor the raw-text LM (0%, NLL 11.56, A/B agreement 1.0) → honest negative /
+    template-brittleness control (no instruction following at 33.7M raw-text cortex).
+- Files: `general_semantics.py` (shared utils: books, token-aligned sentences, BM25, TokenNGram,
+  stats), `build_general_semantics.py` (`--check` reproduces frozen file byte-identically),
+  `eval_general_semantics.py` (all baselines/controls), `configs/general_semantics_suite.json`,
+  `general_semantics_tasks.meta.json`, `general_semantics_baseline_results.json`,
+  `tests/test_general_semantics.py` (17 tests + 1 slow opt-in; 180 total tests pass).
+- Next card (`t_813d5bba`): use this frozen suite for retrieval/readout/representation diagnosis
+  (in-store vs unseen-context vs shuffled memory, TokenBridgeStore transfer, oracle headroom).
+
 ### Beyond parameter scaling — prioritized non-parameter roadmap (start here)
 Scaling parameters is only one lever; the current evidence points to the following higher-leverage work at the
 same 33.7M size (parameter scaling remains a later controlled rung):
@@ -706,7 +752,11 @@ same 33.7M size (parameter scaling remains a later controlled rung):
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage
-   (53/280), statistical power; make improvements falsifiable before scaling.
+   (53/280), statistical power; make improvements falsifiable before scaling. **Frozen general-semantics
+   suite v1 now exists** (`general_semantics_tasks.jsonl`, 6 fresh unseen books, 144 unique arbitrary-answer
+   spans, no shared pool/template; base MC 72.2% / open 2.78% / oracle ceiling 86.1% / BPB 1.351; see
+   `general_semantics_protocol.md`); use it — not synthetic early-fact or the mutated 10× set — as the
+   general-semantics ruler.
 4. **Task/post-training** — richer synthetic tasks, scratchpad/STaR, propose→verify, retention-safe multi-task
    adapters; arith_mcq task expert only .267 vs .200 base, sort .867 vs .733.
 5. **Inference efficiency** — KV-cache decoding, quantization/4-bit, batching, faster attention; ~24 tok/s naive.
@@ -784,6 +834,7 @@ python train_cortex.py --config configs/rental_8k.json
 ```
 
 Key files: `corpus_v2.py`, `tokenize_v2.py`, `train_cortex.py` (`configs/`), `benchmark_v2.py`,
+`general_semantics.py` / `build_general_semantics.py` / `eval_general_semantics.py` (frozen general-semantics suite v1),
 `cortex_v2.py`, `migrate_cortex.py`, `lora_sleep.py`, `verifier.py`, `tasks_v1.py`, `think_eval.py`,
 `live.py`, `confidence.py`, `chat.py`, `RENTAL_RUNBOOK.md`, `lab_log.jsonl`, `lab_state.json`.
 See `bio-brain-project` skill for module map, invariants and hard-won gotchas.

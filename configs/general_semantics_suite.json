@@ -1,0 +1,221 @@
+{
+ "suite": "general_semantics_v1",
+ "version": 1,
+ "seed": 20261223,
+ "tokenizer": {
+  "path": "corpus_v2/bpe_16k.json",
+  "sha256": "dadd4e5a473a2df782ec92e82b011013e531da120a3acbd59209a97006452110",
+  "vocab_size": 16384
+ },
+ "cortex_checkpoint": {
+  "path": "runs\\abl_16k_fullkv_gelu_full\\best.pt",
+  "sha256": "9ccb5a81e314582152def9ac11abdd6d3d719d9ac2f2a2698d720cd0d9b578c8"
+ },
+ "unseen_split": {
+  "description": "6 English Project Gutenberg books downloaded fresh for this suite; none of their ids appear in corpus_v2 (train/val/stream) or data/gutenberg_raw.",
+  "requested_ids_in_train_split": [
+   11,
+   16,
+   35,
+   41,
+   46,
+   55
+  ],
+  "requested_ids_note": "pg11/16/35/41/46/55 are all in the corpus_v2 TRAIN split of the 16k cortex, so they are NOT held out; a fresh unseen split was used instead.",
+  "books": [
+   {
+    "id": 24,
+    "book": "pg24",
+    "title": "O Pioneers!",
+    "author": "Cather, Willa",
+    "url": "https://www.gutenberg.org/cache/epub/24/pg24.txt",
+    "clean_title": "O Pioneers!",
+    "raw_sha256": "0bc23f5b916792d8dbefac034c2fbf06810ff82b1e780a393d61f1c7a69fcfd3",
+    "clean_sha256": "ef7d715e5a853a0679f8dadec94e6a1f7aaad6c9ee118b7ed84f534c84831b11",
+    "clean_chars": 299525,
+    "tokens": 80375,
+    "pg_markers": true
+   },
+   {
+    "id": 82,
+    "book": "pg82",
+    "title": "Ivanhoe: A Romance",
+    "author": "Scott, Walter",
+    "url": "https://www.gutenberg.org/cache/epub/82/pg82.txt",
+    "clean_title": "Ivanhoe: A Romance",
+    "raw_sha256": "188187a4af0956b01ccb0a9f8fb50587ffa4fca0b2d12d8ff5a82fc6f05f15e0",
+    "clean_sha256": "a8ecef0a5cb7bd3e303f7ef8a18f7e8d3c0bc59852dc6deb452c24c7d4e91257",
+    "clean_chars": 1103246,
+    "tokens": 291341,
+    "pg_markers": true
+   },
+   {
+    "id": 121,
+    "book": "pg121",
+    "title": "Northanger Abbey",
+    "author": "Austen, Jane",
+    "url": "https://www.gutenberg.org/cache/epub/121/pg121.txt",
+    "clean_title": "Northanger Abbey",
+    "raw_sha256": "273d7d35f8cc0286812bdb26ccc17f362b4f2d0d69a2ec96ca403fac8505b709",
+    "clean_sha256": "02c9ec751899b808dc1822196cc7dc3ef0245b25b0b438d19f48b3f7b503b9bb",
+    "clean_chars": 433603,
+    "tokens": 107715,
+    "pg_markers": true
+   },
+   {
+    "id": 144,
+    "book": "pg144",
+    "title": "The Voyage Out",
+    "author": "Woolf, Virginia",
+    "url": "https://www.gutenberg.org/cache/epub/144/pg144.txt",
+    "clean_title": "The Voyage Out",
+    "raw_sha256": "c54be5a6ce683b41c070f3e5727bcbbb3be5938cc8be339711c110ba4ae63858",
+    "clean_sha256": "b0f4b854fe2b7acd1b3c79c85a2934c4b9ad48cd109764ae3b73527ff4ee6dc3",
+    "clean_chars": 763960,
+    "tokens": 199180,
+    "pg_markers": true
+   },
+   {
+    "id": 62,
+    "book": "pg62",
+    "title": "A Princess of Mars",
+    "author": "Burroughs, Edgar Rice",
+    "url": "https://www.gutenberg.org/cache/epub/62/pg62.txt",
+    "clean_title": "A princess of Mars",
+    "raw_sha256": "d35d09d2b9b7691822909636085c6a01903bae375e51ee10b45377021b122b66",
+    "clean_sha256": "8a11ec94f91c84dd9bf138d02e01cfbb524deae451900389c1e9a149590d3d8e",
+    "clean_chars": 370920,
+    "tokens": 93424,
+    "pg_markers": true
+   },
+   {
+    "id": 165,
+    "book": "pg165",
+    "title": "McTeague: A Story of San Francisco",
+    "author": "Norris, Frank",
+    "url": "https://www.gutenberg.org/cache/epub/165/pg165.txt",
+    "clean_title": "McTeague: A Story of San Francisco",
+    "raw_sha256": "8a6d157190da426705691d0c861c78fc3bdc1a1933f3c2aa9f4834ef12a6cae1",
+    "clean_sha256": "7f9d013b4c738f8aefb859fe76b0a1867b471ee6ae090684f8c1abc78b006b54",
+    "clean_chars": 636586,
+    "tokens": 174708,
+    "pg_markers": true
+   }
+  ]
+ },
+ "task_params": {
+  "items_per_book": 24,
+  "paraphrase_per_book": 12,
+  "lm_block_tokens": 1024,
+  "lm_blocks_per_book": 2,
+  "lm_ctx": 256,
+  "prompt_max_tokens": 180,
+  "min_prompt_tokens": 20,
+  "max_answer_tokens": 3,
+  "min_word_len": 5,
+  "selection": "deterministic per-book RNG seeded f'{SEED}:{book_id}'; target content words lowercase ASCII alpha >=5 chars not in STOP; unique gold word across the suite; prompt must contain >=6 words, never contain the gold word; token-exact boundary + contiguous-in-book check",
+  "paraphrase_templates": {
+   "A": "Question: Which word most naturally completes this passage?\nPassage: \"{prefix} ____\"\nAnswer:",
+   "B": "Question: Fill in the missing word in the sentence below.\nSentence: \"{prefix} ____\"\nAnswer:"
+  },
+  "caveats": [
+   "paraphrase split = two UNSEEN question-wrapper rewordings of the same cloze targets (template robustness), not synonym paraphrase and not a reading-comprehension QA set;",
+   "natural cloze is next-word prediction in held-out prose (no world-knowledge or multi-hop reasoning items);",
+   "in-store memorisation must be reported separately (books read/written vs not)."
+  ]
+ },
+ "families": {
+  "cloze_open": {
+   "n": 144,
+   "answers": "arbitrary token spans (1-3 BPE tokens, unique gold word per suite)",
+   "metrics": [
+    "nll_per_token",
+    "first_token_top1",
+    "span_exact_top1"
+   ]
+  },
+  "cloze_mc": {
+   "n": 144,
+   "answers": "4 candidates; gold + 3 distractors from the SAME unseen book vocab, continuation-token-length matched, char length +-1, none in prompt; prefer distractors that follow the SAME left word elsewhere in the book (same_left_word_frame), else random book vocab (distractor_source meta)",
+   "metrics": [
+    "accuracy (length-normalised logprob argmax)",
+    "nll_per_token"
+   ]
+  },
+  "paraphrase": {
+   "n": 144,
+   "answers": "same gold span as cloze_open, rendered under template A/B",
+   "metrics": [
+    "nll_per_token",
+    "first_token_top1",
+    "span_exact_top1",
+    "A/B agreement"
+   ]
+  },
+  "lm_block": {
+   "n": 12,
+   "answers": "contiguous 1024-token mid-book blocks scored in 256-token windows",
+   "metrics": [
+    "bpb (nats/token / bytes/token / ln2)",
+    "nll_per_token",
+    "top1"
+   ]
+  }
+ },
+ "baselines": {
+  "base_lm": "16k GELU cortex (runs/abl_16k_fullkv_gelu_full/best.pt, auto sleep LoRA), no memory; context = last <=255 tokens (== last-256 truncated for this ctx-256 model)",
+  "bigram": "interpolated Witten-Bell token bigram fit on corpus_v2/v2_16k/train.bin (12M tokens)",
+  "trigram": "interpolated Witten-Bell token trigram fit on the same 12M train tokens",
+  "bm25_note": "BM25 over the same book's other sentences (task sentence and any sentence containing the gold word excluded), top-1 sentence prepended as a note",
+  "shuffled_memory": "same prepend slot filled with a deterministic random sentence from a different unseen book (distractor-memory control)",
+  "oracle_context": "pseudo-likelihood ceiling for fill-in-the-blank: logP(gold|prompt) + logP(sentence_suffix|prompt+gold) on MC candidates (right-context oracle; open-family reports gold pseudo-NLL only)"
+ },
+ "stats": [
+  "wilson_95",
+  "mde_pp_approx (2.8*sqrt(2p(1-p)/n))",
+  "book_cluster_bootstrap_2000 paired diff CI vs base_lm",
+  "exact McNemar p vs base_lm",
+  "per-task ceiling = oracle_context correctness (MC) + oracle_headroom_vs_base"
+ ],
+ "legacy_frozen_baseline": {
+  "suite": "x10 corrected natural cloze v3 (eval_x10_tasks.jsonl, stream_clean 280)",
+  "files_untouched": [
+   "eval_x10_tasks.jsonl",
+   "eval_x10_tasks.meta.json",
+   "configs/x10_eval_splits.json",
+   "memory_x10_results.json",
+   "x10_gate_results.json"
+  ],
+  "recorded_reference": {
+   "source": "council/runs/2026-12-22_root_x10/BUILD3.md",
+   "split": "stream_clean",
+   "n": 280,
+   "base_k": 158,
+   "base": 0.5643,
+   "mem_gated_k": 158,
+   "mem_gated": 0.5643,
+   "ungated_k": 158,
+   "lobo_k": 156,
+   "lobo": 0.5571,
+   "changed": 11,
+   "flips_up": 3,
+   "flips_down": 3,
+   "mcnemar_p": 1.0,
+   "paired_diff_ci": [
+    -0.0143,
+    0.0143
+   ],
+   "unseen_split": {
+    "base_k": 92,
+    "gated_k": 93,
+    "n": 180
+   },
+   "verdict": "NULL: corrected 10x natural cloze gated == base (158/280), p=1.0"
+  }
+ },
+ "retention_check": {
+  "definition": "held-out val NLL (corpus_v2/v2_16k/val.bin) must not worsen (dNLL <= +0.02)",
+  "note": "any future memory-mechanism claim on this suite must report val BPB/NLL before/after"
+ },
+ "success_definition": "material top-1 AND NLL gain over base_lm (truncated) on this suite with held-out val retention unchanged; honest negatives must be reported as such"
+}
