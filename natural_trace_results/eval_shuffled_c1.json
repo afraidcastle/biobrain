@@ -1,0 +1,7719 @@
+{
+ "schema": "natural_trace_consolidation_eval_v1",
+ "created_utc": "2026-12-23T04:42:06Z",
+ "name": "shuffled_c1",
+ "elapsed_seconds": 34.19,
+ "device": "cuda",
+ "adapter_path": "runs\\metal_16k\\natural_trace\\shuffled_c1.pt",
+ "adapter_sha256": "8ef2716e592f132ada105a916619a2c125a67c0161319cb0c919da707e42c766",
+ "frozen_tasks_sha256": "d427378d7d3525d5145d4fb91984acab7837e7a4a6f578b94b44c7b19ce0195c",
+ "frozen_tasks_untouched": true,
+ "base_checkpoint_sha256": "9ccb5a81e314582152def9ac11abdd6d3d719d9ac2f2a2698d720cd0d9b578c8",
+ "sleep_lora_loaded": true,
+ "sleep_lora_path": "runs\\abl_16k_fullkv_gelu_full\\sleep_lora.pt",
+ "sleep_lora_sha256": "28f51971849d6ddb1b49eeae2e493fdde220513a80b97fc2f69221a3da206ce0",
+ "families": {
+  "cloze_open": [
+   {
+    "id": "cloze_open:gs1:24:000",
+    "book": "pg24",
+    "item_id": "gs1:24:000",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.623894691467285,
+    "n_tokens": 1,
+    "nll_per_token": 10.623894691467285,
+    "pred_id": 907,
+    "pred": " end"
+   },
+   {
+    "id": "cloze_open:gs1:24:001",
+    "book": "pg24",
+    "item_id": "gs1:24:001",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 7.708321571350098,
+    "n_tokens": 1,
+    "nll_per_token": 7.708321571350098,
+    "pred_id": 4819,
+    "pred": " delighted"
+   },
+   {
+    "id": "cloze_open:gs1:24:002",
+    "book": "pg24",
+    "item_id": "gs1:24:002",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.272527694702148,
+    "n_tokens": 1,
+    "nll_per_token": 8.272527694702148,
+    "pred_id": 282,
+    "pred": " and"
+   },
+   {
+    "id": "cloze_open:gs1:24:003",
+    "book": "pg24",
+    "item_id": "gs1:24:003",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 4.473295211791992,
+    "n_tokens": 1,
+    "nll_per_token": 4.473295211791992,
+    "pred_id": 840,
+    "pred": " life"
+   },
+   {
+    "id": "cloze_open:gs1:24:004",
+    "book": "pg24",
+    "item_id": "gs1:24:004",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.633476734161377,
+    "n_tokens": 2,
+    "nll_per_token": 6.3167383670806885,
+    "pred_id": 3091,
+    "pred": " conversation"
+   },
+   {
+    "id": "cloze_open:gs1:24:005",
+    "book": "pg24",
+    "item_id": "gs1:24:005",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 7.1556476354599,
+    "n_tokens": 2,
+    "nll_per_token": 3.57782381772995,
+    "pred_id": 443,
+    "pred": " do"
+   },
+   {
+    "id": "cloze_open:gs1:24:006",
+    "book": "pg24",
+    "item_id": "gs1:24:006",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 6.245641708374023,
+    "n_tokens": 1,
+    "nll_per_token": 6.245641708374023,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:24:007",
+    "book": "pg24",
+    "item_id": "gs1:24:007",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 4.881077766418457,
+    "n_tokens": 1,
+    "nll_per_token": 4.881077766418457,
+    "pred_id": 518,
+    "pred": " been"
+   },
+   {
+    "id": "cloze_open:gs1:24:008",
+    "book": "pg24",
+    "item_id": "gs1:24:008",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.72593879699707,
+    "n_tokens": 1,
+    "nll_per_token": 10.72593879699707,
+    "pred_id": 258,
+    "pred": " a"
+   },
+   {
+    "id": "cloze_open:gs1:24:009",
+    "book": "pg24",
+    "item_id": "gs1:24:009",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 4.142298221588135,
+    "n_tokens": 1,
+    "nll_per_token": 4.142298221588135,
+    "pred_id": 822,
+    "pred": " year"
+   },
+   {
+    "id": "cloze_open:gs1:24:010",
+    "book": "pg24",
+    "item_id": "gs1:24:010",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 7.094130516052246,
+    "n_tokens": 1,
+    "nll_per_token": 7.094130516052246,
+    "pred_id": 543,
+    "pred": " go"
+   },
+   {
+    "id": "cloze_open:gs1:24:011",
+    "book": "pg24",
+    "item_id": "gs1:24:011",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.627830028533936,
+    "n_tokens": 2,
+    "nll_per_token": 5.313915014266968,
+    "pred_id": 443,
+    "pred": " do"
+   },
+   {
+    "id": "cloze_open:gs1:24:012",
+    "book": "pg24",
+    "item_id": "gs1:24:012",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 3.4588210582733154,
+    "n_tokens": 1,
+    "nll_per_token": 3.4588210582733154,
+    "pred_id": 281,
+    "pred": " to"
+   },
+   {
+    "id": "cloze_open:gs1:24:013",
+    "book": "pg24",
+    "item_id": "gs1:24:013",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 7.325698882341385,
+    "n_tokens": 3,
+    "nll_per_token": 2.4418996274471283,
+    "pred_id": 552,
+    "pred": " any"
+   },
+   {
+    "id": "cloze_open:gs1:24:014",
+    "book": "pg24",
+    "item_id": "gs1:24:014",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 5.1827192306518555,
+    "n_tokens": 1,
+    "nll_per_token": 5.1827192306518555,
+    "pred_id": 625,
+    "pred": " time"
+   },
+   {
+    "id": "cloze_open:gs1:24:015",
+    "book": "pg24",
+    "item_id": "gs1:24:015",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 5.154506206512451,
+    "n_tokens": 1,
+    "nll_per_token": 5.154506206512451,
+    "pred_id": 281,
+    "pred": " to"
+   },
+   {
+    "id": "cloze_open:gs1:24:016",
+    "book": "pg24",
+    "item_id": "gs1:24:016",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 4.612567901611328,
+    "n_tokens": 1,
+    "nll_per_token": 4.612567901611328,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:24:017",
+    "book": "pg24",
+    "item_id": "gs1:24:017",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 4.757180213928223,
+    "n_tokens": 1,
+    "nll_per_token": 4.757180213928223,
+    "pred_id": 731,
+    "pred": " first"
+   },
+   {
+    "id": "cloze_open:gs1:24:018",
+    "book": "pg24",
+    "item_id": "gs1:24:018",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.081693649291992,
+    "n_tokens": 1,
+    "nll_per_token": 8.081693649291992,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:24:019",
+    "book": "pg24",
+    "item_id": "gs1:24:019",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 11.641231536865234,
+    "n_tokens": 2,
+    "nll_per_token": 5.820615768432617,
+    "pred_id": 761,
+    "pred": " way"
+   },
+   {
+    "id": "cloze_open:gs1:24:020",
+    "book": "pg24",
+    "item_id": "gs1:24:020",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 9.211542129516602,
+    "n_tokens": 1,
+    "nll_per_token": 9.211542129516602,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:24:021",
+    "book": "pg24",
+    "item_id": "gs1:24:021",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.796899795532227,
+    "n_tokens": 1,
+    "nll_per_token": 10.796899795532227,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:24:022",
+    "book": "pg24",
+    "item_id": "gs1:24:022",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.206564903259277,
+    "n_tokens": 1,
+    "nll_per_token": 8.206564903259277,
+    "pred_id": 1040,
+    "pred": " father"
+   },
+   {
+    "id": "cloze_open:gs1:24:023",
+    "book": "pg24",
+    "item_id": "gs1:24:023",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 6.03397798538208,
+    "n_tokens": 1,
+    "nll_per_token": 6.03397798538208,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:82:000",
+    "book": "pg82",
+    "item_id": "gs1:82:000",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 5.579333782196045,
+    "n_tokens": 1,
+    "nll_per_token": 5.579333782196045,
+    "pred_id": 258,
+    "pred": " a"
+   },
+   {
+    "id": "cloze_open:gs1:82:001",
+    "book": "pg82",
+    "item_id": "gs1:82:001",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 9.560935020446777,
+    "n_tokens": 1,
+    "nll_per_token": 9.560935020446777,
+    "pred_id": 328,
+    "pred": "\u2019"
+   },
+   {
+    "id": "cloze_open:gs1:82:002",
+    "book": "pg82",
+    "item_id": "gs1:82:002",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 14.011947870254517,
+    "n_tokens": 2,
+    "nll_per_token": 7.005973935127258,
+    "pred_id": 1687,
+    "pred": " manner"
+   },
+   {
+    "id": "cloze_open:gs1:82:003",
+    "book": "pg82",
+    "item_id": "gs1:82:003",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 5.212098121643066,
+    "n_tokens": 1,
+    "nll_per_token": 5.212098121643066,
+    "pred_id": 459,
+    "pred": " one"
+   },
+   {
+    "id": "cloze_open:gs1:82:004",
+    "book": "pg82",
+    "item_id": "gs1:82:004",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 7.282868564128876,
+    "n_tokens": 2,
+    "nll_per_token": 3.641434282064438,
+    "pred_id": 11,
+    "pred": ","
+   },
+   {
+    "id": "cloze_open:gs1:82:005",
+    "book": "pg82",
+    "item_id": "gs1:82:005",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.238625526428223,
+    "n_tokens": 1,
+    "nll_per_token": 8.238625526428223,
+    "pred_id": 2633,
+    "pred": " beauty"
+   },
+   {
+    "id": "cloze_open:gs1:82:006",
+    "book": "pg82",
+    "item_id": "gs1:82:006",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 4.70673942565918,
+    "n_tokens": 1,
+    "nll_per_token": 4.70673942565918,
+    "pred_id": 2483,
+    "pred": " following"
+   },
+   {
+    "id": "cloze_open:gs1:82:007",
+    "book": "pg82",
+    "item_id": "gs1:82:007",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.091775894165039,
+    "n_tokens": 1,
+    "nll_per_token": 10.091775894165039,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:82:008",
+    "book": "pg82",
+    "item_id": "gs1:82:008",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.726245820522308,
+    "n_tokens": 2,
+    "nll_per_token": 5.363122910261154,
+    "pred_id": 4484,
+    "pred": " faces"
+   },
+   {
+    "id": "cloze_open:gs1:82:009",
+    "book": "pg82",
+    "item_id": "gs1:82:009",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 4.937568187713623,
+    "n_tokens": 1,
+    "nll_per_token": 4.937568187713623,
+    "pred_id": 3920,
+    "pred": " names"
+   },
+   {
+    "id": "cloze_open:gs1:82:010",
+    "book": "pg82",
+    "item_id": "gs1:82:010",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 5.615077018737793,
+    "n_tokens": 1,
+    "nll_per_token": 5.615077018737793,
+    "pred_id": 988,
+    "pred": " heart"
+   },
+   {
+    "id": "cloze_open:gs1:82:011",
+    "book": "pg82",
+    "item_id": "gs1:82:011",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 11.555023355409503,
+    "n_tokens": 3,
+    "nll_per_token": 3.851674451803168,
+    "pred_id": 304,
+    "pred": " be"
+   },
+   {
+    "id": "cloze_open:gs1:82:012",
+    "book": "pg82",
+    "item_id": "gs1:82:012",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 6.721207618713379,
+    "n_tokens": 1,
+    "nll_per_token": 6.721207618713379,
+    "pred_id": 2943,
+    "pred": " captain"
+   },
+   {
+    "id": "cloze_open:gs1:82:013",
+    "book": "pg82",
+    "item_id": "gs1:82:013",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 6.909366130828857,
+    "n_tokens": 1,
+    "nll_per_token": 6.909366130828857,
+    "pred_id": 11,
+    "pred": ","
+   },
+   {
+    "id": "cloze_open:gs1:82:014",
+    "book": "pg82",
+    "item_id": "gs1:82:014",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 6.230660438537598,
+    "n_tokens": 1,
+    "nll_per_token": 6.230660438537598,
+    "pred_id": 258,
+    "pred": " a"
+   },
+   {
+    "id": "cloze_open:gs1:82:015",
+    "book": "pg82",
+    "item_id": "gs1:82:015",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 4.16237735748291,
+    "n_tokens": 1,
+    "nll_per_token": 4.16237735748291,
+    "pred_id": 3177,
+    "pred": " expression"
+   },
+   {
+    "id": "cloze_open:gs1:82:016",
+    "book": "pg82",
+    "item_id": "gs1:82:016",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 6.433913230895996,
+    "n_tokens": 1,
+    "nll_per_token": 6.433913230895996,
+    "pred_id": 324,
+    "pred": " was"
+   },
+   {
+    "id": "cloze_open:gs1:82:017",
+    "book": "pg82",
+    "item_id": "gs1:82:017",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 3.203612804412842,
+    "n_tokens": 1,
+    "nll_per_token": 3.203612804412842,
+    "pred_id": 298,
+    "pred": " I"
+   },
+   {
+    "id": "cloze_open:gs1:82:018",
+    "book": "pg82",
+    "item_id": "gs1:82:018",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 11.145976543426514,
+    "n_tokens": 2,
+    "nll_per_token": 5.572988271713257,
+    "pred_id": 3252,
+    "pred": " false"
+   },
+   {
+    "id": "cloze_open:gs1:82:019",
+    "book": "pg82",
+    "item_id": "gs1:82:019",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 9.353317260742188,
+    "n_tokens": 1,
+    "nll_per_token": 9.353317260742188,
+    "pred_id": 304,
+    "pred": " be"
+   },
+   {
+    "id": "cloze_open:gs1:82:020",
+    "book": "pg82",
+    "item_id": "gs1:82:020",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.260143280029297,
+    "n_tokens": 1,
+    "nll_per_token": 8.260143280029297,
+    "pred_id": 840,
+    "pred": " life"
+   },
+   {
+    "id": "cloze_open:gs1:82:021",
+    "book": "pg82",
+    "item_id": "gs1:82:021",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.173242568969727,
+    "n_tokens": 1,
+    "nll_per_token": 12.173242568969727,
+    "pred_id": 402,
+    "pred": " have"
+   },
+   {
+    "id": "cloze_open:gs1:82:022",
+    "book": "pg82",
+    "item_id": "gs1:82:022",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 3.2935099601745605,
+    "n_tokens": 1,
+    "nll_per_token": 3.2935099601745605,
+    "pred_id": 2902,
+    "pred": " parts"
+   },
+   {
+    "id": "cloze_open:gs1:82:023",
+    "book": "pg82",
+    "item_id": "gs1:82:023",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.146586418151855,
+    "n_tokens": 1,
+    "nll_per_token": 10.146586418151855,
+    "pred_id": 260,
+    "pred": " the"
+   },
+   {
+    "id": "cloze_open:gs1:121:000",
+    "book": "pg121",
+    "item_id": "gs1:121:000",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 6.791562557220459,
+    "n_tokens": 1,
+    "nll_per_token": 6.791562557220459,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:121:001",
+    "book": "pg121",
+    "item_id": "gs1:121:001",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.339821815490723,
+    "n_tokens": 1,
+    "nll_per_token": 10.339821815490723,
+    "pred_id": 258,
+    "pred": " a"
+   },
+   {
+    "id": "cloze_open:gs1:121:002",
+    "book": "pg121",
+    "item_id": "gs1:121:002",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 6.630322456359863,
+    "n_tokens": 1,
+    "nll_per_token": 6.630322456359863,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:121:003",
+    "book": "pg121",
+    "item_id": "gs1:121:003",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 5.728959083557129,
+    "n_tokens": 1,
+    "nll_per_token": 5.728959083557129,
+    "pred_id": 368,
+    "pred": " her"
+   },
+   {
+    "id": "cloze_open:gs1:121:004",
+    "book": "pg121",
+    "item_id": "gs1:121:004",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.91267204284668,
+    "n_tokens": 1,
+    "nll_per_token": 8.91267204284668,
+    "pred_id": 11,
+    "pred": ","
+   },
+   {
+    "id": "cloze_open:gs1:121:005",
+    "book": "pg121",
+    "item_id": "gs1:121:005",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 5.352149963378906,
+    "n_tokens": 1,
+    "nll_per_token": 5.352149963378906,
+    "pred_id": 1055,
+    "pred": " told"
+   },
+   {
+    "id": "cloze_open:gs1:121:006",
+    "book": "pg121",
+    "item_id": "gs1:121:006",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.110827445983887,
+    "n_tokens": 1,
+    "nll_per_token": 8.110827445983887,
+    "pred_id": 951,
+    "pred": " young"
+   },
+   {
+    "id": "cloze_open:gs1:121:007",
+    "book": "pg121",
+    "item_id": "gs1:121:007",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 6.286743640899658,
+    "n_tokens": 1,
+    "nll_per_token": 6.286743640899658,
+    "pred_id": 5234,
+    "pred": " friendship"
+   },
+   {
+    "id": "cloze_open:gs1:121:008",
+    "book": "pg121",
+    "item_id": "gs1:121:008",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 6.064819812774658,
+    "n_tokens": 1,
+    "nll_per_token": 6.064819812774658,
+    "pred_id": 951,
+    "pred": " young"
+   },
+   {
+    "id": "cloze_open:gs1:121:009",
+    "book": "pg121",
+    "item_id": "gs1:121:009",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 6.082108497619629,
+    "n_tokens": 1,
+    "nll_per_token": 6.082108497619629,
+    "pred_id": 357,
+    "pred": " not"
+   },
+   {
+    "id": "cloze_open:gs1:121:010",
+    "book": "pg121",
+    "item_id": "gs1:121:010",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 9.970362465828657,
+    "n_tokens": 2,
+    "nll_per_token": 4.985181232914329,
+    "pred_id": 1114,
+    "pred": " asked"
+   },
+   {
+    "id": "cloze_open:gs1:121:011",
+    "book": "pg121",
+    "item_id": "gs1:121:011",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.951385259628296,
+    "n_tokens": 2,
+    "nll_per_token": 6.475692629814148,
+    "pred_id": 260,
+    "pred": " the"
+   },
+   {
+    "id": "cloze_open:gs1:121:012",
+    "book": "pg121",
+    "item_id": "gs1:121:012",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 3.6027467250823975,
+    "n_tokens": 1,
+    "nll_per_token": 3.6027467250823975,
+    "pred_id": 6530,
+    "pred": " image"
+   },
+   {
+    "id": "cloze_open:gs1:121:013",
+    "book": "pg121",
+    "item_id": "gs1:121:013",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 5.7522077560424805,
+    "n_tokens": 1,
+    "nll_per_token": 5.7522077560424805,
+    "pred_id": 721,
+    "pred": " much"
+   },
+   {
+    "id": "cloze_open:gs1:121:014",
+    "book": "pg121",
+    "item_id": "gs1:121:014",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 4.338862419128418,
+    "n_tokens": 1,
+    "nll_per_token": 4.338862419128418,
+    "pred_id": 260,
+    "pred": " the"
+   },
+   {
+    "id": "cloze_open:gs1:121:015",
+    "book": "pg121",
+    "item_id": "gs1:121:015",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 3.1200459003448486,
+    "n_tokens": 1,
+    "nll_per_token": 3.1200459003448486,
+    "pred_id": 1389,
+    "pred": " bed"
+   },
+   {
+    "id": "cloze_open:gs1:121:016",
+    "book": "pg121",
+    "item_id": "gs1:121:016",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.746971130371094,
+    "n_tokens": 1,
+    "nll_per_token": 8.746971130371094,
+    "pred_id": 324,
+    "pred": " was"
+   },
+   {
+    "id": "cloze_open:gs1:121:017",
+    "book": "pg121",
+    "item_id": "gs1:121:017",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 5.2349090576171875,
+    "n_tokens": 1,
+    "nll_per_token": 5.2349090576171875,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:121:018",
+    "book": "pg121",
+    "item_id": "gs1:121:018",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 5.2372541427612305,
+    "n_tokens": 1,
+    "nll_per_token": 5.2372541427612305,
+    "pred_id": 1207,
+    "pred": " mother"
+   },
+   {
+    "id": "cloze_open:gs1:121:019",
+    "book": "pg121",
+    "item_id": "gs1:121:019",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 5.871328830718994,
+    "n_tokens": 1,
+    "nll_per_token": 5.871328830718994,
+    "pred_id": 1338,
+    "pred": " dear"
+   },
+   {
+    "id": "cloze_open:gs1:121:020",
+    "book": "pg121",
+    "item_id": "gs1:121:020",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 5.461038589477539,
+    "n_tokens": 1,
+    "nll_per_token": 5.461038589477539,
+    "pred_id": 304,
+    "pred": " be"
+   },
+   {
+    "id": "cloze_open:gs1:121:021",
+    "book": "pg121",
+    "item_id": "gs1:121:021",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 5.9004130363464355,
+    "n_tokens": 1,
+    "nll_per_token": 5.9004130363464355,
+    "pred_id": 1391,
+    "pred": " morning"
+   },
+   {
+    "id": "cloze_open:gs1:121:022",
+    "book": "pg121",
+    "item_id": "gs1:121:022",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.026178359985352,
+    "n_tokens": 1,
+    "nll_per_token": 12.026178359985352,
+    "pred_id": 459,
+    "pred": " one"
+   },
+   {
+    "id": "cloze_open:gs1:121:023",
+    "book": "pg121",
+    "item_id": "gs1:121:023",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 3.204183578491211,
+    "n_tokens": 1,
+    "nll_per_token": 3.204183578491211,
+    "pred_id": 324,
+    "pred": " was"
+   },
+   {
+    "id": "cloze_open:gs1:144:000",
+    "book": "pg144",
+    "item_id": "gs1:144:000",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.583456039428711,
+    "n_tokens": 1,
+    "nll_per_token": 10.583456039428711,
+    "pred_id": 282,
+    "pred": " and"
+   },
+   {
+    "id": "cloze_open:gs1:144:001",
+    "book": "pg144",
+    "item_id": "gs1:144:001",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.190982637926936,
+    "n_tokens": 2,
+    "nll_per_token": 6.095491318963468,
+    "pred_id": 1556,
+    "pred": " dark"
+   },
+   {
+    "id": "cloze_open:gs1:144:002",
+    "book": "pg144",
+    "item_id": "gs1:144:002",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.901444435119629,
+    "n_tokens": 1,
+    "nll_per_token": 8.901444435119629,
+    "pred_id": 365,
+    "pred": " had"
+   },
+   {
+    "id": "cloze_open:gs1:144:003",
+    "book": "pg144",
+    "item_id": "gs1:144:003",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 4.453663349151611,
+    "n_tokens": 1,
+    "nll_per_token": 4.453663349151611,
+    "pred_id": 258,
+    "pred": " a"
+   },
+   {
+    "id": "cloze_open:gs1:144:004",
+    "book": "pg144",
+    "item_id": "gs1:144:004",
+    "correct": 1,
+    "first_token_top1": 1,
+    "nll": 0.900217592716217,
+    "n_tokens": 1,
+    "nll_per_token": 0.900217592716217,
+    "pred_id": 6540,
+    "pred": " stories"
+   },
+   {
+    "id": "cloze_open:gs1:144:005",
+    "book": "pg144",
+    "item_id": "gs1:144:005",
+    "correct": 1,
+    "first_token_top1": 1,
+    "nll": 1.8748263120651245,
+    "n_tokens": 1,
+    "nll_per_token": 1.8748263120651245,
+    "pred_id": 2220,
+    "pred": " followed"
+   },
+   {
+    "id": "cloze_open:gs1:144:006",
+    "book": "pg144",
+    "item_id": "gs1:144:006",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 4.8709306716918945,
+    "n_tokens": 1,
+    "nll_per_token": 4.8709306716918945,
+    "pred_id": 13,
+    "pred": "."
+   },
+   {
+    "id": "cloze_open:gs1:144:007",
+    "book": "pg144",
+    "item_id": "gs1:144:007",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 1.1572766304016113,
+    "n_tokens": 1,
+    "nll_per_token": 1.1572766304016113,
+    "pred_id": 456,
+    "pred": " man"
+   },
+   {
+    "id": "cloze_open:gs1:144:008",
+    "book": "pg144",
+    "item_id": "gs1:144:008",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 11.452422142028809,
+    "n_tokens": 2,
+    "nll_per_token": 5.726211071014404,
+    "pred_id": 510,
+    "pred": " their"
+   },
+   {
+    "id": "cloze_open:gs1:144:009",
+    "book": "pg144",
+    "item_id": "gs1:144:009",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 6.876773834228516,
+    "n_tokens": 1,
+    "nll_per_token": 6.876773834228516,
+    "pred_id": 4064,
+    "pred": " fond"
+   },
+   {
+    "id": "cloze_open:gs1:144:010",
+    "book": "pg144",
+    "item_id": "gs1:144:010",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 7.989706516265869,
+    "n_tokens": 1,
+    "nll_per_token": 7.989706516265869,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:144:011",
+    "book": "pg144",
+    "item_id": "gs1:144:011",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 9.219817161560059,
+    "n_tokens": 1,
+    "nll_per_token": 9.219817161560059,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:144:012",
+    "book": "pg144",
+    "item_id": "gs1:144:012",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 7.617587089538574,
+    "n_tokens": 1,
+    "nll_per_token": 7.617587089538574,
+    "pred_id": 3081,
+    "pred": " figure"
+   },
+   {
+    "id": "cloze_open:gs1:144:013",
+    "book": "pg144",
+    "item_id": "gs1:144:013",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 2.84260630607605,
+    "n_tokens": 1,
+    "nll_per_token": 2.84260630607605,
+    "pred_id": 1445,
+    "pred": " next"
+   },
+   {
+    "id": "cloze_open:gs1:144:014",
+    "book": "pg144",
+    "item_id": "gs1:144:014",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 4.291052341461182,
+    "n_tokens": 1,
+    "nll_per_token": 4.291052341461182,
+    "pred_id": 282,
+    "pred": " and"
+   },
+   {
+    "id": "cloze_open:gs1:144:015",
+    "book": "pg144",
+    "item_id": "gs1:144:015",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 5.988858222961426,
+    "n_tokens": 1,
+    "nll_per_token": 5.988858222961426,
+    "pred_id": 350,
+    "pred": " is"
+   },
+   {
+    "id": "cloze_open:gs1:144:016",
+    "book": "pg144",
+    "item_id": "gs1:144:016",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 7.575113296508789,
+    "n_tokens": 1,
+    "nll_per_token": 7.575113296508789,
+    "pred_id": 357,
+    "pred": " not"
+   },
+   {
+    "id": "cloze_open:gs1:144:017",
+    "book": "pg144",
+    "item_id": "gs1:144:017",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 1.910032033920288,
+    "n_tokens": 1,
+    "nll_per_token": 1.910032033920288,
+    "pred_id": 282,
+    "pred": " and"
+   },
+   {
+    "id": "cloze_open:gs1:144:018",
+    "book": "pg144",
+    "item_id": "gs1:144:018",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 5.317597389221191,
+    "n_tokens": 1,
+    "nll_per_token": 5.317597389221191,
+    "pred_id": 258,
+    "pred": " a"
+   },
+   {
+    "id": "cloze_open:gs1:144:019",
+    "book": "pg144",
+    "item_id": "gs1:144:019",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 1.6985126733779907,
+    "n_tokens": 1,
+    "nll_per_token": 1.6985126733779907,
+    "pred_id": 3387,
+    "pred": " girls"
+   },
+   {
+    "id": "cloze_open:gs1:144:020",
+    "book": "pg144",
+    "item_id": "gs1:144:020",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 9.589351654052734,
+    "n_tokens": 1,
+    "nll_per_token": 9.589351654052734,
+    "pred_id": 13,
+    "pred": "."
+   },
+   {
+    "id": "cloze_open:gs1:144:021",
+    "book": "pg144",
+    "item_id": "gs1:144:021",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.404851913452148,
+    "n_tokens": 1,
+    "nll_per_token": 10.404851913452148,
+    "pred_id": 994,
+    "pred": " people"
+   },
+   {
+    "id": "cloze_open:gs1:144:022",
+    "book": "pg144",
+    "item_id": "gs1:144:022",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 7.56086540222168,
+    "n_tokens": 1,
+    "nll_per_token": 7.56086540222168,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:144:023",
+    "book": "pg144",
+    "item_id": "gs1:144:023",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 7.189400672912598,
+    "n_tokens": 1,
+    "nll_per_token": 7.189400672912598,
+    "pred_id": 357,
+    "pred": " not"
+   },
+   {
+    "id": "cloze_open:gs1:62:000",
+    "book": "pg62",
+    "item_id": "gs1:62:000",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 15.990050315856934,
+    "n_tokens": 2,
+    "nll_per_token": 7.995025157928467,
+    "pred_id": 260,
+    "pred": " the"
+   },
+   {
+    "id": "cloze_open:gs1:62:001",
+    "book": "pg62",
+    "item_id": "gs1:62:001",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 5.381822109222412,
+    "n_tokens": 1,
+    "nll_per_token": 5.381822109222412,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:62:002",
+    "book": "pg62",
+    "item_id": "gs1:62:002",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 9.643814086914062,
+    "n_tokens": 1,
+    "nll_per_token": 9.643814086914062,
+    "pred_id": 631,
+    "pred": " see"
+   },
+   {
+    "id": "cloze_open:gs1:62:003",
+    "book": "pg62",
+    "item_id": "gs1:62:003",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 18.16797885298729,
+    "n_tokens": 3,
+    "nll_per_token": 6.055992950995763,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:62:004",
+    "book": "pg62",
+    "item_id": "gs1:62:004",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.002549171447754,
+    "n_tokens": 1,
+    "nll_per_token": 8.002549171447754,
+    "pred_id": 4847,
+    "pred": " extent"
+   },
+   {
+    "id": "cloze_open:gs1:62:005",
+    "book": "pg62",
+    "item_id": "gs1:62:005",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 9.130569125525653,
+    "n_tokens": 3,
+    "nll_per_token": 3.0435230418418846,
+    "pred_id": 5929,
+    "pred": " weary"
+   },
+   {
+    "id": "cloze_open:gs1:62:006",
+    "book": "pg62",
+    "item_id": "gs1:62:006",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.845128370448947,
+    "n_tokens": 2,
+    "nll_per_token": 6.4225641852244735,
+    "pred_id": 402,
+    "pred": " have"
+   },
+   {
+    "id": "cloze_open:gs1:62:007",
+    "book": "pg62",
+    "item_id": "gs1:62:007",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 9.591362953186035,
+    "n_tokens": 1,
+    "nll_per_token": 9.591362953186035,
+    "pred_id": 1113,
+    "pred": " door"
+   },
+   {
+    "id": "cloze_open:gs1:62:008",
+    "book": "pg62",
+    "item_id": "gs1:62:008",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 7.19117933511734,
+    "n_tokens": 2,
+    "nll_per_token": 3.59558966755867,
+    "pred_id": 282,
+    "pred": " and"
+   },
+   {
+    "id": "cloze_open:gs1:62:009",
+    "book": "pg62",
+    "item_id": "gs1:62:009",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.403422355651855,
+    "n_tokens": 1,
+    "nll_per_token": 13.403422355651855,
+    "pred_id": 275,
+    "pred": " of"
+   },
+   {
+    "id": "cloze_open:gs1:62:010",
+    "book": "pg62",
+    "item_id": "gs1:62:010",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 7.338789939880371,
+    "n_tokens": 1,
+    "nll_per_token": 7.338789939880371,
+    "pred_id": 1113,
+    "pred": " door"
+   },
+   {
+    "id": "cloze_open:gs1:62:011",
+    "book": "pg62",
+    "item_id": "gs1:62:011",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.326074600219727,
+    "n_tokens": 1,
+    "nll_per_token": 8.326074600219727,
+    "pred_id": 802,
+    "pred": " most"
+   },
+   {
+    "id": "cloze_open:gs1:62:012",
+    "book": "pg62",
+    "item_id": "gs1:62:012",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 4.376222133636475,
+    "n_tokens": 1,
+    "nll_per_token": 4.376222133636475,
+    "pred_id": 761,
+    "pred": " way"
+   },
+   {
+    "id": "cloze_open:gs1:62:013",
+    "book": "pg62",
+    "item_id": "gs1:62:013",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 15.500777244567871,
+    "n_tokens": 2,
+    "nll_per_token": 7.7503886222839355,
+    "pred_id": 694,
+    "pred": " two"
+   },
+   {
+    "id": "cloze_open:gs1:62:014",
+    "book": "pg62",
+    "item_id": "gs1:62:014",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 3.422412395477295,
+    "n_tokens": 1,
+    "nll_per_token": 3.422412395477295,
+    "pred_id": 324,
+    "pred": " was"
+   },
+   {
+    "id": "cloze_open:gs1:62:015",
+    "book": "pg62",
+    "item_id": "gs1:62:015",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.8570356965065,
+    "n_tokens": 2,
+    "nll_per_token": 5.42851784825325,
+    "pred_id": 2118,
+    "pred": " talk"
+   },
+   {
+    "id": "cloze_open:gs1:62:016",
+    "book": "pg62",
+    "item_id": "gs1:62:016",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.350503921508789,
+    "n_tokens": 1,
+    "nll_per_token": 13.350503921508789,
+    "pred_id": 324,
+    "pred": " was"
+   },
+   {
+    "id": "cloze_open:gs1:62:017",
+    "book": "pg62",
+    "item_id": "gs1:62:017",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 7.06174898147583,
+    "n_tokens": 1,
+    "nll_per_token": 7.06174898147583,
+    "pred_id": 3394,
+    "pred": " north"
+   },
+   {
+    "id": "cloze_open:gs1:62:018",
+    "book": "pg62",
+    "item_id": "gs1:62:018",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 4.25037956237793,
+    "n_tokens": 1,
+    "nll_per_token": 4.25037956237793,
+    "pred_id": 344,
+    "pred": " his"
+   },
+   {
+    "id": "cloze_open:gs1:62:019",
+    "book": "pg62",
+    "item_id": "gs1:62:019",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 6.071305751800537,
+    "n_tokens": 1,
+    "nll_per_token": 6.071305751800537,
+    "pred_id": 802,
+    "pred": " most"
+   },
+   {
+    "id": "cloze_open:gs1:62:020",
+    "book": "pg62",
+    "item_id": "gs1:62:020",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 4.704758644104004,
+    "n_tokens": 1,
+    "nll_per_token": 4.704758644104004,
+    "pred_id": 4839,
+    "pred": " castle"
+   },
+   {
+    "id": "cloze_open:gs1:62:021",
+    "book": "pg62",
+    "item_id": "gs1:62:021",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 9.748820304870605,
+    "n_tokens": 1,
+    "nll_per_token": 9.748820304870605,
+    "pred_id": 2433,
+    "pred": " service"
+   },
+   {
+    "id": "cloze_open:gs1:62:022",
+    "book": "pg62",
+    "item_id": "gs1:62:022",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 14.935938835144043,
+    "n_tokens": 2,
+    "nll_per_token": 7.4679694175720215,
+    "pred_id": 947,
+    "pred": " place"
+   },
+   {
+    "id": "cloze_open:gs1:62:023",
+    "book": "pg62",
+    "item_id": "gs1:62:023",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 6.0046281814575195,
+    "n_tokens": 1,
+    "nll_per_token": 6.0046281814575195,
+    "pred_id": 1055,
+    "pred": " told"
+   },
+   {
+    "id": "cloze_open:gs1:165:000",
+    "book": "pg165",
+    "item_id": "gs1:165:000",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.894178748130798,
+    "n_tokens": 2,
+    "nll_per_token": 5.447089374065399,
+    "pred_id": 1439,
+    "pred": " wife"
+   },
+   {
+    "id": "cloze_open:gs1:165:001",
+    "book": "pg165",
+    "item_id": "gs1:165:001",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.995294570922852,
+    "n_tokens": 1,
+    "nll_per_token": 8.995294570922852,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:165:002",
+    "book": "pg165",
+    "item_id": "gs1:165:002",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 9.991155808791518,
+    "n_tokens": 2,
+    "nll_per_token": 4.995577904395759,
+    "pred_id": 295,
+    "pred": " he"
+   },
+   {
+    "id": "cloze_open:gs1:165:003",
+    "book": "pg165",
+    "item_id": "gs1:165:003",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 7.44996183924377,
+    "n_tokens": 2,
+    "nll_per_token": 3.724980919621885,
+    "pred_id": 806,
+    "pred": " thought"
+   },
+   {
+    "id": "cloze_open:gs1:165:004",
+    "book": "pg165",
+    "item_id": "gs1:165:004",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 9.649640083312988,
+    "n_tokens": 1,
+    "nll_per_token": 9.649640083312988,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:165:005",
+    "book": "pg165",
+    "item_id": "gs1:165:005",
+    "correct": 1,
+    "first_token_top1": 1,
+    "nll": 1.8532812595367432,
+    "n_tokens": 1,
+    "nll_per_token": 1.8532812595367432,
+    "pred_id": 2225,
+    "pred": " hours"
+   },
+   {
+    "id": "cloze_open:gs1:165:006",
+    "book": "pg165",
+    "item_id": "gs1:165:006",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 5.652482509613037,
+    "n_tokens": 1,
+    "nll_per_token": 5.652482509613037,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:165:007",
+    "book": "pg165",
+    "item_id": "gs1:165:007",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 2.0356662273406982,
+    "n_tokens": 1,
+    "nll_per_token": 2.0356662273406982,
+    "pred_id": 11,
+    "pred": ","
+   },
+   {
+    "id": "cloze_open:gs1:165:008",
+    "book": "pg165",
+    "item_id": "gs1:165:008",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.83853530883789,
+    "n_tokens": 1,
+    "nll_per_token": 10.83853530883789,
+    "pred_id": 260,
+    "pred": " the"
+   },
+   {
+    "id": "cloze_open:gs1:165:009",
+    "book": "pg165",
+    "item_id": "gs1:165:009",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 11.181405529379845,
+    "n_tokens": 2,
+    "nll_per_token": 5.590702764689922,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:165:010",
+    "book": "pg165",
+    "item_id": "gs1:165:010",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 4.4126152992248535,
+    "n_tokens": 1,
+    "nll_per_token": 4.4126152992248535,
+    "pred_id": 281,
+    "pred": " to"
+   },
+   {
+    "id": "cloze_open:gs1:165:011",
+    "book": "pg165",
+    "item_id": "gs1:165:011",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 6.031149864196777,
+    "n_tokens": 1,
+    "nll_per_token": 6.031149864196777,
+    "pred_id": 68,
+    "pred": "e"
+   },
+   {
+    "id": "cloze_open:gs1:165:012",
+    "book": "pg165",
+    "item_id": "gs1:165:012",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.15089225769043,
+    "n_tokens": 2,
+    "nll_per_token": 6.075446128845215,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:165:013",
+    "book": "pg165",
+    "item_id": "gs1:165:013",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.450215181801468,
+    "n_tokens": 2,
+    "nll_per_token": 5.225107590900734,
+    "pred_id": 11,
+    "pred": ","
+   },
+   {
+    "id": "cloze_open:gs1:165:014",
+    "book": "pg165",
+    "item_id": "gs1:165:014",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 3.622828483581543,
+    "n_tokens": 1,
+    "nll_per_token": 3.622828483581543,
+    "pred_id": 304,
+    "pred": " be"
+   },
+   {
+    "id": "cloze_open:gs1:165:015",
+    "book": "pg165",
+    "item_id": "gs1:165:015",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 3.4806437492370605,
+    "n_tokens": 1,
+    "nll_per_token": 3.4806437492370605,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:165:016",
+    "book": "pg165",
+    "item_id": "gs1:165:016",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 11.758423805236816,
+    "n_tokens": 2,
+    "nll_per_token": 5.879211902618408,
+    "pred_id": 888,
+    "pred": " eyes"
+   },
+   {
+    "id": "cloze_open:gs1:165:017",
+    "book": "pg165",
+    "item_id": "gs1:165:017",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 6.566283702850342,
+    "n_tokens": 1,
+    "nll_per_token": 6.566283702850342,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:165:018",
+    "book": "pg165",
+    "item_id": "gs1:165:018",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 9.635781049728394,
+    "n_tokens": 2,
+    "nll_per_token": 4.817890524864197,
+    "pred_id": 278,
+    "pred": " c"
+   },
+   {
+    "id": "cloze_open:gs1:165:019",
+    "book": "pg165",
+    "item_id": "gs1:165:019",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 4.347403526306152,
+    "n_tokens": 1,
+    "nll_per_token": 4.347403526306152,
+    "pred_id": 381,
+    "pred": " him"
+   },
+   {
+    "id": "cloze_open:gs1:165:020",
+    "book": "pg165",
+    "item_id": "gs1:165:020",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 5.646289825439453,
+    "n_tokens": 1,
+    "nll_per_token": 5.646289825439453,
+    "pred_id": 694,
+    "pred": " two"
+   },
+   {
+    "id": "cloze_open:gs1:165:021",
+    "book": "pg165",
+    "item_id": "gs1:165:021",
+    "correct": 1,
+    "first_token_top1": 1,
+    "nll": 1.8554381132125854,
+    "n_tokens": 1,
+    "nll_per_token": 1.8554381132125854,
+    "pred_id": 1399,
+    "pred": " water"
+   },
+   {
+    "id": "cloze_open:gs1:165:022",
+    "book": "pg165",
+    "item_id": "gs1:165:022",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.316590309143066,
+    "n_tokens": 1,
+    "nll_per_token": 8.316590309143066,
+    "pred_id": 198,
+    "pred": "\n"
+   },
+   {
+    "id": "cloze_open:gs1:165:023",
+    "book": "pg165",
+    "item_id": "gs1:165:023",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 14.507801055908203,
+    "n_tokens": 1,
+    "nll_per_token": 14.507801055908203,
+    "pred_id": 272,
+    "pred": "ed"
+   }
+  ],
+  "cloze_mc": [
+   {
+    "id": "cloze_mc:gs1:24:000",
+    "book": "pg24",
+    "item_id": "gs1:24:000",
+    "correct": 0,
+    "nll": 10.623894691467285,
+    "n_tokens": 1,
+    "nll_per_token": 10.623894691467285,
+    "pred_id": 3,
+    "pred": "window",
+    "gold": "lantern",
+    "choices": [
+     " lantern",
+     " divide",
+     " breast",
+     " window"
+    ],
+    "choice_nll": [
+     10.623894691467285,
+     12.69039249420166,
+     6.412023544311523,
+     6.287477970123291
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:001",
+    "book": "pg24",
+    "item_id": "gs1:24:001",
+    "correct": 0,
+    "nll": 7.708321571350098,
+    "n_tokens": 1,
+    "nll_per_token": 7.708321571350098,
+    "pred_id": 3,
+    "pred": "getting",
+    "gold": "relieved",
+    "choices": [
+     " possible",
+     " handsome",
+     " relieved",
+     " getting"
+    ],
+    "choice_nll": [
+     12.768011093139648,
+     10.520210266113281,
+     7.708321571350098,
+     7.667583465576172
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:002",
+    "book": "pg24",
+    "item_id": "gs1:24:002",
+    "correct": 1,
+    "nll": 8.272527694702148,
+    "n_tokens": 1,
+    "nll_per_token": 8.272527694702148,
+    "pred_id": 2,
+    "pred": "maybe",
+    "gold": "maybe",
+    "choices": [
+     " shown",
+     " blame",
+     " maybe",
+     " supper"
+    ],
+    "choice_nll": [
+     12.14033317565918,
+     13.83478832244873,
+     8.272527694702148,
+     10.04826545715332
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:003",
+    "book": "pg24",
+    "item_id": "gs1:24:003",
+    "correct": 1,
+    "nll": 4.473295211791992,
+    "n_tokens": 1,
+    "nll_per_token": 4.473295211791992,
+    "pred_id": 3,
+    "pred": "society",
+    "gold": "society",
+    "choices": [
+     " played",
+     " hoping",
+     " breeze",
+     " society"
+    ],
+    "choice_nll": [
+     13.646575927734375,
+     13.919798851013184,
+     16.400917053222656,
+     4.473295211791992
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:004",
+    "book": "pg24",
+    "item_id": "gs1:24:004",
+    "correct": 1,
+    "nll": 12.633476734161377,
+    "n_tokens": 2,
+    "nll_per_token": 6.3167383670806885,
+    "pred_id": 3,
+    "pred": "discontent",
+    "gold": "discontent",
+    "choices": [
+     " overwhelm",
+     " buckboard",
+     " cornfields",
+     " discontent"
+    ],
+    "choice_nll": [
+     20.85340690612793,
+     19.61948299407959,
+     23.168968200683594,
+     12.633476734161377
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:005",
+    "book": "pg24",
+    "item_id": "gs1:24:005",
+    "correct": 1,
+    "nll": 7.1556476354599,
+    "n_tokens": 2,
+    "nll_per_token": 3.57782381772995,
+    "pred_id": 1,
+    "pred": "subdue",
+    "gold": "subdue",
+    "choices": [
+     " fatten",
+     " subdue",
+     " wring",
+     " operate"
+    ],
+    "choice_nll": [
+     13.264010488986969,
+     7.1556476354599,
+     9.42193878814578,
+     9.24260236043483
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:006",
+    "book": "pg24",
+    "item_id": "gs1:24:006",
+    "correct": 0,
+    "nll": 6.245641708374023,
+    "n_tokens": 1,
+    "nll_per_token": 6.245641708374023,
+    "pred_id": 0,
+    "pred": "still",
+    "gold": "brown",
+    "choices": [
+     " still",
+     " clean",
+     " people",
+     " brown"
+    ],
+    "choice_nll": [
+     5.703330039978027,
+     8.146151542663574,
+     12.855828285217285,
+     6.245641708374023
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:007",
+    "book": "pg24",
+    "item_id": "gs1:24:007",
+    "correct": 1,
+    "nll": 4.881077766418457,
+    "n_tokens": 1,
+    "nll_per_token": 4.881077766418457,
+    "pred_id": 0,
+    "pred": "hoped",
+    "gold": "hoped",
+    "choices": [
+     " hoped",
+     " sought",
+     " often",
+     " passed"
+    ],
+    "choice_nll": [
+     4.881077766418457,
+     5.896428108215332,
+     5.524550437927246,
+     8.42333984375
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:008",
+    "book": "pg24",
+    "item_id": "gs1:24:008",
+    "correct": 0,
+    "nll": 10.72593879699707,
+    "n_tokens": 1,
+    "nll_per_token": 10.72593879699707,
+    "pred_id": 0,
+    "pred": "right",
+    "gold": "grain",
+    "choices": [
+     " right",
+     " grain",
+     " issue",
+     " stand"
+    ],
+    "choice_nll": [
+     7.095993518829346,
+     10.72593879699707,
+     14.033090591430664,
+     10.511364936828613
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:009",
+    "book": "pg24",
+    "item_id": "gs1:24:009",
+    "correct": 1,
+    "nll": 4.142298221588135,
+    "n_tokens": 1,
+    "nll_per_token": 4.142298221588135,
+    "pred_id": 0,
+    "pred": "early",
+    "gold": "early",
+    "choices": [
+     " early",
+     " cream",
+     " parlor",
+     " horse"
+    ],
+    "choice_nll": [
+     4.142298221588135,
+     11.213388442993164,
+     11.323692321777344,
+     12.853153228759766
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:010",
+    "book": "pg24",
+    "item_id": "gs1:24:010",
+    "correct": 0,
+    "nll": 7.094130516052246,
+    "n_tokens": 1,
+    "nll_per_token": 7.094130516052246,
+    "pred_id": 1,
+    "pred": "always",
+    "gold": "drive",
+    "choices": [
+     " meant",
+     " always",
+     " drive",
+     " heard"
+    ],
+    "choice_nll": [
+     15.586181640625,
+     6.7168707847595215,
+     7.094130516052246,
+     12.857099533081055
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:011",
+    "book": "pg24",
+    "item_id": "gs1:24:011",
+    "correct": 1,
+    "nll": 10.627830028533936,
+    "n_tokens": 2,
+    "nll_per_token": 5.313915014266968,
+    "pred_id": 1,
+    "pred": "discouraged",
+    "gold": "discouraged",
+    "choices": [
+     " strikingly",
+     " discouraged",
+     " stiffening",
+     " christians"
+    ],
+    "choice_nll": [
+     12.626417636871338,
+     10.627830028533936,
+     19.906559944152832,
+     21.329875946044922
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:012",
+    "book": "pg24",
+    "item_id": "gs1:24:012",
+    "correct": 1,
+    "nll": 3.4588210582733154,
+    "n_tokens": 1,
+    "nll_per_token": 3.4588210582733154,
+    "pred_id": 2,
+    "pred": "through",
+    "gold": "through",
+    "choices": [
+     " appeared",
+     " freely",
+     " through",
+     " played"
+    ],
+    "choice_nll": [
+     14.447545051574707,
+     12.805391311645508,
+     3.4588210582733154,
+     14.892354011535645
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:013",
+    "book": "pg24",
+    "item_id": "gs1:24:013",
+    "correct": 1,
+    "nll": 7.325698882341385,
+    "n_tokens": 3,
+    "nll_per_token": 2.4418996274471283,
+    "pred_id": 1,
+    "pred": "premeditation",
+    "gold": "premeditation",
+    "choices": [
+     " despondently",
+     " premeditation",
+     " inconsistently",
+     " disconcerting"
+    ],
+    "choice_nll": [
+     20.835521697998047,
+     7.325698882341385,
+     20.222710072994232,
+     15.044170567765832
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:014",
+    "book": "pg24",
+    "item_id": "gs1:24:014",
+    "correct": 1,
+    "nll": 5.1827192306518555,
+    "n_tokens": 1,
+    "nll_per_token": 5.1827192306518555,
+    "pred_id": 0,
+    "pred": "three",
+    "gold": "three",
+    "choices": [
+     " three",
+     " moved",
+     " wheat",
+     " things"
+    ],
+    "choice_nll": [
+     5.1827192306518555,
+     14.037503242492676,
+     15.595890998840332,
+     10.36538028717041
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:015",
+    "book": "pg24",
+    "item_id": "gs1:24:015",
+    "correct": 0,
+    "nll": 5.154506206512451,
+    "n_tokens": 1,
+    "nll_per_token": 5.154506206512451,
+    "pred_id": 1,
+    "pred": "across",
+    "gold": "toward",
+    "choices": [
+     " forward",
+     " across",
+     " toward",
+     " through"
+    ],
+    "choice_nll": [
+     3.5485010147094727,
+     2.9433164596557617,
+     5.154506206512451,
+     5.823389053344727
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:016",
+    "book": "pg24",
+    "item_id": "gs1:24:016",
+    "correct": 1,
+    "nll": 4.612567901611328,
+    "n_tokens": 1,
+    "nll_per_token": 4.612567901611328,
+    "pred_id": 2,
+    "pred": "river",
+    "gold": "river",
+    "choices": [
+     " fields",
+     " brown",
+     " river",
+     " motion"
+    ],
+    "choice_nll": [
+     7.272897720336914,
+     10.235677719116211,
+     4.612567901611328,
+     12.137043952941895
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:017",
+    "book": "pg24",
+    "item_id": "gs1:24:017",
+    "correct": 1,
+    "nll": 4.757180213928223,
+    "n_tokens": 1,
+    "nll_per_token": 4.757180213928223,
+    "pred_id": 3,
+    "pred": "moment",
+    "gold": "moment",
+    "choices": [
+     " rocks",
+     " sounds",
+     " margin",
+     " moment"
+    ],
+    "choice_nll": [
+     11.694584846496582,
+     11.393452644348145,
+     12.675649642944336,
+     4.757180213928223
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:018",
+    "book": "pg24",
+    "item_id": "gs1:24:018",
+    "correct": 1,
+    "nll": 8.081693649291992,
+    "n_tokens": 1,
+    "nll_per_token": 8.081693649291992,
+    "pred_id": 2,
+    "pred": "shone",
+    "gold": "shone",
+    "choices": [
+     " happen",
+     " round",
+     " shone",
+     " anyhow"
+    ],
+    "choice_nll": [
+     15.723821640014648,
+     10.591071128845215,
+     8.081693649291992,
+     16.433685302734375
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:019",
+    "book": "pg24",
+    "item_id": "gs1:24:019",
+    "correct": 1,
+    "nll": 11.641231536865234,
+    "n_tokens": 2,
+    "nll_per_token": 5.820615768432617,
+    "pred_id": 1,
+    "pred": "sidewalk",
+    "gold": "sidewalk",
+    "choices": [
+     " strangest",
+     " sidewalk",
+     " markings",
+     " catholic"
+    ],
+    "choice_nll": [
+     12.80653822235763,
+     11.641231536865234,
+     19.717774391174316,
+     16.24792194366455
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:020",
+    "book": "pg24",
+    "item_id": "gs1:24:020",
+    "correct": 0,
+    "nll": 9.211542129516602,
+    "n_tokens": 1,
+    "nll_per_token": 9.211542129516602,
+    "pred_id": 1,
+    "pred": "mouth",
+    "gold": "candle",
+    "choices": [
+     " candle",
+     " mouth",
+     " folks",
+     " friends"
+    ],
+    "choice_nll": [
+     9.211542129516602,
+     6.240340232849121,
+     11.824844360351562,
+     8.570796966552734
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:021",
+    "book": "pg24",
+    "item_id": "gs1:24:021",
+    "correct": 1,
+    "nll": 10.796899795532227,
+    "n_tokens": 1,
+    "nll_per_token": 10.796899795532227,
+    "pred_id": 2,
+    "pred": "wouldn",
+    "gold": "wouldn",
+    "choices": [
+     " turned",
+     " thrust",
+     " wouldn",
+     " checked"
+    ],
+    "choice_nll": [
+     11.727060317993164,
+     14.420382499694824,
+     10.796899795532227,
+     15.439443588256836
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:022",
+    "book": "pg24",
+    "item_id": "gs1:24:022",
+    "correct": 1,
+    "nll": 8.206564903259277,
+    "n_tokens": 1,
+    "nll_per_token": 8.206564903259277,
+    "pred_id": 2,
+    "pred": "training",
+    "gold": "training",
+    "choices": [
+     " potatoes",
+     " remember",
+     " training",
+     " dancing"
+    ],
+    "choice_nll": [
+     15.545123100280762,
+     13.571717262268066,
+     8.206564903259277,
+     8.551017761230469
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:24:023",
+    "book": "pg24",
+    "item_id": "gs1:24:023",
+    "correct": 1,
+    "nll": 6.03397798538208,
+    "n_tokens": 1,
+    "nll_per_token": 6.03397798538208,
+    "pred_id": 3,
+    "pred": "ought",
+    "gold": "ought",
+    "choices": [
+     " wonder",
+     " fixed",
+     " until",
+     " ought"
+    ],
+    "choice_nll": [
+     11.670339584350586,
+     7.758022308349609,
+     11.15007209777832,
+     6.03397798538208
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:000",
+    "book": "pg82",
+    "item_id": "gs1:82:000",
+    "correct": 1,
+    "nll": 5.579333782196045,
+    "n_tokens": 1,
+    "nll_per_token": 5.579333782196045,
+    "pred_id": 1,
+    "pred": "raising",
+    "gold": "raising",
+    "choices": [
+     " striking",
+     " raising",
+     " regard",
+     " hiding"
+    ],
+    "choice_nll": [
+     6.02698278427124,
+     5.579333782196045,
+     7.811662673950195,
+     8.412864685058594
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:001",
+    "book": "pg82",
+    "item_id": "gs1:82:001",
+    "correct": 1,
+    "nll": 9.560935020446777,
+    "n_tokens": 1,
+    "nll_per_token": 9.560935020446777,
+    "pred_id": 0,
+    "pred": "stuck",
+    "gold": "stuck",
+    "choices": [
+     " stuck",
+     " breeze",
+     " witch",
+     " second"
+    ],
+    "choice_nll": [
+     9.560935020446777,
+     13.954924583435059,
+     13.397500038146973,
+     10.015381813049316
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:002",
+    "book": "pg82",
+    "item_id": "gs1:82:002",
+    "correct": 0,
+    "nll": 14.011947870254517,
+    "n_tokens": 2,
+    "nll_per_token": 7.005973935127258,
+    "pred_id": 1,
+    "pred": "genial",
+    "gold": "turret",
+    "choices": [
+     " pharaoh",
+     " genial",
+     " twines",
+     " turret"
+    ],
+    "choice_nll": [
+     24.14515972137451,
+     11.980517745018005,
+     20.833910942077637,
+     14.011947870254517
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:003",
+    "book": "pg82",
+    "item_id": "gs1:82:003",
+    "correct": 1,
+    "nll": 5.212098121643066,
+    "n_tokens": 1,
+    "nll_per_token": 5.212098121643066,
+    "pred_id": 1,
+    "pred": "enterprise",
+    "gold": "enterprise",
+    "choices": [
+     " preparation",
+     " enterprise",
+     " flattering",
+     " condition"
+    ],
+    "choice_nll": [
+     8.060018539428711,
+     5.212098121643066,
+     9.463425636291504,
+     7.683500289916992
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:004",
+    "book": "pg82",
+    "item_id": "gs1:82:004",
+    "correct": 1,
+    "nll": 7.282868564128876,
+    "n_tokens": 2,
+    "nll_per_token": 3.641434282064438,
+    "pred_id": 3,
+    "pred": "posture",
+    "gold": "posture",
+    "choices": [
+     " proudly",
+     " chained",
+     " payest",
+     " posture"
+    ],
+    "choice_nll": [
+     12.42524266242981,
+     15.46882152557373,
+     24.368285179138184,
+     7.282868564128876
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:005",
+    "book": "pg82",
+    "item_id": "gs1:82:005",
+    "correct": 0,
+    "nll": 8.238625526428223,
+    "n_tokens": 1,
+    "nll_per_token": 8.238625526428223,
+    "pred_id": 0,
+    "pred": "bodies",
+    "gold": "dresses",
+    "choices": [
+     " bodies",
+     " passions",
+     " dresses",
+     " guards"
+    ],
+    "choice_nll": [
+     6.786232948303223,
+     7.243016242980957,
+     8.238625526428223,
+     9.881673812866211
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:006",
+    "book": "pg82",
+    "item_id": "gs1:82:006",
+    "correct": 1,
+    "nll": 4.70673942565918,
+    "n_tokens": 1,
+    "nll_per_token": 4.70673942565918,
+    "pred_id": 1,
+    "pred": "whole",
+    "gold": "whole",
+    "choices": [
+     " rising",
+     " whole",
+     " board",
+     " royal"
+    ],
+    "choice_nll": [
+     9.425251960754395,
+     4.70673942565918,
+     10.777713775634766,
+     9.625837326049805
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:007",
+    "book": "pg82",
+    "item_id": "gs1:82:007",
+    "correct": 0,
+    "nll": 10.091775894165039,
+    "n_tokens": 1,
+    "nll_per_token": 10.091775894165039,
+    "pred_id": 1,
+    "pred": "prompt",
+    "gold": "meaning",
+    "choices": [
+     " polished",
+     " prompt",
+     " meaning",
+     " breast"
+    ],
+    "choice_nll": [
+     13.258476257324219,
+     9.085268020629883,
+     10.091775894165039,
+     13.039041519165039
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:008",
+    "book": "pg82",
+    "item_id": "gs1:82:008",
+    "correct": 1,
+    "nll": 10.726245820522308,
+    "n_tokens": 2,
+    "nll_per_token": 5.363122910261154,
+    "pred_id": 2,
+    "pred": "sepulchres",
+    "gold": "sepulchres",
+    "choices": [
+     " antagonists",
+     " antagonist",
+     " sepulchres",
+     " precautions"
+    ],
+    "choice_nll": [
+     13.613903522491455,
+     11.872135519981384,
+     10.726245820522308,
+     13.496118977112928
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:009",
+    "book": "pg82",
+    "item_id": "gs1:82:009",
+    "correct": 1,
+    "nll": 4.937568187713623,
+    "n_tokens": 1,
+    "nll_per_token": 4.937568187713623,
+    "pred_id": 2,
+    "pred": "examples",
+    "gold": "examples",
+    "choices": [
+     " subjects",
+     " dealing",
+     " examples",
+     " bearing"
+    ],
+    "choice_nll": [
+     6.260164260864258,
+     12.550613403320312,
+     4.937568187713623,
+     12.737455368041992
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:010",
+    "book": "pg82",
+    "item_id": "gs1:82:010",
+    "correct": 1,
+    "nll": 5.615077018737793,
+    "n_tokens": 1,
+    "nll_per_token": 5.615077018737793,
+    "pred_id": 3,
+    "pred": "followers",
+    "gold": "followers",
+    "choices": [
+     " physician",
+     " attendant",
+     " spiritual",
+     " followers"
+    ],
+    "choice_nll": [
+     10.147565841674805,
+     8.167936325073242,
+     8.450233459472656,
+     5.615077018737793
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:011",
+    "book": "pg82",
+    "item_id": "gs1:82:011",
+    "correct": 1,
+    "nll": 11.555023355409503,
+    "n_tokens": 3,
+    "nll_per_token": 3.851674451803168,
+    "pred_id": 2,
+    "pred": "bespeak",
+    "gold": "bespeak",
+    "choices": [
+     " gainsay",
+     " oswald",
+     " bespeak",
+     " beggary"
+    ],
+    "choice_nll": [
+     11.746489256620407,
+     27.638715744018555,
+     11.555023355409503,
+     12.889945030212402
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:012",
+    "book": "pg82",
+    "item_id": "gs1:82:012",
+    "correct": 1,
+    "nll": 6.721207618713379,
+    "n_tokens": 1,
+    "nll_per_token": 6.721207618713379,
+    "pred_id": 0,
+    "pred": "guide",
+    "gold": "guide",
+    "choices": [
+     " guide",
+     " civil",
+     " ensign",
+     " bounds"
+    ],
+    "choice_nll": [
+     6.721207618713379,
+     10.243769645690918,
+     9.59703540802002,
+     13.084506034851074
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:013",
+    "book": "pg82",
+    "item_id": "gs1:82:013",
+    "correct": 1,
+    "nll": 6.909366130828857,
+    "n_tokens": 1,
+    "nll_per_token": 6.909366130828857,
+    "pred_id": 1,
+    "pred": "forbidden",
+    "gold": "forbidden",
+    "choices": [
+     " strangers",
+     " forbidden",
+     " cultivated",
+     " isolated"
+    ],
+    "choice_nll": [
+     9.209442138671875,
+     6.909366130828857,
+     9.820655822753906,
+     10.426642417907715
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:014",
+    "book": "pg82",
+    "item_id": "gs1:82:014",
+    "correct": 1,
+    "nll": 6.230660438537598,
+    "n_tokens": 1,
+    "nll_per_token": 6.230660438537598,
+    "pred_id": 2,
+    "pred": "welcome",
+    "gold": "welcome",
+    "choices": [
+     " wanting",
+     " chiefly",
+     " welcome",
+     " lodged"
+    ],
+    "choice_nll": [
+     9.741044044494629,
+     11.59937572479248,
+     6.230660438537598,
+     8.731472969055176
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:015",
+    "book": "pg82",
+    "item_id": "gs1:82:015",
+    "correct": 1,
+    "nll": 4.16237735748291,
+    "n_tokens": 1,
+    "nll_per_token": 4.16237735748291,
+    "pred_id": 1,
+    "pred": "attitude",
+    "gold": "attitude",
+    "choices": [
+     " shaking",
+     " attitude",
+     " retreat",
+     " principle"
+    ],
+    "choice_nll": [
+     14.522611618041992,
+     4.16237735748291,
+     8.754615783691406,
+     8.93500804901123
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:016",
+    "book": "pg82",
+    "item_id": "gs1:82:016",
+    "correct": 1,
+    "nll": 6.433913230895996,
+    "n_tokens": 1,
+    "nll_per_token": 6.433913230895996,
+    "pred_id": 0,
+    "pred": "promised",
+    "gold": "promised",
+    "choices": [
+     " promised",
+     " submitted",
+     " banished",
+     " condemned"
+    ],
+    "choice_nll": [
+     6.433913230895996,
+     9.75384521484375,
+     11.184157371520996,
+     7.964400291442871
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:017",
+    "book": "pg82",
+    "item_id": "gs1:82:017",
+    "correct": 1,
+    "nll": 3.203612804412842,
+    "n_tokens": 1,
+    "nll_per_token": 3.203612804412842,
+    "pred_id": 0,
+    "pred": "indeed",
+    "gold": "indeed",
+    "choices": [
+     " indeed",
+     " living",
+     " treated",
+     " saving"
+    ],
+    "choice_nll": [
+     3.203612804412842,
+     9.436332702636719,
+     13.940229415893555,
+     12.97452163696289
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:018",
+    "book": "pg82",
+    "item_id": "gs1:82:018",
+    "correct": 0,
+    "nll": 11.145976543426514,
+    "n_tokens": 2,
+    "nll_per_token": 5.572988271713257,
+    "pred_id": 3,
+    "pred": "speedy",
+    "gold": "forged",
+    "choices": [
+     " hopeful",
+     " forged",
+     " perch",
+     " speedy"
+    ],
+    "choice_nll": [
+     13.113923072814941,
+     11.145976543426514,
+     14.210918426513672,
+     10.315570004284382
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:019",
+    "book": "pg82",
+    "item_id": "gs1:82:019",
+    "correct": 0,
+    "nll": 9.353317260742188,
+    "n_tokens": 1,
+    "nll_per_token": 9.353317260742188,
+    "pred_id": 2,
+    "pred": "discover",
+    "gold": "practise",
+    "choices": [
+     " relieve",
+     " practise",
+     " discover",
+     " encourage"
+    ],
+    "choice_nll": [
+     11.331876754760742,
+     9.353317260742188,
+     7.010496139526367,
+     9.18996810913086
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:020",
+    "book": "pg82",
+    "item_id": "gs1:82:020",
+    "correct": 0,
+    "nll": 8.260143280029297,
+    "n_tokens": 1,
+    "nll_per_token": 8.260143280029297,
+    "pred_id": 2,
+    "pred": "grasp",
+    "gold": "fears",
+    "choices": [
+     " mouth",
+     " birth",
+     " grasp",
+     " fears"
+    ],
+    "choice_nll": [
+     9.116374015808105,
+     8.416633605957031,
+     7.793046474456787,
+     8.260143280029297
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:021",
+    "book": "pg82",
+    "item_id": "gs1:82:021",
+    "correct": 0,
+    "nll": 12.173242568969727,
+    "n_tokens": 1,
+    "nll_per_token": 12.173242568969727,
+    "pred_id": 0,
+    "pred": "engage",
+    "gold": "drove",
+    "choices": [
+     " engage",
+     " drove",
+     " fruits",
+     " spite"
+    ],
+    "choice_nll": [
+     10.205528259277344,
+     12.173242568969727,
+     15.792618751525879,
+     12.186331748962402
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:022",
+    "book": "pg82",
+    "item_id": "gs1:82:022",
+    "correct": 1,
+    "nll": 3.2935099601745605,
+    "n_tokens": 1,
+    "nll_per_token": 3.2935099601745605,
+    "pred_id": 1,
+    "pred": "colours",
+    "gold": "colours",
+    "choices": [
+     " groups",
+     " colours",
+     " politics",
+     " stories"
+    ],
+    "choice_nll": [
+     5.69980525970459,
+     3.2935099601745605,
+     12.556705474853516,
+     8.453136444091797
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:82:023",
+    "book": "pg82",
+    "item_id": "gs1:82:023",
+    "correct": 1,
+    "nll": 10.146586418151855,
+    "n_tokens": 1,
+    "nll_per_token": 10.146586418151855,
+    "pred_id": 3,
+    "pred": "strong",
+    "gold": "strong",
+    "choices": [
+     " adopted",
+     " horrors",
+     " leave",
+     " strong"
+    ],
+    "choice_nll": [
+     11.647852897644043,
+     10.528696060180664,
+     11.91691780090332,
+     10.146586418151855
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:000",
+    "book": "pg121",
+    "item_id": "gs1:121:000",
+    "correct": 1,
+    "nll": 6.791562557220459,
+    "n_tokens": 1,
+    "nll_per_token": 6.791562557220459,
+    "pred_id": 3,
+    "pred": "looking",
+    "gold": "looking",
+    "choices": [
+     " himself",
+     " catching",
+     " scarcely",
+     " looking"
+    ],
+    "choice_nll": [
+     13.213397026062012,
+     10.902325630187988,
+     11.855443000793457,
+     6.791562557220459
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:001",
+    "book": "pg121",
+    "item_id": "gs1:121:001",
+    "correct": 1,
+    "nll": 10.339821815490723,
+    "n_tokens": 1,
+    "nll_per_token": 10.339821815490723,
+    "pred_id": 1,
+    "pred": "hideous",
+    "gold": "hideous",
+    "choices": [
+     " induced",
+     " hideous",
+     " visited",
+     " fancied"
+    ],
+    "choice_nll": [
+     12.595196723937988,
+     10.339821815490723,
+     14.389610290527344,
+     13.340560913085938
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:002",
+    "book": "pg121",
+    "item_id": "gs1:121:002",
+    "correct": 1,
+    "nll": 6.630322456359863,
+    "n_tokens": 1,
+    "nll_per_token": 6.630322456359863,
+    "pred_id": 1,
+    "pred": "right",
+    "gold": "right",
+    "choices": [
+     " doubt",
+     " right",
+     " drink",
+     " having"
+    ],
+    "choice_nll": [
+     12.379870414733887,
+     6.630322456359863,
+     13.21902084350586,
+     8.97335433959961
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:003",
+    "book": "pg121",
+    "item_id": "gs1:121:003",
+    "correct": 1,
+    "nll": 5.728959083557129,
+    "n_tokens": 1,
+    "nll_per_token": 5.728959083557129,
+    "pred_id": 0,
+    "pred": "falling",
+    "gold": "falling",
+    "choices": [
+     " falling",
+     " humour",
+     " telling",
+     " silver"
+    ],
+    "choice_nll": [
+     5.728959083557129,
+     12.723934173583984,
+     7.465506076812744,
+     13.786457061767578
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:004",
+    "book": "pg121",
+    "item_id": "gs1:121:004",
+    "correct": 1,
+    "nll": 8.91267204284668,
+    "n_tokens": 1,
+    "nll_per_token": 8.91267204284668,
+    "pred_id": 3,
+    "pred": "another",
+    "gold": "another",
+    "choices": [
+     " easily",
+     " married",
+     " illness",
+     " another"
+    ],
+    "choice_nll": [
+     11.836946487426758,
+     13.64211368560791,
+     9.94036865234375,
+     8.91267204284668
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:005",
+    "book": "pg121",
+    "item_id": "gs1:121:005",
+    "correct": 0,
+    "nll": 5.352149963378906,
+    "n_tokens": 1,
+    "nll_per_token": 5.352149963378906,
+    "pred_id": 3,
+    "pred": "guessed",
+    "gold": "believed",
+    "choices": [
+     " believed",
+     " embraced",
+     " courage",
+     " guessed"
+    ],
+    "choice_nll": [
+     5.352149963378906,
+     7.482333183288574,
+     8.663627624511719,
+     4.90433406829834
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:006",
+    "book": "pg121",
+    "item_id": "gs1:121:006",
+    "correct": 1,
+    "nll": 8.110827445983887,
+    "n_tokens": 1,
+    "nll_per_token": 8.110827445983887,
+    "pred_id": 1,
+    "pred": "building",
+    "gold": "building",
+    "choices": [
+     " features",
+     " building",
+     " remaining",
+     " afternoon"
+    ],
+    "choice_nll": [
+     10.229480743408203,
+     8.110827445983887,
+     10.102526664733887,
+     8.86327838897705
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:007",
+    "book": "pg121",
+    "item_id": "gs1:121:007",
+    "correct": 0,
+    "nll": 6.286743640899658,
+    "n_tokens": 1,
+    "nll_per_token": 6.286743640899658,
+    "pred_id": 3,
+    "pred": "fidelity",
+    "gold": "enjoyment",
+    "choices": [
+     " features",
+     " judgment",
+     " enjoyment",
+     " fidelity"
+    ],
+    "choice_nll": [
+     8.049163818359375,
+     5.989825248718262,
+     6.286743640899658,
+     5.373017311096191
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:008",
+    "book": "pg121",
+    "item_id": "gs1:121:008",
+    "correct": 0,
+    "nll": 6.064819812774658,
+    "n_tokens": 1,
+    "nll_per_token": 6.064819812774658,
+    "pred_id": 2,
+    "pred": "second",
+    "gold": "evening",
+    "choices": [
+     " evening",
+     " kindness",
+     " second",
+     " graceful"
+    ],
+    "choice_nll": [
+     6.064819812774658,
+     8.161432266235352,
+     5.722281455993652,
+     9.046182632446289
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:009",
+    "book": "pg121",
+    "item_id": "gs1:121:009",
+    "correct": 1,
+    "nll": 6.082108497619629,
+    "n_tokens": 1,
+    "nll_per_token": 6.082108497619629,
+    "pred_id": 0,
+    "pred": "follow",
+    "gold": "follow",
+    "choices": [
+     " follow",
+     " fifty",
+     " believe",
+     " allow"
+    ],
+    "choice_nll": [
+     6.082108497619629,
+     14.038013458251953,
+     8.755012512207031,
+     6.967209815979004
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:010",
+    "book": "pg121",
+    "item_id": "gs1:121:010",
+    "correct": 1,
+    "nll": 9.970362465828657,
+    "n_tokens": 2,
+    "nll_per_token": 4.985181232914329,
+    "pred_id": 0,
+    "pred": "recollected",
+    "gold": "recollected",
+    "choices": [
+     " recollected",
+     " petitioned",
+     " recollecting",
+     " suppressing"
+    ],
+    "choice_nll": [
+     9.970362465828657,
+     14.004760291893035,
+     11.451765298843384,
+     14.67501187324524
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:011",
+    "book": "pg121",
+    "item_id": "gs1:121:011",
+    "correct": 1,
+    "nll": 12.951385259628296,
+    "n_tokens": 2,
+    "nll_per_token": 6.475692629814148,
+    "pred_id": 3,
+    "pred": "pathos",
+    "gold": "pathos",
+    "choices": [
+     " vainer",
+     " misled",
+     " camilla",
+     " pathos"
+    ],
+    "choice_nll": [
+     17.661165237426758,
+     14.302808284759521,
+     20.74331760406494,
+     12.951385259628296
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:012",
+    "book": "pg121",
+    "item_id": "gs1:121:012",
+    "correct": 1,
+    "nll": 3.6027467250823975,
+    "n_tokens": 1,
+    "nll_per_token": 3.6027467250823975,
+    "pred_id": 3,
+    "pred": "reverse",
+    "gold": "reverse",
+    "choices": [
+     " liberal",
+     " abruptly",
+     " unlike",
+     " reverse"
+    ],
+    "choice_nll": [
+     11.638617515563965,
+     14.95429801940918,
+     10.892993927001953,
+     3.6027467250823975
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:013",
+    "book": "pg121",
+    "item_id": "gs1:121:013",
+    "correct": 1,
+    "nll": 5.7522077560424805,
+    "n_tokens": 1,
+    "nll_per_token": 5.7522077560424805,
+    "pred_id": 1,
+    "pred": "natural",
+    "gold": "natural",
+    "choices": [
+     " feeling",
+     " natural",
+     " tumbled",
+     " warmly"
+    ],
+    "choice_nll": [
+     9.75761604309082,
+     5.7522077560424805,
+     12.956130981445312,
+     8.966073989868164
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:014",
+    "book": "pg121",
+    "item_id": "gs1:121:014",
+    "correct": 1,
+    "nll": 4.338862419128418,
+    "n_tokens": 1,
+    "nll_per_token": 4.338862419128418,
+    "pred_id": 0,
+    "pred": "short",
+    "gold": "short",
+    "choices": [
+     " short",
+     " regard",
+     " gloom",
+     " useful"
+    ],
+    "choice_nll": [
+     4.338862419128418,
+     7.983050346374512,
+     15.417560577392578,
+     13.26919174194336
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:015",
+    "book": "pg121",
+    "item_id": "gs1:121:015",
+    "correct": 1,
+    "nll": 3.1200459003448486,
+    "n_tokens": 1,
+    "nll_per_token": 3.1200459003448486,
+    "pred_id": 0,
+    "pred": "window",
+    "gold": "window",
+    "choices": [
+     " window",
+     " effect",
+     " sight",
+     " proper"
+    ],
+    "choice_nll": [
+     3.1200459003448486,
+     8.871115684509277,
+     7.833905220031738,
+     8.719006538391113
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:016",
+    "book": "pg121",
+    "item_id": "gs1:121:016",
+    "correct": 0,
+    "nll": 8.746971130371094,
+    "n_tokens": 1,
+    "nll_per_token": 8.746971130371094,
+    "pred_id": 2,
+    "pred": "seized",
+    "gold": "beheld",
+    "choices": [
+     " beheld",
+     " offered",
+     " seized",
+     " hastily"
+    ],
+    "choice_nll": [
+     8.746971130371094,
+     7.288906097412109,
+     6.823737144470215,
+     8.61991024017334
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:017",
+    "book": "pg121",
+    "item_id": "gs1:121:017",
+    "correct": 1,
+    "nll": 5.2349090576171875,
+    "n_tokens": 1,
+    "nll_per_token": 5.2349090576171875,
+    "pred_id": 2,
+    "pred": "indifference",
+    "gold": "indifference",
+    "choices": [
+     " unfortunate",
+     " corresponding",
+     " indifference",
+     " substantial"
+    ],
+    "choice_nll": [
+     14.093554496765137,
+     14.650885581970215,
+     5.2349090576171875,
+     14.473894119262695
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:018",
+    "book": "pg121",
+    "item_id": "gs1:121:018",
+    "correct": 1,
+    "nll": 5.2372541427612305,
+    "n_tokens": 1,
+    "nll_per_token": 5.2372541427612305,
+    "pred_id": 3,
+    "pred": "feelings",
+    "gold": "feelings",
+    "choices": [
+     " speaking",
+     " existence",
+     " pretended",
+     " feelings"
+    ],
+    "choice_nll": [
+     10.743083953857422,
+     7.970333576202393,
+     8.390355110168457,
+     5.2372541427612305
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:019",
+    "book": "pg121",
+    "item_id": "gs1:121:019",
+    "correct": 1,
+    "nll": 5.871328830718994,
+    "n_tokens": 1,
+    "nll_per_token": 5.871328830718994,
+    "pred_id": 1,
+    "pred": "eldest",
+    "gold": "eldest",
+    "choices": [
+     " house",
+     " eldest",
+     " spirit",
+     " nearest"
+    ],
+    "choice_nll": [
+     7.901341438293457,
+     5.871328830718994,
+     8.200605392456055,
+     8.48149299621582
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:020",
+    "book": "pg121",
+    "item_id": "gs1:121:020",
+    "correct": 1,
+    "nll": 5.461038589477539,
+    "n_tokens": 1,
+    "nll_per_token": 5.461038589477539,
+    "pred_id": 1,
+    "pred": "prove",
+    "gold": "prove",
+    "choices": [
+     " drink",
+     " prove",
+     " break",
+     " carry"
+    ],
+    "choice_nll": [
+     7.97064208984375,
+     5.461038589477539,
+     7.102525234222412,
+     6.707833290100098
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:021",
+    "book": "pg121",
+    "item_id": "gs1:121:021",
+    "correct": 1,
+    "nll": 5.9004130363464355,
+    "n_tokens": 1,
+    "nll_per_token": 5.9004130363464355,
+    "pred_id": 2,
+    "pred": "staircase",
+    "gold": "staircase",
+    "choices": [
+     " proclaimed",
+     " prevented",
+     " staircase",
+     " everything"
+    ],
+    "choice_nll": [
+     15.443400382995605,
+     11.898993492126465,
+     5.9004130363464355,
+     11.8701810836792
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:022",
+    "book": "pg121",
+    "item_id": "gs1:121:022",
+    "correct": 0,
+    "nll": 12.026178359985352,
+    "n_tokens": 1,
+    "nll_per_token": 12.026178359985352,
+    "pred_id": 1,
+    "pred": "sudden",
+    "gold": "theatre",
+    "choices": [
+     " unworthy",
+     " sudden",
+     " theatre",
+     " species"
+    ],
+    "choice_nll": [
+     12.178794860839844,
+     9.881975173950195,
+     12.026178359985352,
+     10.608733177185059
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:121:023",
+    "book": "pg121",
+    "item_id": "gs1:121:023",
+    "correct": 1,
+    "nll": 3.204183578491211,
+    "n_tokens": 1,
+    "nll_per_token": 3.204183578491211,
+    "pred_id": 0,
+    "pred": "passed",
+    "gold": "passed",
+    "choices": [
+     " passed",
+     " found",
+     " taken",
+     " while"
+    ],
+    "choice_nll": [
+     3.204183578491211,
+     8.114853858947754,
+     11.399202346801758,
+     10.125402450561523
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:000",
+    "book": "pg144",
+    "item_id": "gs1:144:000",
+    "correct": 0,
+    "nll": 10.583456039428711,
+    "n_tokens": 1,
+    "nll_per_token": 10.583456039428711,
+    "pred_id": 0,
+    "pred": "character",
+    "gold": "searching",
+    "choices": [
+     " character",
+     " searching",
+     " passions",
+     " interests"
+    ],
+    "choice_nll": [
+     8.340328216552734,
+     10.583456039428711,
+     11.594365119934082,
+     11.914066314697266
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:001",
+    "book": "pg144",
+    "item_id": "gs1:144:001",
+    "correct": 0,
+    "nll": 12.190982637926936,
+    "n_tokens": 2,
+    "nll_per_token": 6.095491318963468,
+    "pred_id": 3,
+    "pred": "fastidious",
+    "gold": "hospitable",
+    "choices": [
+     " occupations",
+     " displaying",
+     " hospitable",
+     " fastidious"
+    ],
+    "choice_nll": [
+     15.752100229263306,
+     15.387572600971907,
+     12.190982637926936,
+     10.972412109375
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:002",
+    "book": "pg144",
+    "item_id": "gs1:144:002",
+    "correct": 0,
+    "nll": 8.901444435119629,
+    "n_tokens": 1,
+    "nll_per_token": 8.901444435119629,
+    "pred_id": 0,
+    "pred": "believed",
+    "gold": "counted",
+    "choices": [
+     " believed",
+     " killed",
+     " admitted",
+     " counted"
+    ],
+    "choice_nll": [
+     6.229638576507568,
+     9.913288116455078,
+     7.658797740936279,
+     8.901444435119629
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:003",
+    "book": "pg144",
+    "item_id": "gs1:144:003",
+    "correct": 1,
+    "nll": 4.453663349151611,
+    "n_tokens": 1,
+    "nll_per_token": 4.453663349151611,
+    "pred_id": 2,
+    "pred": "things",
+    "gold": "things",
+    "choices": [
+     " exactly",
+     " using",
+     " things",
+     " changed"
+    ],
+    "choice_nll": [
+     6.747664451599121,
+     14.170373916625977,
+     4.453663349151611,
+     12.937333106994629
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:004",
+    "book": "pg144",
+    "item_id": "gs1:144:004",
+    "correct": 1,
+    "nll": 0.900217592716217,
+    "n_tokens": 1,
+    "nll_per_token": 0.900217592716217,
+    "pred_id": 0,
+    "pred": "stories",
+    "gold": "stories",
+    "choices": [
+     " stories",
+     " because",
+     " another",
+     " effect"
+    ],
+    "choice_nll": [
+     0.900217592716217,
+     12.668458938598633,
+     12.424209594726562,
+     11.388264656066895
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:005",
+    "book": "pg144",
+    "item_id": "gs1:144:005",
+    "correct": 1,
+    "nll": 1.8748263120651245,
+    "n_tokens": 1,
+    "nll_per_token": 1.8748263120651245,
+    "pred_id": 3,
+    "pred": "followed",
+    "gold": "followed",
+    "choices": [
+     " precisely",
+     " overcome",
+     " tormented",
+     " followed"
+    ],
+    "choice_nll": [
+     7.917546272277832,
+     8.981451034545898,
+     11.649456024169922,
+     1.8748263120651245
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:006",
+    "book": "pg144",
+    "item_id": "gs1:144:006",
+    "correct": 1,
+    "nll": 4.8709306716918945,
+    "n_tokens": 1,
+    "nll_per_token": 4.8709306716918945,
+    "pred_id": 2,
+    "pred": "below",
+    "gold": "below",
+    "choices": [
+     " affair",
+     " fairy",
+     " below",
+     " dreary"
+    ],
+    "choice_nll": [
+     13.55056095123291,
+     14.356529235839844,
+     4.8709306716918945,
+     14.58912181854248
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:007",
+    "book": "pg144",
+    "item_id": "gs1:144:007",
+    "correct": 1,
+    "nll": 1.1572766304016113,
+    "n_tokens": 1,
+    "nll_per_token": 1.1572766304016113,
+    "pred_id": 3,
+    "pred": "woman",
+    "gold": "woman",
+    "choices": [
+     " simply",
+     " throw",
+     " dates",
+     " woman"
+    ],
+    "choice_nll": [
+     15.786407470703125,
+     15.666328430175781,
+     19.291770935058594,
+     1.1572766304016113
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:008",
+    "book": "pg144",
+    "item_id": "gs1:144:008",
+    "correct": 1,
+    "nll": 11.452422142028809,
+    "n_tokens": 2,
+    "nll_per_token": 5.726211071014404,
+    "pred_id": 3,
+    "pred": "mules",
+    "gold": "mules",
+    "choices": [
+     " verbs",
+     " armful",
+     " manes",
+     " mules"
+    ],
+    "choice_nll": [
+     14.771215915679932,
+     17.3381290435791,
+     16.788886070251465,
+     11.452422142028809
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:009",
+    "book": "pg144",
+    "item_id": "gs1:144:009",
+    "correct": 0,
+    "nll": 6.876773834228516,
+    "n_tokens": 1,
+    "nll_per_token": 6.876773834228516,
+    "pred_id": 2,
+    "pred": "handsome",
+    "gold": "restless",
+    "choices": [
+     " selfish",
+     " familiar",
+     " handsome",
+     " restless"
+    ],
+    "choice_nll": [
+     9.0515775680542,
+     5.762210845947266,
+     4.102058410644531,
+     6.876773834228516
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:010",
+    "book": "pg144",
+    "item_id": "gs1:144:010",
+    "correct": 1,
+    "nll": 7.989706516265869,
+    "n_tokens": 1,
+    "nll_per_token": 7.989706516265869,
+    "pred_id": 2,
+    "pred": "invalid",
+    "gold": "invalid",
+    "choices": [
+     " settle",
+     " animals",
+     " invalid",
+     " fulfil"
+    ],
+    "choice_nll": [
+     11.150800704956055,
+     16.56688117980957,
+     7.989706516265869,
+     10.318981170654297
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:011",
+    "book": "pg144",
+    "item_id": "gs1:144:011",
+    "correct": 0,
+    "nll": 9.219817161560059,
+    "n_tokens": 1,
+    "nll_per_token": 9.219817161560059,
+    "pred_id": 1,
+    "pred": "respectable",
+    "gold": "remarkable",
+    "choices": [
+     " triumphant",
+     " respectable",
+     " remarkable",
+     " unnatural"
+    ],
+    "choice_nll": [
+     13.047635078430176,
+     8.046472549438477,
+     9.219817161560059,
+     13.505636215209961
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:012",
+    "book": "pg144",
+    "item_id": "gs1:144:012",
+    "correct": 1,
+    "nll": 7.617587089538574,
+    "n_tokens": 1,
+    "nll_per_token": 7.617587089538574,
+    "pred_id": 0,
+    "pred": "carriage",
+    "gold": "carriage",
+    "choices": [
+     " carriage",
+     " innocent",
+     " daughter",
+     " capable"
+    ],
+    "choice_nll": [
+     7.617587089538574,
+     10.316481590270996,
+     9.2272310256958,
+     10.95700740814209
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:013",
+    "book": "pg144",
+    "item_id": "gs1:144:013",
+    "correct": 1,
+    "nll": 2.84260630607605,
+    "n_tokens": 1,
+    "nll_per_token": 2.84260630607605,
+    "pred_id": 3,
+    "pred": "daughter",
+    "gold": "daughter",
+    "choices": [
+     " courage",
+     " comfort",
+     " foreign",
+     " daughter"
+    ],
+    "choice_nll": [
+     12.176373481750488,
+     12.539937973022461,
+     9.10297679901123,
+     2.84260630607605
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:014",
+    "book": "pg144",
+    "item_id": "gs1:144:014",
+    "correct": 1,
+    "nll": 4.291052341461182,
+    "n_tokens": 1,
+    "nll_per_token": 4.291052341461182,
+    "pred_id": 1,
+    "pred": "reading",
+    "gold": "reading",
+    "choices": [
+     " lasting",
+     " reading",
+     " mounted",
+     " convince"
+    ],
+    "choice_nll": [
+     15.498495101928711,
+     4.291052341461182,
+     10.430740356445312,
+     13.599931716918945
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:015",
+    "book": "pg144",
+    "item_id": "gs1:144:015",
+    "correct": 1,
+    "nll": 5.988858222961426,
+    "n_tokens": 1,
+    "nll_per_token": 5.988858222961426,
+    "pred_id": 1,
+    "pred": "thinks",
+    "gold": "thinks",
+    "choices": [
+     " happens",
+     " thinks",
+     " pitied",
+     " stated"
+    ],
+    "choice_nll": [
+     10.66637134552002,
+     5.988858222961426,
+     10.823591232299805,
+     10.869220733642578
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:016",
+    "book": "pg144",
+    "item_id": "gs1:144:016",
+    "correct": 0,
+    "nll": 7.575113296508789,
+    "n_tokens": 1,
+    "nll_per_token": 7.575113296508789,
+    "pred_id": 3,
+    "pred": "exactly",
+    "gold": "mainly",
+    "choices": [
+     " mainly",
+     " riding",
+     " served",
+     " exactly"
+    ],
+    "choice_nll": [
+     7.575113296508789,
+     13.410842895507812,
+     10.376453399658203,
+     7.263082027435303
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:017",
+    "book": "pg144",
+    "item_id": "gs1:144:017",
+    "correct": 1,
+    "nll": 1.910032033920288,
+    "n_tokens": 1,
+    "nll_per_token": 1.910032033920288,
+    "pred_id": 2,
+    "pred": "disease",
+    "gold": "disease",
+    "choices": [
+     " enabled",
+     " seventy",
+     " disease",
+     " various"
+    ],
+    "choice_nll": [
+     14.363326072692871,
+     11.891217231750488,
+     1.910032033920288,
+     13.839571952819824
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:018",
+    "book": "pg144",
+    "item_id": "gs1:144:018",
+    "correct": 1,
+    "nll": 5.317597389221191,
+    "n_tokens": 1,
+    "nll_per_token": 5.317597389221191,
+    "pred_id": 0,
+    "pred": "great",
+    "gold": "great",
+    "choices": [
+     " great",
+     " powers",
+     " grain",
+     " armour"
+    ],
+    "choice_nll": [
+     5.317597389221191,
+     11.657517433166504,
+     13.09968376159668,
+     15.399319648742676
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:019",
+    "book": "pg144",
+    "item_id": "gs1:144:019",
+    "correct": 1,
+    "nll": 1.6985126733779907,
+    "n_tokens": 1,
+    "nll_per_token": 1.6985126733779907,
+    "pred_id": 2,
+    "pred": "women",
+    "gold": "women",
+    "choices": [
+     " powers",
+     " rather",
+     " women",
+     " blunt"
+    ],
+    "choice_nll": [
+     11.779555320739746,
+     11.039525032043457,
+     1.6985126733779907,
+     14.812941551208496
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:020",
+    "book": "pg144",
+    "item_id": "gs1:144:020",
+    "correct": 1,
+    "nll": 9.589351654052734,
+    "n_tokens": 1,
+    "nll_per_token": 9.589351654052734,
+    "pred_id": 3,
+    "pred": "opposite",
+    "gold": "opposite",
+    "choices": [
+     " sounded",
+     " sinking",
+     " historian",
+     " opposite"
+    ],
+    "choice_nll": [
+     11.769939422607422,
+     16.13321876525879,
+     13.950138092041016,
+     9.589351654052734
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:021",
+    "book": "pg144",
+    "item_id": "gs1:144:021",
+    "correct": 1,
+    "nll": 10.404851913452148,
+    "n_tokens": 1,
+    "nll_per_token": 10.404851913452148,
+    "pred_id": 1,
+    "pred": "senseless",
+    "gold": "senseless",
+    "choices": [
+     " sensations",
+     " senseless",
+     " reference",
+     " interview"
+    ],
+    "choice_nll": [
+     11.917577743530273,
+     10.404851913452148,
+     14.438047409057617,
+     10.618898391723633
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:022",
+    "book": "pg144",
+    "item_id": "gs1:144:022",
+    "correct": 1,
+    "nll": 7.56086540222168,
+    "n_tokens": 1,
+    "nll_per_token": 7.56086540222168,
+    "pred_id": 3,
+    "pred": "result",
+    "gold": "result",
+    "choices": [
+     " centre",
+     " bench",
+     " subject",
+     " result"
+    ],
+    "choice_nll": [
+     11.02745532989502,
+     11.634769439697266,
+     9.153838157653809,
+     7.56086540222168
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:144:023",
+    "book": "pg144",
+    "item_id": "gs1:144:023",
+    "correct": 1,
+    "nll": 7.189400672912598,
+    "n_tokens": 1,
+    "nll_per_token": 7.189400672912598,
+    "pred_id": 1,
+    "pred": "imprisoned",
+    "gold": "imprisoned",
+    "choices": [
+     " expecting",
+     " imprisoned",
+     " furnished",
+     " melancholy"
+    ],
+    "choice_nll": [
+     7.269545555114746,
+     7.189400672912598,
+     8.474794387817383,
+     9.797699928283691
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:000",
+    "book": "pg62",
+    "item_id": "gs1:62:000",
+    "correct": 0,
+    "nll": 15.990050315856934,
+    "n_tokens": 2,
+    "nll_per_token": 7.995025157928467,
+    "pred_id": 0,
+    "pred": "mortals",
+    "gold": "margins",
+    "choices": [
+     " mortals",
+     " radium",
+     " margins",
+     " maturity"
+    ],
+    "choice_nll": [
+     10.388605833053589,
+     17.217573642730713,
+     15.990050315856934,
+     15.204691410064697
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:001",
+    "book": "pg62",
+    "item_id": "gs1:62:001",
+    "correct": 1,
+    "nll": 5.381822109222412,
+    "n_tokens": 1,
+    "nll_per_token": 5.381822109222412,
+    "pred_id": 3,
+    "pred": "every",
+    "gold": "every",
+    "choices": [
+     " fetch",
+     " shouts",
+     " makes",
+     " every"
+    ],
+    "choice_nll": [
+     14.251669883728027,
+     13.189289093017578,
+     12.4223051071167,
+     5.381822109222412
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:002",
+    "book": "pg62",
+    "item_id": "gs1:62:002",
+    "correct": 0,
+    "nll": 9.643814086914062,
+    "n_tokens": 1,
+    "nll_per_token": 9.643814086914062,
+    "pred_id": 0,
+    "pred": "listened",
+    "gold": "vaguely",
+    "choices": [
+     " listened",
+     " vaguely",
+     " landed",
+     " jumped"
+    ],
+    "choice_nll": [
+     9.551726341247559,
+     9.643814086914062,
+     14.770580291748047,
+     12.456905364990234
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:003",
+    "book": "pg62",
+    "item_id": "gs1:62:003",
+    "correct": 0,
+    "nll": 18.16797885298729,
+    "n_tokens": 3,
+    "nll_per_token": 6.055992950995763,
+    "pred_id": 2,
+    "pred": "helium",
+    "gold": "atavism",
+    "choices": [
+     " optional",
+     " atavism",
+     " helium",
+     " powdered"
+    ],
+    "choice_nll": [
+     19.95209312438965,
+     18.16797885298729,
+     15.51306676864624,
+     18.305848598480225
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:004",
+    "book": "pg62",
+    "item_id": "gs1:62:004",
+    "correct": 1,
+    "nll": 8.002549171447754,
+    "n_tokens": 1,
+    "nll_per_token": 8.002549171447754,
+    "pred_id": 2,
+    "pred": "action",
+    "gold": "action",
+    "choices": [
+     " black",
+     " inches",
+     " action",
+     " beast"
+    ],
+    "choice_nll": [
+     11.075644493103027,
+     12.129365921020508,
+     8.002549171447754,
+     11.173211097717285
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:005",
+    "book": "pg62",
+    "item_id": "gs1:62:005",
+    "correct": 1,
+    "nll": 9.130569125525653,
+    "n_tokens": 3,
+    "nll_per_token": 3.0435230418418846,
+    "pred_id": 1,
+    "pred": "arduous",
+    "gold": "arduous",
+    "choices": [
+     " remedial",
+     " arduous",
+     " squatted",
+     " mosaics"
+    ],
+    "choice_nll": [
+     12.874808073043823,
+     9.130569125525653,
+     13.006668448448181,
+     20.998740196228027
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:006",
+    "book": "pg62",
+    "item_id": "gs1:62:006",
+    "correct": 1,
+    "nll": 12.845128370448947,
+    "n_tokens": 2,
+    "nll_per_token": 6.4225641852244735,
+    "pred_id": 3,
+    "pred": "accidentally",
+    "gold": "accidentally",
+    "choices": [
+     " apprehended",
+     " compositions",
+     " incorporated",
+     " accidentally"
+    ],
+    "choice_nll": [
+     21.048658847808838,
+     17.992862701416016,
+     22.19265651702881,
+     12.845128370448947
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:007",
+    "book": "pg62",
+    "item_id": "gs1:62:007",
+    "correct": 1,
+    "nll": 9.591362953186035,
+    "n_tokens": 1,
+    "nll_per_token": 9.591362953186035,
+    "pred_id": 3,
+    "pred": "ruler",
+    "gold": "ruler",
+    "choices": [
+     " chase",
+     " nerves",
+     " morrow",
+     " ruler"
+    ],
+    "choice_nll": [
+     11.508429527282715,
+     12.511038780212402,
+     11.977798461914062,
+     9.591362953186035
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:008",
+    "book": "pg62",
+    "item_id": "gs1:62:008",
+    "correct": 1,
+    "nll": 7.19117933511734,
+    "n_tokens": 2,
+    "nll_per_token": 3.59558966755867,
+    "pred_id": 2,
+    "pred": "madly",
+    "gold": "madly",
+    "choices": [
+     " disarm",
+     " farms",
+     " madly",
+     " floors"
+    ],
+    "choice_nll": [
+     14.953959465026855,
+     16.25806713104248,
+     7.19117933511734,
+     13.825370162725449
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:009",
+    "book": "pg62",
+    "item_id": "gs1:62:009",
+    "correct": 0,
+    "nll": 13.403422355651855,
+    "n_tokens": 1,
+    "nll_per_token": 13.403422355651855,
+    "pred_id": 3,
+    "pred": "everything",
+    "gold": "exchanged",
+    "choices": [
+     " searching",
+     " exchanged",
+     " assurance",
+     " everything"
+    ],
+    "choice_nll": [
+     14.238676071166992,
+     13.403422355651855,
+     13.668455123901367,
+     10.199921607971191
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:010",
+    "book": "pg62",
+    "item_id": "gs1:62:010",
+    "correct": 1,
+    "nll": 7.338789939880371,
+    "n_tokens": 1,
+    "nll_per_token": 7.338789939880371,
+    "pred_id": 3,
+    "pred": "center",
+    "gold": "center",
+    "choices": [
+     " channel",
+     " ending",
+     " hound",
+     " center"
+    ],
+    "choice_nll": [
+     10.600147247314453,
+     14.874666213989258,
+     14.204233169555664,
+     7.338789939880371
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:011",
+    "book": "pg62",
+    "item_id": "gs1:62:011",
+    "correct": 0,
+    "nll": 8.326074600219727,
+    "n_tokens": 1,
+    "nll_per_token": 8.326074600219727,
+    "pred_id": 3,
+    "pred": "secret",
+    "gold": "older",
+    "choices": [
+     " march",
+     " shock",
+     " older",
+     " secret"
+    ],
+    "choice_nll": [
+     13.068334579467773,
+     12.677972793579102,
+     8.326074600219727,
+     5.742339611053467
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:012",
+    "book": "pg62",
+    "item_id": "gs1:62:012",
+    "correct": 0,
+    "nll": 4.376222133636475,
+    "n_tokens": 1,
+    "nll_per_token": 4.376222133636475,
+    "pred_id": 1,
+    "pred": "feature",
+    "gold": "detail",
+    "choices": [
+     " person",
+     " feature",
+     " detail",
+     " plant"
+    ],
+    "choice_nll": [
+     7.972652435302734,
+     2.85752010345459,
+     4.376222133636475,
+     10.209012985229492
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:013",
+    "book": "pg62",
+    "item_id": "gs1:62:013",
+    "correct": 0,
+    "nll": 15.500777244567871,
+    "n_tokens": 2,
+    "nll_per_token": 7.7503886222839355,
+    "pred_id": 2,
+    "pred": "ether",
+    "gold": "cages",
+    "choices": [
+     " cages",
+     " honors",
+     " ether",
+     " flank"
+    ],
+    "choice_nll": [
+     15.500777244567871,
+     11.684973031282425,
+     11.042040348052979,
+     12.694586515426636
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:014",
+    "book": "pg62",
+    "item_id": "gs1:62:014",
+    "correct": 1,
+    "nll": 3.422412395477295,
+    "n_tokens": 1,
+    "nll_per_token": 3.422412395477295,
+    "pred_id": 0,
+    "pred": "seemed",
+    "gold": "seemed",
+    "choices": [
+     " seemed",
+     " turned",
+     " stopped",
+     " leaned"
+    ],
+    "choice_nll": [
+     3.422412395477295,
+     6.718764781951904,
+     8.970685005187988,
+     11.831145286560059
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:015",
+    "book": "pg62",
+    "item_id": "gs1:62:015",
+    "correct": 1,
+    "nll": 10.8570356965065,
+    "n_tokens": 2,
+    "nll_per_token": 5.42851784825325,
+    "pred_id": 3,
+    "pred": "importune",
+    "gold": "importune",
+    "choices": [
+     " merriment",
+     " virginia",
+     " constitute",
+     " importune"
+    ],
+    "choice_nll": [
+     12.246483325958252,
+     21.19620370864868,
+     11.850760229746811,
+     10.8570356965065
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:016",
+    "book": "pg62",
+    "item_id": "gs1:62:016",
+    "correct": 0,
+    "nll": 13.350503921508789,
+    "n_tokens": 1,
+    "nll_per_token": 13.350503921508789,
+    "pred_id": 3,
+    "pred": "thirty",
+    "gold": "proper",
+    "choices": [
+     " couch",
+     " bench",
+     " proper",
+     " thirty"
+    ],
+    "choice_nll": [
+     13.718318939208984,
+     13.031242370605469,
+     13.350503921508789,
+     9.31536865234375
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:017",
+    "book": "pg62",
+    "item_id": "gs1:62:017",
+    "correct": 1,
+    "nll": 7.06174898147583,
+    "n_tokens": 1,
+    "nll_per_token": 7.06174898147583,
+    "pred_id": 1,
+    "pred": "ground",
+    "gold": "ground",
+    "choices": [
+     " plain",
+     " ground",
+     " spirit",
+     " cliff"
+    ],
+    "choice_nll": [
+     10.005581855773926,
+     7.06174898147583,
+     10.641937255859375,
+     7.860302925109863
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:018",
+    "book": "pg62",
+    "item_id": "gs1:62:018",
+    "correct": 1,
+    "nll": 4.25037956237793,
+    "n_tokens": 1,
+    "nll_per_token": 4.25037956237793,
+    "pred_id": 0,
+    "pred": "surprise",
+    "gold": "surprise",
+    "choices": [
+     " surprise",
+     " teaching",
+     " company",
+     " education"
+    ],
+    "choice_nll": [
+     4.25037956237793,
+     11.263662338256836,
+     7.128195285797119,
+     12.690560340881348
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:019",
+    "book": "pg62",
+    "item_id": "gs1:62:019",
+    "correct": 1,
+    "nll": 6.071305751800537,
+    "n_tokens": 1,
+    "nll_per_token": 6.071305751800537,
+    "pred_id": 1,
+    "pred": "divine",
+    "gold": "divine",
+    "choices": [
+     " worse",
+     " divine",
+     " manner",
+     " advent"
+    ],
+    "choice_nll": [
+     10.609831809997559,
+     6.071305751800537,
+     9.465002059936523,
+     7.956821441650391
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:020",
+    "book": "pg62",
+    "item_id": "gs1:62:020",
+    "correct": 1,
+    "nll": 4.704758644104004,
+    "n_tokens": 1,
+    "nll_per_token": 4.704758644104004,
+    "pred_id": 0,
+    "pred": "procession",
+    "gold": "procession",
+    "choices": [
+     " procession",
+     " knowledge",
+     " appointed",
+     " improvement"
+    ],
+    "choice_nll": [
+     4.704758644104004,
+     12.125020980834961,
+     9.491405487060547,
+     15.833869934082031
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:021",
+    "book": "pg62",
+    "item_id": "gs1:62:021",
+    "correct": 0,
+    "nll": 9.748820304870605,
+    "n_tokens": 1,
+    "nll_per_token": 9.748820304870605,
+    "pred_id": 3,
+    "pred": "vehicle",
+    "gold": "entrance",
+    "choices": [
+     " entrance",
+     " vicinity",
+     " confusion",
+     " vehicle"
+    ],
+    "choice_nll": [
+     9.748820304870605,
+     7.915620803833008,
+     8.48475170135498,
+     6.8781633377075195
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:022",
+    "book": "pg62",
+    "item_id": "gs1:62:022",
+    "correct": 0,
+    "nll": 14.935938835144043,
+    "n_tokens": 2,
+    "nll_per_token": 7.4679694175720215,
+    "pred_id": 3,
+    "pred": "corpses",
+    "gold": "stricken",
+    "choices": [
+     " stricken",
+     " coolness",
+     " bravery",
+     " corpses"
+    ],
+    "choice_nll": [
+     14.935938835144043,
+     13.80560302734375,
+     11.842568397521973,
+     11.687425136566162
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:62:023",
+    "book": "pg62",
+    "item_id": "gs1:62:023",
+    "correct": 1,
+    "nll": 6.0046281814575195,
+    "n_tokens": 1,
+    "nll_per_token": 6.0046281814575195,
+    "pred_id": 0,
+    "pred": "repeated",
+    "gold": "repeated",
+    "choices": [
+     " repeated",
+     " pointed",
+     " lowered",
+     " divided"
+    ],
+    "choice_nll": [
+     6.0046281814575195,
+     7.639043807983398,
+     7.8619384765625,
+     9.75545597076416
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:000",
+    "book": "pg165",
+    "item_id": "gs1:165:000",
+    "correct": 0,
+    "nll": 10.894178748130798,
+    "n_tokens": 2,
+    "nll_per_token": 5.447089374065399,
+    "pred_id": 3,
+    "pred": "pursuer",
+    "gold": "canary",
+    "choices": [
+     " manual",
+     " canary",
+     " crammed",
+     " pursuer"
+    ],
+    "choice_nll": [
+     11.14761209487915,
+     10.894178748130798,
+     14.592526912689209,
+     9.267972752451897
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:001",
+    "book": "pg165",
+    "item_id": "gs1:165:001",
+    "correct": 1,
+    "nll": 8.995294570922852,
+    "n_tokens": 1,
+    "nll_per_token": 8.995294570922852,
+    "pred_id": 1,
+    "pred": "yesterday",
+    "gold": "yesterday",
+    "choices": [
+     " removing",
+     " yesterday",
+     " persisted",
+     " servants"
+    ],
+    "choice_nll": [
+     17.379074096679688,
+     8.995294570922852,
+     19.193605422973633,
+     15.673317909240723
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:002",
+    "book": "pg165",
+    "item_id": "gs1:165:002",
+    "correct": 1,
+    "nll": 9.991155808791518,
+    "n_tokens": 2,
+    "nll_per_token": 4.995577904395759,
+    "pred_id": 1,
+    "pred": "whistled",
+    "gold": "whistled",
+    "choices": [
+     " rotting",
+     " whistled",
+     " monitors",
+     " weakened"
+    ],
+    "choice_nll": [
+     19.074437141418457,
+     9.991155808791518,
+     17.593696117401123,
+     14.513076901435852
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:003",
+    "book": "pg165",
+    "item_id": "gs1:165:003",
+    "correct": 1,
+    "nll": 7.44996183924377,
+    "n_tokens": 2,
+    "nll_per_token": 3.724980919621885,
+    "pred_id": 1,
+    "pred": "interruption",
+    "gold": "interruption",
+    "choices": [
+     " capitalists",
+     " interruption",
+     " restlessness",
+     " measureless"
+    ],
+    "choice_nll": [
+     18.945351123809814,
+     7.44996183924377,
+     9.75128722190857,
+     11.450453758239746
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:004",
+    "book": "pg165",
+    "item_id": "gs1:165:004",
+    "correct": 1,
+    "nll": 9.649640083312988,
+    "n_tokens": 1,
+    "nll_per_token": 9.649640083312988,
+    "pred_id": 2,
+    "pred": "coming",
+    "gold": "coming",
+    "choices": [
+     " animal",
+     " drunk",
+     " coming",
+     " totally"
+    ],
+    "choice_nll": [
+     14.14640998840332,
+     15.660773277282715,
+     9.649640083312988,
+     13.713203430175781
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:005",
+    "book": "pg165",
+    "item_id": "gs1:165:005",
+    "correct": 1,
+    "nll": 1.8532812595367432,
+    "n_tokens": 1,
+    "nll_per_token": 1.8532812595367432,
+    "pred_id": 3,
+    "pred": "hours",
+    "gold": "hours",
+    "choices": [
+     " fixed",
+     " market",
+     " repeat",
+     " hours"
+    ],
+    "choice_nll": [
+     10.085369110107422,
+     14.578283309936523,
+     15.720047950744629,
+     1.8532812595367432
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:006",
+    "book": "pg165",
+    "item_id": "gs1:165:006",
+    "correct": 1,
+    "nll": 5.652482509613037,
+    "n_tokens": 1,
+    "nll_per_token": 5.652482509613037,
+    "pred_id": 2,
+    "pred": "newspaper",
+    "gold": "newspaper",
+    "choices": [
+     " prosperous",
+     " cathedral",
+     " newspaper",
+     " gentleman"
+    ],
+    "choice_nll": [
+     12.058835983276367,
+     12.397716522216797,
+     5.652482509613037,
+     7.3099141120910645
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:007",
+    "book": "pg165",
+    "item_id": "gs1:165:007",
+    "correct": 1,
+    "nll": 2.0356662273406982,
+    "n_tokens": 1,
+    "nll_per_token": 2.0356662273406982,
+    "pred_id": 1,
+    "pred": "against",
+    "gold": "against",
+    "choices": [
+     " bridle",
+     " against",
+     " impress",
+     " joyful"
+    ],
+    "choice_nll": [
+     19.586822509765625,
+     2.0356662273406982,
+     14.548161506652832,
+     14.253565788269043
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:008",
+    "book": "pg165",
+    "item_id": "gs1:165:008",
+    "correct": 0,
+    "nll": 10.83853530883789,
+    "n_tokens": 1,
+    "nll_per_token": 10.83853530883789,
+    "pred_id": 3,
+    "pred": "suddenly",
+    "gold": "touched",
+    "choices": [
+     " strange",
+     " touched",
+     " thirty",
+     " suddenly"
+    ],
+    "choice_nll": [
+     8.335165023803711,
+     10.83853530883789,
+     11.080057144165039,
+     6.276411533355713
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:009",
+    "book": "pg165",
+    "item_id": "gs1:165:009",
+    "correct": 0,
+    "nll": 11.181405529379845,
+    "n_tokens": 2,
+    "nll_per_token": 5.590702764689922,
+    "pred_id": 1,
+    "pred": "cooking",
+    "gold": "guiding",
+    "choices": [
+     " dazzling",
+     " cooking",
+     " busiest",
+     " guiding"
+    ],
+    "choice_nll": [
+     9.55000650882721,
+     9.306567966938019,
+     16.136184215545654,
+     11.181405529379845
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:010",
+    "book": "pg165",
+    "item_id": "gs1:165:010",
+    "correct": 1,
+    "nll": 4.4126152992248535,
+    "n_tokens": 1,
+    "nll_per_token": 4.4126152992248535,
+    "pred_id": 2,
+    "pred": "obliged",
+    "gold": "obliged",
+    "choices": [
+     " dressed",
+     " evening",
+     " obliged",
+     " warning"
+    ],
+    "choice_nll": [
+     9.45020866394043,
+     15.585376739501953,
+     4.4126152992248535,
+     9.986432075500488
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:011",
+    "book": "pg165",
+    "item_id": "gs1:165:011",
+    "correct": 1,
+    "nll": 6.031149864196777,
+    "n_tokens": 1,
+    "nll_per_token": 6.031149864196777,
+    "pred_id": 0,
+    "pred": "family",
+    "gold": "family",
+    "choices": [
+     " family",
+     " never",
+     " asked",
+     " crying"
+    ],
+    "choice_nll": [
+     6.031149864196777,
+     10.31761360168457,
+     12.007051467895508,
+     12.338106155395508
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:012",
+    "book": "pg165",
+    "item_id": "gs1:165:012",
+    "correct": 1,
+    "nll": 12.15089225769043,
+    "n_tokens": 2,
+    "nll_per_token": 6.075446128845215,
+    "pred_id": 3,
+    "pred": "enjoined",
+    "gold": "enjoined",
+    "choices": [
+     " clamored",
+     " medicated",
+     " scraped",
+     " enjoined"
+    ],
+    "choice_nll": [
+     14.855520725250244,
+     18.0354642868042,
+     13.148616135120392,
+     12.15089225769043
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:013",
+    "book": "pg165",
+    "item_id": "gs1:165:013",
+    "correct": 1,
+    "nll": 10.450215181801468,
+    "n_tokens": 2,
+    "nll_per_token": 5.225107590900734,
+    "pred_id": 1,
+    "pred": "leisurely",
+    "gold": "leisurely",
+    "choices": [
+     " decorated",
+     " leisurely",
+     " thronged",
+     " pointedly"
+    ],
+    "choice_nll": [
+     13.41586834192276,
+     10.450215181801468,
+     14.353023529052734,
+     17.314740657806396
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:014",
+    "book": "pg165",
+    "item_id": "gs1:165:014",
+    "correct": 1,
+    "nll": 3.622828483581543,
+    "n_tokens": 1,
+    "nll_per_token": 3.622828483581543,
+    "pred_id": 1,
+    "pred": "notice",
+    "gold": "notice",
+    "choices": [
+     " theirs",
+     " notice",
+     " blame",
+     " dress"
+    ],
+    "choice_nll": [
+     13.781283378601074,
+     3.622828483581543,
+     8.244195938110352,
+     8.451875686645508
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:015",
+    "book": "pg165",
+    "item_id": "gs1:165:015",
+    "correct": 1,
+    "nll": 3.4806437492370605,
+    "n_tokens": 1,
+    "nll_per_token": 3.4806437492370605,
+    "pred_id": 2,
+    "pred": "never",
+    "gold": "never",
+    "choices": [
+     " wonder",
+     " heard",
+     " never",
+     " caught"
+    ],
+    "choice_nll": [
+     5.195035934448242,
+     5.012255668640137,
+     3.4806437492370605,
+     8.710834503173828
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:016",
+    "book": "pg165",
+    "item_id": "gs1:165:016",
+    "correct": 0,
+    "nll": 11.758423805236816,
+    "n_tokens": 2,
+    "nll_per_token": 5.879211902618408,
+    "pred_id": 1,
+    "pred": "calmness",
+    "gold": "adorable",
+    "choices": [
+     " perverted",
+     " calmness",
+     " blankly",
+     " adorable"
+    ],
+    "choice_nll": [
+     15.060343742370605,
+     10.352722406387329,
+     15.057817459106445,
+     11.758423805236816
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:017",
+    "book": "pg165",
+    "item_id": "gs1:165:017",
+    "correct": 1,
+    "nll": 6.566283702850342,
+    "n_tokens": 1,
+    "nll_per_token": 6.566283702850342,
+    "pred_id": 1,
+    "pred": "bargain",
+    "gold": "bargain",
+    "choices": [
+     " daughter",
+     " bargain",
+     " choice",
+     " cupboard"
+    ],
+    "choice_nll": [
+     11.91497802734375,
+     6.566283702850342,
+     10.367507934570312,
+     13.288440704345703
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:018",
+    "book": "pg165",
+    "item_id": "gs1:165:018",
+    "correct": 1,
+    "nll": 9.635781049728394,
+    "n_tokens": 2,
+    "nll_per_token": 4.817890524864197,
+    "pred_id": 3,
+    "pred": "chops",
+    "gold": "chops",
+    "choices": [
+     " flats",
+     " london",
+     " manual",
+     " chops"
+    ],
+    "choice_nll": [
+     13.320842742919922,
+     22.542489051818848,
+     12.22815990447998,
+     9.635781049728394
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:019",
+    "book": "pg165",
+    "item_id": "gs1:165:019",
+    "correct": 1,
+    "nll": 4.347403526306152,
+    "n_tokens": 1,
+    "nll_per_token": 4.347403526306152,
+    "pred_id": 0,
+    "pred": "affection",
+    "gold": "affection",
+    "choices": [
+     " affection",
+     " supposing",
+     " positively",
+     " treasure"
+    ],
+    "choice_nll": [
+     4.347403526306152,
+     15.36539363861084,
+     14.123739242553711,
+     10.119389533996582
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:020",
+    "book": "pg165",
+    "item_id": "gs1:165:020",
+    "correct": 1,
+    "nll": 5.646289825439453,
+    "n_tokens": 1,
+    "nll_per_token": 5.646289825439453,
+    "pred_id": 1,
+    "pred": "teeth",
+    "gold": "teeth",
+    "choices": [
+     " depths",
+     " teeth",
+     " agent",
+     " blind"
+    ],
+    "choice_nll": [
+     7.6749348640441895,
+     5.646289825439453,
+     12.597610473632812,
+     8.120505332946777
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:021",
+    "book": "pg165",
+    "item_id": "gs1:165:021",
+    "correct": 1,
+    "nll": 1.8554381132125854,
+    "n_tokens": 1,
+    "nll_per_token": 1.8554381132125854,
+    "pred_id": 2,
+    "pred": "water",
+    "gold": "water",
+    "choices": [
+     " velvet",
+     " point",
+     " water",
+     " straw"
+    ],
+    "choice_nll": [
+     6.481057643890381,
+     14.181535720825195,
+     1.8554381132125854,
+     6.643733024597168
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:022",
+    "book": "pg165",
+    "item_id": "gs1:165:022",
+    "correct": 0,
+    "nll": 8.316590309143066,
+    "n_tokens": 1,
+    "nll_per_token": 8.316590309143066,
+    "pred_id": 3,
+    "pred": "cloud",
+    "gold": "sound",
+    "choices": [
+     " window",
+     " thing",
+     " sound",
+     " cloud"
+    ],
+    "choice_nll": [
+     12.045710563659668,
+     8.90672779083252,
+     8.316590309143066,
+     6.4395623207092285
+    ]
+   },
+   {
+    "id": "cloze_mc:gs1:165:023",
+    "book": "pg165",
+    "item_id": "gs1:165:023",
+    "correct": 1,
+    "nll": 14.507801055908203,
+    "n_tokens": 1,
+    "nll_per_token": 14.507801055908203,
+    "pred_id": 1,
+    "pred": "regularly",
+    "gold": "regularly",
+    "choices": [
+     " exciting",
+     " regularly",
+     " national",
+     " approval"
+    ],
+    "choice_nll": [
+     14.679794311523438,
+     14.507801055908203,
+     15.006824493408203,
+     17.593952178955078
+    ]
+   }
+  ],
+  "paraphrase": [
+   {
+    "id": "paraphraseA:gs1:24:000",
+    "book": "pg24",
+    "variant": "A",
+    "item_id": "gs1:24:000",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 16.743133544921875,
+    "n_tokens": 1,
+    "nll_per_token": 16.743133544921875,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:24:000",
+    "book": "pg24",
+    "variant": "B",
+    "item_id": "gs1:24:000",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 16.58025550842285,
+    "n_tokens": 1,
+    "nll_per_token": 16.58025550842285,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:24:001",
+    "book": "pg24",
+    "variant": "A",
+    "item_id": "gs1:24:001",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.273836135864258,
+    "n_tokens": 1,
+    "nll_per_token": 13.273836135864258,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:24:001",
+    "book": "pg24",
+    "variant": "B",
+    "item_id": "gs1:24:001",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.97464656829834,
+    "n_tokens": 1,
+    "nll_per_token": 12.97464656829834,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:24:002",
+    "book": "pg24",
+    "variant": "A",
+    "item_id": "gs1:24:002",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.517151832580566,
+    "n_tokens": 1,
+    "nll_per_token": 12.517151832580566,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:24:002",
+    "book": "pg24",
+    "variant": "B",
+    "item_id": "gs1:24:002",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.227001190185547,
+    "n_tokens": 1,
+    "nll_per_token": 12.227001190185547,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:24:003",
+    "book": "pg24",
+    "variant": "A",
+    "item_id": "gs1:24:003",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.624858856201172,
+    "n_tokens": 1,
+    "nll_per_token": 12.624858856201172,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:24:003",
+    "book": "pg24",
+    "variant": "B",
+    "item_id": "gs1:24:003",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 11.32663345336914,
+    "n_tokens": 1,
+    "nll_per_token": 11.32663345336914,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:24:004",
+    "book": "pg24",
+    "variant": "A",
+    "item_id": "gs1:24:004",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 17.192069053649902,
+    "n_tokens": 2,
+    "nll_per_token": 8.596034526824951,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:24:004",
+    "book": "pg24",
+    "variant": "B",
+    "item_id": "gs1:24:004",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 17.287527084350586,
+    "n_tokens": 2,
+    "nll_per_token": 8.643763542175293,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:24:005",
+    "book": "pg24",
+    "variant": "A",
+    "item_id": "gs1:24:005",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.030004501342773,
+    "n_tokens": 2,
+    "nll_per_token": 6.515002250671387,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:24:005",
+    "book": "pg24",
+    "variant": "B",
+    "item_id": "gs1:24:005",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.802633285522461,
+    "n_tokens": 2,
+    "nll_per_token": 6.4013166427612305,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:24:006",
+    "book": "pg24",
+    "variant": "A",
+    "item_id": "gs1:24:006",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.135188102722168,
+    "n_tokens": 1,
+    "nll_per_token": 13.135188102722168,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:24:006",
+    "book": "pg24",
+    "variant": "B",
+    "item_id": "gs1:24:006",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.589081764221191,
+    "n_tokens": 1,
+    "nll_per_token": 12.589081764221191,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:24:007",
+    "book": "pg24",
+    "variant": "A",
+    "item_id": "gs1:24:007",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 11.636890411376953,
+    "n_tokens": 1,
+    "nll_per_token": 11.636890411376953,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:24:007",
+    "book": "pg24",
+    "variant": "B",
+    "item_id": "gs1:24:007",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 11.819369316101074,
+    "n_tokens": 1,
+    "nll_per_token": 11.819369316101074,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:24:008",
+    "book": "pg24",
+    "variant": "A",
+    "item_id": "gs1:24:008",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 14.512104034423828,
+    "n_tokens": 1,
+    "nll_per_token": 14.512104034423828,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:24:008",
+    "book": "pg24",
+    "variant": "B",
+    "item_id": "gs1:24:008",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 14.48947811126709,
+    "n_tokens": 1,
+    "nll_per_token": 14.48947811126709,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:24:009",
+    "book": "pg24",
+    "variant": "A",
+    "item_id": "gs1:24:009",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.755277633666992,
+    "n_tokens": 1,
+    "nll_per_token": 10.755277633666992,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:24:009",
+    "book": "pg24",
+    "variant": "B",
+    "item_id": "gs1:24:009",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.229823112487793,
+    "n_tokens": 1,
+    "nll_per_token": 10.229823112487793,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:24:010",
+    "book": "pg24",
+    "variant": "A",
+    "item_id": "gs1:24:010",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.989400863647461,
+    "n_tokens": 1,
+    "nll_per_token": 12.989400863647461,
+    "pred_id": 298,
+    "pred": " I"
+   },
+   {
+    "id": "paraphraseB:gs1:24:010",
+    "book": "pg24",
+    "variant": "B",
+    "item_id": "gs1:24:010",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.68873405456543,
+    "n_tokens": 1,
+    "nll_per_token": 12.68873405456543,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:24:011",
+    "book": "pg24",
+    "variant": "A",
+    "item_id": "gs1:24:011",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.924463748931885,
+    "n_tokens": 2,
+    "nll_per_token": 6.962231874465942,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:24:011",
+    "book": "pg24",
+    "variant": "B",
+    "item_id": "gs1:24:011",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 14.041837215423584,
+    "n_tokens": 2,
+    "nll_per_token": 7.020918607711792,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:82:000",
+    "book": "pg82",
+    "variant": "A",
+    "item_id": "gs1:82:000",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.283395767211914,
+    "n_tokens": 1,
+    "nll_per_token": 12.283395767211914,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:82:000",
+    "book": "pg82",
+    "variant": "B",
+    "item_id": "gs1:82:000",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.257318496704102,
+    "n_tokens": 1,
+    "nll_per_token": 12.257318496704102,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:82:001",
+    "book": "pg82",
+    "variant": "A",
+    "item_id": "gs1:82:001",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.771759033203125,
+    "n_tokens": 1,
+    "nll_per_token": 13.771759033203125,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:82:001",
+    "book": "pg82",
+    "variant": "B",
+    "item_id": "gs1:82:001",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.515986442565918,
+    "n_tokens": 1,
+    "nll_per_token": 13.515986442565918,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:82:002",
+    "book": "pg82",
+    "variant": "A",
+    "item_id": "gs1:82:002",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 19.054197311401367,
+    "n_tokens": 2,
+    "nll_per_token": 9.527098655700684,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:82:002",
+    "book": "pg82",
+    "variant": "B",
+    "item_id": "gs1:82:002",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 18.665440559387207,
+    "n_tokens": 2,
+    "nll_per_token": 9.332720279693604,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:82:003",
+    "book": "pg82",
+    "variant": "A",
+    "item_id": "gs1:82:003",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 15.496804237365723,
+    "n_tokens": 1,
+    "nll_per_token": 15.496804237365723,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:82:003",
+    "book": "pg82",
+    "variant": "B",
+    "item_id": "gs1:82:003",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 15.487768173217773,
+    "n_tokens": 1,
+    "nll_per_token": 15.487768173217773,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:82:004",
+    "book": "pg82",
+    "variant": "A",
+    "item_id": "gs1:82:004",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.578526020050049,
+    "n_tokens": 2,
+    "nll_per_token": 6.289263010025024,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:82:004",
+    "book": "pg82",
+    "variant": "B",
+    "item_id": "gs1:82:004",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.138460397720337,
+    "n_tokens": 2,
+    "nll_per_token": 6.0692301988601685,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:82:005",
+    "book": "pg82",
+    "variant": "A",
+    "item_id": "gs1:82:005",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.031916618347168,
+    "n_tokens": 1,
+    "nll_per_token": 12.031916618347168,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:82:005",
+    "book": "pg82",
+    "variant": "B",
+    "item_id": "gs1:82:005",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.00326919555664,
+    "n_tokens": 1,
+    "nll_per_token": 12.00326919555664,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:82:006",
+    "book": "pg82",
+    "variant": "A",
+    "item_id": "gs1:82:006",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.96995735168457,
+    "n_tokens": 1,
+    "nll_per_token": 12.96995735168457,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:82:006",
+    "book": "pg82",
+    "variant": "B",
+    "item_id": "gs1:82:006",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.314217567443848,
+    "n_tokens": 1,
+    "nll_per_token": 13.314217567443848,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:82:007",
+    "book": "pg82",
+    "variant": "A",
+    "item_id": "gs1:82:007",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.422219276428223,
+    "n_tokens": 1,
+    "nll_per_token": 10.422219276428223,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:82:007",
+    "book": "pg82",
+    "variant": "B",
+    "item_id": "gs1:82:007",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.099029541015625,
+    "n_tokens": 1,
+    "nll_per_token": 10.099029541015625,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:82:008",
+    "book": "pg82",
+    "variant": "A",
+    "item_id": "gs1:82:008",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 17.9669246673584,
+    "n_tokens": 2,
+    "nll_per_token": 8.9834623336792,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:82:008",
+    "book": "pg82",
+    "variant": "B",
+    "item_id": "gs1:82:008",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 17.373409509658813,
+    "n_tokens": 2,
+    "nll_per_token": 8.686704754829407,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:82:009",
+    "book": "pg82",
+    "variant": "A",
+    "item_id": "gs1:82:009",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.202397346496582,
+    "n_tokens": 1,
+    "nll_per_token": 12.202397346496582,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:82:009",
+    "book": "pg82",
+    "variant": "B",
+    "item_id": "gs1:82:009",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.034875869750977,
+    "n_tokens": 1,
+    "nll_per_token": 12.034875869750977,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:82:010",
+    "book": "pg82",
+    "variant": "A",
+    "item_id": "gs1:82:010",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.743860244750977,
+    "n_tokens": 1,
+    "nll_per_token": 13.743860244750977,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:82:010",
+    "book": "pg82",
+    "variant": "B",
+    "item_id": "gs1:82:010",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.509150505065918,
+    "n_tokens": 1,
+    "nll_per_token": 13.509150505065918,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:82:011",
+    "book": "pg82",
+    "variant": "A",
+    "item_id": "gs1:82:011",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 17.92725694179535,
+    "n_tokens": 3,
+    "nll_per_token": 5.975752313931783,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:82:011",
+    "book": "pg82",
+    "variant": "B",
+    "item_id": "gs1:82:011",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 18.943628907203674,
+    "n_tokens": 3,
+    "nll_per_token": 6.314542969067891,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:121:000",
+    "book": "pg121",
+    "variant": "A",
+    "item_id": "gs1:121:000",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.49695110321045,
+    "n_tokens": 1,
+    "nll_per_token": 10.49695110321045,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:121:000",
+    "book": "pg121",
+    "variant": "B",
+    "item_id": "gs1:121:000",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 11.023735046386719,
+    "n_tokens": 1,
+    "nll_per_token": 11.023735046386719,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:121:001",
+    "book": "pg121",
+    "variant": "A",
+    "item_id": "gs1:121:001",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.82351016998291,
+    "n_tokens": 1,
+    "nll_per_token": 13.82351016998291,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:121:001",
+    "book": "pg121",
+    "variant": "B",
+    "item_id": "gs1:121:001",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.484349250793457,
+    "n_tokens": 1,
+    "nll_per_token": 13.484349250793457,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:121:002",
+    "book": "pg121",
+    "variant": "A",
+    "item_id": "gs1:121:002",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 11.014607429504395,
+    "n_tokens": 1,
+    "nll_per_token": 11.014607429504395,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:121:002",
+    "book": "pg121",
+    "variant": "B",
+    "item_id": "gs1:121:002",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.433454513549805,
+    "n_tokens": 1,
+    "nll_per_token": 10.433454513549805,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:121:003",
+    "book": "pg121",
+    "variant": "A",
+    "item_id": "gs1:121:003",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 14.915730476379395,
+    "n_tokens": 1,
+    "nll_per_token": 14.915730476379395,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:121:003",
+    "book": "pg121",
+    "variant": "B",
+    "item_id": "gs1:121:003",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 14.736067771911621,
+    "n_tokens": 1,
+    "nll_per_token": 14.736067771911621,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:121:004",
+    "book": "pg121",
+    "variant": "A",
+    "item_id": "gs1:121:004",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.129390716552734,
+    "n_tokens": 1,
+    "nll_per_token": 8.129390716552734,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:121:004",
+    "book": "pg121",
+    "variant": "B",
+    "item_id": "gs1:121:004",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.50483226776123,
+    "n_tokens": 1,
+    "nll_per_token": 8.50483226776123,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:121:005",
+    "book": "pg121",
+    "variant": "A",
+    "item_id": "gs1:121:005",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.72476863861084,
+    "n_tokens": 1,
+    "nll_per_token": 13.72476863861084,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:121:005",
+    "book": "pg121",
+    "variant": "B",
+    "item_id": "gs1:121:005",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.514041900634766,
+    "n_tokens": 1,
+    "nll_per_token": 13.514041900634766,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:121:006",
+    "book": "pg121",
+    "variant": "A",
+    "item_id": "gs1:121:006",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.733564376831055,
+    "n_tokens": 1,
+    "nll_per_token": 13.733564376831055,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:121:006",
+    "book": "pg121",
+    "variant": "B",
+    "item_id": "gs1:121:006",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.95592212677002,
+    "n_tokens": 1,
+    "nll_per_token": 13.95592212677002,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:121:007",
+    "book": "pg121",
+    "variant": "A",
+    "item_id": "gs1:121:007",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.618672370910645,
+    "n_tokens": 1,
+    "nll_per_token": 13.618672370910645,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:121:007",
+    "book": "pg121",
+    "variant": "B",
+    "item_id": "gs1:121:007",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.728672981262207,
+    "n_tokens": 1,
+    "nll_per_token": 13.728672981262207,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:121:008",
+    "book": "pg121",
+    "variant": "A",
+    "item_id": "gs1:121:008",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.217497825622559,
+    "n_tokens": 1,
+    "nll_per_token": 13.217497825622559,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:121:008",
+    "book": "pg121",
+    "variant": "B",
+    "item_id": "gs1:121:008",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.595196723937988,
+    "n_tokens": 1,
+    "nll_per_token": 13.595196723937988,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:121:009",
+    "book": "pg121",
+    "variant": "A",
+    "item_id": "gs1:121:009",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.647997856140137,
+    "n_tokens": 1,
+    "nll_per_token": 13.647997856140137,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:121:009",
+    "book": "pg121",
+    "variant": "B",
+    "item_id": "gs1:121:009",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.846578598022461,
+    "n_tokens": 1,
+    "nll_per_token": 13.846578598022461,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:121:010",
+    "book": "pg121",
+    "variant": "A",
+    "item_id": "gs1:121:010",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 19.482173681259155,
+    "n_tokens": 2,
+    "nll_per_token": 9.741086840629578,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:121:010",
+    "book": "pg121",
+    "variant": "B",
+    "item_id": "gs1:121:010",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 19.78874397277832,
+    "n_tokens": 2,
+    "nll_per_token": 9.89437198638916,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:121:011",
+    "book": "pg121",
+    "variant": "A",
+    "item_id": "gs1:121:011",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.7172691822052,
+    "n_tokens": 2,
+    "nll_per_token": 6.8586345911026,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:121:011",
+    "book": "pg121",
+    "variant": "B",
+    "item_id": "gs1:121:011",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.658033847808838,
+    "n_tokens": 2,
+    "nll_per_token": 6.329016923904419,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:144:000",
+    "book": "pg144",
+    "variant": "A",
+    "item_id": "gs1:144:000",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 14.211221694946289,
+    "n_tokens": 1,
+    "nll_per_token": 14.211221694946289,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:144:000",
+    "book": "pg144",
+    "variant": "B",
+    "item_id": "gs1:144:000",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.883586883544922,
+    "n_tokens": 1,
+    "nll_per_token": 13.883586883544922,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:144:001",
+    "book": "pg144",
+    "variant": "A",
+    "item_id": "gs1:144:001",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 15.60537126660347,
+    "n_tokens": 2,
+    "nll_per_token": 7.802685633301735,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:144:001",
+    "book": "pg144",
+    "variant": "B",
+    "item_id": "gs1:144:001",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 15.554447203874588,
+    "n_tokens": 2,
+    "nll_per_token": 7.777223601937294,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:144:002",
+    "book": "pg144",
+    "variant": "A",
+    "item_id": "gs1:144:002",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 17.191890716552734,
+    "n_tokens": 1,
+    "nll_per_token": 17.191890716552734,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:144:002",
+    "book": "pg144",
+    "variant": "B",
+    "item_id": "gs1:144:002",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 17.28589630126953,
+    "n_tokens": 1,
+    "nll_per_token": 17.28589630126953,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:144:003",
+    "book": "pg144",
+    "variant": "A",
+    "item_id": "gs1:144:003",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.563274383544922,
+    "n_tokens": 1,
+    "nll_per_token": 8.563274383544922,
+    "pred_id": 429,
+    "pred": " \u201c"
+   },
+   {
+    "id": "paraphraseB:gs1:144:003",
+    "book": "pg144",
+    "variant": "B",
+    "item_id": "gs1:144:003",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.701305389404297,
+    "n_tokens": 1,
+    "nll_per_token": 8.701305389404297,
+    "pred_id": 429,
+    "pred": " \u201c"
+   },
+   {
+    "id": "paraphraseA:gs1:144:004",
+    "book": "pg144",
+    "variant": "A",
+    "item_id": "gs1:144:004",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.906001091003418,
+    "n_tokens": 1,
+    "nll_per_token": 10.906001091003418,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:144:004",
+    "book": "pg144",
+    "variant": "B",
+    "item_id": "gs1:144:004",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 11.062843322753906,
+    "n_tokens": 1,
+    "nll_per_token": 11.062843322753906,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:144:005",
+    "book": "pg144",
+    "variant": "A",
+    "item_id": "gs1:144:005",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.166631698608398,
+    "n_tokens": 1,
+    "nll_per_token": 12.166631698608398,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:144:005",
+    "book": "pg144",
+    "variant": "B",
+    "item_id": "gs1:144:005",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 11.976064682006836,
+    "n_tokens": 1,
+    "nll_per_token": 11.976064682006836,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:144:006",
+    "book": "pg144",
+    "variant": "A",
+    "item_id": "gs1:144:006",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.771082878112793,
+    "n_tokens": 1,
+    "nll_per_token": 10.771082878112793,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:144:006",
+    "book": "pg144",
+    "variant": "B",
+    "item_id": "gs1:144:006",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.799247741699219,
+    "n_tokens": 1,
+    "nll_per_token": 10.799247741699219,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:144:007",
+    "book": "pg144",
+    "variant": "A",
+    "item_id": "gs1:144:007",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.822456359863281,
+    "n_tokens": 1,
+    "nll_per_token": 8.822456359863281,
+    "pred_id": 429,
+    "pred": " \u201c"
+   },
+   {
+    "id": "paraphraseB:gs1:144:007",
+    "book": "pg144",
+    "variant": "B",
+    "item_id": "gs1:144:007",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.601458549499512,
+    "n_tokens": 1,
+    "nll_per_token": 8.601458549499512,
+    "pred_id": 429,
+    "pred": " \u201c"
+   },
+   {
+    "id": "paraphraseA:gs1:144:008",
+    "book": "pg144",
+    "variant": "A",
+    "item_id": "gs1:144:008",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 19.399210929870605,
+    "n_tokens": 2,
+    "nll_per_token": 9.699605464935303,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:144:008",
+    "book": "pg144",
+    "variant": "B",
+    "item_id": "gs1:144:008",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 19.596184730529785,
+    "n_tokens": 2,
+    "nll_per_token": 9.798092365264893,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:144:009",
+    "book": "pg144",
+    "variant": "A",
+    "item_id": "gs1:144:009",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.822970390319824,
+    "n_tokens": 1,
+    "nll_per_token": 13.822970390319824,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:144:009",
+    "book": "pg144",
+    "variant": "B",
+    "item_id": "gs1:144:009",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.231986045837402,
+    "n_tokens": 1,
+    "nll_per_token": 13.231986045837402,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:144:010",
+    "book": "pg144",
+    "variant": "A",
+    "item_id": "gs1:144:010",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.125761985778809,
+    "n_tokens": 1,
+    "nll_per_token": 13.125761985778809,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:144:010",
+    "book": "pg144",
+    "variant": "B",
+    "item_id": "gs1:144:010",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.844078063964844,
+    "n_tokens": 1,
+    "nll_per_token": 12.844078063964844,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:144:011",
+    "book": "pg144",
+    "variant": "A",
+    "item_id": "gs1:144:011",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 11.548812866210938,
+    "n_tokens": 1,
+    "nll_per_token": 11.548812866210938,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:144:011",
+    "book": "pg144",
+    "variant": "B",
+    "item_id": "gs1:144:011",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 11.518956184387207,
+    "n_tokens": 1,
+    "nll_per_token": 11.518956184387207,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:62:000",
+    "book": "pg62",
+    "variant": "A",
+    "item_id": "gs1:62:000",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 22.417280197143555,
+    "n_tokens": 2,
+    "nll_per_token": 11.208640098571777,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:62:000",
+    "book": "pg62",
+    "variant": "B",
+    "item_id": "gs1:62:000",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 21.690921783447266,
+    "n_tokens": 2,
+    "nll_per_token": 10.845460891723633,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:62:001",
+    "book": "pg62",
+    "variant": "A",
+    "item_id": "gs1:62:001",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.394789695739746,
+    "n_tokens": 1,
+    "nll_per_token": 8.394789695739746,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:62:001",
+    "book": "pg62",
+    "variant": "B",
+    "item_id": "gs1:62:001",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 8.686549186706543,
+    "n_tokens": 1,
+    "nll_per_token": 8.686549186706543,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:62:002",
+    "book": "pg62",
+    "variant": "A",
+    "item_id": "gs1:62:002",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.700923919677734,
+    "n_tokens": 1,
+    "nll_per_token": 12.700923919677734,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:62:002",
+    "book": "pg62",
+    "variant": "B",
+    "item_id": "gs1:62:002",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.954543113708496,
+    "n_tokens": 1,
+    "nll_per_token": 12.954543113708496,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:62:003",
+    "book": "pg62",
+    "variant": "A",
+    "item_id": "gs1:62:003",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 21.8491712808609,
+    "n_tokens": 3,
+    "nll_per_token": 7.2830570936203,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:62:003",
+    "book": "pg62",
+    "variant": "B",
+    "item_id": "gs1:62:003",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 21.24056315422058,
+    "n_tokens": 3,
+    "nll_per_token": 7.080187718073527,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:62:004",
+    "book": "pg62",
+    "variant": "A",
+    "item_id": "gs1:62:004",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.384145736694336,
+    "n_tokens": 1,
+    "nll_per_token": 12.384145736694336,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:62:004",
+    "book": "pg62",
+    "variant": "B",
+    "item_id": "gs1:62:004",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.291945457458496,
+    "n_tokens": 1,
+    "nll_per_token": 12.291945457458496,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:62:005",
+    "book": "pg62",
+    "variant": "A",
+    "item_id": "gs1:62:005",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 16.63529694825411,
+    "n_tokens": 3,
+    "nll_per_token": 5.5450989827513695,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:62:005",
+    "book": "pg62",
+    "variant": "B",
+    "item_id": "gs1:62:005",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 17.357551086694002,
+    "n_tokens": 3,
+    "nll_per_token": 5.785850362231334,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:62:006",
+    "book": "pg62",
+    "variant": "A",
+    "item_id": "gs1:62:006",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.584091693162918,
+    "n_tokens": 2,
+    "nll_per_token": 6.292045846581459,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:62:006",
+    "book": "pg62",
+    "variant": "B",
+    "item_id": "gs1:62:006",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.494028002023697,
+    "n_tokens": 2,
+    "nll_per_token": 6.2470140010118484,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:62:007",
+    "book": "pg62",
+    "variant": "A",
+    "item_id": "gs1:62:007",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 15.73203182220459,
+    "n_tokens": 1,
+    "nll_per_token": 15.73203182220459,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:62:007",
+    "book": "pg62",
+    "variant": "B",
+    "item_id": "gs1:62:007",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 16.162384033203125,
+    "n_tokens": 1,
+    "nll_per_token": 16.162384033203125,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:62:008",
+    "book": "pg62",
+    "variant": "A",
+    "item_id": "gs1:62:008",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 14.372767448425293,
+    "n_tokens": 2,
+    "nll_per_token": 7.1863837242126465,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:62:008",
+    "book": "pg62",
+    "variant": "B",
+    "item_id": "gs1:62:008",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 15.292536497116089,
+    "n_tokens": 2,
+    "nll_per_token": 7.646268248558044,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:62:009",
+    "book": "pg62",
+    "variant": "A",
+    "item_id": "gs1:62:009",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.844409942626953,
+    "n_tokens": 1,
+    "nll_per_token": 13.844409942626953,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:62:009",
+    "book": "pg62",
+    "variant": "B",
+    "item_id": "gs1:62:009",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.83145523071289,
+    "n_tokens": 1,
+    "nll_per_token": 13.83145523071289,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:62:010",
+    "book": "pg62",
+    "variant": "A",
+    "item_id": "gs1:62:010",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.820850372314453,
+    "n_tokens": 1,
+    "nll_per_token": 13.820850372314453,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:62:010",
+    "book": "pg62",
+    "variant": "B",
+    "item_id": "gs1:62:010",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 14.276183128356934,
+    "n_tokens": 1,
+    "nll_per_token": 14.276183128356934,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:62:011",
+    "book": "pg62",
+    "variant": "A",
+    "item_id": "gs1:62:011",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.258849143981934,
+    "n_tokens": 1,
+    "nll_per_token": 13.258849143981934,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:62:011",
+    "book": "pg62",
+    "variant": "B",
+    "item_id": "gs1:62:011",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.346600532531738,
+    "n_tokens": 1,
+    "nll_per_token": 13.346600532531738,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:165:000",
+    "book": "pg165",
+    "variant": "A",
+    "item_id": "gs1:165:000",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 19.72378635406494,
+    "n_tokens": 2,
+    "nll_per_token": 9.86189317703247,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:165:000",
+    "book": "pg165",
+    "variant": "B",
+    "item_id": "gs1:165:000",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 19.64774990081787,
+    "n_tokens": 2,
+    "nll_per_token": 9.823874950408936,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:165:001",
+    "book": "pg165",
+    "variant": "A",
+    "item_id": "gs1:165:001",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 10.055437088012695,
+    "n_tokens": 1,
+    "nll_per_token": 10.055437088012695,
+    "pred_id": 298,
+    "pred": " I"
+   },
+   {
+    "id": "paraphraseB:gs1:165:001",
+    "book": "pg165",
+    "variant": "B",
+    "item_id": "gs1:165:001",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 9.76579761505127,
+    "n_tokens": 1,
+    "nll_per_token": 9.76579761505127,
+    "pred_id": 298,
+    "pred": " I"
+   },
+   {
+    "id": "paraphraseA:gs1:165:002",
+    "book": "pg165",
+    "variant": "A",
+    "item_id": "gs1:165:002",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 14.753589868545532,
+    "n_tokens": 2,
+    "nll_per_token": 7.376794934272766,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:165:002",
+    "book": "pg165",
+    "variant": "B",
+    "item_id": "gs1:165:002",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 15.028159141540527,
+    "n_tokens": 2,
+    "nll_per_token": 7.514079570770264,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:165:003",
+    "book": "pg165",
+    "variant": "A",
+    "item_id": "gs1:165:003",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 17.680355072021484,
+    "n_tokens": 2,
+    "nll_per_token": 8.840177536010742,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:165:003",
+    "book": "pg165",
+    "variant": "B",
+    "item_id": "gs1:165:003",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 16.38701021671295,
+    "n_tokens": 2,
+    "nll_per_token": 8.193505108356476,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:165:004",
+    "book": "pg165",
+    "variant": "A",
+    "item_id": "gs1:165:004",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 11.820117950439453,
+    "n_tokens": 1,
+    "nll_per_token": 11.820117950439453,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:165:004",
+    "book": "pg165",
+    "variant": "B",
+    "item_id": "gs1:165:004",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.004288673400879,
+    "n_tokens": 1,
+    "nll_per_token": 12.004288673400879,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:165:005",
+    "book": "pg165",
+    "variant": "A",
+    "item_id": "gs1:165:005",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.261969566345215,
+    "n_tokens": 1,
+    "nll_per_token": 12.261969566345215,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:165:005",
+    "book": "pg165",
+    "variant": "B",
+    "item_id": "gs1:165:005",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 11.800542831420898,
+    "n_tokens": 1,
+    "nll_per_token": 11.800542831420898,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:165:006",
+    "book": "pg165",
+    "variant": "A",
+    "item_id": "gs1:165:006",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 14.787766456604004,
+    "n_tokens": 1,
+    "nll_per_token": 14.787766456604004,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:165:006",
+    "book": "pg165",
+    "variant": "B",
+    "item_id": "gs1:165:006",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 14.752830505371094,
+    "n_tokens": 1,
+    "nll_per_token": 14.752830505371094,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:165:007",
+    "book": "pg165",
+    "variant": "A",
+    "item_id": "gs1:165:007",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 9.324440002441406,
+    "n_tokens": 1,
+    "nll_per_token": 9.324440002441406,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:165:007",
+    "book": "pg165",
+    "variant": "B",
+    "item_id": "gs1:165:007",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 9.429523468017578,
+    "n_tokens": 1,
+    "nll_per_token": 9.429523468017578,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:165:008",
+    "book": "pg165",
+    "variant": "A",
+    "item_id": "gs1:165:008",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.693047523498535,
+    "n_tokens": 1,
+    "nll_per_token": 12.693047523498535,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:165:008",
+    "book": "pg165",
+    "variant": "B",
+    "item_id": "gs1:165:008",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.474894523620605,
+    "n_tokens": 1,
+    "nll_per_token": 12.474894523620605,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:165:009",
+    "book": "pg165",
+    "variant": "A",
+    "item_id": "gs1:165:009",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.378821015357971,
+    "n_tokens": 2,
+    "nll_per_token": 6.189410507678986,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:165:009",
+    "book": "pg165",
+    "variant": "B",
+    "item_id": "gs1:165:009",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 12.508036375045776,
+    "n_tokens": 2,
+    "nll_per_token": 6.254018187522888,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:165:010",
+    "book": "pg165",
+    "variant": "A",
+    "item_id": "gs1:165:010",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 14.120752334594727,
+    "n_tokens": 1,
+    "nll_per_token": 14.120752334594727,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:165:010",
+    "book": "pg165",
+    "variant": "B",
+    "item_id": "gs1:165:010",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 14.122335433959961,
+    "n_tokens": 1,
+    "nll_per_token": 14.122335433959961,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseA:gs1:165:011",
+    "book": "pg165",
+    "variant": "A",
+    "item_id": "gs1:165:011",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 14.36681842803955,
+    "n_tokens": 1,
+    "nll_per_token": 14.36681842803955,
+    "pred_id": 720,
+    "pred": " \""
+   },
+   {
+    "id": "paraphraseB:gs1:165:011",
+    "book": "pg165",
+    "variant": "B",
+    "item_id": "gs1:165:011",
+    "correct": 0,
+    "first_token_top1": 0,
+    "nll": 13.305230140686035,
+    "n_tokens": 1,
+    "nll_per_token": 13.305230140686035,
+    "pred_id": 720,
+    "pred": " \""
+   }
+  ],
+  "lm_block": [
+   {
+    "id": "lm_block:pg24:0",
+    "book": "pg24",
+    "nll": 3623.560683629118,
+    "n_tokens": 1020,
+    "n_bytes": 3776,
+    "nll_per_token": 3.552510474146194,
+    "bpb": 1.384452602921597,
+    "top1": 0.32450980392156864,
+    "top1_k": 331
+   },
+   {
+    "id": "lm_block:pg24:1",
+    "book": "pg24",
+    "nll": 3127.947253581427,
+    "n_tokens": 1020,
+    "n_bytes": 3791,
+    "nll_per_token": 3.066614954491595,
+    "bpb": 1.1903650727787334,
+    "top1": 0.37254901960784315,
+    "top1_k": 380
+   },
+   {
+    "id": "lm_block:pg82:0",
+    "book": "pg82",
+    "nll": 3856.5765207138866,
+    "n_tokens": 1020,
+    "n_bytes": 3834,
+    "nll_per_token": 3.7809573732489086,
+    "bpb": 1.451190355045054,
+    "top1": 0.33431372549019606,
+    "top1_k": 341
+   },
+   {
+    "id": "lm_block:pg82:1",
+    "book": "pg82",
+    "nll": 3786.2569254218324,
+    "n_tokens": 1020,
+    "n_bytes": 3832,
+    "nll_per_token": 3.7120165935508163,
+    "bpb": 1.4254734054899716,
+    "top1": 0.34019607843137256,
+    "top1_k": 347
+   },
+   {
+    "id": "lm_block:pg121:0",
+    "book": "pg121",
+    "nll": 3494.0485508458837,
+    "n_tokens": 1020,
+    "n_bytes": 4197,
+    "nll_per_token": 3.425537794946945,
+    "bpb": 1.2010594512581905,
+    "top1": 0.35,
+    "top1_k": 357
+   },
+   {
+    "id": "lm_block:pg121:1",
+    "book": "pg121",
+    "nll": 3575.735392897151,
+    "n_tokens": 1020,
+    "n_bytes": 4096,
+    "nll_per_token": 3.505622934212893,
+    "bpb": 1.2594471969882493,
+    "top1": 0.31470588235294117,
+    "top1_k": 321
+   },
+   {
+    "id": "lm_block:pg144:0",
+    "book": "pg144",
+    "nll": 3370.217067673222,
+    "n_tokens": 1020,
+    "n_bytes": 3978,
+    "nll_per_token": 3.3041343800717864,
+    "bpb": 1.2222713550154605,
+    "top1": 0.37058823529411766,
+    "top1_k": 378
+   },
+   {
+    "id": "lm_block:pg144:1",
+    "book": "pg144",
+    "nll": 3613.6279045177253,
+    "n_tokens": 1020,
+    "n_bytes": 3933,
+    "nll_per_token": 3.542772455409535,
+    "bpb": 1.325543620001449,
+    "top1": 0.3382352941176471,
+    "top1_k": 345
+   },
+   {
+    "id": "lm_block:pg62:0",
+    "book": "pg62",
+    "nll": 4147.820828213247,
+    "n_tokens": 1020,
+    "n_bytes": 4041,
+    "nll_per_token": 4.066491008052203,
+    "bpb": 1.480831610828806,
+    "top1": 0.30686274509803924,
+    "top1_k": 313
+   },
+   {
+    "id": "lm_block:pg62:1",
+    "book": "pg62",
+    "nll": 4023.6490661513963,
+    "n_tokens": 1020,
+    "n_bytes": 4132,
+    "nll_per_token": 3.9447539864229375,
+    "bpb": 1.4048641224622769,
+    "top1": 0.30098039215686273,
+    "top1_k": 307
+   },
+   {
+    "id": "lm_block:pg165:0",
+    "book": "pg165",
+    "nll": 3971.139499824225,
+    "n_tokens": 1020,
+    "n_bytes": 4088,
+    "nll_per_token": 3.8932740194355144,
+    "bpb": 1.4014538314761957,
+    "top1": 0.29901960784313725,
+    "top1_k": 305
+   },
+   {
+    "id": "lm_block:pg165:1",
+    "book": "pg165",
+    "nll": 3928.0003616386675,
+    "n_tokens": 1020,
+    "n_bytes": 3815,
+    "nll_per_token": 3.850980746704576,
+    "bpb": 1.4854276913096096,
+    "top1": 0.30490196078431375,
+    "top1_k": 311
+   }
+  ]
+ },
+ "wm_retrieval": [
+  {
+   "id": "hard-test-11-unseen_lure_multi-0",
+   "kind": "unseen_lure_multi",
+   "correct": 0,
+   "gold_mean_logprob": -9.107243537902832,
+   "pred": 1
+  },
+  {
+   "id": "hard-test-11-unseen_lure_multi-1",
+   "kind": "unseen_lure_multi",
+   "correct": 1,
+   "gold_mean_logprob": -4.869298458099365,
+   "pred": 2
+  },
+  {
+   "id": "hard-test-11-unseen_lure_multi-2",
+   "kind": "unseen_lure_multi",
+   "correct": 0,
+   "gold_mean_logprob": -4.823644638061523,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-11-unseen_lure_multi-3",
+   "kind": "unseen_lure_multi",
+   "correct": 0,
+   "gold_mean_logprob": -7.5399675369262695,
+   "pred": 1
+  },
+  {
+   "id": "hard-test-11-unseen_lure_multi-4",
+   "kind": "unseen_lure_multi",
+   "correct": 1,
+   "gold_mean_logprob": -4.963366508483887,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-11-unseen_lure_multi-5",
+   "kind": "unseen_lure_multi",
+   "correct": 0,
+   "gold_mean_logprob": -5.875850677490234,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-16-unseen_lure_multi-0",
+   "kind": "unseen_lure_multi",
+   "correct": 0,
+   "gold_mean_logprob": -6.367631435394287,
+   "pred": 2
+  },
+  {
+   "id": "hard-test-16-unseen_lure_multi-1",
+   "kind": "unseen_lure_multi",
+   "correct": 0,
+   "gold_mean_logprob": -8.896636962890625,
+   "pred": 0
+  },
+  {
+   "id": "hard-test-16-unseen_lure_multi-2",
+   "kind": "unseen_lure_multi",
+   "correct": 0,
+   "gold_mean_logprob": -7.788288593292236,
+   "pred": 2
+  },
+  {
+   "id": "hard-test-16-unseen_lure_multi-3",
+   "kind": "unseen_lure_multi",
+   "correct": 0,
+   "gold_mean_logprob": -12.188010215759277,
+   "pred": 0
+  },
+  {
+   "id": "hard-test-16-unseen_lure_multi-4",
+   "kind": "unseen_lure_multi",
+   "correct": 0,
+   "gold_mean_logprob": -4.593875408172607,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-16-unseen_lure_multi-5",
+   "kind": "unseen_lure_multi",
+   "correct": 0,
+   "gold_mean_logprob": -7.168304920196533,
+   "pred": 1
+  },
+  {
+   "id": "hard-test-11-unseen_lure_phrase-0",
+   "kind": "unseen_lure_phrase",
+   "correct": 0,
+   "gold_mean_logprob": -5.405622243881226,
+   "pred": 0
+  },
+  {
+   "id": "hard-test-11-unseen_lure_phrase-1",
+   "kind": "unseen_lure_phrase",
+   "correct": 1,
+   "gold_mean_logprob": -3.42959463596344,
+   "pred": 2
+  },
+  {
+   "id": "hard-test-11-unseen_lure_phrase-2",
+   "kind": "unseen_lure_phrase",
+   "correct": 1,
+   "gold_mean_logprob": -4.257813930511475,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-11-unseen_lure_phrase-3",
+   "kind": "unseen_lure_phrase",
+   "correct": 1,
+   "gold_mean_logprob": -3.9147476851940155,
+   "pred": 2
+  },
+  {
+   "id": "hard-test-11-unseen_lure_phrase-4",
+   "kind": "unseen_lure_phrase",
+   "correct": 0,
+   "gold_mean_logprob": -4.634811878204346,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-11-unseen_lure_phrase-5",
+   "kind": "unseen_lure_phrase",
+   "correct": 1,
+   "gold_mean_logprob": -4.072307229042053,
+   "pred": 1
+  },
+  {
+   "id": "hard-test-16-unseen_lure_phrase-0",
+   "kind": "unseen_lure_phrase",
+   "correct": 0,
+   "gold_mean_logprob": -4.84998220205307,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-16-unseen_lure_phrase-1",
+   "kind": "unseen_lure_phrase",
+   "correct": 1,
+   "gold_mean_logprob": -4.292498826980591,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-16-unseen_lure_phrase-2",
+   "kind": "unseen_lure_phrase",
+   "correct": 1,
+   "gold_mean_logprob": -3.4063823223114014,
+   "pred": 0
+  },
+  {
+   "id": "hard-test-16-unseen_lure_phrase-3",
+   "kind": "unseen_lure_phrase",
+   "correct": 0,
+   "gold_mean_logprob": -6.019147157669067,
+   "pred": 0
+  },
+  {
+   "id": "hard-test-16-unseen_lure_phrase-4",
+   "kind": "unseen_lure_phrase",
+   "correct": 0,
+   "gold_mean_logprob": -6.271986246109009,
+   "pred": 0
+  },
+  {
+   "id": "hard-test-16-unseen_lure_phrase-5",
+   "kind": "unseen_lure_phrase",
+   "correct": 0,
+   "gold_mean_logprob": -6.08975625038147,
+   "pred": 2
+  },
+  {
+   "id": "hard-test-11-unseen_lure_single-0",
+   "kind": "unseen_lure_single",
+   "correct": 0,
+   "gold_mean_logprob": -7.279102325439453,
+   "pred": 0
+  },
+  {
+   "id": "hard-test-11-unseen_lure_single-1",
+   "kind": "unseen_lure_single",
+   "correct": 1,
+   "gold_mean_logprob": -4.9534406661987305,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-11-unseen_lure_single-2",
+   "kind": "unseen_lure_single",
+   "correct": 0,
+   "gold_mean_logprob": -8.38646411895752,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-11-unseen_lure_single-3",
+   "kind": "unseen_lure_single",
+   "correct": 1,
+   "gold_mean_logprob": -3.3172314167022705,
+   "pred": 1
+  },
+  {
+   "id": "hard-test-11-unseen_lure_single-4",
+   "kind": "unseen_lure_single",
+   "correct": 0,
+   "gold_mean_logprob": -6.850610256195068,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-11-unseen_lure_single-5",
+   "kind": "unseen_lure_single",
+   "correct": 0,
+   "gold_mean_logprob": -10.889504432678223,
+   "pred": 1
+  },
+  {
+   "id": "hard-test-16-unseen_lure_single-0",
+   "kind": "unseen_lure_single",
+   "correct": 0,
+   "gold_mean_logprob": -5.12562370300293,
+   "pred": 0
+  },
+  {
+   "id": "hard-test-16-unseen_lure_single-1",
+   "kind": "unseen_lure_single",
+   "correct": 0,
+   "gold_mean_logprob": -10.642573356628418,
+   "pred": 1
+  },
+  {
+   "id": "hard-test-16-unseen_lure_single-2",
+   "kind": "unseen_lure_single",
+   "correct": 0,
+   "gold_mean_logprob": -6.388561248779297,
+   "pred": 2
+  },
+  {
+   "id": "hard-test-16-unseen_lure_single-3",
+   "kind": "unseen_lure_single",
+   "correct": 0,
+   "gold_mean_logprob": -5.269813537597656,
+   "pred": 1
+  },
+  {
+   "id": "hard-test-16-unseen_lure_single-4",
+   "kind": "unseen_lure_single",
+   "correct": 0,
+   "gold_mean_logprob": -9.648569107055664,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-16-unseen_lure_single-5",
+   "kind": "unseen_lure_single",
+   "correct": 0,
+   "gold_mean_logprob": -8.94332504272461,
+   "pred": 1
+  },
+  {
+   "id": "hard-test-11-unseen_paraphrase_multi-0",
+   "kind": "unseen_paraphrase_multi",
+   "correct": 1,
+   "gold_mean_logprob": -5.998197555541992,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-11-unseen_paraphrase_multi-1",
+   "kind": "unseen_paraphrase_multi",
+   "correct": 1,
+   "gold_mean_logprob": -4.396650791168213,
+   "pred": 1
+  },
+  {
+   "id": "hard-test-11-unseen_paraphrase_multi-2",
+   "kind": "unseen_paraphrase_multi",
+   "correct": 0,
+   "gold_mean_logprob": -5.089699745178223,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-11-unseen_paraphrase_multi-3",
+   "kind": "unseen_paraphrase_multi",
+   "correct": 0,
+   "gold_mean_logprob": -7.7352190017700195,
+   "pred": 0
+  },
+  {
+   "id": "hard-test-11-unseen_paraphrase_multi-4",
+   "kind": "unseen_paraphrase_multi",
+   "correct": 1,
+   "gold_mean_logprob": -2.3303442001342773,
+   "pred": 1
+  },
+  {
+   "id": "hard-test-11-unseen_paraphrase_multi-5",
+   "kind": "unseen_paraphrase_multi",
+   "correct": 0,
+   "gold_mean_logprob": -8.92182445526123,
+   "pred": 0
+  },
+  {
+   "id": "hard-test-16-unseen_paraphrase_multi-0",
+   "kind": "unseen_paraphrase_multi",
+   "correct": 1,
+   "gold_mean_logprob": -6.632648944854736,
+   "pred": 2
+  },
+  {
+   "id": "hard-test-16-unseen_paraphrase_multi-1",
+   "kind": "unseen_paraphrase_multi",
+   "correct": 0,
+   "gold_mean_logprob": -11.840216636657715,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-16-unseen_paraphrase_multi-2",
+   "kind": "unseen_paraphrase_multi",
+   "correct": 0,
+   "gold_mean_logprob": -9.083169937133789,
+   "pred": 2
+  },
+  {
+   "id": "hard-test-16-unseen_paraphrase_multi-3",
+   "kind": "unseen_paraphrase_multi",
+   "correct": 1,
+   "gold_mean_logprob": -4.567166805267334,
+   "pred": 0
+  },
+  {
+   "id": "hard-test-16-unseen_paraphrase_multi-4",
+   "kind": "unseen_paraphrase_multi",
+   "correct": 1,
+   "gold_mean_logprob": -5.807723045349121,
+   "pred": 1
+  },
+  {
+   "id": "hard-test-16-unseen_paraphrase_multi-5",
+   "kind": "unseen_paraphrase_multi",
+   "correct": 1,
+   "gold_mean_logprob": -6.267025947570801,
+   "pred": 2
+  },
+  {
+   "id": "hard-test-11-unseen_role_multi-0",
+   "kind": "unseen_role_multi",
+   "correct": 0,
+   "gold_mean_logprob": -13.313546180725098,
+   "pred": 0
+  },
+  {
+   "id": "hard-test-11-unseen_role_multi-1",
+   "kind": "unseen_role_multi",
+   "correct": 0,
+   "gold_mean_logprob": -13.340972900390625,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-11-unseen_role_multi-2",
+   "kind": "unseen_role_multi",
+   "correct": 0,
+   "gold_mean_logprob": -7.456958770751953,
+   "pred": 1
+  },
+  {
+   "id": "hard-test-11-unseen_role_multi-3",
+   "kind": "unseen_role_multi",
+   "correct": 1,
+   "gold_mean_logprob": -2.334836006164551,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-11-unseen_role_multi-4",
+   "kind": "unseen_role_multi",
+   "correct": 0,
+   "gold_mean_logprob": -4.824857711791992,
+   "pred": 2
+  },
+  {
+   "id": "hard-test-11-unseen_role_multi-5",
+   "kind": "unseen_role_multi",
+   "correct": 1,
+   "gold_mean_logprob": -4.903091907501221,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-16-unseen_role_multi-0",
+   "kind": "unseen_role_multi",
+   "correct": 0,
+   "gold_mean_logprob": -7.6874260902404785,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-16-unseen_role_multi-1",
+   "kind": "unseen_role_multi",
+   "correct": 0,
+   "gold_mean_logprob": -7.149392127990723,
+   "pred": 2
+  },
+  {
+   "id": "hard-test-16-unseen_role_multi-2",
+   "kind": "unseen_role_multi",
+   "correct": 1,
+   "gold_mean_logprob": -5.664140224456787,
+   "pred": 1
+  },
+  {
+   "id": "hard-test-16-unseen_role_multi-3",
+   "kind": "unseen_role_multi",
+   "correct": 1,
+   "gold_mean_logprob": -4.828322410583496,
+   "pred": 0
+  },
+  {
+   "id": "hard-test-16-unseen_role_multi-4",
+   "kind": "unseen_role_multi",
+   "correct": 0,
+   "gold_mean_logprob": -4.309405326843262,
+   "pred": 2
+  },
+  {
+   "id": "hard-test-16-unseen_role_multi-5",
+   "kind": "unseen_role_multi",
+   "correct": 1,
+   "gold_mean_logprob": -2.193986415863037,
+   "pred": 1
+  },
+  {
+   "id": "hard-test-11-unseen_single-0",
+   "kind": "unseen_single",
+   "correct": 1,
+   "gold_mean_logprob": -2.6766533851623535,
+   "pred": 0
+  },
+  {
+   "id": "hard-test-11-unseen_single-1",
+   "kind": "unseen_single",
+   "correct": 1,
+   "gold_mean_logprob": -4.164847373962402,
+   "pred": 0
+  },
+  {
+   "id": "hard-test-11-unseen_single-2",
+   "kind": "unseen_single",
+   "correct": 1,
+   "gold_mean_logprob": -2.834686279296875,
+   "pred": 1
+  },
+  {
+   "id": "hard-test-11-unseen_single-3",
+   "kind": "unseen_single",
+   "correct": 0,
+   "gold_mean_logprob": -6.8697710037231445,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-11-unseen_single-4",
+   "kind": "unseen_single",
+   "correct": 0,
+   "gold_mean_logprob": -7.291171073913574,
+   "pred": 0
+  },
+  {
+   "id": "hard-test-11-unseen_single-5",
+   "kind": "unseen_single",
+   "correct": 0,
+   "gold_mean_logprob": -7.195782661437988,
+   "pred": 3
+  },
+  {
+   "id": "hard-test-16-unseen_single-0",
+   "kind": "unseen_single",
+   "correct": 1,
+   "gold_mean_logprob": -6.381483554840088,
+   "pred": 2
+  },
+  {
+   "id": "hard-test-16-unseen_single-1",
+   "kind": "unseen_single",
+   "correct": 1,
+   "gold_mean_logprob": -3.2661890983581543,
+   "pred": 2
+  },
+  {
+   "id": "hard-test-16-unseen_single-2",
+   "kind": "unseen_single",
+   "correct": 1,
+   "gold_mean_logprob": -3.4464359283447266,
+   "pred": 1
+  },
+  {
+   "id": "hard-test-16-unseen_single-3",
+   "kind": "unseen_single",
+   "correct": 1,
+   "gold_mean_logprob": -4.170546531677246,
+   "pred": 1
+  },
+  {
+   "id": "hard-test-16-unseen_single-4",
+   "kind": "unseen_single",
+   "correct": 0,
+   "gold_mean_logprob": -8.73521900177002,
+   "pred": 1
+  },
+  {
+   "id": "hard-test-16-unseen_single-5",
+   "kind": "unseen_single",
+   "correct": 0,
+   "gold_mean_logprob": -7.631667137145996,
+   "pred": 3
+  }
+ ]
+}

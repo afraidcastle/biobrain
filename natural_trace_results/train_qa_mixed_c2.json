@@ -1,0 +1,68 @@
+{
+  "schema": "natural_trace_consolidation_train_v1",
+  "created_utc": "2026-12-23T04:32:39Z",
+  "condition": "qa_mixed",
+  "cycle": 2,
+  "elapsed_seconds": 21.24,
+  "device": "cuda",
+  "frozen_tasks_sha256": "d427378d7d3525d5145d4fb91984acab7837e7a4a6f578b94b44c7b19ce0195c",
+  "frozen_tasks_untouched": true,
+  "trace_source": {
+    "stream": "corpus_v2/v2_16k/train.bin",
+    "tokens_available": 12000000,
+    "pool_requested": 700,
+    "pool_built": 700,
+    "unique_answer_words": 623
+  },
+  "traces": {
+    "condition": "qa_mixed",
+    "total": 700,
+    "kinds": {
+      "qa_D": 146,
+      "natural_cloze": 372,
+      "qa_C": 182
+    }
+  },
+  "lora": {
+    "layers": 2,
+    "rank": 16,
+    "targets": [
+      "qkv",
+      "o_proj"
+    ],
+    "modules": 4,
+    "params": 98304,
+    "steps": 80,
+    "steps_run": 80,
+    "lr": 5e-05,
+    "anchor": 0.02,
+    "replay_weight": 1.0,
+    "batch_trace": 2,
+    "batch_replay": 3,
+    "time_cap": 95.0,
+    "stopped_early_time_cap": false,
+    "init_adapter": null
+  },
+  "retention_guard": {
+    "val_tokens": 2048,
+    "before_nll": 3.82314,
+    "after_nll": 3.82519,
+    "delta_nll": 0.00205,
+    "tolerance": 0.01,
+    "accepted": true,
+    "rolled_back": false
+  },
+  "trace_loss_first": 9.354166984558105,
+  "trace_loss_last10": 11.1807,
+  "replay_loss_first": 3.6461894512176514,
+  "replay_loss_last10": 3.0884,
+  "adapter_path": "runs\\metal_16k\\natural_trace\\qa_mixed_c2.pt",
+  "adapter_sha256": "995ee7390433ddf322b42f2c02f2b918456f9234d74a3b270d8d5dd5cf2a3dfa",
+  "raw_rejected_adapter_path": null,
+  "notes": [
+    "Traces are natural cloze / natural-context QA items mined ONLY from the corpus_v2 train token stream; the six frozen unseen general-semantics books are never read for training.",
+    "Base is the frozen 16k cortex with its sibling sleep_lora loaded (same base as the frozen baseline).",
+    "Delta LoRA (last 2 blocks, qkv+o_proj, rank 16, 98,304 params) is stacked on the frozen base; B=0 is identity.",
+    "Retention guard: val.bin NLL delta must be <= tolerance; rejected adapters roll back to zero."
+  ]
+}

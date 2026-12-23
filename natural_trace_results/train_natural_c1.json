@@ -1,0 +1,66 @@
+{
+  "schema": "natural_trace_consolidation_train_v1",
+  "created_utc": "2026-12-23T04:31:45Z",
+  "condition": "natural",
+  "cycle": 1,
+  "elapsed_seconds": 18.56,
+  "device": "cuda",
+  "frozen_tasks_sha256": "d427378d7d3525d5145d4fb91984acab7837e7a4a6f578b94b44c7b19ce0195c",
+  "frozen_tasks_untouched": true,
+  "trace_source": {
+    "stream": "corpus_v2/v2_16k/train.bin",
+    "tokens_available": 12000000,
+    "pool_requested": 700,
+    "pool_built": 700,
+    "unique_answer_words": 623
+  },
+  "traces": {
+    "condition": "natural",
+    "total": 700,
+    "kinds": {
+      "natural_cloze": 700
+    }
+  },
+  "lora": {
+    "layers": 2,
+    "rank": 16,
+    "targets": [
+      "qkv",
+      "o_proj"
+    ],
+    "modules": 4,
+    "params": 98304,
+    "steps": 60,
+    "steps_run": 60,
+    "lr": 0.0001,
+    "anchor": 0.01,
+    "replay_weight": 0.5,
+    "batch_trace": 3,
+    "batch_replay": 2,
+    "time_cap": 95.0,
+    "stopped_early_time_cap": false,
+    "init_adapter": null
+  },
+  "retention_guard": {
+    "val_tokens": 2048,
+    "before_nll": 3.82314,
+    "after_nll": 3.83161,
+    "delta_nll": 0.00847,
+    "tolerance": 0.01,
+    "accepted": true,
+    "rolled_back": false
+  },
+  "trace_loss_first": 9.8125,
+  "trace_loss_last10": 11.1065,
+  "replay_loss_first": 3.5142414569854736,
+  "replay_loss_last10": 3.2012,
+  "adapter_path": "runs\\metal_16k\\natural_trace\\natural_c1.pt",
+  "adapter_sha256": "cf5934ec53da7c9a7045db57ec15c0360e0afb447784629a512a7092950d7468",
+  "raw_rejected_adapter_path": null,
+  "notes": [
+    "Traces are natural cloze / natural-context QA items mined ONLY from the corpus_v2 train token stream; the six frozen unseen general-semantics books are never read for training.",
+    "Base is the frozen 16k cortex with its sibling sleep_lora loaded (same base as the frozen baseline).",
+    "Delta LoRA (last 2 blocks, qkv+o_proj, rank 16, 98,304 params) is stacked on the frozen base; B=0 is identity.",
+    "Retention guard: val.bin NLL delta must be <= tolerance; rejected adapters roll back to zero."
+  ]
+}

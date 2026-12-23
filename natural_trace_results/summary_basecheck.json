@@ -1,0 +1,65 @@
+{
+ "schema": "natural_trace_consolidation_results_v1",
+ "created_utc": "2026-12-23T04:30:16Z",
+ "frozen_tasks_sha256": "d427378d7d3525d5145d4fb91984acab7837e7a4a6f578b94b44c7b19ce0195c",
+ "frozen_tasks_untouched": true,
+ "base_reproduces_frozen_baseline": {
+  "cloze_open": {
+   "frozen_k": 4,
+   "frozen_acc": 0.0278,
+   "frozen_nll": 6.4178,
+   "rerun_k": 4,
+   "rerun_acc": 0.0278,
+   "rerun_nll": 6.4178,
+   "matches": true
+  },
+  "cloze_mc": {
+   "frozen_k": 104,
+   "frozen_acc": 0.7222,
+   "frozen_nll": 6.4178,
+   "rerun_k": 104,
+   "rerun_acc": 0.7222,
+   "rerun_nll": 6.4178,
+   "matches": true
+  },
+  "paraphrase": {
+   "frozen_k": 0,
+   "frozen_acc": 0.0,
+   "frozen_nll": 11.5577,
+   "rerun_k": 0,
+   "rerun_acc": 0.0,
+   "rerun_nll": 11.5577,
+   "matches": true
+  },
+  "lm_block": {
+   "frozen": {
+    "bpb": 1.3507,
+    "nll_per_token": 3.6342,
+    "top1": 0.3295
+   },
+   "rerun": {
+    "bpb": 1.3507,
+    "nll_per_token": 3.6342,
+    "top1": 0.3295
+   },
+   "matches": true
+  }
+ },
+ "train": {},
+ "state_summaries": {},
+ "paired_comparisons": {},
+ "verdicts": {},
+ "preregistered_bar": {
+  "retention_guard": "val.bin (first 2048 tokens) NLL delta <= +0.01, else rollback",
+  "old_text_retention": "lm_block BPB delta <= +0.01",
+  "retrieval_retention": "fixed WM hard-test subset (72 tasks) top1 delta >= -0.02 and gold mean logprob delta >= -0.05",
+  "material_gain": "any family accuracy paired-CI lower bound > 0, or NLL-per-token delta <= -0.01 with book-bootstrap CI upper bound < 0, or lm_block BPB <= -0.01",
+  "content_specific": "must beat shuffled/replay-only controls (not explained by a generic LM shift)"
+ },
+ "notes": [
+  "Natural traces are mined only from corpus_v2/v2_16k/train.bin; frozen unseen books are eval-only.",
+  "Base evaluation uses the same cortex as the frozen baseline (checkpoint + sibling sleep_lora).",
+  "Reported CIs: Wilson for single accuracies, exact McNemar, 2,000-resample book-cluster bootstrap for paired accuracy/NLL deltas; lm_block bootstrap resamples books.",
+  "Any adapter rejected by the retention guard is rolled back to zero; its evaluation equals base."
+ ]
+}
