@@ -1,0 +1,205 @@
+{
+  "schema": "working_memory_memory_token_bank_16k_v1",
+  "created_utc": "2026-12-23T02:36:29Z",
+  "elapsed_seconds": 123.61,
+  "device": "cuda",
+  "cortex_checkpoint": "runs\\abl_16k_fullkv_gelu_full\\best.pt",
+  "cortex_params": 33694208,
+  "bank_params": 303744,
+  "bank_path": "runs/metal_16k/memory_token_bank_16k_natural.pt",
+  "bank_sha256": "02525f36c5bb6dc9d4a01d3249726524968f31fe386a2641dac89b2cc964254d",
+  "config": {
+    "n_tokens": 8,
+    "rank": 64,
+    "epochs": 60,
+    "epochs_run": 7,
+    "batch": 16,
+    "lr": 0.005,
+    "carry_train_per_book": 20,
+    "natural_train_per_book": 30,
+    "natural_train_n": 90,
+    "stopped_early_time_cap": false
+  },
+  "carry_eval": {
+    "train": 1.0,
+    "val": 0.9,
+    "test": 0.9,
+    "baseline_query_only_test": 0.2
+  },
+  "natural_eval": {
+    "lm_truncated": {
+      "n": 60,
+      "top1": 0.4667,
+      "by_book": {
+        "11": {
+          "n": 10,
+          "top1": 0.5
+        },
+        "16": {
+          "n": 10,
+          "top1": 0.5
+        },
+        "35": {
+          "n": 10,
+          "top1": 0.6
+        },
+        "41": {
+          "n": 10,
+          "top1": 0.3
+        },
+        "46": {
+          "n": 10,
+          "top1": 0.8
+        },
+        "55": {
+          "n": 10,
+          "top1": 0.1
+        }
+      }
+    },
+    "lm_note": {
+      "n": 60,
+      "top1": 0.4,
+      "by_book": {
+        "11": {
+          "n": 10,
+          "top1": 0.2
+        },
+        "16": {
+          "n": 10,
+          "top1": 0.6
+        },
+        "35": {
+          "n": 10,
+          "top1": 0.5
+        },
+        "41": {
+          "n": 10,
+          "top1": 0.5
+        },
+        "46": {
+          "n": 10,
+          "top1": 0.5
+        },
+        "55": {
+          "n": 10,
+          "top1": 0.1
+        }
+      }
+    },
+    "memory_tokens": {
+      "n": 60,
+      "top1": 0.8,
+      "by_book": {
+        "11": {
+          "n": 10,
+          "top1": 0.7
+        },
+        "16": {
+          "n": 10,
+          "top1": 1.0
+        },
+        "35": {
+          "n": 10,
+          "top1": 0.7
+        },
+        "41": {
+          "n": 10,
+          "top1": 0.7
+        },
+        "46": {
+          "n": 10,
+          "top1": 0.9
+        },
+        "55": {
+          "n": 10,
+          "top1": 0.8
+        }
+      }
+    }
+  },
+  "natural_n": 60,
+  "prior_state_readout": {
+    "state_params": 857244,
+    "carry_eval": {
+      "train": {
+        "n": 84,
+        "memory_top1": 0.3929,
+        "baseline_no_state_top1": 0.1548
+      },
+      "val": {
+        "n": 14,
+        "memory_top1": 0.1429,
+        "baseline_no_state_top1": 0.2143
+      },
+      "test": {
+        "n": 168,
+        "memory_top1": 0.2262,
+        "baseline_no_state_top1": 0.2083
+      }
+    },
+    "natural_eval": {
+      "lm_truncated": 0.4667,
+      "lm_note": 0.4,
+      "memory_state": 0.1833
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.4143,
+      "val_top1": 0.2,
+      "test_top1": 0.1917,
+      "elapsed": 41.7
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.002,
+      "val_top1": 0.8,
+      "test_top1": 0.8917,
+      "elapsed": 52.3
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.0003,
+      "val_top1": 0.9,
+      "test_top1": 0.8917,
+      "elapsed": 63.9
+    },
+    {
+      "epoch": 30,
+      "train_loss": 0.0002,
+      "val_top1": 0.9,
+      "test_top1": 0.8833,
+      "elapsed": 75.6
+    },
+    {
+      "epoch": 40,
+      "train_loss": 0.0001,
+      "val_top1": 0.9,
+      "test_top1": 0.8833,
+      "elapsed": 87.2
+    },
+    {
+      "epoch": 50,
+      "train_loss": 0.0001,
+      "val_top1": 0.9,
+      "test_top1": 0.9,
+      "elapsed": 100.5
+    },
+    {
+      "epoch": 60,
+      "train_loss": 0.0001,
+      "val_top1": 0.9,
+      "test_top1": 0.9,
+      "elapsed": 112.3
+    }
+  ],
+  "notes": [
+    "True memory-token bank: K=8 learned vectors written from chunk A are prepended as embeddings to query chunk C so frozen 16k self-attention reads them.",
+    "No vocabulary readout head; frozen 16k tied output head produces candidate logits.",
+    "Chunk B filler is not run through the bank path; it exists so last-256 truncated baseline cannot see A (stream >256).",
+    "Carry and natural tasks share the trained answer-place vocabulary across splits; natural filler is filtered to remove candidate tokens.",
+    "Compare against prior low-rank-state readout result in prior_state_readout and natural baselines."
+  ]
+}

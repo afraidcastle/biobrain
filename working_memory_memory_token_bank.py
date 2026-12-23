@@ -40,6 +40,8 @@ from memory_tokens import (
 )
 from working_memory_real_cortex import (
     BOOKS_TEST,
+    BOOKS_TRAIN,
+    BOOKS_VAL,
     CKPT,
     PLACE_POOL,
     TOK_PATH,
@@ -170,6 +172,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--per-book", type=int, default=28)
     ap.add_argument("--natural-per-book", type=int, default=10)
+    ap.add_argument("--natural-train-per-book", type=int, default=0)
     ap.add_argument("--n-tokens", type=int, default=8)
     ap.add_argument("--rank", type=int, default=64)
     ap.add_argument("--epochs", type=int, default=80)
@@ -181,6 +184,8 @@ def main():
     args = ap.parse_args()
     t0 = time.time()
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    torch.manual_seed(20261223)
+    random.seed(20261223)
     tok = Tokenizer.from_file(str(TOK_PATH))
     places = single_token_words(tok, PLACE_POOL)
     model, ck = load_checkpoint(str(CKPT), device=dev)
@@ -195,15 +200,21 @@ def main():
     carry_train = build_carry_tasks(tok, places, "train", int(args.per_book))
     carry_val = build_carry_tasks(tok, places, "val", max(8, int(args.per_book) // 2))
     carry_test = build_carry_tasks(tok, places, "test", int(args.per_book))
+    natural_train = []
+    if int(args.natural_train_per_book) > 0:
+        natural_train = build_natural_tasks(tok, places, BOOKS_TRAIN,
+                                            int(args.natural_train_per_book))
     natural = build_natural_tasks(tok, places, BOOKS_TEST, int(args.natural_per_book))
-    print(f"[mtb] carry train={len(carry_train)} val={len(carry_val)} test={len(carry_test)} "
-          f"natural={len(natural)}", flush=True)
+    train_tasks = list(carry_train) + list(natural_train)
+    print(f"[mtb] carry train={len(carry_train)} natural_train={len(natural_train)} "
+          f"val={len(carry_val)} carry_test={len(carry_test)} natural_test={len(natural)}",
+          flush=True)
 
     # Precompute padded A embeddings and query batches for training.
     batches = []
     rng = random.Random(20261223)
-    for i in range(0, len(carry_train), int(args.batch)):
-        batches.append(pad_a_embs(carry_train[i:i + int(args.batch)], model.tok_emb, dev))
+    for i in range(0, len(train_tasks), int(args.batch)):
+        batches.append(pad_a_embs(train_tasks[i:i + int(args.batch)], model.tok_emb, dev))
 
     opt = torch.optim.AdamW(bank.parameters(), lr=float(args.lr))
     history = []
@@ -226,7 +237,7 @@ def main():
             opt.step()
             ep_loss += float(loss.detach())
             nsteps += 1
-        if epoch == 1 or epoch % 5 == 0 or epoch == int(args.epochs):
+        if epoch == 1 or epoch % 10 == 0 or epoch == int(args.epochs):
             va = eval_carry_bank(bank, model, carry_val, dev)
             te = eval_carry_bank(bank, model, carry_test, dev)
             rec = {"epoch": epoch, "train_loss": round(ep_loss / max(nsteps, 1), 4),
@@ -268,11 +279,17 @@ def main():
         "cortex_checkpoint": str(CKPT.relative_to(ROOT)),
         "cortex_params": int(sum(p.numel() for p in model.parameters())),
         "bank_params": int(bank2.num_params()),
-        "bank_path": str(Path(args.bank_out).relative_to(ROOT)),
+        "bank_path": (str(Path(args.bank_out).relative_to(ROOT))
+                      if Path(args.bank_out).is_absolute()
+                      and Path(args.bank_out).is_relative_to(ROOT)
+                      else str(args.bank_out)),
         "bank_sha256": hashlib.sha256(Path(bank_path).read_bytes()).hexdigest(),
         "config": {"n_tokens": int(args.n_tokens), "rank": int(args.rank),
                    "epochs": int(args.epochs), "epochs_run": len(history),
                    "batch": int(args.batch), "lr": float(args.lr),
+                   "carry_train_per_book": int(args.per_book),
+                   "natural_train_per_book": int(args.natural_train_per_book),
+                   "natural_train_n": len(natural_train),
                    "stopped_early_time_cap": bool(stopped)},
         "carry_eval": carry_eval,
         "natural_eval": natural_eval,

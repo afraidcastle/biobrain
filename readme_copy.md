@@ -90,18 +90,20 @@ site: `docs/` (GitHub Pages-ready; publish from `main` → `/docs`).
   early-fact tasks (6 unseen books, 60 tasks, real early sentence + 250-token real filler with candidate tokens
   filtered out): LM last-256 **.4667**, LM external-note **.4000**, learned memory state **.1833**. So the 8k
   synthetic carry success did **not** transfer via the low-rank state readout to the real 16k cortex/natural text.
-- **True memory-token bank on real 16k cortex: works on carry, no natural-edge yet** (`memory_tokens.py`,
+- **True memory-token bank on real 16k cortex: carry + natural-text gain** (`memory_tokens.py`,
   `working_memory_memory_token_bank.py`, `working_memory_memory_token_16k_results.json`,
-  `runs/metal_16k/memory_token_bank_16k.pt`): K=8 learned memory vectors written from chunk A are **prepended as
-  embeddings to the query chunk**, so frozen 16k self-attention reads them; **303,744 params**, no vocab readout
-  head. Carry test **.9226** vs query-only **.2202** (n=168; train 1.0, val .7857). Natural-text early-fact
-  (60 tasks): memory tokens **.4667**, LM truncated **.4667**, LM note **.4000**, prior low-rank state **.1833** —
-  a large gain over the prior state readout and it ties the truncated LM baseline, but does **not yet beat** that
-  baseline / show a general natural-text semantic gain.
+  `working_memory_memory_token_natural_results.json`, `runs/metal_16k/memory_token_bank_16k_natural.pt`): K=8
+  learned memory vectors written from chunk A are **prepended as embeddings to the query chunk** so frozen 16k
+  self-attention reads them; **303,744 params**, no vocab readout head. Carry test **.9226** vs query-only **.2202**
+  (n=168, synthetic-only training); training mixed with 90 natural-text train sentences (3 train books) gives carry
+  key test **.9000** and **held-out natural-text early-fact .8000** vs LM truncated **.4667**, LM external-note
+  **.4000**, prior low-rank state **.1833** (6 unseen test books, 60 tasks; natural train/test books disjoint;
+  answer-place vocabulary shared/trained; generic query template; single natural-fact benchmark, not general QA).
 - **Working memory status**: explicit parameter-free buffer + learned pointer readout + token-span pointer + 8k
-  learned memory-state prototype + **true 16k memory-token bank** exist; natural-text/general semantic gain is still
-  missing; architecture priority 4 **~50–55%** (consolidation ~50–60%, still short of general >256 language modeling).
-  Corrected 10× general cloze remains null (`158/280`, p=1.0).
+  learned memory-state prototype + **true 16k memory-token bank with natural-text gain** exist; corrected 10× general
+  cloze is still null, and natural QA/general semantics remain broader than this early-fact benchmark; architecture
+  priority 4 **~55%** (consolidation ~50–60%, still short of general >256 language modeling). Corrected 10× general
+  cloze remains null (`158/280`, p=1.0).
 
 ---
 
@@ -694,6 +696,13 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    held-out natural-text early-fact tasks: memory tokens **.4667**, LM truncated .4667, LM note .4000, prior
    low-rank state .1833 — big improvement over the failed state readout and ties the truncated baseline, but no
    natural-text edge yet. 162 tests OK.
+   **Natural-task training for the memory-token bank (done)**: training mixed with 90 natural early-fact sentences from
+   the 3 train books (plus 60 synthetic carry tasks) yields held-out natural-text **.8000** vs LM truncated **.4667**
+   and external-note **.4000** (6 unseen books, 60 tasks; answer-place vocab shared/trained; disjoint train/test
+   books; generic query template), carry test .9000 vs query-only .2000; bank 303,744 params; artifact
+   `runs/metal_16k/memory_token_bank_16k_natural.pt`, results `working_memory_memory_token_natural_results.json`.
+   Honest scope: first clear >baseline natural-text gain for the working-memory token bank on this controlled
+   early-fact benchmark; corrected general cloze and broad natural QA still not solved; 162 tests OK.
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage
