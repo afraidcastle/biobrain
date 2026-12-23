@@ -983,6 +983,75 @@ cap) — only 2-step smokes, a tiny-model sanity check and the base reproduction
   guards, train JSONs, optional checkpoints). Suite v2 is eligible only if an arm clears the v1
   bar.
 
+### 8k from-scratch plastic-pathway pretraining pilot — excitatory glutamatergic fast-weight block vs baseline vs generic fast-weight ablation (card `t_b68d52d0`) — bundle built & smoke-tested; rental execution pending
+
+`plastic_8k.py` (subcommands `boundaries`/`windows`/`episodes`/`leakage`/`train`/`val`/`eval`/
+`summarize`/`smoke`/`sanity`), 8k dev-ruler builder `build_gs_8k_dev.py` (frozen
+`general_semantics_8k_dev_tasks.jsonl` + `.meta.json`, sha `013f9f75…`, 696 tasks from the 29
+held-out v2_8k books = 13 val + 16 stream, asserted disjoint from train and v1/v2; 174
+`cloze_open`, 174 `cloze_mc`, 232 `recall_far` (**primary**, fact 300–1000 tokens back),
+87 `recall_near` control, 29 `lm_block` 8,192-token streaming blocks; **development ruler, not
+frozen 16k v1**), protocol `plastic_8k_protocol.md`, runbook `PLASTIC_RUNBOOK.md`, one-shot
+`rental_plastic_run.sh`, bundle builder `build_plastic_bundle.py`,
+`configs/plastic_8k.json` + `configs/gs8k_dev.json` (constant mirrors), bundle
+`dist/plastic_8k.tgz` (76.0 MB, 31 files, sha `c3e6ae34…`) + `dist/plastic_8k_manifest.json`,
+tests `tests/test_plastic_8k.py` (16 tests; full suite keeps passing). Gitignored artifacts
+under `runs/gs8k_dev/` (boundaries, windows, episodes, leakage, heldout_books) and
+`runs/plastic_8k/` (smoke/sanity evidence). **v2 task file never opened; no rental spend;
+no full-budget local training.** Follow-up architecture bet after the null 16k warm-start
+pathways pilot: train backbone + plastic pathway **jointly from random init** at the cheaper
+8k tier (same data/window stream/seed/token budget).
+
+- **Arms (from scratch, from-scratch init seed 20261224, 8k CortexLM backbone 13,870,848
+  params)**: `p0` plain 8k cortex (existing `rental_8k` config, d_ff 1536); `p0b`
+  parameter-matched plain (d_ff 1704, **14,644,992** params, +0.09 % vs p1/p2); `p1`
+  excitatory glutamatergic plastic pathway (**14,658,832** params, +787,984 = 2 side-path
+  fast-weight layers after blocks 1 and 4, 4 heads d_k=d_v=64: non-negative softplus values,
+  sparse k-WTA keys (32/64), NMDA coincidence write gate η=σ(a·q·k+b) (a init 1, b init −1),
+  dual timescales λ_f 0.9 / λ_s 0.99 with CaMKII tag (λ_tag 0.995, η_s=η·tag/(tag+1)),
+  divisive per-head write-mass normaliser, silent zero state, float32 plastic math);
+  `p2` generic fast-weight ablation (same placement/dims/**exactly equal params**: plain
+  linear-attention Hebbian S=λS+βvkᵀ, learnable per-head λ init 0.95 / β init 0.5, dense
+  signed keys/values, count normaliser, no gate/sparsity/dual timescale/excitatory
+  constraint). Eval-time plug-ins: `p1@{gateoff,gate1,stateoff,randomwrite}`,
+  `p2@{stateoff,randomwrite}`.
+- **Dose / data / optimisation**: **68,359 steps × 4,096 tokens = 279,998,464 tokens ≈ 280.0M
+  (20.2 tok/param p0)**, identical for all arms; per step 8 NTP windows (8×256) + 2
+  recall-heavy **1,024-token masked-recall episodes** carried across 4 chunks with gradients
+  (BPTT; state reset per window/episode, detached between steps), loss `CE_ntp +
+  1.0·CE_episodes`; episodes from `v2_8k/train.bin` only (sentinel id 93 `~`, no templates):
+  slot 0 long-range (gold span repeated 300–1000 tokens earlier in the stream), slot 1
+  short-range (8–186 tokens, attention-reachable); 136,718 episodes, 859 fallbacks (0.63 %).
+  AdamW lr 5e-4 (500-step warmup, cosine to 5e-5), betas .9/.95, wd 0.1, clip 1.0, bf16,
+  final-step checkpoint evaluated (no model selection), trainer-val NLL on `v2_8k/val.bin`
+  (960-window grid) every 2,000 steps.
+- **Guards**: train-only windows/episodes sampled inside recomputed train-book boundaries
+  (232 books, drift −577 tokens) with 16-token shingle rejection vs the 29 dev books; final
+  audit **0/546,872** NTP windows, **0/136,718** episode streams, 0 boundary violations
+  (`runs/gs8k_dev/leakage.json`); dev ruler exact-boundary checked and frozen before any arm
+  eval; sentinel never a gold id.
+- **Pre-registered bar / stats**: paired book-cluster bootstrap CI (29 books, 4,000 resamples)
+  AND task bootstrap CI excluding 0 AND Holm-adjusted (m=4: p1−p0, p1−p2, p2−p0, p0b−p0)
+  exact McNemar p<.05 on `recall_far` top-1 for BOTH p1>p0 and p1>p2, plus no-harm on
+  cloze_open/cloze_mc/recall_near top-1 and lm_block BPB; p1 must rely on the plastic state
+  (learned > stateoff/gateoff/randomwrite); single-seed pilot → any positive labelled
+  `PILOT_POSITIVE_PENDING_REPLICATION` requiring seed 20261225 replication; honest negative
+  accepted. MDE n=232 at p=.03/.10/.50 = 4.43/7.80/13.00 pp.
+- **Local verification (this card)**: 16 unit/CPU tests pass (frozen dev-ruler sha +
+  boundaries + disjoint books, exact backbone-init identity with `train_cortex.CortexLM`,
+  param counts, parallel fast-weight read == sequential reference float64, streaming carry and
+  gateoff/stateoff plugs, episode materialization, shingle helper, tiny loss-decrease with
+  non-zero gate gradients, eval-family end-to-end on a tiny model, synthetic summarize/verdict
+  wiring, config mirror); tiny sanity (d 64, 2 layers, 40 steps) loss decreases p0/p1/p2;
+  2-step GPU smoke per arm on RTX 3050 4 GB: finite losses, peak VRAM 0.64–1.01 GB, steady
+  step 0.11 s (p0/p0b), 0.38 s (p1), 0.33 s (p2); extracted-bundle `build_gs_8k_dev.py --check`
+  + tests pass inside the tgz.
+- **Status**: **no results yet** — 4 × 280M-token runs need the rented 24 GB GPU
+  (`PLASTIC_RUNBOOK.md`: upload `dist/plastic_8k.tgz`, `bash rental_plastic_run.sh`;
+  estimated ≈ 2–3.5 h ≈ US$1.5–3, suggested cap 3.5 h ≈ $3; resumable every 1,000 steps;
+  download results JSON/MD, evals, val, train logs, optional checkpoints). Suite v2 stays
+  blind; frozen 16k v1 is the later 16k confirmation ruler.
+
 ### Meta-learning pilot — episodic first-order MAML readout head (card `t_ee4b5ba4`) — honest negative
 
 `meta_learning_pilot.py` (results `meta_learning_pilot_results.json` + `.md`, protocol
@@ -1416,6 +1485,7 @@ Key files: `corpus_v2.py`, `tokenize_v2.py`, `train_cortex.py` (`configs/`), `be
 `general_semantics_v2.py` / `build_general_semantics_v2.py` / `eval_general_semantics_v2.py` (blind-frozen suite v2),
 `benchmark_audit.py` / `leakage_audit.py` / `stats_conventions.py` (+ `.md`) (read-only benchmark audit & controls hardening),
 `pathways_16k.py` / `build_pathways_bundle.py` / `rental_pathways_run.sh` / `PATHWAYS_RUNBOOK.md` / `pathways_16k_protocol.md` (integrated pathways pilot: matched baseline, objective/data shift, pointer-copy decoder, RETRO-lite; rental bundle),
+`plastic_8k.py` / `build_gs_8k_dev.py` / `build_plastic_bundle.py` / `rental_plastic_run.sh` / `PLASTIC_RUNBOOK.md` / `plastic_8k_protocol.md` (8k from-scratch plastic-pathway pilot: excitatory glutamatergic fast-weight block vs plain baseline vs param-matched baseline vs generic fast-weight ablation; frozen 8k dev ruler; rental bundle),
 `cortex_v2.py`, `migrate_cortex.py`, `lora_sleep.py`, `verifier.py`, `tasks_v1.py`, `think_eval.py`,
 `live.py`, `confidence.py`, `chat.py`, `RENTAL_RUNBOOK.md`, `lab_log.jsonl`, `lab_state.json`.
 See `bio-brain-project` skill for module map, invariants and hard-won gotchas.

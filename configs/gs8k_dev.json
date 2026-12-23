@@ -1,0 +1,170 @@
+{
+ "schema": "gs8k_dev_config_v1",
+ "note": "documentation mirror of build_gs_8k_dev.py constants (code is authoritative)",
+ "seed": 20261224,
+ "vocab_size": 8192,
+ "book_ids": [
+  3253,
+  45,
+  61262,
+  708,
+  36,
+  1259,
+  78103,
+  78120,
+  223,
+  393,
+  10007,
+  23,
+  78118,
+  145,
+  2147,
+  78075,
+  2465,
+  78091,
+  3296,
+  78047,
+  78053,
+  78032,
+  1257,
+  1661,
+  1023,
+  78025,
+  16328,
+  5122,
+  59892
+ ],
+ "val_book_ids": [
+  3253,
+  45,
+  61262,
+  708,
+  36,
+  1259,
+  78103,
+  78120,
+  223,
+  393,
+  10007,
+  23,
+  78118
+ ],
+ "stream_book_ids": [
+  145,
+  2147,
+  78075,
+  2465,
+  78091,
+  3296,
+  78047,
+  78053,
+  78032,
+  1257,
+  1661,
+  1023,
+  78025,
+  16328,
+  5122,
+  59892
+ ],
+ "families": [
+  "cloze_open",
+  "cloze_mc",
+  "recall_far",
+  "recall_near",
+  "lm_block"
+ ],
+ "primary_family": "recall_far",
+ "counts": {
+  "cloze_open": 174,
+  "cloze_mc": 174,
+  "recall_far": 232,
+  "recall_near": 87,
+  "lm_block": 29
+ },
+ "mde": {
+  "formula": "MDE_pp ~= 2.8 * sqrt(2*p*(1-p)/n) * 100 (paired alpha=.05, power=.8)",
+  "by_family": {
+   "cloze_open": {
+    "n": 174,
+    "mde_pp_at_rates": {
+     "p_0.03": 5.12,
+     "p_0.05": 6.54,
+     "p_0.10": 9.01,
+     "p_0.20": 12.01,
+     "p_0.50": 15.01,
+     "p_0.70": 13.76
+    }
+   },
+   "cloze_mc": {
+    "n": 174,
+    "mde_pp_at_rates": {
+     "p_0.03": 5.12,
+     "p_0.05": 6.54,
+     "p_0.10": 9.01,
+     "p_0.20": 12.01,
+     "p_0.50": 15.01,
+     "p_0.70": 13.76
+    }
+   },
+   "recall_far": {
+    "n": 232,
+    "mde_pp_at_rates": {
+     "p_0.03": 4.43,
+     "p_0.05": 5.67,
+     "p_0.10": 7.8,
+     "p_0.20": 10.4,
+     "p_0.50": 13.0,
+     "p_0.70": 11.91
+    }
+   },
+   "recall_near": {
+    "n": 87,
+    "mde_pp_at_rates": {
+     "p_0.03": 7.24,
+     "p_0.05": 9.25,
+     "p_0.10": 12.74,
+     "p_0.20": 16.98,
+     "p_0.50": 21.23,
+     "p_0.70": 19.45
+    }
+   },
+   "lm_block": {
+    "n": 29,
+    "mde_pp_at_rates": {
+     "p_0.03": 12.54,
+     "p_0.05": 16.03,
+     "p_0.10": 22.06,
+     "p_0.20": 29.41,
+     "p_0.50": 36.77,
+     "p_0.70": 33.7
+    }
+   }
+  }
+ },
+ "tasks_sha256": "013f9f75d411f01fb5218759ef5675bc351937d7bbd8359751aa841fc98c408c",
+ "constants": {
+  "items_per_book": 6,
+  "multi_token_quota_per_book": 2,
+  "recall_far_per_book": 8,
+  "recall_near_per_book": 3,
+  "recall_far_band": [
+   300,
+   1000
+  ],
+  "recall_near_band": [
+   120,
+   220
+  ],
+  "recall_prefix_pad": 24,
+  "recall_max_stream": 1024,
+  "lm_block_tokens": 8192,
+  "lm_block_ids": 8193,
+  "prompt_max_tokens": 180,
+  "min_prompt_tokens": 20,
+  "max_answer_tokens": 3,
+  "min_word_len": 5,
+  "sentinel_id": 93,
+  "bytes_per_token": 3.705
+ }
+}

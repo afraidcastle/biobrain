@@ -1,0 +1,252 @@
+{
+ "schema": "plastic_8k_config_v1",
+ "note": "documentation mirror of the module constants in plastic_8k.py; code constants are authoritative",
+ "card": "t_b68d52d0",
+ "model": {
+  "arch": "CortexLM 8k (d384/6 layers/6 heads/d_ff 1536/ctx 256/vocab 8192/learned pos/LayerNorm/GELU/tied emb)",
+  "params": {
+   "p0": 13870848,
+   "p0b": 14644992,
+   "p1": 14658832,
+   "p2": 14658832
+  },
+  "added_params_p1_p2": 787984,
+  "d_ff_plain": 1536,
+  "d_ff_match": 1704,
+  "from_scratch": true,
+  "no_checkpoint_init": true
+ },
+ "plastic": {
+  "layers": [
+   1,
+   4
+  ],
+  "heads": 4,
+  "dk": 64,
+  "dv": 64,
+  "kwta": 32,
+  "lam_f": 0.9,
+  "lam_s": 0.99,
+  "lam_tag": 0.995,
+  "gate_a_init": 1.0,
+  "gate_b_init": -1.0,
+  "generic_lam_init": 0.95,
+  "generic_beta_init": 0.5,
+  "norm_eps": 1e-05
+ },
+ "dose": {
+  "steps": 68359,
+  "ntp_slots": 8,
+  "ep_slots": 2,
+  "tokens_per_step": 4096,
+  "tokens_total": 279998464,
+  "ep_len": 1024,
+  "ep_chunks": 4,
+  "ctx": 256,
+  "seed": 20261224,
+  "data_seed": 20261224
+ },
+ "optim": {
+  "lr": 0.0005,
+  "lr_min": 5e-05,
+  "warmup": 500,
+  "weight_decay": 0.1,
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "grad_clip": 1.0,
+  "ckpt_every": 1000,
+  "val_every": 2000,
+  "val_eval_batches": 30,
+  "val_batch": 32
+ },
+ "episodes": {
+  "sentinel_id": 93,
+  "sep_id": 198,
+  "long_dist": [
+   300,
+   1000
+  ],
+  "short_dist": [
+   8,
+   186
+  ],
+  "q_min": 770,
+  "ep_beta": 1.0,
+  "fallback_max_tries": 32,
+  "shingle_k": 16
+ },
+ "arms": {
+  "p0": {
+   "kind": "none",
+   "d_ff": 1536,
+   "plastic_layers": [],
+   "desc": "plain 8k cortex baseline (CortexLM config), 13,870,848 params"
+  },
+  "p0b": {
+   "kind": "none",
+   "d_ff": 1704,
+   "plastic_layers": [],
+   "desc": "parameter-matched plain baseline (d_ff 1704), 14,644,992 params"
+  },
+  "p1": {
+   "kind": "bio",
+   "d_ff": 1536,
+   "plastic_layers": [
+    1,
+    4
+   ],
+   "desc": "excitatory glutamatergic plastic pathway (NMDA coincidence gate, dual timescales, tag, k-WTA, divisive norm)"
+  },
+  "p2": {
+   "kind": "generic",
+   "d_ff": 1536,
+   "plastic_layers": [
+    1,
+    4
+   ],
+   "desc": "generic fast-weight ablation (plain linear-attention Hebbian, single timescale, dense signed keys)"
+  }
+ },
+ "run_order": [
+  "p0",
+  "p0b",
+  "p1",
+  "p2"
+ ],
+ "primary_comparisons": [
+  [
+   "p1",
+   "p0"
+  ],
+  [
+   "p1",
+   "p2"
+  ],
+  [
+   "p2",
+   "p0"
+  ],
+  [
+   "p0b",
+   "p0"
+  ]
+ ],
+ "plugs": {
+  "p1": [
+   "gateoff",
+   "gate1",
+   "stateoff",
+   "randomwrite"
+  ],
+  "p2": [
+   "stateoff",
+   "randomwrite"
+  ]
+ },
+ "dev_ruler": {
+  "schema": "general_semantics_8k_dev_v1",
+  "tasks_sha256": "013f9f75d411f01fb5218759ef5675bc351937d7bbd8359751aa841fc98c408c",
+  "n_tasks": 696,
+  "families": {
+   "cloze_open": 174,
+   "cloze_mc": 174,
+   "recall_far": 232,
+   "recall_near": 87,
+   "lm_block": 29
+  },
+  "primary_family": "recall_far",
+  "held_out_ids": [
+   3253,
+   45,
+   61262,
+   708,
+   36,
+   1259,
+   78103,
+   78120,
+   223,
+   393,
+   10007,
+   23,
+   78118,
+   145,
+   2147,
+   78075,
+   2465,
+   78091,
+   3296,
+   78047,
+   78053,
+   78032,
+   1257,
+   1661,
+   1023,
+   78025,
+   16328,
+   5122,
+   59892
+  ],
+  "mde": {
+   "formula": "MDE_pp ~= 2.8 * sqrt(2*p*(1-p)/n) * 100 (paired alpha=.05, power=.8)",
+   "by_family": {
+    "cloze_open": {
+     "n": 174,
+     "mde_pp_at_rates": {
+      "p_0.03": 5.12,
+      "p_0.05": 6.54,
+      "p_0.10": 9.01,
+      "p_0.20": 12.01,
+      "p_0.50": 15.01,
+      "p_0.70": 13.76
+     }
+    },
+    "cloze_mc": {
+     "n": 174,
+     "mde_pp_at_rates": {
+      "p_0.03": 5.12,
+      "p_0.05": 6.54,
+      "p_0.10": 9.01,
+      "p_0.20": 12.01,
+      "p_0.50": 15.01,
+      "p_0.70": 13.76
+     }
+    },
+    "recall_far": {
+     "n": 232,
+     "mde_pp_at_rates": {
+      "p_0.03": 4.43,
+      "p_0.05": 5.67,
+      "p_0.10": 7.8,
+      "p_0.20": 10.4,
+      "p_0.50": 13.0,
+      "p_0.70": 11.91
+     }
+    },
+    "recall_near": {
+     "n": 87,
+     "mde_pp_at_rates": {
+      "p_0.03": 7.24,
+      "p_0.05": 9.25,
+      "p_0.10": 12.74,
+      "p_0.20": 16.98,
+      "p_0.50": 21.23,
+      "p_0.70": 19.45
+     }
+    },
+    "lm_block": {
+     "n": 29,
+     "mde_pp_at_rates": {
+      "p_0.03": 12.54,
+      "p_0.05": 16.03,
+      "p_0.10": 22.06,
+      "p_0.20": 29.41,
+      "p_0.50": 36.77,
+      "p_0.70": 33.7
+     }
+    }
+   }
+  }
+ }
+}
