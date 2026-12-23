@@ -349,7 +349,7 @@ HELP = """Commands:
   /own quote <query>           extractive search over stored books (quotes + citations, no generation)
   /own mode [honest|raw]       chat behaviour: honest = quote/task or abstain; raw = old free-form continuation
   /own span [on|off|status]    context-stable verbatim SpanStore channel (merged 10x artifacts)
-  /own wm [on|off|status|clear] parameter-free working-memory note buffer (BM25 over observed chat/read text; notes injected into /own gen & raw chat)
+  /own wm [on|off|status|clear|reward good|bad] parameter-free working-memory note buffer (BM25 + reward utility trace + mixed neuromod; notes injected into /own gen & raw chat)
   /ask <question>              grounded answer: active cortex (own 16k GELU by default, else GPT-2) + episodic memory, citing docs
   /selftalk [turns] [topic]    run the two-hemisphere self-talk loop (Right memory/affect <-> Left language)
   /predict [words]             free-running thought through the recurrent predictive cortex (predict.pt)
@@ -598,8 +598,16 @@ def main():
         nonlocal wm_buffer
         if wm_buffer is None:
             from working_memory import WorkingMemoryBuffer
-            wm_buffer = WorkingMemoryBuffer(b.cortex.encode, b.cortex.decode,
-                                            budget_tokens=56, max_notes=3)
+            from mixed_neuromod import MixedNeuromod
+            from dopamine import DopamineSystem
+            from cortisol import CortisolSystem
+            wm_buffer = WorkingMemoryBuffer(
+                b.cortex.encode, b.cortex.decode,
+                budget_tokens=56, max_notes=3,
+                reward_weight=0.35, utility_lr=0.5,
+                neuromod=MixedNeuromod(
+                    dopamine=DopamineSystem(tonic=0.55),
+                    cortisol=CortisolSystem(baseline=0.15, accuracy_threshold=0.60, window=20)))
         return wm_buffer
 
     def wm_observe(text):
@@ -1076,9 +1084,16 @@ def main():
                           f"| min_suffix={getattr(b, 'span_min_suffix', None)}")
                     wm_sents = len(wm_buffer.archive) if wm_buffer is not None else 0
                     wm_toks = wm_buffer.ingested_tokens if wm_buffer is not None else 0
+                    wm_st = wm_buffer.state() if wm_buffer is not None else {}
+                    wm_neuro = wm_st.get("neuromod") or {}
                     print(f"  [own] working memory: enabled={own_wm_on} | sentences={wm_sents} "
                           f"| tokens={wm_toks} | budget={getattr(wm_buffer, 'budget_tokens', 56)} "
-                          f"| max_notes={getattr(wm_buffer, 'max_notes', 3)} | policy=bm25")
+                          f"| max_notes={getattr(wm_buffer, 'max_notes', 3)} | policy=bm25 "
+                          f"| feedback={wm_st.get('feedback_events', 0)} "
+                          f"| eff_cutoff={wm_st.get('effective_cutoff')} "
+                          f"| eff_notes={wm_st.get('effective_max_notes')} "
+                          f"| eff_dopamine={wm_neuro.get('effective_dopamine')} "
+                          f"| cortisol={wm_neuro.get('cortisol')}")
                     print(f"  [own] metal: bank={getattr(b.cortex, 'name', '?')} "
                           f"experts={getattr(b.cortex, 'adapters', [])} active={getattr(b.cortex, 'active_expert', '?')} "
                           f"| router={'loaded' if getattr(b, 'metal_router', None) is not None else 'none'} "
@@ -1332,19 +1347,52 @@ def main():
                     arg = rest.strip().lower()
                     b = ensure_own()
                     if arg in ("", "status"):
-                        print(f"  [own wm] enabled={own_wm_on} | sentences={len(wm_buffer.archive)} "
-                              f"| ingested_tokens={wm_buffer.ingested_tokens} "
-                              f"| budget={wm_buffer.budget_tokens} | max_notes={wm_buffer.max_notes} "
-                              f"| policy=bm25 | archive_size={len(wm_buffer.archive)}")
+                        st = wm_buffer.state()
+                        neuro = st.get("neuromod") or {}
+                        print(f"  [own wm] enabled={own_wm_on} | sentences={st['sentences']} "
+                              f"| ingested_tokens={st['ingested_tokens']} "
+                              f"| budget={st['budget_tokens']} | max_notes={st['max_notes']} "
+                              f"| policy=bm25 | reward_weight={st['reward_weight']} "
+                              f"| utility_lr={st['utility_lr']} "
+                              f"| feedback_events={st['feedback_events']} "
+                              f"| utilities_nonzero={st['utilities_nonzero']} "
+                              f"| last_retrieved={st['last_retrieved_orders']}")
+                        print(f"  [own wm] neuromod_active={st['neuromod_active']} "
+                              f"| effective_cutoff={st['effective_cutoff']} "
+                              f"| effective_max_notes={st['effective_max_notes']} "
+                              f"| effective_dopamine={neuro.get('effective_dopamine')} "
+                              f"| cortisol={neuro.get('cortisol')} "
+                              f"| focus_gain={neuro.get('focus_gain')} "
+                              f"| reward_trace={neuro.get('reward_trace')}")
                     elif arg in ("on", "off"):
                         own_wm_on = (arg == "on")
                         print(f"  [own wm] -> {'on' if own_wm_on else 'off'}"
-                              " (observes chat/read text; injects BM25 notes into /own gen & raw chat)")
+                              " (observes chat/read text; injects BM25 + utility notes into /own gen & raw chat)")
                     elif arg in ("clear", "reset"):
                         wm_buffer.reset()
                         print("  [own wm] cleared active buffer + archive")
+                    elif arg.startswith("reward") or arg.startswith("feedback"):
+                        toks = rest.split()
+                        label = toks[1].lower() if len(toks) > 1 else ""
+                        if label in ("good", "positive", "pos", "yes", "right", "1"):
+                            reward, accuracy = 1.0, 1.0
+                        elif label in ("bad", "negative", "neg", "no", "wrong", "0"):
+                            reward, accuracy = -1.0, 0.0
+                        else:
+                            print("  [usage] /own wm reward good|bad (credits/debits the last retrieved notes)")
+                            continue
+                        fb = wm_buffer.feedback(reward=reward, accuracy=accuracy)
+                        print(f"  [own wm reward] reward={reward:+.1f} accuracy={accuracy:.1f} "
+                              f"| credited_orders={fb['updated_orders']} "
+                              f"| outcome={fb['outcome']:+.2f} "
+                              f"| effective_cutoff={fb['effective_cutoff']} "
+                              f"| effective_max_notes={fb['effective_max_notes']} "
+                              f"| cortisol={fb['neuromod'].get('cortisol')} "
+                              f"| effective_dopamine={fb['neuromod'].get('effective_dopamine')}")
+                        if not fb["updated_orders"]:
+                            print("  [own wm reward] no retrieved notes credited yet — run /own gen or a raw chat turn first")
                     else:
-                        print("  [usage] /own wm [on|off|status|clear]")
+                        print("  [usage] /own wm [on|off|status|clear|reward good|bad]")
                 elif sub == "span":
                     arg = rest.strip().lower()
                     b = ensure_own()
@@ -1382,7 +1430,7 @@ def main():
                 else:
                     print("  [usage] /own [status|on|off | read <N|path> [max_tokens] | "
                           "recall <cue> | gen <prompt> | ask <question> | quote <query> | "
-                          "mode [honest|raw] | wm [on|off|status|clear] | sem <token_id> [k] | "
+                          "mode [honest|raw] | wm [on|off|status|clear|reward good|bad] | sem <token_id> [k] | "
                           "sleep [N|path] [steps] | task [on|off|status|<prompt>]]")
             except Exception as e:
                 print(f"  [own] error: {type(e).__name__}: {e}")

@@ -58,7 +58,7 @@
             <div><dt>verbatim</dt><dd>SpanStore 598/600 midblock · 320/320 long</dd></div>
             <div><dt>reading</dt><dd>LoRA + note .742 in-dist / .783 unseen paraphrase</dd></div>
             <div><dt>honest null</dt><dd>corrected 10× cloze = base 158/280, p=1.0</dd></div>
-            <div><dt>working memory</dt><dd>buffer works: .717/.750 top-1 vs .217/.25 truncated (60 tasks); learned state still missing</dd></div>
+            <div><dt>working memory</dt><dd>buffer + reward/neuromod wired: .717/.750 top-1 vs .217/.25 truncated (60 tasks); learned state still missing</dd></div>
           </dl>
           <p class="stamp">hand-written html · no trackers · no build step</p>
         </aside>
@@ -141,7 +141,7 @@
             <li><b>MetalCortex LoRA bank</b> — base / sleep / task; no second backbone</li>
             <li><b>bridge + router</b> — learned readout gate and metal router loaded at startup</li>
             <li><b>/own span on|off</b> — verbatim span recall toggle; status prints channels</li>
-            <li><b>/own wm on|off|status|clear</b> — opt-in parameter-free working-memory note buffer (BM25 over observed chat/read text)</li>
+            <li><b>/own wm on|off|status|clear|reward good|bad</b> — opt-in working-memory note buffer (BM25 + utility trace + mixed neuromod; reward credits the last retrieved notes)</li>
           </ul>
         </div>
         <div class="flat-box">
@@ -183,7 +183,8 @@
             <tr><td><b>Dopamine / cortisol / daydream</b><br><span class="dim">mixed neuromod controller</span></td><td>mixed heldout <b>.448 / .302</b> vs baseline .458 / .302<br>cortisol-only .406 / .292</td><td>coupling rescues cortisol damage; does not beat fixed focus</td></tr>
             <tr><td><b>Associative search + hysteresis</b><br><span class="dim">heldout docs · note-level AUC .646</span></td><td>sustained precision <b>.318→.545</b> · false alerts .625→.208<br>transient success .375→.083</td><td>reorienting cost trades recall for precision; threshold-gated on cortisol/low dopamine</td></tr>
             <tr><td><b>Parameter-free working memory</b><br><span class="dim">60 planted-fact tasks · 6 heldout books · facts outside ctx256 60/60</span></td><td>BM25 buffer top-1 <b>.717 / .750</b> · NLL <b>.756 / .745</b><br>truncated ctx256 .217 / 2.592 · no-note .20–.25 / 2.35–2.41<br>retrieval gold-in-note <b>1.000</b> · single .806 · hard .833 · multihop .333/.500</td><td>strong on single-fact + distractor-selective reading; multi-hop readout weak; controls &lt;= .25</td></tr>
-            <tr><td><b>KV cache decode</b><br><span class="dim">arch_v2 · no new params</span></td><td>max |Δlogit| <b>1.81e-5</b> · greedy match <b>true</b><br>greedy speed 0.97× (launch-bound) · cache 4.39 MB</td><td>exactly equivalent; speed win not yet visible at 33M / 110-token microbenchmark</td></tr>
+            <tr><td><b>KV cache decode</b><br><span class="dim">arch_v2 · no new params</span></td><td>max |Δlogit| <b>1.81e-5</b> · greedy match <b>true</b><br>greedy speed 0.99× (launch-bound) · cache 4.39 MB</td><td>exactly equivalent; speed win not yet visible at 33M / 110-token microbenchmark</td></tr>
+            <tr><td><b>Reward × working memory</b><br><span class="dim">synthetic ambiguous retrieval · 20 episodes</span></td><td>static <b>0.00</b> · reward-coupled <b>0.90</b> (2nd half 1.00) · inverted 0.00<br>cortisol .15→1.0→0.0 · cutoff .80→.98→.80 · no-harm exact</td><td>reward utility + neuromod tightens/loosens buffer; mechanism check only, no LM weights changed</td></tr>
           </tbody>
         </table>
       </div>
@@ -205,6 +206,7 @@
           <p class="small-prose">README architecture priority 4 is <b>working memory + consolidation</b>: a gated recurrent state / linear-attention state or memory-token bank for &gt;256 context, plus episodic→LoRA sleep distillation.</p>
           <ul class="plain-list">
             <li><b>parameter-free buffer: done</b> — 60-task heldout benchmark: BM25 buffer <b>.717/.750</b> top-1 vs .217/.25 truncated; retrieval 100%; controls near chance; KV cache exact</li>
+            <li><b>reward + neuromod coupling: wired</b> — per-note utility trace + MixedNeuromod; ambiguous retrieval static 0.00 → reward-coupled 0.90; cortisol/cutoff adaptation verified; static no-harm exact</li>
             <li><b>learned state: still ~5–10%</b> — no recurrent/linear-attention state or memory-token bank inside the cortex yet</li>
             <li><b>consolidation: ~50–60%</b> — LoRA/replay/guard + v6 distillation prototypes exist; still modest and not automatic</li>
             <li><b>overall priority 4: ~35–40%</b> · weak point: multi-hop readout (.333/.500)</li>
@@ -224,9 +226,14 @@
 
       <div class="log-list">
         <article class="log-entry">
+          <div class="log-meta"><span class="date">2026-12-23</span><span class="tag">reward × memory</span></div>
+          <h3>Reward trace + mixed neuromodulation coupled to the working-memory buffer</h3>
+          <p>Added per-note utility traces and MixedNeuromod control to <code>WorkingMemoryBuffer</code>: positive/negative feedback credits or debits the last retrieved notes and weights BM25/salient ranking; low effective dopamine and high cortisol tighten the relevance cutoff and reduce active notes. Static ranking is unchanged before the first feedback event (exact no-harm check). Synthetic ambiguous-retrieval test: static <b>0.00</b>, reward-coupled <b>0.90</b> (first success episode 3, second half 1.00), inverted-feedback control 0.00; low-accuracy schedule raises cortisol <b>.15→1.0</b> and cutoff <b>.80→.98</b>, recovery returns cortisol <b>→0.0</b> and cutoff <b>→.80</b>. Chat exposes <code>/own wm reward good|bad</code>; smoke-tested note injection + credit. 132 tests pass. Honest scope: synthetic feedback mechanism check, not LM reasoning.</p>
+        </article>
+        <article class="log-entry">
           <div class="log-meta"><span class="date">2026-12-23</span><span class="tag">working memory</span></div>
           <h3>Parameter-free working-memory buffer + KV cache + 60-task benchmark</h3>
-          <p>Built a bounded active note buffer (56-token budget, max 3 notes, BM25 with 0.8 relative-score cutoff; plus recent/salient/decoy controls) and an exact KV-cache forward for the metal cortex. On 60 planted-fact tasks across 6 unseen books — facts 300–700 tokens back, verified outside ctx256 (60/60) — direct-prefix BM25 notes lift top-1 to <b>.717 / .750</b> (NLL <b>.756 / .745</b>) versus truncated ctx256 <b>.217 / 2.592</b> and no-note .20–.25; retrieval gold-in-note <b>100%</b>; decoy/recent/salient controls stay at .217–.25. By kind: single <b>.806</b>, hard-distractor <b>.833</b>, multi-hop .333/.500 (still weak). KV cache is exactly equivalent (max |Δlogit| <b>1.81e-5</b>, greedy match) but only 0.97× on the tiny 33M/110-token microbenchmark (launch-bound). Wired opt-in as <code>/own wm</code>; 121 tests pass.</p>
+          <p>Built a bounded active note buffer (56-token budget, max 3 notes, BM25 with 0.8 relative-score cutoff; plus recent/salient/decoy controls) and an exact KV-cache forward for the metal cortex. On 60 planted-fact tasks across 6 unseen books — facts 300–700 tokens back, verified outside ctx256 (60/60) — direct-prefix BM25 notes lift top-1 to <b>.717 / .750</b> (NLL <b>.756 / .745</b>) versus truncated ctx256 <b>.217 / 2.592</b> and no-note .20–.25; retrieval gold-in-note <b>100%</b>; decoy/recent/salient controls stay at .217–.25. By kind: single <b>.806</b>, hard-distractor <b>.833</b>, multi-hop .333/.500 (still weak). KV cache is exactly equivalent (max |Δlogit| <b>1.81e-5</b>, greedy match) but only ~0.97–0.99× on the tiny 33M/110-token microbenchmark (launch-bound). Wired opt-in as <code>/own wm</code>; 132 tests pass.</p>
         </article>
         <article class="log-entry">
           <div class="log-meta"><span class="date">2026-12-22</span><span class="tag">memory root</span></div>
@@ -304,6 +311,7 @@
             <li><b>No general assistant.</b> Free-form generation is weak; open-ended arithmetic/sorting sits near floor without verifier scaffolding. This is a 34M next-token cortex, not a chat model.</li>
             <li><b>No general reasoning claim.</b> BPB ≠ thinking. Corrected 10× memory cloze is null; synthetic note-reading and associative-search results are proof-of-concept, not broad reasoning.</li>
             <li><b>No learned working memory beyond 256.</b> Context truncates without the buffer; there is no in-model recurrent state or memory-token bank yet. The parameter-free buffer works on planted-fact reading but multi-hop readout is weak (.333/.500).</li>
+            <li><b>Reward coupling is a mechanism test.</b> The 0.00→0.90 result is on synthetic ambiguous retrieval with oracle feedback; no LM weights change, and reward utility can ossify misattributed notes.</li>
             <li><b>Cross-attention memory lost.</b> Trainable memory cross-attention scored 2.76 NLL in-store vs 1.32 for sharp retrieval; sparse retrieval + learned gates stayed.</li>
           </ul>
         </div>

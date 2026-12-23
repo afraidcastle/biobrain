@@ -1,7 +1,7 @@
 {
   "schema": "working_memory_eval_v1",
-  "created_utc": "2026-12-23T00:35:43Z",
-  "elapsed_seconds": 30.95,
+  "created_utc": "2026-12-23T00:54:42Z",
+  "elapsed_seconds": 30.72,
   "device": "cuda",
   "model": {
     "checkpoint": "runs\\abl_16k_fullkv_gelu_full\\best.pt",
@@ -113,24 +113,24 @@
       "decoy": {
         "n": 60,
         "top1": 0.2167,
-        "nll": 2.4346,
-        "avg_prompt_tokens": 62.9,
-        "avg_note_tokens": 48.6,
+        "nll": 2.4056,
+        "avg_prompt_tokens": 63.62,
+        "avg_note_tokens": 49.35,
         "by_kind": {
           "hard": {
             "n": 12,
-            "top1": 0.3333,
-            "nll": 1.8288
+            "top1": 0.1667,
+            "nll": 2.4372
           },
           "multihop": {
             "n": 12,
-            "top1": 0.25,
-            "nll": 3.2998
+            "top1": 0.1667,
+            "nll": 3.0392
           },
           "single": {
             "n": 36,
-            "top1": 0.1667,
-            "nll": 2.3482
+            "top1": 0.25,
+            "nll": 2.1838
           }
         },
         "gold_in_note_rate": 0.0
@@ -265,24 +265,24 @@
       "decoy": {
         "n": 60,
         "top1": 0.2167,
-        "nll": 2.415,
-        "avg_prompt_tokens": 61.9,
-        "avg_note_tokens": 48.6,
+        "nll": 2.391,
+        "avg_prompt_tokens": 62.62,
+        "avg_note_tokens": 49.35,
         "by_kind": {
           "hard": {
             "n": 12,
-            "top1": 0.25,
-            "nll": 1.8051
+            "top1": 0.1667,
+            "nll": 2.4492
           },
           "multihop": {
             "n": 12,
-            "top1": 0.25,
-            "nll": 3.3732
+            "top1": 0.1667,
+            "nll": 3.108
           },
           "single": {
             "n": 36,
-            "top1": 0.1944,
-            "nll": 2.2989
+            "top1": 0.25,
+            "nll": 2.1325
           }
         },
         "gold_in_note_rate": 0.0
@@ -383,16 +383,16 @@
     "n_new_tokens": 24,
     "equivalence_max_abs_logit_diff": 1.811981201171875e-05,
     "greedy_match": true,
-    "cached_seconds": 0.5718,
-    "uncached_seconds": 0.5524,
-    "speedup": 0.97,
-    "cached_tokens_per_sec": 234.3,
+    "cached_seconds": 0.5781,
+    "uncached_seconds": 0.5747,
+    "speedup": 0.99,
+    "cached_tokens_per_sec": 231.8,
     "cache_bytes_final": 4390912
   },
   "tasks_sha256": "67ef01f35776a7bcee923dc185bea4cf06477289c3c6e8137dea641dfb357e02",
   "code_sha256": {
-    "working_memory.py": "12964097e0a126175f055eb53d9da32bc42fc00491e226ffe5d733de89e9bd5e",
-    "working_memory_eval.py": "16c2c09d62a4d6e116c0c50acfc80435cb1d20d1959d740f6c6c4bed9841f5de"
+    "working_memory.py": "f783b12433c722a14e141f7884953aaf7e19249d7c4157cc0ee774b546242a52",
+    "working_memory_eval.py": "5abec26b56cb387cdf69b646645a75c5413c6f854247462a920a1439b0bb40f8"
   },
   "notes": [
     "Synthetic planted-fact long-context benchmark; books are disjoint from the 10x root and x10 eval splits.",

@@ -35,8 +35,15 @@ site: `docs/` (GitHub Pages-ready; publish from `main` → `/docs`).
   continuation: BM25 buffer top-1 **.717 (D) / .750 (E)** and NLL **.756 / .745** vs truncated ctx256 **.217 / 2.592**
   and no-note .20–.25 / 2.35–2.41; decoy/recent/salient controls .217–.25; retrieval gold-in-note **1.000**. By kind
   (D/E): single **.806**, hard-distractor **.833**, multi-hop .333/.500 (weak — honest). KV cache exact equivalence
-  (max logit diff 1.81e-5, greedy match) but 0.97× greedy-microbenchmark (launch-bound at 33M/110 tokens); cache
-  4.39 MB. Wired opt-in as `/own wm on|off|status|clear` in `chat.py`; 121 tests OK.
+  (max logit diff 1.81e-5, greedy match) but 0.97–0.99× greedy-microbenchmark (launch-bound at 33M/110 tokens); cache
+  4.39 MB. Wired opt-in as `/own wm on|off|status|clear` in `chat.py`; 132 tests OK.
+- **Reward/neuromod × working-memory buffer wired + tested** (`WorkingMemoryBuffer.feedback`, `working_memory_reward_eval.py`,
+  `/own wm reward good|bad`): per-note utility eligibility trace + `MixedNeuromod` (dopamine/cortisol) coupling. Positive/negative
+  feedback credits/debits the last retrieved notes and weights BM25/salient ranking; low accuracy raises cortisol / lowers effective
+  dopamine → stricter cutoff + fewer active notes; static behavior is unchanged until the first feedback event (no-harm check).
+  Synthetic ambiguous-retrieval feedback test: static **0.00**, reward-coupled **0.90** (first success ep 3, 2nd half 1.00),
+  inverted-feedback control 0.00; neuromod schedule cortisol .15→1.0→0.0, cutoff .80→.98→.80. Chat reward flow smoke-tested
+  (note injected, `credited_orders=[0]`, neuro state updated); **132 tests OK**.
 - **Working memory status**: explicit parameter-free buffer now works for >256 reading; learned recurrent /
   memory-token state still not built; architecture priority 4 ~35–40% (consolidation ~50–60%). Corrected 10× general
   cloze remains null (`158/280`, p=1.0).
@@ -568,10 +575,22 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    window (60/60). Direct-prefix templates D/E: BM25 buffer top-1 **.7167 / .7500**, NLL **.7555 / .7452** vs truncated
    ctx256 **.2167 / 2.5916** and no-note .2000–.2500 / 2.35–2.41; decoy .2167, recent .2333/.2500, salient .2167/.2500;
    retrieval gold-in-note 100%. By kind (D/E): single **.8056**, hard-distractor **.8333**, multi-hop .3333/.5000
-   (weak). KV cache equivalence max |Δlogit| 1.81e-5, greedy match true; greedy speed 0.97× (slower: 33M/110-token
+   (weak). KV cache equivalence max |Δlogit| 1.81e-5, greedy match true; greedy speed 0.97–0.99× (slower: 33M/110-token
    microbenchmark is launch-bound, cache copies 4.39 MB). Wired as opt-in `/own wm on|off|status|clear` in `chat.py`
-   (observes chat/read text, injects BM25 notes into `/own gen` and raw chat); 121 tests OK. Still missing: learned
+   (observes chat/read text, injects BM25 notes into `/own gen` and raw chat); 132 tests OK. Still missing: learned
    recurrent/memory-token state inside the cortex; multi-hop readout (weak) is the clear next target.
+   **Reward + neuromod coupling** (`WorkingMemoryBuffer.feedback`, `working_memory_reward_eval.py`): per-note utility
+   eligibility trace (`utility += lr * outcome`, clipped [-1,1]) now weights BM25/salient ranking; feedback also drives
+   `MixedNeuromod` (dopamine tonic .55 + cortisol baseline .15/window 20), whose state narrows effective cutoff and
+   `max_notes` (low effective dopamine/higher cortisol → stricter cutoff/fewer notes). Static rank is unchanged before the
+   first feedback (no-harm check: notes identical across bm25/salient/recent). Synthetic ambiguous-retrieval feedback
+   benchmark (5 equal-BM25 notes, hidden target order 2, 20 episodes, 64-token budget, max 1 note): static accuracy
+   **0.00**, reward-coupled **0.90** (first success ep 3; first half .80, second half 1.00; final target utility +1.0),
+   inverted-feedback control **0.00**. Low-accuracy schedule (12 events) cortisol **.15→1.0**, effective cutoff
+   **.80→.98**, max_notes 3→1; recovery (30 events) cortisol **→0.0**, cutoff **→.80**. Chat: `/own wm reward good|bad`
+   credits/debits the last retrieved notes and updates neuromod state; smoke-tested (note injected, credited [0],
+   feedback_events 1). 132 tests OK. Honest scope: synthetic feedback mechanism check — no LM weights changed; multi-hop
+   readout of the static benchmark is still weak (.333/.500), and reward utility could ossify misattributed notes.
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage

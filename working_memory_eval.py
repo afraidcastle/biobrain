@@ -299,12 +299,11 @@ def decoy_context_for(task, book_ids_cache, books, tok):
     """Unrelated book window for the decoy-buffer control."""
     b = int(task["book"])
     others = [int(x) for x in books if int(x) != b]
-    other = others[abs(hash(task["id"])) % len(others)] if others else b
+    digest = hashlib.sha256(task["id"].encode()).digest()
+    h_int = int.from_bytes(digest[:8], "big")
+    other = others[h_int % len(others)] if others else b
     ids = book_ids_cache[other]
-    # Deterministic offset derived from the task id (hash() is salted per process;
-    # use a stable checksum instead).
-    h = int(hashlib.sha256(task["id"].encode()).hexdigest()[:8], 16)
-    start = h % max(1, len(ids) - 900)
+    start = int.from_bytes(digest[8:16], "big") % max(1, len(ids) - 900)
     seg = ids[start:start + 760]
     return tok.decode([int(x) for x in seg])
 

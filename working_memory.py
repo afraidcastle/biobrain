@@ -228,6 +228,10 @@ might into over under about after before between while when where what which
 who whom whose there here also very just more most some any each all both
 """.split())
 
+def _clamp(x, lo, hi):
+    return max(lo, min(hi, x))
+
+
 TEMPLATES = {
     # Masked-word wrappers (used by earlier memory-conditioned probes).
     "A": ("Memory note: ",
@@ -302,7 +306,8 @@ class WorkingMemoryBuffer:
     """
 
     def __init__(self, encode, decode, budget_tokens=56, max_notes=3,
-                 max_archive_sentences=8192, min_relative_score=0.8):
+                 max_archive_sentences=8192, min_relative_score=0.8,
+                 reward_weight=0.35, utility_lr=0.5, neuromod=None):
         if not callable(encode) or not callable(decode):
             raise TypeError("WorkingMemoryBuffer needs callable encode/decode")
         self.encode = encode
@@ -311,15 +316,25 @@ class WorkingMemoryBuffer:
         self.max_notes = int(max_notes)
         self.max_archive_sentences = int(max_archive_sentences)
         self.min_relative_score = float(min_relative_score)
+        self.reward_weight = float(reward_weight)
+        self.utility_lr = float(utility_lr)
+        self.neuromod = neuromod              # MixedNeuromod / compatible controller
+        self.neuromod_active = False          # activates on first feedback event
         if self.budget_tokens < 1 or self.max_notes < 1:
             raise ValueError("budget_tokens and max_notes must be >= 1")
         if not (0.0 <= self.min_relative_score <= 1.0):
             raise ValueError("min_relative_score must be in [0, 1]")
-        self.archive = []          # list of dicts: order, text, n_tokens, norm
+        if self.reward_weight < 0.0:
+            raise ValueError("reward_weight must be >= 0")
+        if self.utility_lr < 0.0:
+            raise ValueError("utility_lr must be >= 0")
+        self.archive = []          # list of dicts: order, text, n_tokens, norm, utility...
         self._seen = set()
         self._carry = ""
         self.ingested_tokens = 0
         self.observed_sentences = 0
+        self.feedback_events = 0
+        self.last_retrieved_orders = []
 
     # ------------------------------------------------------------ ingestion
     def reset(self):
@@ -328,6 +343,8 @@ class WorkingMemoryBuffer:
         self._carry = ""
         self.ingested_tokens = 0
         self.observed_sentences = 0
+        self.feedback_events = 0
+        self.last_retrieved_orders = []
         return self
 
     def _add_sentence(self, sentence):
@@ -345,7 +362,8 @@ class WorkingMemoryBuffer:
             return False
         self._seen.add(norm)
         rec = {"order": len(self.archive), "text": text,
-               "n_tokens": len(ids), "norm": norm}
+               "n_tokens": len(ids), "norm": norm,
+               "utility": 0.0, "uses": 0, "wins": 0, "expected_value": 0.0}
         self.archive.append(rec)
         self.ingested_tokens += len(ids)
         self.observed_sentences += 1
@@ -456,6 +474,96 @@ class WorkingMemoryBuffer:
                 note = self.decode(ids[:budget_tokens]).strip()
         return note, chosen
 
+    def _effective_controls(self):
+        """Base cutoff/max_notes, narrowed after feedback if a neuromodulator is active."""
+        cutoff = float(self.min_relative_score)
+        max_n = int(self.max_notes)
+        if self.neuromod_active and self.neuromod is not None:
+            try:
+                st = self.neuromod.state()
+            except Exception:
+                st = {}
+            cortisol = float(st.get("daydream_stress", st.get("cortisol", 0.0)) or 0.0)
+            focus = float(st.get("focus_gain", 1.0) or 1.0)
+            # Low effective dopamine -> higher focus_gain -> stricter relevance cutoff.
+            # High cortisol/stress -> even stricter cutoff and fewer active notes.
+            cutoff = _clamp(cutoff + 0.12 * max(0.0, focus - 1.0) + 0.10 * cortisol, 0.0, 0.98)
+            max_n = max(1, int(round(self.max_notes * (1.0 - 0.35 * cortisol))))
+        return cutoff, max_n
+
+    def feedback(self, reward=None, accuracy=None, novelty=0.0, note_orders=None):
+        """Credit/debit the last retrieved notes and update the neuromod controllers.
+
+        ``reward`` is a signed outcome (e.g. +1 good / -1 bad) used for the
+        per-note utility trace.  ``accuracy`` feeds dopamine RPE and cortisol
+        (when provided).  Passing ``note_orders`` overrides the notes credited
+        (default: the notes from the most recent retrieve call).  Notes are
+        updated with a simple eligibility trace: utility += lr * outcome,
+        clipped to [-1, 1].  Utility only affects ranking after feedback.
+        """
+        if reward is not None:
+            outcome = float(reward)
+        elif accuracy is not None:
+            outcome = float(accuracy) - 0.5
+        else:
+            outcome = 0.0
+        if self.neuromod is None:
+            from mixed_neuromod import MixedNeuromod
+            self.neuromod = MixedNeuromod()
+        neuro_reward = 0.0 if reward is None else float(reward)
+        neuro_state = self.neuromod.observe(accuracy=accuracy, novelty=novelty,
+                                             reward=neuro_reward)
+        self.neuromod_active = True
+        if note_orders is None:
+            targets = list(self.last_retrieved_orders)
+        else:
+            targets = [int(x) for x in note_orders]
+        targets = [o for o in targets if 0 <= o < len(self.archive)]
+        updated = []
+        for o in targets:
+            rec = self.archive[o]
+            rec["utility"] = _clamp(float(rec.get("utility", 0.0)) + self.utility_lr * outcome,
+                                    -1.0, 1.0)
+            rec["expected_value"] = 0.9 * float(rec.get("expected_value", 0.0)) + 0.1 * outcome
+            rec["uses"] = int(rec.get("uses", 0)) + 1
+            if outcome > 0:
+                rec["wins"] = int(rec.get("wins", 0)) + 1
+            updated.append(o)
+        self.feedback_events += 1
+        cutoff, max_n = self._effective_controls()
+        return {"outcome": round(outcome, 4), "updated_orders": updated,
+                "neuromod": neuro_state,
+                "effective_cutoff": round(cutoff, 4),
+                "effective_max_notes": int(max_n)}
+
+    def state(self):
+        cutoff, max_n = self._effective_controls()
+        utils = [float(r.get("utility", 0.0)) for r in self.archive]
+        st = {
+            "sentences": len(self.archive),
+            "ingested_tokens": int(self.ingested_tokens),
+            "budget_tokens": int(self.budget_tokens),
+            "max_notes": int(self.max_notes),
+            "min_relative_score": round(float(self.min_relative_score), 4),
+            "reward_weight": round(float(self.reward_weight), 4),
+            "utility_lr": round(float(self.utility_lr), 4),
+            "feedback_events": int(self.feedback_events),
+            "neuromod_active": bool(self.neuromod_active),
+            "effective_cutoff": round(float(cutoff), 4),
+            "effective_max_notes": int(max_n),
+            "utilities_nonzero": int(sum(1 for u in utils if abs(u) > 1e-9)),
+            "utility_mean": round(sum(utils) / len(utils), 4) if utils else 0.0,
+            "utility_max": round(max(utils), 4) if utils else 0.0,
+            "utility_min": round(min(utils), 4) if utils else 0.0,
+            "last_retrieved_orders": list(self.last_retrieved_orders),
+        }
+        if self.neuromod is not None:
+            try:
+                st["neuromod"] = self.neuromod.state()
+            except Exception:
+                st["neuromod"] = None
+        return st
+
     def retrieve_details(self, query="", budget_tokens=None, policy="bm25",
                          max_notes=None, decoy_archive=None):
         """Select active notes and return a details dict.
@@ -466,6 +574,8 @@ class WorkingMemoryBuffer:
           - ``recent``: most recent archive sentences
           - ``decoy``: same BM25 mechanism over ``decoy_archive`` (or empty)
           - ``none``: no note
+        After feedback, reward utilities weight BM25/salient ranking and the
+        neuromod state narrows the effective cutoff / max_notes.
         """
         policy = str(policy or "bm25").lower()
         aliases = {"retrieve": "bm25", "bm25": "bm25", "salient": "salient",
@@ -474,6 +584,7 @@ class WorkingMemoryBuffer:
         if policy not in aliases:
             raise ValueError(f"unknown working-memory policy {policy!r}")
         pol = aliases[policy]
+        self.last_retrieved_orders = []
         budget = self.budget_tokens if budget_tokens is None else int(budget_tokens)
         max_n = self.max_notes if max_notes is None else int(max_notes)
         if budget < 1 or max_n < 1:
@@ -491,12 +602,22 @@ class WorkingMemoryBuffer:
             return {"policy": pol, "note": "", "selected": [],
                     "used_tokens": 0, "archive_size": 0}
 
+        cutoff_eff, max_n_eff = self._effective_controls()
+        if max_notes is None:
+            max_n = max_n_eff
+
         if pol in ("bm25", "decoy"):
             scored = self._bm25_scores(query, archive)
             if scored:
-                top = float(scored[0][0])
-                cutoff = top * self.min_relative_score if self.min_relative_score > 0 else 0.0
-                ranked = [rec for s, rec in scored if s + 1e-12 >= cutoff]
+                weighted = []
+                for s, rec in scored:
+                    util = float(rec.get("utility", 0.0)) if pol == "bm25" else 0.0
+                    factor = max(0.05, 1.0 + self.reward_weight * util)
+                    weighted.append((float(s) * factor, int(rec["order"]), rec))
+                weighted.sort(key=lambda x: (-x[0], x[1]))
+                top = float(weighted[0][0])
+                cutoff = top * cutoff_eff if cutoff_eff > 0 else 0.0
+                ranked = [rec for s, _, rec in weighted if s + 1e-12 >= cutoff]
             else:
                 ranked = []
             if pol == "decoy" and not ranked:
@@ -506,17 +627,23 @@ class WorkingMemoryBuffer:
                 ranked = sorted(archive, key=lambda r: (-static_salience(r["text"]),
                                                         int(r["order"])))
         elif pol == "salient":
-            ranked = sorted(archive, key=lambda r: (-static_salience(r["text"]),
-                                                    int(r["order"])))
+            def _sal(r):
+                util = float(r.get("utility", 0.0))
+                return static_salience(r["text"]) * max(0.05, 1.0 + self.reward_weight * util)
+            ranked = sorted(archive, key=lambda r: (-_sal(r), int(r["order"])))
         elif pol == "recent":
             ranked = sorted(archive, key=lambda r: -int(r["order"]))
         else:  # pragma: no cover
             ranked = []
 
         note, chosen = self._select_sentences(ranked, budget, max_n)
+        if pol in ("bm25", "salient", "recent"):
+            self.last_retrieved_orders = [int(r["order"]) for r in chosen]
         used = len([int(x) for x in self.encode(note)]) if note else 0
         return {"policy": pol, "note": note, "selected": chosen,
-                "used_tokens": int(used), "archive_size": len(archive)}
+                "used_tokens": int(used), "archive_size": len(archive),
+                "effective_cutoff": round(float(cutoff_eff), 4),
+                "effective_max_notes": int(max_n)}
 
     def retrieve(self, query="", budget_tokens=None, policy="bm25",
                  max_notes=None, decoy_archive=None):
