@@ -1,0 +1,54 @@
+{
+ "formula": "MDE_pp = 2.8*sqrt(2*p*(1-p)/n)*100 (approx. 80% power, alpha=.05 two-sided)",
+ "table": [
+  {
+   "name": "v1 cloze_open base (span-exact)",
+   "n": 144,
+   "k": 4,
+   "p": 0.0278,
+   "mde_pp_approx": 5.42,
+   "wilson": [
+    0.0109,
+    0.0692
+   ],
+   "note": ""
+  },
+  {
+   "name": "v1 cloze_mc base (acc)",
+   "n": 144,
+   "k": 104,
+   "p": 0.7222,
+   "mde_pp_approx": 14.78,
+   "wilson": [
+    0.644,
+    0.7889
+   ],
+   "note": ""
+  },
+  {
+   "name": "v2 cloze_open base (span-exact)",
+   "n": 432,
+   "k": 13,
+   "p": 0.0301,
+   "mde_pp_approx": 3.25,
+   "wilson": [
+    0.0177,
+    0.0508
+   ],
+   "note": ""
+  },
+  {
+   "name": "v2 cloze_mc base (acc)",
+   "n": 432,
+   "k": 290,
+   "p": 0.6713,
+   "mde_pp_approx": 8.95,
+   "wilson": [
+    0.6257,
+    0.7139
+   ],
+   "note": ""
+  }
+ ],
+ "paired_note": "paired McNemar power depends on discordant counts (b,c); report them too"
+}

@@ -1,0 +1,3216 @@
+{
+ "meta": {
+  "suite": "general_semantics_v1+v2",
+  "frozen_shas_before": {
+   "general_semantics_tasks.jsonl": {
+    "expected": "d427378d7d3525d5145d4fb91984acab7837e7a4a6f578b94b44c7b19ce0195c",
+    "actual": "d427378d7d3525d5145d4fb91984acab7837e7a4a6f578b94b44c7b19ce0195c",
+    "ok": true
+   },
+   "general_semantics_v2_tasks.jsonl": {
+    "expected": "f90ccbeafe84a0bcf84dfb39ed7e2c2cf07adb7ff9491d4ba080e187fa1c9e25",
+    "actual": "f90ccbeafe84a0bcf84dfb39ed7e2c2cf07adb7ff9491d4ba080e187fa1c9e25",
+    "ok": true
+   }
+  },
+  "n_books": 18,
+  "v2_targets_read": false,
+  "note": "v2 task file is never opened by this script; leaked spans use book clean text only",
+  "frozen_shas_after": {
+   "general_semantics_tasks.jsonl": {
+    "expected": "d427378d7d3525d5145d4fb91984acab7837e7a4a6f578b94b44c7b19ce0195c",
+    "actual": "d427378d7d3525d5145d4fb91984acab7837e7a4a6f578b94b44c7b19ce0195c",
+    "ok": true
+   },
+   "general_semantics_v2_tasks.jsonl": {
+    "expected": "f90ccbeafe84a0bcf84dfb39ed7e2c2cf07adb7ff9491d4ba080e187fa1c9e25",
+    "actual": "f90ccbeafe84a0bcf84dfb39ed7e2c2cf07adb7ff9491d4ba080e187fa1c9e25",
+    "ok": true
+   }
+  },
+  "all_shas_unchanged": true,
+  "seconds": 486.6,
+  "meta_recomputed_seconds": 91.5
+ },
+ "word_shingles_corpus_v2": {
+  "ws": {
+   "variants": {
+    "8": {
+     "book_shingles": {
+      "v1:pg121": {
+       "n": 77878,
+       "matched_any": 113,
+       "rates": {
+        "train": 0.001451,
+        "val": 3.9e-05,
+        "stream": 2.6e-05
+       },
+       "examples": [
+        "chapter 1 chapter 2 chapter 3 chapter 4",
+        "1 chapter 2 chapter 3 chapter 4 chapter",
+        "chapter 2 chapter 3 chapter 4 chapter 5"
+       ]
+      },
+      "v1:pg144": {
+       "n": 137567,
+       "matched_any": 131,
+       "rates": {
+        "train": 0.000952,
+        "val": 0.000138,
+        "stream": 0.000262
+       },
+       "examples": [
+        "contents chapter i chapter ii chapter iii chapter",
+        "chapter i chapter ii chapter iii chapter iv",
+        "i chapter ii chapter iii chapter iv chapter"
+       ]
+      },
+      "v1:pg165": {
+       "n": 114302,
+       "matched_any": 82,
+       "rates": {
+        "train": 0.000341,
+        "val": 1.7e-05,
+        "stream": 0.000717
+       },
+       "examples": [
+        "below the fine fabric of all that was",
+        "the fine fabric of all that was good",
+        "fine fabric of all that was good in"
+       ]
+      },
+      "v1:pg24": {
+       "n": 56055,
+       "matched_any": 75,
+       "rates": {
+        "train": 0.001338,
+        "val": 3.6e-05,
+        "stream": 5.4e-05
+       },
+       "examples": [
+        "i ii iii iv v vi vii viii",
+        "ii iii iv v vi vii viii ix",
+        "iii iv v vi vii viii ix x"
+       ]
+      },
+      "v1:pg62": {
+       "n": 67657,
+       "matched_any": 19,
+       "rates": {
+        "train": 0.000281,
+        "val": 0.0,
+        "stream": 3e-05
+       },
+       "examples": [
+        "had gone but a short distance further when",
+        "it was then for the first time that",
+        "was then for the first time that i"
+       ]
+      },
+      "v1:pg82": {
+       "n": 195100,
+       "matched_any": 327,
+       "rates": {
+        "train": 0.001676,
+        "val": 9.2e-05,
+        "stream": 0.000308
+       },
+       "examples": [
+        "chapter i chapter ii chapter iii chapter iv",
+        "i chapter ii chapter iii chapter iv chapter",
+        "chapter ii chapter iii chapter iv chapter v"
+       ]
+      },
+      "v2:pg1122": {
+       "n": 30312,
+       "matched_any": 4825,
+       "rates": {
+        "train": 0.159178,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "you had quiet guard fran not a mouse",
+        "had quiet guard fran not a mouse stirring",
+        "if you do meet horatio and marcellus the"
+       ]
+      },
+      "v2:pg130": {
+       "n": 64097,
+       "matched_any": 22,
+       "rates": {
+        "train": 0.000343,
+        "val": 3.1e-05,
+        "stream": 4.7e-05
+       },
+       "examples": [
+        "it would have been hard to find a",
+        "that there is no such thing as a",
+        "the coat was without seam woven from the"
+       ]
+      },
+      "v2:pg166": {
+       "n": 57906,
+       "matched_any": 135,
+       "rates": {
+        "train": 0.002331,
+        "val": 5.2e-05,
+        "stream": 5.2e-05
+       },
+       "examples": [
+        "at the other end of the village the",
+        "in the early years of the nineteenth century",
+        "from the farther end of the room she"
+       ]
+      },
+      "v2:pg168": {
+       "n": 37094,
+       "matched_any": 9,
+       "rates": {
+        "train": 0.000243,
+        "val": 0.000108,
+        "stream": 5.4e-05
+       },
+       "examples": [
+        "entered according to act of congress in the",
+        "according to act of congress in the year",
+        "in the clerk's office of the district court"
+       ]
+      },
+      "v2:pg222": {
+       "n": 75329,
+       "matched_any": 170,
+       "rates": {
+        "train": 0.002257,
+        "val": 0.000239,
+        "stream": 0.001062
+       },
+       "examples": [
+        "contents chapter i chapter ii chapter iii chapter",
+        "chapter i chapter ii chapter iii chapter iv",
+        "i chapter ii chapter iii chapter iv chapter"
+       ]
+      },
+      "v2:pg269": {
+       "n": 62524,
+       "matched_any": 20,
+       "rates": {
+        "train": 0.00032,
+        "val": 0.0,
+        "stream": 1.6e-05
+       },
+       "examples": [
+        "to the stream at the bottom of the",
+        "something must be done and done at once",
+        "must be done and done at once the"
+       ]
+      },
+      "v2:pg326": {
+       "n": 82441,
+       "matched_any": 20,
+       "rates": {
+        "train": 0.000243,
+        "val": 0.0,
+        "stream": 2.4e-05
+       },
+       "examples": [
+        "is about a mile and a half in",
+        "about a mile and a half in length",
+        "a mile and a half in length and"
+       ]
+      },
+      "v2:pg365": {
+       "n": 35827,
+       "matched_any": 1,
+       "rates": {
+        "train": 2.8e-05,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "he was too much of a gentleman to"
+       ]
+      },
+      "v2:pg383": {
+       "n": 23069,
+       "matched_any": 5,
+       "rates": {
+        "train": 0.000217,
+        "val": 0.0,
+        "stream": 8.7e-05
+       },
+       "examples": [
+        "to let it go out of the family",
+        "turn to the right and then to the",
+        "to the right and then to the left"
+       ]
+      },
+      "v2:pg77": {
+       "n": 106935,
+       "matched_any": 8,
+       "rates": {
+        "train": 7.5e-05,
+        "val": 9e-06,
+        "stream": 9e-06
+       },
+       "examples": [
+        "a great deal more to do with the",
+        "that it had become a part of the",
+        "i am glad to see that you have"
+       ]
+      },
+      "v2:pg790": {
+       "n": 20177,
+       "matched_any": 28,
+       "rates": {
+        "train": 0.001388,
+        "val": 0.000248,
+        "stream": 0.0
+       },
+       "examples": [
+        "london st james's theatre lessee and manager mr",
+        "st james's theatre lessee and manager mr george",
+        "james's theatre lessee and manager mr george alexander"
+       ]
+      },
+      "v2:pg95": {
+       "n": 54275,
+       "matched_any": 19,
+       "rates": {
+        "train": 0.00035,
+        "val": 0.0,
+        "stream": 7.4e-05
+       },
+       "examples": [
+        "it occurred to me suddenly that i would",
+        "for it i made up my mind to",
+        "for more than half an hour and the"
+       ]
+      }
+     },
+     "worst_books": [
+      {
+       "book": "v2:pg1122",
+       "rate_any": 0.159178,
+       "matched_any": 4825,
+       "n": 30312
+      },
+      {
+       "book": "v2:pg166",
+       "rate_any": 0.002331,
+       "matched_any": 135,
+       "n": 57906
+      },
+      {
+       "book": "v2:pg222",
+       "rate_any": 0.002257,
+       "matched_any": 170,
+       "n": 75329
+      },
+      {
+       "book": "v1:pg82",
+       "rate_any": 0.001676,
+       "matched_any": 327,
+       "n": 195100
+      },
+      {
+       "book": "v1:pg121",
+       "rate_any": 0.001451,
+       "matched_any": 113,
+       "n": 77878
+      },
+      {
+       "book": "v2:pg790",
+       "rate_any": 0.001388,
+       "matched_any": 28,
+       "n": 20177
+      }
+     ],
+     "task_sentence_hits": 0,
+     "task_sentence_hit_ids": [],
+     "task_gold_covering_hits": 0,
+     "task_gold_covering_ids": [],
+     "task_prompt_tail_hits": 0,
+     "total_book_shingles": 1298545,
+     "total_matched_any": 6009,
+     "overall_book_rate_any": 0.004627,
+     "seconds": 31.8
+    },
+    "12": {
+     "book_shingles": {
+      "v1:pg121": {
+       "n": 77874,
+       "matched_any": 42,
+       "rates": {
+        "train": 0.000539,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "chapter 1 chapter 2 chapter 3 chapter 4 chapter 5 chapter 6",
+        "1 chapter 2 chapter 3 chapter 4 chapter 5 chapter 6 chapter",
+        "chapter 2 chapter 3 chapter 4 chapter 5 chapter 6 chapter 7"
+       ]
+      },
+      "v1:pg144": {
+       "n": 137563,
+       "matched_any": 58,
+       "rates": {
+        "train": 0.000422,
+        "val": 8e-05,
+        "stream": 0.00016
+       },
+       "examples": [
+        "contents chapter i chapter ii chapter iii chapter iv chapter v chapter",
+        "chapter i chapter ii chapter iii chapter iv chapter v chapter vi",
+        "i chapter ii chapter iii chapter iv chapter v chapter vi chapter"
+       ]
+      },
+      "v1:pg165": {
+       "n": 114298,
+       "matched_any": 60,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.000525
+       },
+       "examples": [
+        "below the fine fabric of all that was good in him ran",
+        "the fine fabric of all that was good in him ran the",
+        "fine fabric of all that was good in him ran the foul"
+       ]
+      },
+      "v1:pg24": {
+       "n": 56051,
+       "matched_any": 22,
+       "rates": {
+        "train": 0.000392,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "i ii iii iv v vi vii viii ix x xi xii",
+        "he sendeth the springs into the valleys which run among the hills",
+        "they give drink to every beast of the field the wild asses"
+       ]
+      },
+      "v1:pg62": {
+       "n": 67653,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v1:pg82": {
+       "n": 195096,
+       "matched_any": 244,
+       "rates": {
+        "train": 0.001251,
+        "val": 5.6e-05,
+        "stream": 0.000205
+       },
+       "examples": [
+        "chapter i chapter ii chapter iii chapter iv chapter v chapter vi",
+        "i chapter ii chapter iii chapter iv chapter v chapter vi chapter",
+        "chapter ii chapter iii chapter iv chapter v chapter vi chapter vii"
+       ]
+      },
+      "v2:pg1122": {
+       "n": 30308,
+       "matched_any": 1847,
+       "rates": {
+        "train": 0.060941,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "to watch the minutes of this night that if againe this apparition",
+        "watch the minutes of this night that if againe this apparition come",
+        "the minutes of this night that if againe this apparition come he"
+       ]
+      },
+      "v2:pg130": {
+       "n": 64093,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg166": {
+       "n": 57902,
+       "matched_any": 56,
+       "rates": {
+        "train": 0.000967,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "he that believeth in me though he were dead yet shall he",
+        "that believeth in me though he were dead yet shall he live",
+        "you a mystery we shall not all sleep but we shall all"
+       ]
+      },
+      "v2:pg168": {
+       "n": 37090,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg222": {
+       "n": 75325,
+       "matched_any": 106,
+       "rates": {
+        "train": 0.001407,
+        "val": 0.000146,
+        "stream": 0.000677
+       },
+       "examples": [
+        "contents chapter i chapter ii chapter iii chapter iv chapter v chapter",
+        "chapter i chapter ii chapter iii chapter iv chapter v chapter vi",
+        "i chapter ii chapter iii chapter iv chapter v chapter vi chapter"
+       ]
+      },
+      "v2:pg269": {
+       "n": 62520,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg326": {
+       "n": 82437,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg365": {
+       "n": 35823,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg383": {
+       "n": 23065,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg77": {
+       "n": 106931,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg790": {
+       "n": 20173,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg95": {
+       "n": 54271,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      }
+     },
+     "worst_books": [
+      {
+       "book": "v2:pg1122",
+       "rate_any": 0.060941,
+       "matched_any": 1847,
+       "n": 30308
+      },
+      {
+       "book": "v2:pg222",
+       "rate_any": 0.001407,
+       "matched_any": 106,
+       "n": 75325
+      },
+      {
+       "book": "v1:pg82",
+       "rate_any": 0.001251,
+       "matched_any": 244,
+       "n": 195096
+      },
+      {
+       "book": "v2:pg166",
+       "rate_any": 0.000967,
+       "matched_any": 56,
+       "n": 57902
+      },
+      {
+       "book": "v1:pg121",
+       "rate_any": 0.000539,
+       "matched_any": 42,
+       "n": 77874
+      },
+      {
+       "book": "v1:pg165",
+       "rate_any": 0.000525,
+       "matched_any": 60,
+       "n": 114298
+      }
+     ],
+     "task_sentence_hits": 0,
+     "task_sentence_hit_ids": [],
+     "task_gold_covering_hits": 0,
+     "task_gold_covering_ids": [],
+     "task_prompt_tail_hits": 0,
+     "total_book_shingles": 1298473,
+     "total_matched_any": 2435,
+     "overall_book_rate_any": 0.001875,
+     "seconds": 31.8
+    },
+    "16": {
+     "book_shingles": {
+      "v1:pg121": {
+       "n": 77870,
+       "matched_any": 34,
+       "rates": {
+        "train": 0.000437,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "chapter 1 chapter 2 chapter 3 chapter 4 chapter 5 chapter 6 chapter 7 chapter 8",
+        "1 chapter 2 chapter 3 chapter 4 chapter 5 chapter 6 chapter 7 chapter 8 chapter",
+        "chapter 2 chapter 3 chapter 4 chapter 5 chapter 6 chapter 7 chapter 8 chapter 9"
+       ]
+      },
+      "v1:pg144": {
+       "n": 137559,
+       "matched_any": 47,
+       "rates": {
+        "train": 0.000342,
+        "val": 5.1e-05,
+        "stream": 0.000102
+       },
+       "examples": [
+        "contents chapter i chapter ii chapter iii chapter iv chapter v chapter vi chapter vii chapter",
+        "chapter i chapter ii chapter iii chapter iv chapter v chapter vi chapter vii chapter viii",
+        "i chapter ii chapter iii chapter iv chapter v chapter vi chapter vii chapter viii chapter"
+       ]
+      },
+      "v1:pg165": {
+       "n": 114294,
+       "matched_any": 45,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.000394
+       },
+       "examples": [
+        "below the fine fabric of all that was good in him ran the foul stream of",
+        "the fine fabric of all that was good in him ran the foul stream of hereditary",
+        "fine fabric of all that was good in him ran the foul stream of hereditary evil"
+       ]
+      },
+      "v1:pg24": {
+       "n": 56047,
+       "matched_any": 4,
+       "rates": {
+        "train": 7.1e-05,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "the trees of the lord are full of sap the cedars of lebanon which he hath",
+        "trees of the lord are full of sap the cedars of lebanon which he hath planted",
+        "where the birds make their nests as for the stork the fir trees are her house"
+       ]
+      },
+      "v1:pg62": {
+       "n": 67649,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v1:pg82": {
+       "n": 195092,
+       "matched_any": 195,
+       "rates": {
+        "train": 0.001,
+        "val": 3.6e-05,
+        "stream": 0.000123
+       },
+       "examples": [
+        "chapter i chapter ii chapter iii chapter iv chapter v chapter vi chapter vii chapter viii",
+        "i chapter ii chapter iii chapter iv chapter v chapter vi chapter vii chapter viii chapter",
+        "chapter ii chapter iii chapter iv chapter v chapter vi chapter vii chapter viii chapter ix"
+       ]
+      },
+      "v2:pg1122": {
+       "n": 30304,
+       "matched_any": 671,
+       "rates": {
+        "train": 0.022142,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "owne eyes mar is it not like the king hor as thou art to thy selfe",
+        "and most obseruant watch so nightly toyles the subiect of the land and why such dayly",
+        "was as you know by fortinbras of norway thereto prick'd on by a most emulate pride"
+       ]
+      },
+      "v2:pg130": {
+       "n": 64089,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg166": {
+       "n": 57898,
+       "matched_any": 32,
+       "rates": {
+        "train": 0.000553,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "for this corruptible must put on incorruption and this mortal must put on immortality so when",
+        "this corruptible must put on incorruption and this mortal must put on immortality so when this",
+        "this mortal shall have put on immortality then shall be brought to pass the saying that"
+       ]
+      },
+      "v2:pg168": {
+       "n": 37086,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg222": {
+       "n": 75321,
+       "matched_any": 102,
+       "rates": {
+        "train": 0.001354,
+        "val": 9.3e-05,
+        "stream": 0.000412
+       },
+       "examples": [
+        "contents chapter i chapter ii chapter iii chapter iv chapter v chapter vi chapter vii chapter",
+        "chapter i chapter ii chapter iii chapter iv chapter v chapter vi chapter vii chapter viii",
+        "i chapter ii chapter iii chapter iv chapter v chapter vi chapter vii chapter viii chapter"
+       ]
+      },
+      "v2:pg269": {
+       "n": 62516,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg326": {
+       "n": 82433,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg365": {
+       "n": 35819,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg383": {
+       "n": 23061,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg77": {
+       "n": 106927,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg790": {
+       "n": 20169,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg95": {
+       "n": 54267,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      }
+     },
+     "worst_books": [
+      {
+       "book": "v2:pg1122",
+       "rate_any": 0.022142,
+       "matched_any": 671,
+       "n": 30304
+      },
+      {
+       "book": "v2:pg222",
+       "rate_any": 0.001354,
+       "matched_any": 102,
+       "n": 75321
+      },
+      {
+       "book": "v1:pg82",
+       "rate_any": 0.001,
+       "matched_any": 195,
+       "n": 195092
+      },
+      {
+       "book": "v2:pg166",
+       "rate_any": 0.000553,
+       "matched_any": 32,
+       "n": 57898
+      },
+      {
+       "book": "v1:pg121",
+       "rate_any": 0.000437,
+       "matched_any": 34,
+       "n": 77870
+      },
+      {
+       "book": "v1:pg165",
+       "rate_any": 0.000394,
+       "matched_any": 45,
+       "n": 114294
+      }
+     ],
+     "task_sentence_hits": 0,
+     "task_sentence_hit_ids": [],
+     "task_gold_covering_hits": 0,
+     "task_gold_covering_ids": [],
+     "task_prompt_tail_hits": 0,
+     "total_book_shingles": 1298401,
+     "total_matched_any": 1130,
+     "overall_book_rate_any": 0.00087,
+     "seconds": 30.1
+    }
+   },
+   "seconds": 163.0
+  },
+  "alnum": {
+   "variants": {
+    "8": {
+     "book_shingles": {
+      "v1:pg121": {
+       "n": 78370,
+       "matched_any": 113,
+       "rates": {
+        "train": 0.001442,
+        "val": 3.8e-05,
+        "stream": 2.6e-05
+       },
+       "examples": [
+        "chapter 1 chapter 2 chapter 3 chapter 4",
+        "1 chapter 2 chapter 3 chapter 4 chapter",
+        "chapter 2 chapter 3 chapter 4 chapter 5"
+       ]
+      },
+      "v1:pg144": {
+       "n": 139964,
+       "matched_any": 140,
+       "rates": {
+        "train": 0.001,
+        "val": 0.000143,
+        "stream": 0.000257
+       },
+       "examples": [
+        "contents chapter i chapter ii chapter iii chapter",
+        "chapter i chapter ii chapter iii chapter iv",
+        "i chapter ii chapter iii chapter iv chapter"
+       ]
+      },
+      "v1:pg165": {
+       "n": 116901,
+       "matched_any": 84,
+       "rates": {
+        "train": 0.000539,
+        "val": 6e-05,
+        "stream": 0.000719
+       },
+       "examples": [
+        "below the fine fabric of all that was",
+        "the fine fabric of all that was good",
+        "fine fabric of all that was good in"
+       ]
+      },
+      "v1:pg24": {
+       "n": 57299,
+       "matched_any": 83,
+       "rates": {
+        "train": 0.001449,
+        "val": 5.2e-05,
+        "stream": 5.2e-05
+       },
+       "examples": [
+        "i ii iii iv v vi vii viii",
+        "ii iii iv v vi vii viii ix",
+        "iii iv v vi vii viii ix x"
+       ]
+      },
+      "v1:pg62": {
+       "n": 67758,
+       "matched_any": 19,
+       "rates": {
+        "train": 0.00028,
+        "val": 0.0,
+        "stream": 3e-05
+       },
+       "examples": [
+        "had gone but a short distance further when",
+        "it was then for the first time that",
+        "was then for the first time that i"
+       ]
+      },
+      "v1:pg82": {
+       "n": 196202,
+       "matched_any": 336,
+       "rates": {
+        "train": 0.001713,
+        "val": 9.2e-05,
+        "stream": 0.000306
+       },
+       "examples": [
+        "chapter i chapter ii chapter iii chapter iv",
+        "i chapter ii chapter iii chapter iv chapter",
+        "chapter ii chapter iii chapter iv chapter v"
+       ]
+      },
+      "v2:pg1122": {
+       "n": 30899,
+       "matched_any": 5074,
+       "rates": {
+        "train": 0.164212,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "you had quiet guard fran not a mouse",
+        "had quiet guard fran not a mouse stirring",
+        "if you do meet horatio and marcellus the"
+       ]
+      },
+      "v2:pg130": {
+       "n": 64222,
+       "matched_any": 22,
+       "rates": {
+        "train": 0.000343,
+        "val": 3.1e-05,
+        "stream": 4.7e-05
+       },
+       "examples": [
+        "it would have been hard to find a",
+        "that there is no such thing as a",
+        "the coat was without seam woven from the"
+       ]
+      },
+      "v2:pg166": {
+       "n": 58922,
+       "matched_any": 147,
+       "rates": {
+        "train": 0.002495,
+        "val": 5.1e-05,
+        "stream": 6.8e-05
+       },
+       "examples": [
+        "at the other end of the village the",
+        "in the early years of the nineteenth century",
+        "i m afraid i can t help you"
+       ]
+      },
+      "v2:pg168": {
+       "n": 37158,
+       "matched_any": 10,
+       "rates": {
+        "train": 0.000269,
+        "val": 0.000135,
+        "stream": 5.4e-05
+       },
+       "examples": [
+        "entered according to act of congress in the",
+        "according to act of congress in the year",
+        "in the clerk s office of the district"
+       ]
+      },
+      "v2:pg222": {
+       "n": 76535,
+       "matched_any": 194,
+       "rates": {
+        "train": 0.002535,
+        "val": 0.000235,
+        "stream": 0.001071
+       },
+       "examples": [
+        "contents chapter i chapter ii chapter iii chapter",
+        "chapter i chapter ii chapter iii chapter iv",
+        "i chapter ii chapter iii chapter iv chapter"
+       ]
+      },
+      "v2:pg269": {
+       "n": 63652,
+       "matched_any": 31,
+       "rates": {
+        "train": 0.000487,
+        "val": 0.0,
+        "stream": 3.1e-05
+       },
+       "examples": [
+        "if you don t mind my saying so",
+        "to the stream at the bottom of the",
+        "something must be done and done at once"
+       ]
+      },
+      "v2:pg326": {
+       "n": 82778,
+       "matched_any": 20,
+       "rates": {
+        "train": 0.000242,
+        "val": 0.0,
+        "stream": 2.4e-05
+       },
+       "examples": [
+        "is about a mile and a half in",
+        "about a mile and a half in length",
+        "a mile and a half in length and"
+       ]
+      },
+      "v2:pg365": {
+       "n": 35945,
+       "matched_any": 1,
+       "rates": {
+        "train": 2.8e-05,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "he was too much of a gentleman to"
+       ]
+      },
+      "v2:pg383": {
+       "n": 23682,
+       "matched_any": 6,
+       "rates": {
+        "train": 0.000253,
+        "val": 0.0,
+        "stream": 8.4e-05
+       },
+       "examples": [
+        "to let it go out of the family",
+        "turn to the right and then to the",
+        "to the right and then to the left"
+       ]
+      },
+      "v2:pg77": {
+       "n": 108214,
+       "matched_any": 10,
+       "rates": {
+        "train": 9.2e-05,
+        "val": 9e-06,
+        "stream": 9e-06
+       },
+       "examples": [
+        "a great deal more to do with the",
+        "that it had become a part of the",
+        "i am glad to see that you have"
+       ]
+      },
+      "v2:pg790": {
+       "n": 20603,
+       "matched_any": 33,
+       "rates": {
+        "train": 0.001602,
+        "val": 0.000291,
+        "stream": 4.9e-05
+       },
+       "examples": [
+        "london st james s theatre lessee and manager",
+        "st james s theatre lessee and manager mr",
+        "james s theatre lessee and manager mr george"
+       ]
+      },
+      "v2:pg95": {
+       "n": 55135,
+       "matched_any": 21,
+       "rates": {
+        "train": 0.000381,
+        "val": 1.8e-05,
+        "stream": 9.1e-05
+       },
+       "examples": [
+        "it occurred to me suddenly that i would",
+        "for it i made up my mind to",
+        "and i don t care who knows it"
+       ]
+      }
+     },
+     "worst_books": [
+      {
+       "book": "v2:pg1122",
+       "rate_any": 0.164212,
+       "matched_any": 5074,
+       "n": 30899
+      },
+      {
+       "book": "v2:pg222",
+       "rate_any": 0.002535,
+       "matched_any": 194,
+       "n": 76535
+      },
+      {
+       "book": "v2:pg166",
+       "rate_any": 0.002495,
+       "matched_any": 147,
+       "n": 58922
+      },
+      {
+       "book": "v1:pg82",
+       "rate_any": 0.001713,
+       "matched_any": 336,
+       "n": 196202
+      },
+      {
+       "book": "v2:pg790",
+       "rate_any": 0.001602,
+       "matched_any": 33,
+       "n": 20603
+      },
+      {
+       "book": "v1:pg24",
+       "rate_any": 0.001449,
+       "matched_any": 83,
+       "n": 57299
+      }
+     ],
+     "task_sentence_hits": 0,
+     "task_sentence_hit_ids": [],
+     "task_gold_covering_hits": 0,
+     "task_gold_covering_ids": [],
+     "task_prompt_tail_hits": 0,
+     "total_book_shingles": 1314239,
+     "total_matched_any": 6344,
+     "overall_book_rate_any": 0.004827,
+     "seconds": 31.1
+    },
+    "12": {
+     "book_shingles": {
+      "v1:pg121": {
+       "n": 78366,
+       "matched_any": 42,
+       "rates": {
+        "train": 0.000536,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "chapter 1 chapter 2 chapter 3 chapter 4 chapter 5 chapter 6",
+        "1 chapter 2 chapter 3 chapter 4 chapter 5 chapter 6 chapter",
+        "chapter 2 chapter 3 chapter 4 chapter 5 chapter 6 chapter 7"
+       ]
+      },
+      "v1:pg144": {
+       "n": 139960,
+       "matched_any": 58,
+       "rates": {
+        "train": 0.000414,
+        "val": 7.9e-05,
+        "stream": 0.000157
+       },
+       "examples": [
+        "contents chapter i chapter ii chapter iii chapter iv chapter v chapter",
+        "chapter i chapter ii chapter iii chapter iv chapter v chapter vi",
+        "i chapter ii chapter iii chapter iv chapter v chapter vi chapter"
+       ]
+      },
+      "v1:pg165": {
+       "n": 116897,
+       "matched_any": 62,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.00053
+       },
+       "examples": [
+        "below the fine fabric of all that was good in him ran",
+        "the fine fabric of all that was good in him ran the",
+        "fine fabric of all that was good in him ran the foul"
+       ]
+      },
+      "v1:pg24": {
+       "n": 57295,
+       "matched_any": 22,
+       "rates": {
+        "train": 0.000384,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "i ii iii iv v vi vii viii ix x xi xii",
+        "he sendeth the springs into the valleys which run among the hills",
+        "they give drink to every beast of the field the wild asses"
+       ]
+      },
+      "v1:pg62": {
+       "n": 67754,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v1:pg82": {
+       "n": 196198,
+       "matched_any": 250,
+       "rates": {
+        "train": 0.001274,
+        "val": 5.6e-05,
+        "stream": 0.000204
+       },
+       "examples": [
+        "chapter i chapter ii chapter iii chapter iv chapter v chapter vi",
+        "i chapter ii chapter iii chapter iv chapter v chapter vi chapter",
+        "chapter ii chapter iii chapter iv chapter v chapter vi chapter vii"
+       ]
+      },
+      "v2:pg1122": {
+       "n": 30895,
+       "matched_any": 1987,
+       "rates": {
+        "train": 0.064315,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "to watch the minutes of this night that if againe this apparition",
+        "watch the minutes of this night that if againe this apparition come",
+        "the minutes of this night that if againe this apparition come he"
+       ]
+      },
+      "v2:pg130": {
+       "n": 64218,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg166": {
+       "n": 58918,
+       "matched_any": 56,
+       "rates": {
+        "train": 0.00095,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "he that believeth in me though he were dead yet shall he",
+        "that believeth in me though he were dead yet shall he live",
+        "you a mystery we shall not all sleep but we shall all"
+       ]
+      },
+      "v2:pg168": {
+       "n": 37154,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg222": {
+       "n": 76531,
+       "matched_any": 106,
+       "rates": {
+        "train": 0.001385,
+        "val": 0.000144,
+        "stream": 0.000666
+       },
+       "examples": [
+        "contents chapter i chapter ii chapter iii chapter iv chapter v chapter",
+        "chapter i chapter ii chapter iii chapter iv chapter v chapter vi",
+        "i chapter ii chapter iii chapter iv chapter v chapter vi chapter"
+       ]
+      },
+      "v2:pg269": {
+       "n": 63648,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg326": {
+       "n": 82774,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg365": {
+       "n": 35941,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg383": {
+       "n": 23678,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg77": {
+       "n": 108210,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg790": {
+       "n": 20599,
+       "matched_any": 1,
+       "rates": {
+        "train": 4.9e-05,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "london st james s theatre lessee and manager mr george alexander february"
+       ]
+      },
+      "v2:pg95": {
+       "n": 55131,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      }
+     },
+     "worst_books": [
+      {
+       "book": "v2:pg1122",
+       "rate_any": 0.064315,
+       "matched_any": 1987,
+       "n": 30895
+      },
+      {
+       "book": "v2:pg222",
+       "rate_any": 0.001385,
+       "matched_any": 106,
+       "n": 76531
+      },
+      {
+       "book": "v1:pg82",
+       "rate_any": 0.001274,
+       "matched_any": 250,
+       "n": 196198
+      },
+      {
+       "book": "v2:pg166",
+       "rate_any": 0.00095,
+       "matched_any": 56,
+       "n": 58918
+      },
+      {
+       "book": "v1:pg121",
+       "rate_any": 0.000536,
+       "matched_any": 42,
+       "n": 78366
+      },
+      {
+       "book": "v1:pg165",
+       "rate_any": 0.00053,
+       "matched_any": 62,
+       "n": 116897
+      }
+     ],
+     "task_sentence_hits": 0,
+     "task_sentence_hit_ids": [],
+     "task_gold_covering_hits": 0,
+     "task_gold_covering_ids": [],
+     "task_prompt_tail_hits": 0,
+     "total_book_shingles": 1314167,
+     "total_matched_any": 2584,
+     "overall_book_rate_any": 0.001966,
+     "seconds": 33.5
+    },
+    "16": {
+     "book_shingles": {
+      "v1:pg121": {
+       "n": 78362,
+       "matched_any": 34,
+       "rates": {
+        "train": 0.000434,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "chapter 1 chapter 2 chapter 3 chapter 4 chapter 5 chapter 6 chapter 7 chapter 8",
+        "1 chapter 2 chapter 3 chapter 4 chapter 5 chapter 6 chapter 7 chapter 8 chapter",
+        "chapter 2 chapter 3 chapter 4 chapter 5 chapter 6 chapter 7 chapter 8 chapter 9"
+       ]
+      },
+      "v1:pg144": {
+       "n": 139956,
+       "matched_any": 47,
+       "rates": {
+        "train": 0.000336,
+        "val": 5e-05,
+        "stream": 0.0001
+       },
+       "examples": [
+        "contents chapter i chapter ii chapter iii chapter iv chapter v chapter vi chapter vii chapter",
+        "chapter i chapter ii chapter iii chapter iv chapter v chapter vi chapter vii chapter viii",
+        "i chapter ii chapter iii chapter iv chapter v chapter vi chapter vii chapter viii chapter"
+       ]
+      },
+      "v1:pg165": {
+       "n": 116893,
+       "matched_any": 47,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.000402
+       },
+       "examples": [
+        "below the fine fabric of all that was good in him ran the foul stream of",
+        "the fine fabric of all that was good in him ran the foul stream of hereditary",
+        "fine fabric of all that was good in him ran the foul stream of hereditary evil"
+       ]
+      },
+      "v1:pg24": {
+       "n": 57291,
+       "matched_any": 4,
+       "rates": {
+        "train": 7e-05,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "the trees of the lord are full of sap the cedars of lebanon which he hath",
+        "trees of the lord are full of sap the cedars of lebanon which he hath planted",
+        "where the birds make their nests as for the stork the fir trees are her house"
+       ]
+      },
+      "v1:pg62": {
+       "n": 67750,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v1:pg82": {
+       "n": 196194,
+       "matched_any": 201,
+       "rates": {
+        "train": 0.001024,
+        "val": 3.6e-05,
+        "stream": 0.000122
+       },
+       "examples": [
+        "chapter i chapter ii chapter iii chapter iv chapter v chapter vi chapter vii chapter viii",
+        "i chapter ii chapter iii chapter iv chapter v chapter vi chapter vii chapter viii chapter",
+        "chapter ii chapter iii chapter iv chapter v chapter vi chapter vii chapter viii chapter ix"
+       ]
+      },
+      "v2:pg1122": {
+       "n": 30891,
+       "matched_any": 744,
+       "rates": {
+        "train": 0.024085,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "owne eyes mar is it not like the king hor as thou art to thy selfe",
+        "and most obseruant watch so nightly toyles the subiect of the land and why such dayly",
+        "doth make the night ioynt labourer with the day who is t that can informe me"
+       ]
+      },
+      "v2:pg130": {
+       "n": 64214,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg166": {
+       "n": 58914,
+       "matched_any": 32,
+       "rates": {
+        "train": 0.000543,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": [
+        "for this corruptible must put on incorruption and this mortal must put on immortality so when",
+        "this corruptible must put on incorruption and this mortal must put on immortality so when this",
+        "this mortal shall have put on immortality then shall be brought to pass the saying that"
+       ]
+      },
+      "v2:pg168": {
+       "n": 37150,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg222": {
+       "n": 76527,
+       "matched_any": 102,
+       "rates": {
+        "train": 0.001333,
+        "val": 9.1e-05,
+        "stream": 0.000405
+       },
+       "examples": [
+        "contents chapter i chapter ii chapter iii chapter iv chapter v chapter vi chapter vii chapter",
+        "chapter i chapter ii chapter iii chapter iv chapter v chapter vi chapter vii chapter viii",
+        "i chapter ii chapter iii chapter iv chapter v chapter vi chapter vii chapter viii chapter"
+       ]
+      },
+      "v2:pg269": {
+       "n": 63644,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg326": {
+       "n": 82770,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg365": {
+       "n": 35937,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg383": {
+       "n": 23674,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg77": {
+       "n": 108206,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg790": {
+       "n": 20595,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      },
+      "v2:pg95": {
+       "n": 55127,
+       "matched_any": 0,
+       "rates": {
+        "train": 0.0,
+        "val": 0.0,
+        "stream": 0.0
+       },
+       "examples": []
+      }
+     },
+     "worst_books": [
+      {
+       "book": "v2:pg1122",
+       "rate_any": 0.024085,
+       "matched_any": 744,
+       "n": 30891
+      },
+      {
+       "book": "v2:pg222",
+       "rate_any": 0.001333,
+       "matched_any": 102,
+       "n": 76527
+      },
+      {
+       "book": "v1:pg82",
+       "rate_any": 0.001024,
+       "matched_any": 201,
+       "n": 196194
+      },
+      {
+       "book": "v2:pg166",
+       "rate_any": 0.000543,
+       "matched_any": 32,
+       "n": 58914
+      },
+      {
+       "book": "v1:pg121",
+       "rate_any": 0.000434,
+       "matched_any": 34,
+       "n": 78362
+      },
+      {
+       "book": "v1:pg165",
+       "rate_any": 0.000402,
+       "matched_any": 47,
+       "n": 116893
+      }
+     ],
+     "task_sentence_hits": 0,
+     "task_sentence_hit_ids": [],
+     "task_gold_covering_hits": 0,
+     "task_gold_covering_ids": [],
+     "task_prompt_tail_hits": 0,
+     "total_book_shingles": 1314095,
+     "total_matched_any": 1211,
+     "overall_book_rate_any": 0.000922,
+     "seconds": 34.1
+    }
+   },
+   "seconds": 137.0
+  }
+ },
+ "bpe_shingles_corpus_v2": {
+  "variants": {
+   "8": {
+    "book_shingles": {
+     "v1:pg24": {
+      "n_shingles": 80368,
+      "matched": {
+       "train": 574,
+       "val": 123,
+       "stream": 106
+      },
+      "matched_any": 574,
+      "rate_any": 0.007142
+     },
+     "v1:pg82": {
+      "n_shingles": 291334,
+      "matched": {
+       "train": 1156,
+       "val": 160,
+       "stream": 334
+      },
+      "matched_any": 1156,
+      "rate_any": 0.003968
+     },
+     "v1:pg121": {
+      "n_shingles": 107708,
+      "matched": {
+       "train": 593,
+       "val": 134,
+       "stream": 165
+      },
+      "matched_any": 593,
+      "rate_any": 0.005506
+     },
+     "v1:pg144": {
+      "n_shingles": 199173,
+      "matched": {
+       "train": 1936,
+       "val": 439,
+       "stream": 459
+      },
+      "matched_any": 1936,
+      "rate_any": 0.00972
+     },
+     "v1:pg62": {
+      "n_shingles": 93417,
+      "matched": {
+       "train": 256,
+       "val": 33,
+       "stream": 44
+      },
+      "matched_any": 256,
+      "rate_any": 0.00274
+     },
+     "v1:pg165": {
+      "n_shingles": 174701,
+      "matched": {
+       "train": 1130,
+       "val": 229,
+       "stream": 362
+      },
+      "matched_any": 1130,
+      "rate_any": 0.006468
+     },
+     "v2:pg77": {
+      "n_shingles": 158651,
+      "matched": {
+       "train": 381,
+       "val": 77,
+       "stream": 99
+      },
+      "matched_any": 381,
+      "rate_any": 0.002401
+     },
+     "v2:pg222": {
+      "n_shingles": 107392,
+      "matched": {
+       "train": 1959,
+       "val": 515,
+       "stream": 426
+      },
+      "matched_any": 1959,
+      "rate_any": 0.018242
+     },
+     "v2:pg269": {
+      "n_shingles": 94287,
+      "matched": {
+       "train": 858,
+       "val": 250,
+       "stream": 226
+      },
+      "matched_any": 858,
+      "rate_any": 0.0091
+     },
+     "v2:pg166": {
+      "n_shingles": 81379,
+      "matched": {
+       "train": 379,
+       "val": 55,
+       "stream": 68
+      },
+      "matched_any": 379,
+      "rate_any": 0.004657
+     },
+     "v2:pg95": {
+      "n_shingles": 80460,
+      "matched": {
+       "train": 1077,
+       "val": 310,
+       "stream": 276
+      },
+      "matched_any": 1077,
+      "rate_any": 0.013386
+     },
+     "v2:pg326": {
+      "n_shingles": 120504,
+      "matched": {
+       "train": 196,
+       "val": 20,
+       "stream": 18
+      },
+      "matched_any": 196,
+      "rate_any": 0.001627
+     },
+     "v2:pg130": {
+      "n_shingles": 86599,
+      "matched": {
+       "train": 42,
+       "val": 5,
+       "stream": 6
+      },
+      "matched_any": 42,
+      "rate_any": 0.000485
+     },
+     "v2:pg168": {
+      "n_shingles": 55504,
+      "matched": {
+       "train": 92,
+       "val": 7,
+       "stream": 68
+      },
+      "matched_any": 92,
+      "rate_any": 0.001658
+     },
+     "v2:pg365": {
+      "n_shingles": 51999,
+      "matched": {
+       "train": 19,
+       "val": 6,
+       "stream": 8
+      },
+      "matched_any": 19,
+      "rate_any": 0.000365
+     },
+     "v2:pg1122": {
+      "n_shingles": 52020,
+      "matched": {
+       "train": 2583,
+       "val": 2,
+       "stream": 2
+      },
+      "matched_any": 2583,
+      "rate_any": 0.049654
+     },
+     "v2:pg383": {
+      "n_shingles": 38882,
+      "matched": {
+       "train": 97,
+       "val": 2,
+       "stream": 6
+      },
+      "matched_any": 97,
+      "rate_any": 0.002495
+     },
+     "v2:pg790": {
+      "n_shingles": 35392,
+      "matched": {
+       "train": 471,
+       "val": 10,
+       "stream": 10
+      },
+      "matched_any": 471,
+      "rate_any": 0.013308
+     }
+    },
+    "worst_books": [
+     {
+      "book": "v2:pg1122",
+      "rate_any": 0.049654,
+      "matched_any": 2583,
+      "n": 52020
+     },
+     {
+      "book": "v2:pg222",
+      "rate_any": 0.018242,
+      "matched_any": 1959,
+      "n": 107392
+     },
+     {
+      "book": "v2:pg95",
+      "rate_any": 0.013386,
+      "matched_any": 1077,
+      "n": 80460
+     },
+     {
+      "book": "v2:pg790",
+      "rate_any": 0.013308,
+      "matched_any": 471,
+      "n": 35392
+     },
+     {
+      "book": "v1:pg144",
+      "rate_any": 0.00972,
+      "matched_any": 1936,
+      "n": 199173
+     },
+     {
+      "book": "v2:pg269",
+      "rate_any": 0.0091,
+      "matched_any": 858,
+      "n": 94287
+     }
+    ],
+    "task_sentence_hits": 2,
+    "task_sentence_hit_ids": [
+     "cloze_open:gs1:82:018",
+     "cloze_open:gs1:165:015"
+    ],
+    "task_gold_covering_hits": 0,
+    "task_gold_covering_ids": [],
+    "task_prompt_tail_hits": 0,
+    "total_book_shingles": 1909770,
+    "total_matched_any": 13799,
+    "overall_book_rate_any": 0.007225,
+    "seconds": 30.6
+   },
+   "12": {
+    "book_shingles": {
+     "v1:pg24": {
+      "n_shingles": 80364,
+      "matched": {
+       "train": 33,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 33,
+      "rate_any": 0.000411
+     },
+     "v1:pg82": {
+      "n_shingles": 291330,
+      "matched": {
+       "train": 320,
+       "val": 0,
+       "stream": 152
+      },
+      "matched_any": 320,
+      "rate_any": 0.001098
+     },
+     "v1:pg121": {
+      "n_shingles": 107704,
+      "matched": {
+       "train": 8,
+       "val": 1,
+       "stream": 3
+      },
+      "matched_any": 8,
+      "rate_any": 7.4e-05
+     },
+     "v1:pg144": {
+      "n_shingles": 199169,
+      "matched": {
+       "train": 125,
+       "val": 0,
+       "stream": 86
+      },
+      "matched_any": 125,
+      "rate_any": 0.000628
+     },
+     "v1:pg62": {
+      "n_shingles": 93413,
+      "matched": {
+       "train": 0,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 0,
+      "rate_any": 0.0
+     },
+     "v1:pg165": {
+      "n_shingles": 174697,
+      "matched": {
+       "train": 18,
+       "val": 0,
+       "stream": 9
+      },
+      "matched_any": 18,
+      "rate_any": 0.000103
+     },
+     "v2:pg77": {
+      "n_shingles": 158647,
+      "matched": {
+       "train": 0,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 0,
+      "rate_any": 0.0
+     },
+     "v2:pg222": {
+      "n_shingles": 107388,
+      "matched": {
+       "train": 191,
+       "val": 12,
+       "stream": 0
+      },
+      "matched_any": 191,
+      "rate_any": 0.001779
+     },
+     "v2:pg269": {
+      "n_shingles": 94283,
+      "matched": {
+       "train": 7,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 7,
+      "rate_any": 7.4e-05
+     },
+     "v2:pg166": {
+      "n_shingles": 81375,
+      "matched": {
+       "train": 8,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 8,
+      "rate_any": 9.8e-05
+     },
+     "v2:pg95": {
+      "n_shingles": 80456,
+      "matched": {
+       "train": 23,
+       "val": 4,
+       "stream": 2
+      },
+      "matched_any": 23,
+      "rate_any": 0.000286
+     },
+     "v2:pg326": {
+      "n_shingles": 120500,
+      "matched": {
+       "train": 0,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 0,
+      "rate_any": 0.0
+     },
+     "v2:pg130": {
+      "n_shingles": 86595,
+      "matched": {
+       "train": 0,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 0,
+      "rate_any": 0.0
+     },
+     "v2:pg168": {
+      "n_shingles": 55500,
+      "matched": {
+       "train": 0,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 0,
+      "rate_any": 0.0
+     },
+     "v2:pg365": {
+      "n_shingles": 51995,
+      "matched": {
+       "train": 0,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 0,
+      "rate_any": 0.0
+     },
+     "v2:pg1122": {
+      "n_shingles": 52016,
+      "matched": {
+       "train": 571,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 571,
+      "rate_any": 0.010977
+     },
+     "v2:pg383": {
+      "n_shingles": 38878,
+      "matched": {
+       "train": 5,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 5,
+      "rate_any": 0.000129
+     },
+     "v2:pg790": {
+      "n_shingles": 35388,
+      "matched": {
+       "train": 8,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 8,
+      "rate_any": 0.000226
+     }
+    },
+    "worst_books": [
+     {
+      "book": "v2:pg1122",
+      "rate_any": 0.010977,
+      "matched_any": 571,
+      "n": 52016
+     },
+     {
+      "book": "v2:pg222",
+      "rate_any": 0.001779,
+      "matched_any": 191,
+      "n": 107388
+     },
+     {
+      "book": "v1:pg82",
+      "rate_any": 0.001098,
+      "matched_any": 320,
+      "n": 291330
+     },
+     {
+      "book": "v1:pg144",
+      "rate_any": 0.000628,
+      "matched_any": 125,
+      "n": 199169
+     },
+     {
+      "book": "v1:pg24",
+      "rate_any": 0.000411,
+      "matched_any": 33,
+      "n": 80364
+     },
+     {
+      "book": "v2:pg95",
+      "rate_any": 0.000286,
+      "matched_any": 23,
+      "n": 80456
+     }
+    ],
+    "task_sentence_hits": 0,
+    "task_sentence_hit_ids": [],
+    "task_gold_covering_hits": 0,
+    "task_gold_covering_ids": [],
+    "task_prompt_tail_hits": 0,
+    "total_book_shingles": 1909698,
+    "total_matched_any": 1317,
+    "overall_book_rate_any": 0.00069,
+    "seconds": 32.6
+   },
+   "16": {
+    "book_shingles": {
+     "v1:pg24": {
+      "n_shingles": 80360,
+      "matched": {
+       "train": 10,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 10,
+      "rate_any": 0.000124
+     },
+     "v1:pg82": {
+      "n_shingles": 291326,
+      "matched": {
+       "train": 259,
+       "val": 0,
+       "stream": 134
+      },
+      "matched_any": 259,
+      "rate_any": 0.000889
+     },
+     "v1:pg121": {
+      "n_shingles": 107700,
+      "matched": {
+       "train": 0,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 0,
+      "rate_any": 0.0
+     },
+     "v1:pg144": {
+      "n_shingles": 199165,
+      "matched": {
+       "train": 108,
+       "val": 0,
+       "stream": 74
+      },
+      "matched_any": 108,
+      "rate_any": 0.000542
+     },
+     "v1:pg62": {
+      "n_shingles": 93409,
+      "matched": {
+       "train": 0,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 0,
+      "rate_any": 0.0
+     },
+     "v1:pg165": {
+      "n_shingles": 174693,
+      "matched": {
+       "train": 1,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 1,
+      "rate_any": 6e-06
+     },
+     "v2:pg77": {
+      "n_shingles": 158643,
+      "matched": {
+       "train": 0,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 0,
+      "rate_any": 0.0
+     },
+     "v2:pg222": {
+      "n_shingles": 107384,
+      "matched": {
+       "train": 118,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 118,
+      "rate_any": 0.001099
+     },
+     "v2:pg269": {
+      "n_shingles": 94279,
+      "matched": {
+       "train": 0,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 0,
+      "rate_any": 0.0
+     },
+     "v2:pg166": {
+      "n_shingles": 81371,
+      "matched": {
+       "train": 0,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 0,
+      "rate_any": 0.0
+     },
+     "v2:pg95": {
+      "n_shingles": 80452,
+      "matched": {
+       "train": 0,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 0,
+      "rate_any": 0.0
+     },
+     "v2:pg326": {
+      "n_shingles": 120496,
+      "matched": {
+       "train": 0,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 0,
+      "rate_any": 0.0
+     },
+     "v2:pg130": {
+      "n_shingles": 86591,
+      "matched": {
+       "train": 0,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 0,
+      "rate_any": 0.0
+     },
+     "v2:pg168": {
+      "n_shingles": 55496,
+      "matched": {
+       "train": 0,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 0,
+      "rate_any": 0.0
+     },
+     "v2:pg365": {
+      "n_shingles": 51991,
+      "matched": {
+       "train": 0,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 0,
+      "rate_any": 0.0
+     },
+     "v2:pg1122": {
+      "n_shingles": 52012,
+      "matched": {
+       "train": 183,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 183,
+      "rate_any": 0.003518
+     },
+     "v2:pg383": {
+      "n_shingles": 38874,
+      "matched": {
+       "train": 0,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 0,
+      "rate_any": 0.0
+     },
+     "v2:pg790": {
+      "n_shingles": 35384,
+      "matched": {
+       "train": 1,
+       "val": 0,
+       "stream": 0
+      },
+      "matched_any": 1,
+      "rate_any": 2.8e-05
+     }
+    },
+    "worst_books": [
+     {
+      "book": "v2:pg1122",
+      "rate_any": 0.003518,
+      "matched_any": 183,
+      "n": 52012
+     },
+     {
+      "book": "v2:pg222",
+      "rate_any": 0.001099,
+      "matched_any": 118,
+      "n": 107384
+     },
+     {
+      "book": "v1:pg82",
+      "rate_any": 0.000889,
+      "matched_any": 259,
+      "n": 291326
+     },
+     {
+      "book": "v1:pg144",
+      "rate_any": 0.000542,
+      "matched_any": 108,
+      "n": 199165
+     },
+     {
+      "book": "v1:pg24",
+      "rate_any": 0.000124,
+      "matched_any": 10,
+      "n": 80360
+     },
+     {
+      "book": "v2:pg790",
+      "rate_any": 2.8e-05,
+      "matched_any": 1,
+      "n": 35384
+     }
+    ],
+    "task_sentence_hits": 0,
+    "task_sentence_hit_ids": [],
+    "task_gold_covering_hits": 0,
+    "task_gold_covering_ids": [],
+    "task_prompt_tail_hits": 0,
+    "total_book_shingles": 1909626,
+    "total_matched_any": 680,
+    "overall_book_rate_any": 0.000356,
+    "seconds": 36.0
+   }
+  },
+  "seconds": 99.4
+ },
+ "metadata_and_near_duplicates": {
+  "test_books": {
+   "v1:pg24": {
+    "id": 24,
+    "suite": "v1",
+    "book": "pg24",
+    "title": "O Pioneers!",
+    "author": "Willa Cather",
+    "translator": ""
+   },
+   "v1:pg82": {
+    "id": 82,
+    "suite": "v1",
+    "book": "pg82",
+    "title": "Ivanhoe: A Romance",
+    "author": "Walter Scott",
+    "translator": ""
+   },
+   "v1:pg121": {
+    "id": 121,
+    "suite": "v1",
+    "book": "pg121",
+    "title": "Northanger Abbey",
+    "author": "Jane Austen",
+    "translator": ""
+   },
+   "v1:pg144": {
+    "id": 144,
+    "suite": "v1",
+    "book": "pg144",
+    "title": "The Voyage Out",
+    "author": "Virginia Woolf",
+    "translator": ""
+   },
+   "v1:pg62": {
+    "id": 62,
+    "suite": "v1",
+    "book": "pg62",
+    "title": "A princess of Mars",
+    "author": "Edgar Rice Burroughs",
+    "translator": ""
+   },
+   "v1:pg165": {
+    "id": 165,
+    "suite": "v1",
+    "book": "pg165",
+    "title": "McTeague: A Story of San Francisco",
+    "author": "Frank Norris",
+    "translator": ""
+   },
+   "v2:pg77": {
+    "id": 77,
+    "suite": "v2",
+    "book": "pg77",
+    "title": "The House of the Seven Gables",
+    "author": "Nathaniel Hawthorne",
+    "translator": ""
+   },
+   "v2:pg222": {
+    "id": 222,
+    "suite": "v2",
+    "book": "pg222",
+    "title": "The Moon and Sixpence",
+    "author": "W. Somerset Maugham",
+    "translator": ""
+   },
+   "v2:pg269": {
+    "id": 269,
+    "suite": "v2",
+    "book": "pg269",
+    "title": "Beasts and Super-Beasts",
+    "author": "Saki",
+    "translator": ""
+   },
+   "v2:pg166": {
+    "id": 166,
+    "suite": "v2",
+    "book": "pg166",
+    "title": "Summer",
+    "author": "Edith Wharton",
+    "translator": ""
+   },
+   "v2:pg95": {
+    "id": 95,
+    "suite": "v2",
+    "book": "pg95",
+    "title": "The prisoner of Zenda",
+    "author": "Anthony Hope",
+    "translator": ""
+   },
+   "v2:pg326": {
+    "id": 326,
+    "suite": "v2",
+    "book": "pg326",
+    "title": "Steep Trails",
+    "author": "John Muir",
+    "translator": ""
+   },
+   "v2:pg130": {
+    "id": 130,
+    "suite": "v2",
+    "book": "pg130",
+    "title": "Orthodoxy",
+    "author": "G. K. Chesterton",
+    "translator": ""
+   },
+   "v2:pg168": {
+    "id": 168,
+    "suite": "v2",
+    "book": "pg168",
+    "title": "The History and Practice of the Art of Photography",
+    "author": "Henry Hunt Snelling",
+    "translator": ""
+   },
+   "v2:pg365": {
+    "id": 365,
+    "suite": "v2",
+    "book": "pg365",
+    "title": "The Land of Little Rain",
+    "author": "Mary Austin",
+    "translator": ""
+   },
+   "v2:pg1122": {
+    "id": 1122,
+    "suite": "v2",
+    "book": "pg1122",
+    "title": "Hamlet",
+    "author": "William Shakespeare",
+    "translator": ""
+   },
+   "v2:pg383": {
+    "id": 383,
+    "suite": "v2",
+    "book": "pg383",
+    "title": "She Stoops to Conquer; Or, The Mistakes of a Night: A Comedy",
+    "author": "Oliver Goldsmith",
+    "translator": ""
+   },
+   "v2:pg790": {
+    "id": 790,
+    "suite": "v2",
+    "book": "pg790",
+    "title": "Lady Windermere's Fan",
+    "author": "Oscar Wilde",
+    "translator": ""
+   }
+  },
+  "same_work_matches": [],
+  "same_work_match_count": 0,
+  "same_author_matches": [
+   {
+    "test_book": "v1:pg121",
+    "test_title": "Northanger Abbey",
+    "test_author": "Jane Austen",
+    "corpus_id": 105,
+    "corpus_title": "Persuasion",
+    "corpus_author": "Jane Austen",
+    "in_corpus_v2_split": true,
+    "title_exact_main": false,
+    "title_jaccard": 0.0,
+    "author_surname_overlap": [
+     "austen"
+    ],
+    "corpus_translator": "",
+    "test_translator": ""
+   },
+   {
+    "test_book": "v1:pg121",
+    "test_title": "Northanger Abbey",
+    "test_author": "Jane Austen",
+    "corpus_id": 1342,
+    "corpus_title": "Pride and Prejudice",
+    "corpus_author": "Jane Austen",
+    "in_corpus_v2_split": true,
+    "title_exact_main": false,
+    "title_jaccard": 0.0,
+    "author_surname_overlap": [
+     "austen"
+    ],
+    "corpus_translator": "",
+    "test_translator": ""
+   },
+   {
+    "test_book": "v1:pg121",
+    "test_title": "Northanger Abbey",
+    "test_author": "Jane Austen",
+    "corpus_id": 158,
+    "corpus_title": "Emma",
+    "corpus_author": "Jane Austen",
+    "in_corpus_v2_split": true,
+    "title_exact_main": false,
+    "title_jaccard": 0.0,
+    "author_surname_overlap": [
+     "austen"
+    ],
+    "corpus_translator": "",
+    "test_translator": ""
+   },
+   {
+    "test_book": "v1:pg121",
+    "test_title": "Northanger Abbey",
+    "test_author": "Jane Austen",
+    "corpus_id": 161,
+    "corpus_title": "Sense and Sensibility",
+    "corpus_author": "Jane Austen",
+    "in_corpus_v2_split": true,
+    "title_exact_main": false,
+    "title_jaccard": 0.0,
+    "author_surname_overlap": [
+     "austen"
+    ],
+    "corpus_translator": "",
+    "test_translator": ""
+   },
+   {
+    "test_book": "v2:pg77",
+    "test_title": "The House of the Seven Gables",
+    "test_author": "Nathaniel Hawthorne",
+    "corpus_id": 25344,
+    "corpus_title": "The Scarlet Letter",
+    "corpus_author": "Nathaniel Hawthorne",
+    "in_corpus_v2_split": true,
+    "title_exact_main": false,
+    "title_jaccard": 0.0,
+    "author_surname_overlap": [
+     "hawthorne"
+    ],
+    "corpus_translator": "",
+    "test_translator": ""
+   },
+   {
+    "test_book": "v2:pg166",
+    "test_title": "Summer",
+    "test_author": "Edith Wharton",
+    "corpus_id": 284,
+    "corpus_title": "The House of Mirth",
+    "corpus_author": "Edith Wharton",
+    "in_corpus_v2_split": true,
+    "title_exact_main": false,
+    "title_jaccard": 0.0,
+    "author_surname_overlap": [
+     "wharton"
+    ],
+    "corpus_translator": "",
+    "test_translator": ""
+   },
+   {
+    "test_book": "v2:pg166",
+    "test_title": "Summer",
+    "test_author": "Edith Wharton",
+    "corpus_id": 4517,
+    "corpus_title": "Ethan Frome",
+    "corpus_author": "Edith Wharton",
+    "in_corpus_v2_split": true,
+    "title_exact_main": false,
+    "title_jaccard": 0.0,
+    "author_surname_overlap": [
+     "wharton"
+    ],
+    "corpus_translator": "",
+    "test_translator": ""
+   },
+   {
+    "test_book": "v2:pg166",
+    "test_title": "Summer",
+    "test_author": "Edith Wharton",
+    "corpus_id": 541,
+    "corpus_title": "The Age of Innocence",
+    "corpus_author": "Edith Wharton",
+    "in_corpus_v2_split": true,
+    "title_exact_main": false,
+    "title_jaccard": 0.0,
+    "author_surname_overlap": [
+     "wharton"
+    ],
+    "corpus_translator": "",
+    "test_translator": ""
+   },
+   {
+    "test_book": "v2:pg130",
+    "test_title": "Orthodoxy",
+    "test_author": "G. K. Chesterton",
+    "corpus_id": 1695,
+    "corpus_title": "The Man Who Was Thursday: A Nightmare",
+    "corpus_author": "G. K. Chesterton",
+    "in_corpus_v2_split": true,
+    "title_exact_main": false,
+    "title_jaccard": 0.0,
+    "author_surname_overlap": [
+     "chesterton"
+    ],
+    "corpus_translator": "",
+    "test_translator": ""
+   },
+   {
+    "test_book": "v2:pg130",
+    "test_title": "Orthodoxy",
+    "test_author": "G. K. Chesterton",
+    "corpus_id": 204,
+    "corpus_title": "The innocence of Father Brown",
+    "corpus_author": "G. K. Chesterton",
+    "in_corpus_v2_split": true,
+    "title_exact_main": false,
+    "title_jaccard": 0.0,
+    "author_surname_overlap": [
+     "chesterton"
+    ],
+    "corpus_translator": "",
+    "test_translator": ""
+   },
+   {
+    "test_book": "v2:pg130",
+    "test_title": "Orthodoxy",
+    "test_author": "G. K. Chesterton",
+    "corpus_id": 223,
+    "corpus_title": "The wisdom of Father Brown",
+    "corpus_author": "G. K. Chesterton",
+    "in_corpus_v2_split": true,
+    "title_exact_main": false,
+    "title_jaccard": 0.0,
+    "author_surname_overlap": [
+     "chesterton"
+    ],
+    "corpus_translator": "",
+    "test_translator": ""
+   },
+   {
+    "test_book": "v2:pg130",
+    "test_title": "Orthodoxy",
+    "test_author": "G. K. Chesterton",
+    "corpus_id": 70175,
+    "corpus_title": "The secret of Father Brown",
+    "corpus_author": "G. K. Chesterton",
+    "in_corpus_v2_split": true,
+    "title_exact_main": false,
+    "title_jaccard": 0.0,
+    "author_surname_overlap": [
+     "chesterton"
+    ],
+    "corpus_translator": "",
+    "test_translator": ""
+   },
+   {
+    "test_book": "v2:pg1122",
+    "test_title": "Hamlet",
+    "test_author": "William Shakespeare",
+    "corpus_id": 100,
+    "corpus_title": "The Complete Works of William Shakespeare",
+    "corpus_author": "William Shakespeare",
+    "in_corpus_v2_split": true,
+    "title_exact_main": false,
+    "title_jaccard": 0.0,
+    "author_surname_overlap": [
+     "shakespeare"
+    ],
+    "corpus_translator": "",
+    "test_translator": ""
+   },
+   {
+    "test_book": "v2:pg1122",
+    "test_title": "Hamlet",
+    "test_author": "William Shakespeare",
+    "corpus_id": 1513,
+    "corpus_title": "Romeo and Juliet",
+    "corpus_author": "William Shakespeare",
+    "in_corpus_v2_split": true,
+    "title_exact_main": false,
+    "title_jaccard": 0.0,
+    "author_surname_overlap": [
+     "shakespeare"
+    ],
+    "corpus_translator": "",
+    "test_translator": ""
+   },
+   {
+    "test_book": "v2:pg1122",
+    "test_title": "Hamlet",
+    "test_author": "William Shakespeare",
+    "corpus_id": 47715,
+    "corpus_title": "The Works of William Shakespeare [Cambridge Edition] [Vol. 7 of 9]",
+    "corpus_author": "William Shakespeare",
+    "in_corpus_v2_split": true,
+    "title_exact_main": false,
+    "title_jaccard": 0.0,
+    "author_surname_overlap": [
+     "shakespeare"
+    ],
+    "corpus_translator": "",
+    "test_translator": ""
+   },
+   {
+    "test_book": "v2:pg1122",
+    "test_title": "Hamlet",
+    "test_author": "William Shakespeare",
+    "corpus_id": 49008,
+    "corpus_title": "The Works of William Shakespeare [Cambridge Edition] [Vol. 8 of 9]",
+    "corpus_author": "William Shakespeare",
+    "in_corpus_v2_split": true,
+    "title_exact_main": false,
+    "title_jaccard": 0.0,
+    "author_surname_overlap": [
+     "shakespeare"
+    ],
+    "corpus_translator": "",
+    "test_translator": ""
+   },
+   {
+    "test_book": "v2:pg1122",
+    "test_title": "Hamlet",
+    "test_author": "William Shakespeare",
+    "corpus_id": 49297,
+    "corpus_title": "The Works of William Shakespeare [Cambridge Edition] [Vol. 5 of 9]",
+    "corpus_author": "William Shakespeare",
+    "in_corpus_v2_split": true,
+    "title_exact_main": false,
+    "title_jaccard": 0.0,
+    "author_surname_overlap": [
+     "shakespeare"
+    ],
+    "corpus_translator": "",
+    "test_translator": ""
+   },
+   {
+    "test_book": "v2:pg790",
+    "test_title": "Lady Windermere's Fan",
+    "test_author": "Oscar Wilde",
+    "corpus_id": 174,
+    "corpus_title": "The Picture of Dorian Gray",
+    "corpus_author": "Oscar Wilde",
+    "in_corpus_v2_split": true,
+    "title_exact_main": false,
+    "title_jaccard": 0.0,
+    "author_surname_overlap": [
+     "wilde"
+    ],
+    "corpus_translator": "",
+    "test_translator": ""
+   },
+   {
+    "test_book": "v2:pg790",
+    "test_title": "Lady Windermere's Fan",
+    "test_author": "Oscar Wilde",
+    "corpus_id": 844,
+    "corpus_title": "The Importance of Being Earnest: A Trivial Comedy for Serious People",
+    "corpus_author": "Oscar Wilde",
+    "in_corpus_v2_split": true,
+    "title_exact_main": false,
+    "title_jaccard": 0.0,
+    "author_surname_overlap": [
+     "wilde"
+    ],
+    "corpus_translator": "",
+    "test_translator": ""
+   }
+  ],
+  "same_author_match_count": 19,
+  "near_duplicate_pairs_jaccard_ge_0.03": [],
+  "near_duplicate_pair_count": 0,
+  "containment_same_work_pairs_ge_0.02": [
+   {
+    "test_book": "v2:pg1122",
+    "corpus_id": 100,
+    "corpus_title": "The Complete Works of William Shakespeare",
+    "shared_8grams": 3905,
+    "jaccard": 0.00385,
+    "containment_test": 0.12647,
+    "containment_corpus": 0.00396,
+    "longest_shared_word_run": 46
+   },
+   {
+    "test_book": "v2:pg1122",
+    "corpus_id": 49008,
+    "corpus_title": "The Works of William Shakespeare [Cambridge Edition] [Vol. 8 of 9]",
+    "shared_8grams": 2949,
+    "jaccard": 0.01185,
+    "containment_test": 0.0955,
+    "containment_corpus": 0.01335,
+    "longest_shared_word_run": 35
+   }
+  ],
+  "containment_same_work_pair_count": 2,
+  "containment_note": "title/author metadata alone misses same works bundled under another Gutenberg id (e.g. a play inside 'Complete Works' / multi-volume editions); high word-8gram containment (>=2% of a test book's shingles and >=100 shared) flags same-work text duplication even when normalised titles differ.",
+  "best_match_per_test_book": {
+   "v1:pg121": {
+    "corpus_id": 84,
+    "jaccard": 0.00027
+   },
+   "v1:pg144": {
+    "corpus_id": 105,
+    "jaccard": 0.00029
+   },
+   "v1:pg165": {
+    "corpus_id": 78025,
+    "jaccard": 0.00012
+   },
+   "v1:pg24": {
+    "corpus_id": 209,
+    "jaccard": 5e-05
+   },
+   "v1:pg62": {
+    "corpus_id": 8492,
+    "jaccard": 1e-05
+   },
+   "v1:pg82": {
+    "corpus_id": 67979,
+    "jaccard": 0.0003
+   },
+   "v2:pg1122": {
+    "corpus_id": 49008,
+    "jaccard": 0.01185
+   },
+   "v2:pg130": {
+    "corpus_id": 223,
+    "jaccard": 1e-05
+   },
+   "v2:pg166": {
+    "corpus_id": 78039,
+    "jaccard": 0.00011
+   },
+   "v2:pg168": {
+    "corpus_id": 23,
+    "jaccard": 6e-05
+   },
+   "v2:pg222": {
+    "corpus_id": 67979,
+    "jaccard": 0.00058
+   },
+   "v2:pg269": {
+    "corpus_id": 78078,
+    "jaccard": 2e-05
+   },
+   "v2:pg326": {
+    "corpus_id": 18857,
+    "jaccard": 1e-05
+   },
+   "v2:pg365": {
+    "corpus_id": 2981,
+    "jaccard": 0.0
+   },
+   "v2:pg383": {
+    "corpus_id": 4085,
+    "jaccard": 1e-05
+   },
+   "v2:pg77": {
+    "corpus_id": 1450,
+    "jaccard": 1e-05
+   },
+   "v2:pg790": {
+    "corpus_id": 844,
+    "jaccard": 0.00014
+   },
+   "v2:pg95": {
+    "corpus_id": 2465,
+    "jaccard": 1e-05
+   }
+  },
+  "boilerplate_and_front_matter": {
+   "v1:pg121": {
+    "header_footer_lines_total": 309,
+    "shared_boilerplate_lines": 287,
+    "shared_examples": [
+     "This eBook is for the use of anyone anywhere in the United States and",
+     "most other parts of the world at no cost and with almost no restrictions",
+     "whatsoever. You may copy it, give it away or re-use it under the terms",
+     "of the Project Gutenberg License included with this eBook or online",
+     "at www.gutenberg.org. If you are not located in the United States,"
+    ],
+    "front_quote_like_lines": 0,
+    "front_quote_line_corpus_matches": [],
+    "front_quote_match_count": 0
+   },
+   "v1:pg144": {
+    "header_footer_lines_total": 309,
+    "shared_boilerplate_lines": 288,
+    "shared_examples": [
+     "This eBook is for the use of anyone anywhere in the United States and",
+     "most other parts of the world at no cost and with almost no restrictions",
+     "whatsoever. You may copy it, give it away or re-use it under the terms",
+     "of the Project Gutenberg License included with this eBook or online",
+     "at www.gutenberg.org. If you are not located in the United States,"
+    ],
+    "front_quote_like_lines": 0,
+    "front_quote_line_corpus_matches": [],
+    "front_quote_match_count": 0
+   },
+   "v1:pg165": {
+    "header_footer_lines_total": 309,
+    "shared_boilerplate_lines": 286,
+    "shared_examples": [
+     "This eBook is for the use of anyone anywhere in the United States and",
+     "most other parts of the world at no cost and with almost no restrictions",
+     "whatsoever. You may copy it, give it away or re-use it under the terms",
+     "of the Project Gutenberg License included with this eBook or online",
+     "at www.gutenberg.org. If you are not located in the United States,"
+    ],
+    "front_quote_like_lines": 4,
+    "front_quote_line_corpus_matches": [],
+    "front_quote_match_count": 0
+   },
+   "v1:pg24": {
+    "header_footer_lines_total": 309,
+    "shared_boilerplate_lines": 286,
+    "shared_examples": [
+     "This eBook is for the use of anyone anywhere in the United States and",
+     "most other parts of the world at no cost and with almost no restrictions",
+     "whatsoever. You may copy it, give it away or re-use it under the terms",
+     "of the Project Gutenberg License included with this eBook or online",
+     "at www.gutenberg.org. If you are not located in the United States,"
+    ],
+    "front_quote_like_lines": 1,
+    "front_quote_line_corpus_matches": [],
+    "front_quote_match_count": 0
+   },
+   "v1:pg62": {
+    "header_footer_lines_total": 308,
+    "shared_boilerplate_lines": 286,
+    "shared_examples": [
+     "This eBook is for the use of anyone anywhere in the United States and",
+     "most other parts of the world at no cost and with almost no restrictions",
+     "whatsoever. You may copy it, give it away or re-use it under the terms",
+     "of the Project Gutenberg License included with this eBook or online",
+     "at www.gutenberg.org. If you are not located in the United States,"
+    ],
+    "front_quote_like_lines": 0,
+    "front_quote_line_corpus_matches": [],
+    "front_quote_match_count": 0
+   },
+   "v1:pg82": {
+    "header_footer_lines_total": 309,
+    "shared_boilerplate_lines": 286,
+    "shared_examples": [
+     "This eBook is for the use of anyone anywhere in the United States and",
+     "most other parts of the world at no cost and with almost no restrictions",
+     "whatsoever. You may copy it, give it away or re-use it under the terms",
+     "of the Project Gutenberg License included with this eBook or online",
+     "at www.gutenberg.org. If you are not located in the United States,"
+    ],
+    "front_quote_like_lines": 0,
+    "front_quote_line_corpus_matches": [],
+    "front_quote_match_count": 0
+   },
+   "v2:pg1122": {
+    "header_footer_lines_total": 308,
+    "shared_boilerplate_lines": 286,
+    "shared_examples": [
+     "This eBook is for the use of anyone anywhere in the United States and",
+     "most other parts of the world at no cost and with almost no restrictions",
+     "whatsoever. You may copy it, give it away or re-use it under the terms",
+     "of the Project Gutenberg License included with this eBook or online",
+     "at www.gutenberg.org. If you are not located in the United States,"
+    ],
+    "front_quote_like_lines": 8,
+    "front_quote_line_corpus_matches": [],
+    "front_quote_match_count": 0
+   },
+   "v2:pg130": {
+    "header_footer_lines_total": 309,
+    "shared_boilerplate_lines": 288,
+    "shared_examples": [
+     "This eBook is for the use of anyone anywhere in the United States and",
+     "most other parts of the world at no cost and with almost no restrictions",
+     "whatsoever. You may copy it, give it away or re-use it under the terms",
+     "of the Project Gutenberg License included with this eBook or online",
+     "at www.gutenberg.org. If you are not located in the United States,"
+    ],
+    "front_quote_like_lines": 5,
+    "front_quote_line_corpus_matches": [],
+    "front_quote_match_count": 0
+   },
+   "v2:pg166": {
+    "header_footer_lines_total": 309,
+    "shared_boilerplate_lines": 286,
+    "shared_examples": [
+     "This eBook is for the use of anyone anywhere in the United States and",
+     "most other parts of the world at no cost and with almost no restrictions",
+     "whatsoever. You may copy it, give it away or re-use it under the terms",
+     "of the Project Gutenberg License included with this eBook or online",
+     "at www.gutenberg.org. If you are not located in the United States,"
+    ],
+    "front_quote_like_lines": 1,
+    "front_quote_line_corpus_matches": [],
+    "front_quote_match_count": 0
+   },
+   "v2:pg168": {
+    "header_footer_lines_total": 309,
+    "shared_boilerplate_lines": 287,
+    "shared_examples": [
+     "This eBook is for the use of anyone anywhere in the United States and",
+     "most other parts of the world at no cost and with almost no restrictions",
+     "whatsoever. You may copy it, give it away or re-use it under the terms",
+     "of the Project Gutenberg License included with this eBook or online",
+     "at www.gutenberg.org. If you are not located in the United States,"
+    ],
+    "front_quote_like_lines": 1,
+    "front_quote_line_corpus_matches": [],
+    "front_quote_match_count": 0
+   },
+   "v2:pg222": {
+    "header_footer_lines_total": 309,
+    "shared_boilerplate_lines": 287,
+    "shared_examples": [
+     "This eBook is for the use of anyone anywhere in the United States and",
+     "most other parts of the world at no cost and with almost no restrictions",
+     "whatsoever. You may copy it, give it away or re-use it under the terms",
+     "of the Project Gutenberg License included with this eBook or online",
+     "at www.gutenberg.org. If you are not located in the United States,"
+    ],
+    "front_quote_like_lines": 1,
+    "front_quote_line_corpus_matches": [],
+    "front_quote_match_count": 0
+   },
+   "v2:pg269": {
+    "header_footer_lines_total": 309,
+    "shared_boilerplate_lines": 286,
+    "shared_examples": [
+     "This eBook is for the use of anyone anywhere in the United States and",
+     "most other parts of the world at no cost and with almost no restrictions",
+     "whatsoever. You may copy it, give it away or re-use it under the terms",
+     "of the Project Gutenberg License included with this eBook or online",
+     "at www.gutenberg.org. If you are not located in the United States,"
+    ],
+    "front_quote_like_lines": 5,
+    "front_quote_line_corpus_matches": [],
+    "front_quote_match_count": 0
+   },
+   "v2:pg326": {
+    "header_footer_lines_total": 310,
+    "shared_boilerplate_lines": 286,
+    "shared_examples": [
+     "This eBook is for the use of anyone anywhere in the United States and",
+     "most other parts of the world at no cost and with almost no restrictions",
+     "whatsoever. You may copy it, give it away or re-use it under the terms",
+     "of the Project Gutenberg License included with this eBook or online",
+     "at www.gutenberg.org. If you are not located in the United States,"
+    ],
+    "front_quote_like_lines": 0,
+    "front_quote_line_corpus_matches": [],
+    "front_quote_match_count": 0
+   },
+   "v2:pg365": {
+    "header_footer_lines_total": 309,
+    "shared_boilerplate_lines": 286,
+    "shared_examples": [
+     "This eBook is for the use of anyone anywhere in the United States and",
+     "most other parts of the world at no cost and with almost no restrictions",
+     "whatsoever. You may copy it, give it away or re-use it under the terms",
+     "of the Project Gutenberg License included with this eBook or online",
+     "at www.gutenberg.org. If you are not located in the United States,"
+    ],
+    "front_quote_like_lines": 2,
+    "front_quote_line_corpus_matches": [],
+    "front_quote_match_count": 0
+   },
+   "v2:pg383": {
+    "header_footer_lines_total": 309,
+    "shared_boilerplate_lines": 286,
+    "shared_examples": [
+     "This eBook is for the use of anyone anywhere in the United States and",
+     "most other parts of the world at no cost and with almost no restrictions",
+     "whatsoever. You may copy it, give it away or re-use it under the terms",
+     "of the Project Gutenberg License included with this eBook or online",
+     "at www.gutenberg.org. If you are not located in the United States,"
+    ],
+    "front_quote_like_lines": 8,
+    "front_quote_line_corpus_matches": [],
+    "front_quote_match_count": 0
+   },
+   "v2:pg77": {
+    "header_footer_lines_total": 309,
+    "shared_boilerplate_lines": 287,
+    "shared_examples": [
+     "This eBook is for the use of anyone anywhere in the United States and",
+     "most other parts of the world at no cost and with almost no restrictions",
+     "whatsoever. You may copy it, give it away or re-use it under the terms",
+     "of the Project Gutenberg License included with this eBook or online",
+     "at www.gutenberg.org. If you are not located in the United States,"
+    ],
+    "front_quote_like_lines": 6,
+    "front_quote_line_corpus_matches": [],
+    "front_quote_match_count": 0
+   },
+   "v2:pg790": {
+    "header_footer_lines_total": 309,
+    "shared_boilerplate_lines": 286,
+    "shared_examples": [
+     "This eBook is for the use of anyone anywhere in the United States and",
+     "most other parts of the world at no cost and with almost no restrictions",
+     "whatsoever. You may copy it, give it away or re-use it under the terms",
+     "of the Project Gutenberg License included with this eBook or online",
+     "at www.gutenberg.org. If you are not located in the United States,"
+    ],
+    "front_quote_like_lines": 1,
+    "front_quote_line_corpus_matches": [],
+    "front_quote_match_count": 0
+   },
+   "v2:pg95": {
+    "header_footer_lines_total": 309,
+    "shared_boilerplate_lines": 286,
+    "shared_examples": [
+     "This eBook is for the use of anyone anywhere in the United States and",
+     "most other parts of the world at no cost and with almost no restrictions",
+     "whatsoever. You may copy it, give it away or re-use it under the terms",
+     "of the Project Gutenberg License included with this eBook or online",
+     "at www.gutenberg.org. If you are not located in the United States,"
+    ],
+    "front_quote_like_lines": 8,
+    "front_quote_line_corpus_matches": [],
+    "front_quote_match_count": 0
+   }
+  },
+  "seconds": 90.1
+ }
+}

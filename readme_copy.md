@@ -827,6 +827,56 @@ tests `tests/test_open_vocab_reranker_v2.py`). Train-only, cortex frozen (checkp
   converted into exact multi-token wins and top-1 content specificity vs wrong-book is not
   established.
 
+### Benchmark audit & controls hardening — frozen GS suites v1/v2 (card `t_4f43a17d`)
+
+`benchmark_audit.py` (stages `cpu` / `leakage` / `oracle-probe1` / `oracle-probe1b` / `oracle-probe2` /
+`mem-control` / `multitoken` / `gpt2-ref` / `report`), `leakage_audit.py`, `stats_conventions.py` +
+`stats_conventions.md`, `benchmark_audit_results.json` + `.md`, `leakage_audit_results.json`,
+`stats_conventions_results.json`, `tests/test_benchmark_audit.py`. Read-only: frozen v1/v2
+task/meta/diagnosis/baseline/reranker files verified byte-identical before/after; v2 task targets
+never read; no task edits. Every GPU stage < 3 min (15–89 s).
+
+- **Both-wrong audit (v1 cloze_mc, 18/144 both wrong)**: deterministic text rubric finds **0
+  distractor-artifact / questionable-gold items**, 3 ambiguous/15 hard-but-resolvable; manual notes
+  (all 18) find 4 ambiguous; union **6/18 ambiguous, 12/18 hard-but-resolvable**. 11/18 are
+  oracle-margin near-ties (≤0.25 nats/token; diagnostic only). Corrected ceiling: raw **124/144 =
+  86.1%** (valid-item 86.1%; ambiguous-removed lens 86.3%). Per-candidate oracle NLL reproduced stored
+  124/144 exactly. Wider full-sentence/chapter oracle (≤180 left + remaining 256-token right context)
+  = **128/144 = 88.9%** (+2.78 pp, McNemar p=0.219 NS) → suffix oracle is a conservative ceiling.
+- **Leakage**: v1 book word 8/12/16-gram overlap with corpus_v2 train/val/stream is **0.15–0.17%**
+  max per book (boilerplate/short phrases; 0 v1 task-sentence or gold-covering leaks at 8/12/16 words
+  or BPE tokens). **V2 flaw found:** `pg1122` Hamlet has **15.92%** word-8-gram overlap with corpus_v2
+  train via bundled Shakespeare editions under other ids (pg100 Complete Works 12.65% containment /
+  3905 shared 8-grams; pg49008 Vol.8 9.55%; longest shared runs 46/35 words) — title/author metadata
+  missed it, text containment caught it. Same-work metadata matches 0; same-author pairs 19; strict
+  near-duplicate Jaccard pairs 0; Gutenberg boilerplate ~286–288 shared license lines outside task
+  text; front-matter quote/epigraph corpus matches 0.
+- **Normalization/boundary/order**: all v1 boundary_exact **144/144**, leading-space answer/options
+  144/144, token-field mismatches 0, max prompt+answer 178 (0 >255), hist 114/26/4 matches meta,
+  stored-row recomputation 144/144, vector errors 0; gold non-ascii/apostrophe/hyphen/uppercase 0.
+  v2 prompt-only checks: 1176 tasks, max 162 tokens, 0 field mismatches. Gold-index uniform
+  (31/42/38/33, MC p=0.571); option scoring is index-independent → position/order effect **0 pp**
+  (stored argmin + 24-task rotated swap probe: identical predictions/NLL).
+- **Multi-token coverage (v1 30 spans, circularity 0/30)**: expanded LM beam + train-only n-gram +
+  prompt-copy generator lifts span-exact candidate coverage **0/30 → 5/30 (16.7%; all 2-token; 3-token
+  0/4)** and first-token top-2000 **25/30**; base-LM beam top-1 still **0/30** (no reranker claim on
+  expanded set; coverage only).
+- **Controls**: reranker 11/144 vs wrong-book 8/144 gap is **NS** (exact McNemar p=0.508, task CI
+  [−2.1,+6.3] pp, cluster sign-flip p=0.25) while vs shuffled/null 0/144 is p=0.001 (Holm 0.004).
+  Same-book-other-position oracle suffix: 92/144 vs 124/144 (McNemar p<1e-4; task CI [−29.9,−14.6] pp)
+  → oracle right-context ceiling is content-specific. Frequency-matched random-token control: gold
+  beats matched random single token on 91.2%/114 (mean Δ +5.92 nats, CI [5.21,6.62]). Random-geometry
+  SDR memory control: real query keys top-1 sim 0.830 / 93.1% exact-target vs random 0.305 / 0.0%;
+  stored memory/LOBO in-store ceilings unchanged (semantic_memory_v2 in-store 99.31% MC is
+  memorisation; LOBO at base).
+- **Stats convention**: primary = paired book-cluster bootstrap CI + exact McNemar, claim only if
+  both agree after Holm, G<8 cluster-fragility warning (v1 G=6; sign-flip floor p=0.03125) + task
+  bootstrap/per-book; MDE: v1 5.42 pp open / 14.78 pp MC, v2 3.25 pp open / 8.95 pp MC. Reranker v1
+  is the worked disagreement (CI passes, McNemar p=0.092 → MARGINAL).
+- **External reference**: GPT-2-124M (cached, offline, own tokenizer) on frozen v1: MC **104/144 =
+  72.2%** (same as 16k base 104/144, McNemar p=1.0), open span/first-token **9/144 = 6.2%**; gold
+  NLL/token 6.117 is tokenizer-mismatched vs 16k BPE 6.418 (documented; paraphrase/lm_block not run).
+
 ### Meta-learning pilot — episodic first-order MAML readout head (card `t_ee4b5ba4`) — honest negative
 
 `meta_learning_pilot.py` (results `meta_learning_pilot_results.json` + `.md`, protocol
@@ -1258,6 +1308,7 @@ python train_cortex.py --config configs/rental_8k.json
 Key files: `corpus_v2.py`, `tokenize_v2.py`, `train_cortex.py` (`configs/`), `benchmark_v2.py`,
 `general_semantics.py` / `build_general_semantics.py` / `eval_general_semantics.py` (frozen general-semantics suite v1),
 `general_semantics_v2.py` / `build_general_semantics_v2.py` / `eval_general_semantics_v2.py` (blind-frozen suite v2),
+`benchmark_audit.py` / `leakage_audit.py` / `stats_conventions.py` (+ `.md`) (read-only benchmark audit & controls hardening),
 `cortex_v2.py`, `migrate_cortex.py`, `lora_sleep.py`, `verifier.py`, `tasks_v1.py`, `think_eval.py`,
 `live.py`, `confidence.py`, `chat.py`, `RENTAL_RUNBOOK.md`, `lab_log.jsonl`, `lab_state.json`.
 See `bio-brain-project` skill for module map, invariants and hard-won gotchas.
