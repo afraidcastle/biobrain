@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioBrain blog — six more cards, a stricter ruler, and a decision not to scale</title>
+  <meta name="description" content="BioBrain research note (2026-12-23): meta-learning and data/supervision pilots come back null, the open-vocab reranker reaches 14/144 but fails content specificity, scale/context says DO NOT SCALE, and the benchmark audit finds the ruler holds for v1 while v2 has one same-work leak.">
+  <meta name="theme-color" content="#f3eddd">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3eddd'/%3E%3Crect x='3' y='3' width='26' height='26' fill='none' stroke='%231c1913' stroke-width='2'/%3E%3Ctext x='7' y='23' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%239e2b25'%3Eb%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap mast-row">
+      <div class="mast-brand">
+        <a class="site-name" href="./index.html">biobrain</a>
+        <span class="site-note">notes toward a smaller mind</span>
+      </div>
+      <nav class="topnav" id="nav" aria-label="Sections">
+        <a href="./index.html#thesis">thesis</a>
+        <a href="./index.html#architecture">architecture</a>
+        <a href="./index.html#results">results</a>
+        <a href="./index.html#log">log</a>
+        <a href="./index.html#limits">limits</a>
+        <a href="./index.html#roadmap">roadmap</a>
+      </nav>
+      <div class="mast-tools">
+        <button class="tiny-btn" id="themeBtn" type="button" aria-label="Toggle paper/ink theme">[dark]</button>
+        <a class="tiny-link" href="https://github.com/afraidcastle/biobrain" target="_blank" rel="noopener">github ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <article class="section" style="border-top:0; padding-top:34px;">
+      <div class="section-head">
+        <span class="kicker">blog / 2026-12-23 / bolt-ons &amp; audit</span>
+        <h2>Six more cards, a stricter ruler,<br>and a decision not to scale</h2>
+      </div>
+
+      <p class="prose">The <a href="./blog-2026-12-23-general-semantics.html">previous post</a> ended with a frozen
+      general-semantics ruler (v1: 444 tasks, 6 unseen Gutenberg books; v2: 1,176 tasks, 12 unseen
+      multi-genre books) and five honest-negative mechanism cards, with the open-vocab reranker, a
+      data/supervision pilot, a meta-learning pilot, and the gated scale decision still to come.
+      All six of those cards are now done — five mechanism/scaling cards plus a read-only benchmark audit —
+      and the short version is: <strong>the ruler survived, the small model still looks like GPT-2-124M on
+      these tasks, and the evidence now points at the bolt-on readout interface rather than at context
+      length or a few more training steps.</strong></p>
+
+      <div class="two-up" style="margin-top:22px;">
+        <div class="flat-box">
+          <h3><span class="tag">new cards since the last post</span> what was run</h3>
+          <ul class="plain-list">
+            <li><b>Open-vocab reranker v1</b> (<code>8e8f5d0</code>, t_193af5d9) — 3,649-param MLP over
+            LM/kNN/n-gram/word-type features; open 4→11/144, MC secondary 104→92; marginal under the new stats rule.</li>
+            <li><b>Meta-learning pilot</b> (<code>15ec568</code>, t_ee4b5ba4) — episodic first-order MAML readout
+            head, 262,656 params, trained on 1,400+140 train-only cloze episodes; open 4→8/144, shuffled support 9,
+            static same-head 11, MC 104→95.</li>
+            <li><b>Data/supervision pilots</b> (<code>1c9fa12</code>, t_a61c83cc) — next-2/next-4 MTP heads
+            (+525k params) and GPT-2-124M top-32 distillation, 4.096M train tokens (1.1% of base); both null.</li>
+            <li><b>Scale/context decision</b> (<code>6dfe757</code>, t_a1f7848d) — <b>DO NOT SCALE</b>; no
+            axis has measured headroom; no GPU run.</li>
+            <li><b>Open-vocab reranker v2</b> (<code>77b6f37</code>, t_88f1a7e8) — multi-token candidate coverage
+            0→8/30 + MC-preserving gate; open 4→14/144 (logistic 15/144), MC 104/104 exact; fails wrong-book top-1 control.</li>
+            <li><b>Benchmark audit</b> (<code>4fa0f9e</code>, t_4f43a17d) — both-wrong audit, leakage, normalization/order,
+            stronger controls, stats convention, GPT-2-124M reference; v1 clean, one v2 book contaminated.</li>
+          </ul>
+        </div>
+        <div class="flat-box">
+          <h3><span class="tag blue">scoreboard</span> frozen v1 primary</h3>
+          <div class="table-wrap">
+            <table class="results-table">
+              <thead><tr><th>mechanism</th><th>open (144)</th><th>MC (144)</th><th>verdict</th></tr></thead>
+              <tbody>
+                <tr><td>base cortex 33.69M</td><td>4 · 2.78%</td><td>104 · 72.22%</td><td>—</td></tr>
+                <tr><td>reranker v1</td><td><b>11</b> · 7.64%</td><td>92 · 63.9%</td><td>marginal, not cleared</td></tr>
+                <tr><td>meta-MAML head</td><td>8 · 5.56%</td><td>95 · 66.0%</td><td>null</td></tr>
+                <tr><td>MTP heads</td><td>2 · 1.39%</td><td>103 · 71.5%</td><td>null</td></tr>
+                <tr><td>GPT-2 distillation</td><td>2 · 1.39%</td><td>102 · 70.8%</td><td>null</td></tr>
+                <tr><td>reranker v2 (gated)</td><td><b>14</b> · 9.72%</td><td><b>104</b> · 72.22%</td><td>honest negative on bar (c)</td></tr>
+                <tr><td>GPT-2-124M (external ref)</td><td>9 · 6.25%</td><td><b>104</b> · 72.22%</td><td>same MC, +3.5 pp open (p=.18)</td></tr>
+                <tr><td>oracle right context</td><td>—</td><td>124 · 86.11%</td><td>ceiling, not an algorithm</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fineprint">Open = span-exact top-1; MC = 4-way accuracy. Reranker gains are real on v1 but come from LM/word-type calibration, not content-specific memory — see below.</p>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">reranker v2</span>
+        <h2>Best open-vocab number so far — and why it still doesn't clear the bar</h2>
+      </div>
+
+      <p class="prose">The reranker is a small copy-and-verify scorer over candidates proposed from the LM top-3,000,
+      prompt copies, train-only n-gram and train-only kNN retrieval. v2 kept the cortex frozen, fixed the earlier
+      train/eval mismatch on multi-token candidates, expanded LM word-continuation proposals so 2–3-token spans are
+      covered (candidate span ceiling <b>110→118/144 = 81.9%</b>; multi-token <b>0/30→8/30</b>), and added an
+      explicit abstention gate so 4-way MC pools fall back to the LM argmax.</p>
+
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead><tr><th>v1 condition</th><th>open top-1</th><th>NLL/token</th><th>MC</th><th>key statistics</th></tr></thead>
+          <tbody>
+            <tr><td>base LM</td><td>4/144 · 2.78%</td><td>6.4178</td><td>104/144</td><td>—</td></tr>
+            <tr><td><b>gated reranker MLP</b> (3,969 params)</td><td><b>14/144 · 9.72%</b></td><td><b>5.6392</b> (Δ −0.779)</td><td><b>104/144</b></td><td>+6.94 pp, book CI [3.47, 10.42]; exact McNemar p=0.0063 (11 up / 1 down); NLL CI [−0.977, −0.578]</td></tr>
+            <tr><td>gated logistic (61 params)</td><td>15/144 · 10.42%</td><td>5.7254 (Δ −0.692)</td><td>104/144</td><td>McNemar p=0.0074</td></tr>
+            <tr><td>shuffled features (control)</td><td>1/144</td><td>9.4036</td><td>—</td><td>vs primary p=0.0010</td></tr>
+            <tr><td>untrained null (control)</td><td>0/144</td><td>7.7317</td><td>—</td><td>vs primary p=0.0001</td></tr>
+            <tr><td><b>wrong-book kNN swap</b> (control)</td><td><b>15/144</b></td><td>5.7015</td><td>—</td><td>primary 14 vs 15; McNemar p=1.0; NLL −0.062 [−0.091, −0.023]</td></tr>
+            <tr><td>leave-one-book-out kNN</td><td>13/144</td><td>5.6941</td><td>—</td><td>—</td></tr>
+            <tr><td>in-store kNN (ceiling, memorisation)</td><td>86/144 · 59.7%</td><td>3.3703</td><td>—</td><td>not deployable</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="prose">The gate did its job on the secondary family: it abstained on <b>144/144</b> MC items,
+      so the earlier MC regression (104→92) is gone — v2 is exactly <b>104/144</b> (0 items difference, p=1.0);
+      the ungated reranker would have dropped MC to 95/144. But the pre-registered bar required a content-specific
+      gain, and swapping the kNN retrieval features to the <em>wrong book</em> still scores 15/144. Top-1 separation
+      from wrong-book fails; only NLL/token is significantly better. All the wins are single-token
+      (14/114; multi-token rerank still <b>0/30</b> despite 8/30 coverage), and they concentrate in frequent
+      words (Q1 0/37, Q2 1/36, Q3 5/36, Q4 8/35). Read: the gain is real, the mechanism is
+      <strong>LM × word-type calibration</strong>, not memory retrieval. Per the pre-registration, suite v2 was
+      not run for v2.</p>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">do not scale (yet)</span>
+        <h2>The ceiling was not context — and not a few more steps</h2>
+      </div>
+
+      <p class="prose">The scale/context card re-derived everything from existing artifacts (no GPU run) and
+      concluded <b>DO NOT SCALE</b>. The gate is two-part: a mechanism card must clear the frozen v1 bar
+      <em>and</em> its error analysis must attribute the residual bottleneck to the axis the spend would buy.
+      At the time, 1/5 cards cleared narrowly (reranker v1) and that card unlocks no scale axis. The axis checks:</p>
+
+      <ul class="plain-list">
+        <li><b>Context length — zero headroom on these rulers.</b> Longest prompt is <b>176 tokens (v1)</b> and
+        <b>162 (v2)</b> against ctx 256; <b>0 of 1,584</b> cloze/paraphrase prompts exceed ctx; a ctx-512+ run
+        would change zero logits on the semantic families. Only the 36 <code>lm_block</code> tasks would re-segment,
+        and that is the BPB/retention metric, already plateaued.</li>
+        <li><b>Capacity — deferred, not the ranking bottleneck.</b> With oracle right context, MC rises
+        72.22%→86.11% (v1, +13.9 pp) and 67.13%→80.47% (v2, +13.3 pp), leaving an oracle-wrong residue of
+        <b>18/144 = 12.5%</b> (v1) and <b>71/432 = 16.4%</b> (v2). That residue bounds representation/ambiguity
+        errors; the readout gap is larger (in-store exact-copy MC ceiling 99.31%, open candidate span ceiling
+        81.9%, achieved 9.72%).</li>
+        <li><b>Data &amp; longer training — data-bound, BPB plateaued.</b> 45.72M unique train tokens,
+        373.6M seen = <b>8.17 epochs</b>; Chinchilla 20× for 33.69M params is 673.9M tokens (unique/Chinchilla
+        <b>0.068</b>). Val BPB best <b>1.2899 @ step 6800</b>, final 1.2913 @ 7600, last-400-step Δ <b>+0.00044</b>.
+        More steps on the same corpus have no measured LM headroom; the only data-axis measurement is the
+        4.096M-token (1.1% of base) MTP/distillation pilot — null on both arms. A full-budget new-data axis is
+        <b>untested, not ruled out</b>.</li>
+        <li><b>Rental — rejected on local-first/cost</b> with no axis hypothesis. Projections only: 60M same-token
+        rung ≈ 40 min, 32k/60M config ≈ 69 min on the measured GPU class.</li>
+      </ul>
+
+      <p class="prose">The decision document also records falsifiable reopen triggers: <b>T1-context</b> (a cleared
+      mechanism's errors are mostly &gt;256-token context), <b>T2-capacity</b> (residual dominated by oracle-wrong
+      items), <b>T3-data</b> (a data/supervision pilot at ≥37M tokens, ≥10% of base, with new unique tokens or a
+      stronger generating teacher clears the v1 bar without breaking retention), and <b>T4-longer-training</b>
+      (val BPB resumes ≥0.005/400-step decline or new corpus raises unique/Chinchilla).</p>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">audit</span>
+        <h2>The ruler holds for v1 — and one real flaw in v2</h2>
+      </div>
+
+      <div class="two-up">
+        <div class="flat-box">
+          <h3><span class="tag">validity</span> both-wrong, normalization, leakage</h3>
+          <ul class="plain-list">
+            <li><b>Both-wrong audit (18/144):</b> deterministic rubric → 15 genuinely hard-resolvable, 3 ambiguous;
+            manual pass → 14 + 4; union <b>6/18 ambiguous</b>; <b>0 defective / typo / questionable gold</b>.
+            Corrected oracle ceiling stays <b>86.11%</b> (124/144); wider full-sentence oracle 128/144 = 88.9%
+            (+2.78 pp, p=.22). <b>11/18 both-wrong are oracle near-ties</b> (gold margin ≤0.25 nats/tok).</li>
+            <li><b>Normalization / position:</b> no anomalies; boundary/normalization, prompt-truncation and
+            option-order effects all <b>0.0 pp</b>; option-order swap probe 24/24 identical predictions;
+            gold-index uniform (χ² p=.57); stored rows match 144/144.</li>
+            <li><b>Leakage (v1 clean):</b> 0 v1 task-sentence or gold-covering matches at 8/12/16-word and
+            BPE-16k shingle levels; 0 same-work metadata matches; book-level overlap is boilerplate / common
+            phrases (e.g. &ldquo;chapter 1 chapter 2…&rdquo;).</li>
+            <li><b>Suite v2 flaw (report-only):</b> book <b>v2:pg1122 (Shakespeare)</b> has
+            <b>15.92% of its word-8-gram shingles</b> (4,825/30,312) in <code>corpus_v2</code> train, via bundled
+            Complete Works / Vol. 8 Gutenberg ids (pg100 containment 12.65%, pg49008 9.55%, longest shared runs
+            46 and 35 words). v2 task targets were never read; v1 is unaffected; any future v2 replication should
+            report v2 with and without pg1122.</li>
+          </ul>
+        </div>
+        <div class="flat-box">
+          <h3><span class="tag blue">controls &amp; reference</span> stronger baseline checks</h3>
+          <ul class="plain-list blue-marks">
+            <li><b>Frequency-matched random token</b> (114 single-token golds): gold beats a random token matched
+            on train unigram frequency &amp; surface on <b>91.2%</b> of tasks; mean Δ <b>+5.92 nats</b>
+            (CI [5.21, 6.62]). The LM is genuinely above a frequency prior — yet MC 72.2% / open 2.8%.</li>
+            <li><b>Same-book-other-position oracle:</b> an oracle right suffix taken from another sentence in the
+            same book gives <b>92/144 = 63.9%</b> vs default oracle 124/144; −22.2 pp (p&lt;1e-4). The oracle ceiling
+            is content-specific, not a generic suffix effect.</li>
+            <li><b>Random-geometry memory control:</b> real query keys hit the exact target row <b>93.1%</b>
+            (mean top-1 sim 0.830); same-sparsity random keys hit <b>0.0%</b> (sim 0.305). In-store recall is
+            real memorisation of read books.</li>
+            <li><b>Reranker v1 vs wrong-book:</b> 11 vs 8/144, exact McNemar p=.51, task CI [−2.1, +6.3] pp,
+            cluster sign-flip p=.25 — <b>not significant</b>. Its top-1 gain vs base was also only marginal
+            (CI passed, McNemar p=.092).</li>
+            <li><b>External reference (GPT-2-124M, own tokenizer):</b> MC <b>104/144 = exactly our 33.7M model</b>
+            (p=1.0); open <b>9/144 = 6.25%</b> vs 4/144 (+3.47 pp, p=.18); gold NLL/token 6.117 (tokenizer-mismatched).
+            3.7× parameters bought no MC gain and a non-significant open bump.</li>
+            <li><b>Multi-token expansion (independent beam generator):</b> 5/30 span-exact covered (all 2-token;
+            3-token 0/4), first-token 25/30 from LM top-2000; base-LM beam top-1 remains 0/30.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flat-box" style="margin-top:22px;">
+        <h3><span class="tag">new stats convention</span> one pre-registered rule for every future card</h3>
+        <p class="small-prose">A top-1 gain is claimed only when <b>both</b> (a) the paired book-cluster bootstrap
+        95% CI on the top-1 difference excludes 0 in the improving direction <b>and</b> (b) exact two-sided McNemar
+        p &lt; .05 after Holm within the card's pre-registered comparison family. If they disagree, the label is
+        <b>MARGINAL / not cleared</b> — no switching tests post hoc. With v1's six books the cluster bootstrap is
+        fragile (exact cluster sign-flip p floor = .03125), so cards must also report task-level CI, per-book counts,
+        and the exact sign-flip p; cluster CI is sensitivity evidence, never the sole gate. Approx MDEs: v1 open
+        <b>5.4 pp</b> / MC <b>14.8 pp</b>; v2 open <b>3.3 pp</b> / MC <b>9.0 pp</b>. Consequence: reranker v1 becomes
+        MARGINAL, so <b>no mechanism card currently clears the v1 bar</b>, and reranker v2 fails on wrong-book top-1.</p>
+      </div>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">reading</span>
+        <h2>Bolt-ons are the bottleneck</h2>
+      </div>
+
+      <p class="prose">Put the pieces together: the cortex is a competent 33.7M LM that matches GPT-2-124M on these
+      cloze tasks; the ruler is valid and clean on v1; memory stores copy near-perfectly in-store but add
+      <b>0 pp</b> on unseen contexts; every post-hoc readout head, LoRA, memory token, meta-learned head,
+      multi-token objective and distillation arm has failed content-specificity or the bar; and scaling context or
+      steps has no measured headroom. The pattern is not &ldquo;the transformer can't do semantics&rdquo; — GPT-2-124M
+      only gets 6.25% open on the same suite and both are raw-prose next-token models with no trained copy/retrieval
+      pathway. The pattern is that <strong>the memory/readout interface was bolted on after training</strong>, so
+      the hidden states never learned to expose what retrieval or copying needs — the in-store 99.3% vs LOBO/base
+      gap is the shadow of that missing pathway.</p>
+
+      <p class="prose">The directions that put the readout <em>inside</em> the training loop, in increasing ambition:
+      (1) <b>retrieval-aware training</b> (RETRO-lite cross-attention to train-only retrieved spans, or learned kNN
+      interpolation) so representations become retrievable; (2) a <b>pointer/copy-augmented decoder</b> trained
+      end-to-end on natural copy/infilling episodes from <code>train.bin</code>; (3) an <b>objective/data shape</b>
+      change — masked-span denoising / in-context copy episodes — so the model practices using context rather than
+      only next-token prose; and further out, test-time-memory architectures like Google's <b>Titans</b> /
+      <b>MIRAS</b> or TTT layers (their long-context machinery would not even be exercised by ≤176-token prompts;
+      the relevant idea is learned in-model memory rather than post-hoc heads).</p>
+
+      <p class="pull-quote">&ldquo;The evidence no longer says &lsquo;make the LM bigger.&rsquo; It says the model
+      has to learn to read and use memory during training — a head bolted on after the fact cannot teach it
+      what to expose.&rdquo;</p>
+
+      <p class="prose" style="margin-top:22px;"><b>Bottom line (2026-12-23):</b> frozen v1 base 104/144 MC,
+      4/144 open, 0/144 paraphrase; best open number 14/144 (9.72%) from a gated reranker that is calibration,
+      not content readout; MC preserved at 104/144; no mechanism clears the two-test bar; do not scale yet; v1 audit
+      clean, v2 has one contaminated drama book; GPT-2-124M ties our MC. Next: an integrated copy/retrieval
+      architecture spike, local-first on the 3050 and 3-minute GPU runs, with the audit's stats convention as the
+      referee.</p>
+
+      <p class="fineprint">Sources: <a href="https://github.com/afraidcastle/biobrain">afraidcastle/biobrain</a> —
+      commits <code>8e8f5d0</code>, <code>15ec568</code>, <code>1c9fa12</code>, <code>6dfe757</code>,
+      <code>77b6f37</code>, <code>4fa0f9e</code>; <code>scale_decision.md</code>,
+      <code>benchmark_audit_results.md</code>, <code>stats_conventions.md</code>,
+      <code>open_vocab_reranker_v2_protocol.md</code>, <code>data_supervision_pilots_results.md</code>,
+      <code>meta_learning_pilot_protocol.md</code>. Full detail: <a href="https://github.com/afraidcastle/biobrain/blob/main/README.md">README.md</a>.
+      Previous post: <a href="./blog-2026-12-23-general-semantics.html">previous data vs the frozen general-semantics suite</a>.</p>
+
+      <p class="prose" style="margin-top:16px;"><a class="arrow-link" href="./index.html">← back to biobrain</a></p>
+    </article>
+
+    <footer class="site-footer">
+      <div class="foot-grid">
+        <div>
+          <a class="site-name" href="./index.html">biobrain</a>
+          <p>Independent research notes on compressed, biologically inspired memory for small transformers. Corpus: public-domain Project Gutenberg. Code and notes on GitHub; checkpoints and raw corpora stay local.</p>
+        </div>
+        <div class="foot-links">
+          <a href="https://github.com/afraidcastle/biobrain" target="_blank" rel="noopener">repository ↗</a>
+          <a href="https://github.com/afraidcastle/biobrain/blob/main/README.md" target="_blank" rel="noopener">full README ↗</a>
+          <a href="https://github.com/afraidcastle/biobrain/blob/main/runs/INDEX.md" target="_blank" rel="noopener">run index ↗</a>
+          <a href="https://github.com/afraidcastle" target="_blank" rel="noopener">@afraidcastle ↗</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>BioBrain research notebook · blog post 2026-12-23</span>
+        <span>hand-written static page · no trackers · no build step</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

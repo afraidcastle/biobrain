@@ -23,7 +23,7 @@
         <a href="#architecture">architecture</a>
         <a href="#results">results</a>
         <a href="#log">log</a>
-        <a href="./blog-2026-12-23-general-semantics.html">blog</a>
+        <a href="./blog-2026-12-23-bolt-ons-scale-decision-audit.html">blog</a>
         <a href="#limits">limits</a>
         <a href="#roadmap">roadmap</a>
       </nav>
@@ -226,6 +226,11 @@
       <p class="prose">Recent additions, newest first. This is the honest worklog: experiments, measurements, and dead ends.</p>
 
       <div class="log-list">
+        <article class="log-entry">
+          <div class="log-meta"><span class="date">2026-12-23</span><span class="tag">blog · reranker · audit</span></div>
+          <h3>New blog post: six more cards, a stricter ruler, and a decision not to scale</h3>
+          <p>The follow-up to the frozen-suite post: meta-learning (MAML readout head, 262k params) and data/supervision pilots (next-2/next-4 MTP heads + GPT-2-124M top-32 distillation, 4.096M tokens) are both honest negatives; the multi-token/MC-preserving reranker v2 reaches <b>14/144</b> open span-exact (9.72%, +6.94 pp, exact McNemar p=0.0063) with MC preserved at <b>104/144</b>, but fails the wrong-book top-1 control (15 vs 14) so it stays a negative on the bar; the scale/context card decides <b>DO NOT SCALE</b> (0/1,584 prompts exceed ctx 256; val BPB plateaued at 1.2899/1.2913; 45.7M unique tokens at 8.17 epochs); and the benchmark audit finds v1 clean (0 defective both-wrong items; corrected oracle ceiling 86.1%) while v2's <code>pg1122</code> shares 15.9% of its word 8-grams with the training corpus. A new stats convention requires both a paired book-cluster CI and exact McNemar after Holm, which makes the earlier reranker "clear" marginal — so no mechanism currently clears the bar, and the next step is an integrated copy/retrieval architecture rather than more bolt-ons. <a href="./blog-2026-12-23-bolt-ons-scale-decision-audit.html">Read the blog post →</a></p>
+        </article>
         <article class="log-entry">
           <div class="log-meta"><span class="date">2026-12-23</span><span class="tag">blog · frozen suite</span></div>
           <h3>New blog post: previous data vs the frozen general-semantics suite</h3>
