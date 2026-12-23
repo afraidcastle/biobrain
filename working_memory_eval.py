@@ -50,6 +50,8 @@ from working_memory import (
     WorkingMemoryBuffer,
     cached_generate,
     cached_hidden_logits,
+    evidence_aligned_query,
+    evidence_copy_index,
     make_memory_prompt,
 )
 
@@ -308,7 +310,8 @@ def decoy_context_for(task, book_ids_cache, books, tok):
     return tok.decode([int(x) for x in seg])
 
 
-def score_prompt(model, tok, prompt, cand_ids, answer, dev, bf16=True):
+def score_prompt(model, tok, prompt, cand_ids, answer, dev, bf16=True,
+                 copy_idx=None, copy_bonus=0.0):
     ids = tok.encode(prompt, add_special_tokens=False).ids
     with torch.inference_mode():
         with torch.autocast(device_type=dev.type, dtype=torch.bfloat16,
@@ -316,6 +319,9 @@ def score_prompt(model, tok, prompt, cand_ids, answer, dev, bf16=True):
             _, logits = model.hidden_logits(ids)
         last = logits[-1].float()
         cand = last[torch.tensor(cand_ids, dtype=torch.long, device=dev)]
+        if copy_idx is not None and 0 <= int(copy_idx) < cand.numel():
+            cand = cand.clone()
+            cand[int(copy_idx)] = cand[int(copy_idx)] + float(copy_bonus)
         pred = int(cand.argmax())
         nll = float(F.cross_entropy(cand.unsqueeze(0),
                                     torch.tensor([int(answer)], dtype=torch.long, device=dev)))
@@ -341,6 +347,12 @@ def summarize(rows):
     if "gold_in_note" in rows[0]:
         out["gold_in_note_rate"] = round(
             sum(int(r.get("gold_in_note", False)) for r in rows) / n, 4)
+    if "aligned_changed" in rows[0]:
+        out["aligned_changed_rate"] = round(
+            sum(int(r.get("aligned_changed", False)) for r in rows) / n, 4)
+    if "copy_used" in rows[0]:
+        out["copy_used_rate"] = round(
+            sum(int(r.get("copy_used", False)) for r in rows) / n, 4)
     return out
 
 
@@ -406,7 +418,7 @@ def main():
     ap.add_argument("--budget", type=int, default=BUDGET_TOKENS)
     ap.add_argument("--max-notes", type=int, default=MAX_NOTES)
     ap.add_argument("--templates", default="D,E")
-    ap.add_argument("--policies", default="truncated_ctx256,no_note,decoy,recent,salient,bm25")
+    ap.add_argument("--policies", default="truncated_ctx256,no_note,decoy,recent,salient,bm25,bm25_scratchpad,bm25_scratchpad_copy")
     ap.add_argument("--limit", type=int, default=0, help="debug: first N tasks only")
     ap.add_argument("--no-kv", action="store_true")
     ap.add_argument("--lora", default="", help="optional existing LoRA adapter (e.g. memory_conditioned_lora.pt); not trained here")
@@ -461,7 +473,8 @@ def main():
     for tm in templates:
         if tm not in TEMPLATES:
             raise ValueError(f"unknown template {tm}")
-    allowed = {"truncated_ctx256", "no_note", "decoy", "recent", "salient", "bm25"}
+    allowed = {"truncated_ctx256", "no_note", "decoy", "recent", "salient", "bm25",
+               "bm25_scratchpad", "bm25_scratchpad_copy"}
     for p in policies:
         if p not in allowed:
             raise ValueError(f"unknown policy {p}")
@@ -493,6 +506,10 @@ def main():
                                            decoy_archive=decoy_archive)
                 per_policy_det[p] = det
                 per_policy_note[p] = det["note"]
+            elif p in ("bm25_scratchpad", "bm25_scratchpad_copy"):
+                det = buf.retrieve_details(t["query"], policy="bm25")
+                per_policy_det[p] = det
+                per_policy_note[p] = det["note"]
             else:
                 det = buf.retrieve_details(t["query"], policy=p)
                 per_policy_det[p] = det
@@ -502,7 +519,18 @@ def main():
             q = t["query_prefix"] if tm in ("D", "E") else t["query"]
             for p in policies:
                 note = per_policy_note[p]
-                prompt = make_memory_prompt(note, q, tm)
+                qp = q
+                aligned_changed = False
+                copy_idx = None
+                copy_used = False
+                if p in ("bm25_scratchpad", "bm25_scratchpad_copy"):
+                    if p == "bm25_scratchpad_copy":
+                        copy_idx, qp, ainfo = evidence_copy_index(q, note, t["candidates"])
+                    else:
+                        qp, ainfo = evidence_aligned_query(q, note)
+                    aligned_changed = bool(ainfo.get("changed", False))
+                    copy_used = copy_idx is not None
+                prompt = make_memory_prompt(note, qp, tm)
                 # Safety: active-buffer prompts should fit the 256-token cortex;
                 # if not, trim the note token-wise while preserving the suffix.
                 ids_check = tok.encode(prompt, add_special_tokens=False).ids
@@ -510,9 +538,10 @@ def main():
                     room = max(0, len(ids_check) - model.ctx)
                     note_ids = tok.encode(note, add_special_tokens=False).ids
                     note = tok.decode([int(x) for x in note_ids[:max(0, len(note_ids) - room)]])
-                    prompt = make_memory_prompt(note, q, tm)
+                    prompt = make_memory_prompt(note, qp, tm)
                 correct, nll, plen = score_prompt(
-                    model, tok, prompt, t["candidate_ids"], t["answer"], dev)
+                    model, tok, prompt, t["candidate_ids"], t["answer"], dev,
+                    copy_idx=copy_idx, copy_bonus=(8.0 if copy_idx is not None else 0.0))
                 note_norm = clean_norm(note)
                 gold_in_note = all(g and g in note_norm for g in gold_norms)
                 rows.append({
@@ -522,6 +551,8 @@ def main():
                     "prompt_tokens": int(plen),
                     "note_tokens": int(len(tok.encode(note, add_special_tokens=False).ids)) if note else 0,
                     "gold_in_note": bool(gold_in_note),
+                    "aligned_changed": bool(aligned_changed),
+                    "copy_used": bool(copy_used),
                     "used_note": bool(note) and p not in ("truncated_ctx256", "no_note"),
                 })
         if (i + 1) % 10 == 0 or i + 1 == len(tasks):

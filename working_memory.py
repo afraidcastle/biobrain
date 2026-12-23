@@ -652,6 +652,87 @@ class WorkingMemoryBuffer:
                                      decoy_archive=decoy_archive)["note"]
 
 
+def evidence_aligned_query(query, note, min_match_tokens=2):
+    """Two-step scratchpad readout helper.
+
+    Step 1: the buffer has already retrieved evidence sentences.  Find the
+    evidence sentence sharing the longest trailing word sequence with the query
+    prefix; this identifies the relation sentence that carries the blank.
+    Step 2: rewrite the query to that evidence sentence's own prefix ending at
+    the matched suffix, so the cortex completes from verbatim local context
+    instead of an unseen paraphrase / possessive rewrite.
+
+    Returns ``(aligned_query, info)``.  If no suffix of at least
+    ``min_match_tokens`` words matches any note sentence, returns the original
+    query unchanged.  This is a deterministic inference-time scaffold, not a
+    learned model; it does not verify semantic entailment.
+    """
+    query = str(query or "").strip()
+    note = str(note or "").strip()
+    q_tokens = word_tokens(query)
+    base = {"changed": False, "matched_tokens": 0, "source_sentence": None}
+    if not q_tokens or not note:
+        return query, base
+    sents = split_sentences(note)
+    if not sents:
+        return query, base
+    token_re = re.compile(r"[A-Za-z0-9]+(?:'[A-Za-z]+)?")
+    best = None  # (score tuple, aligned, sentence, matched_len, continuation)
+    for idx, sent in enumerate(sents):
+        toks = []
+        for m in token_re.finditer(sent):
+            w = m.group(0).lower()
+            if w.endswith("'s"):
+                w = w[:-2]
+            toks.append((w, m.start(), m.end()))
+        if not toks:
+            continue
+        max_l = min(len(q_tokens), len(toks))
+        for L in range(max_l, min_match_tokens - 1, -1):
+            suffix = q_tokens[-L:]
+            found = False
+            for start in range(0, len(toks) - L + 1):
+                if [t[0] for t in toks[start:start + L]] != suffix:
+                    continue
+                end_char = toks[start + L - 1][2]
+                aligned = sent[:end_char].strip()
+                rest = sent[end_char:].lstrip(" .,;:!?\"'")
+                cont_words = token_re.findall(rest)
+                continuation = cont_words[0].lower() if cont_words else ""
+                content_matched = sum(1 for w in suffix if w not in STOPWORDS)
+                score = (L, content_matched, -idx)
+                if best is None or score > best[0]:
+                    best = (score, aligned, sent, L, continuation)
+                found = True
+            if found:
+                break
+    if best is None:
+        return query, {**base, "reason": "no_match"}
+    _, aligned, sentence, matched, continuation = best
+    changed = re.sub(r"\W+", " ", aligned.lower()).strip() != re.sub(
+        r"\W+", " ", query.lower()).strip()
+    return aligned, {"changed": bool(changed), "matched_tokens": int(matched),
+                     "source_sentence": sentence,
+                     "continuation": continuation}
+
+
+def evidence_copy_index(query, note, candidates):
+    """Return candidate index matching the evidence continuation word, if any.
+
+    This is the parameter-free extractive copy/pointer part of the two-step
+    readout: align query to evidence, then look at the word immediately after
+    the aligned evidence prefix.  Returns ``(index_or_None, aligned, info)``.
+    """
+    aligned, info = evidence_aligned_query(query, note)
+    cont = re.sub(r"\W+", " ", str(info.get("continuation", "")).lower()).strip()
+    if not cont:
+        return None, aligned, info
+    for i, c in enumerate(candidates or []):
+        if re.sub(r"\W+", " ", str(c).lower()).strip() == cont:
+            return i, aligned, info
+    return None, aligned, info
+
+
 def make_memory_prompt(note, masked_query, template="A"):
     """Assemble the note + masked query using one of the fixed templates."""
     t = str(template).upper()

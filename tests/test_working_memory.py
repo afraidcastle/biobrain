@@ -15,6 +15,8 @@ from working_memory import (
     build_memory_prompt,
     cached_generate,
     cached_hidden_logits,
+    evidence_aligned_query,
+    evidence_copy_index,
     make_memory_prompt,
     split_sentences,
     static_salience,
@@ -233,6 +235,46 @@ class TestWorkingMemoryBuffer(unittest.TestCase):
         self.assertTrue(long_p.endswith("\nAnswer:"))
         with self.assertRaises(ValueError):
             make_memory_prompt(note, "q", "Z")
+
+    def test_evidence_aligned_query_multihop_rewrites_to_relation_sentence(self):
+        note = "Clara keeps the map. The map opens the village."
+        q, info = evidence_aligned_query("Clara's map opens the", note)
+        self.assertEqual(q, "The map opens the")
+        self.assertTrue(info["changed"])
+        self.assertEqual(info["matched_tokens"], 3)
+        self.assertEqual(info["source_sentence"], "The map opens the village.")
+
+    def test_evidence_aligned_query_single_hop_unchanged(self):
+        note = "Clara's hat is kept in the wall."
+        q, info = evidence_aligned_query("Clara's hat is kept in the", note)
+        self.assertEqual(q, "Clara's hat is kept in the")
+        self.assertFalse(info["changed"])
+        self.assertEqual(info["matched_tokens"], 6)
+
+    def test_evidence_aligned_query_no_match_returns_original(self):
+        q, info = evidence_aligned_query("Where is the red key kept",
+                                        "The cat sat on the mat.")
+        self.assertEqual(q, "Where is the red key kept")
+        self.assertFalse(info["changed"])
+        self.assertEqual(info["matched_tokens"], 0)
+        self.assertEqual(info["reason"], "no_match")
+        q2, info2 = evidence_aligned_query("Clara's map opens the",
+                                           "The map opens the village.",
+                                           min_match_tokens=4)
+        self.assertEqual(q2, "Clara's map opens the")
+        self.assertFalse(info2["changed"])
+
+    def test_evidence_copy_index_matches_continuation(self):
+        note = "Clara keeps the map. The map opens the village."
+        idx, aligned, info = evidence_copy_index(
+            "Clara's map opens the", note, ["box", "village", "garden"])
+        self.assertEqual(idx, 1)
+        self.assertEqual(aligned, "The map opens the")
+        self.assertEqual(info["continuation"], "village")
+        idx2, _, info2 = evidence_copy_index(
+            "Clara's map opens the", note, ["box", "garden"])
+        self.assertIsNone(idx2)
+        self.assertEqual(info2["continuation"], "village")
 
 
 if __name__ == "__main__":
