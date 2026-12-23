@@ -827,6 +827,45 @@ tests `tests/test_open_vocab_reranker_v2.py`). Train-only, cortex frozen (checkp
   converted into exact multi-token wins and top-1 content specificity vs wrong-book is not
   established.
 
+### Copy-and-verify v3 — representation-aware verifier + compute/accuracy Pareto (card `t_96392e00`)
+
+`open_vocab_reranker_v3.py` (results `open_vocab_reranker_v3_results.json` + `.md`, blind v2
+`open_vocab_reranker_v3_v2_results.json`, protocol `open_vocab_reranker_v3_protocol.md`, tests
+`tests/test_open_vocab_reranker_v3.py`; artifacts under gitignored
+`runs/metal_16k/open_vocab_reranker_v3/`). Builds on reranker v2: candidate pools (3,466/item,
+multi-token coverage 8/30) and 60 surface features + v2 gate reused unchanged; adds prompt
+last-layer hidden states `H` (L×512) and candidate token embeddings from the frozen cortex
+(no weight change, retention ΔNLL 0) as 6 parameter-free representation scalars (cosine/dot of
+candidate mean embedding vs prompt last state and vs attention-pooled prompt context
+`softmax(H h_last/√d) H`, first-token cosine, prompt-attention peak, log norm), plus learned
+cross-attention verifiers. Train-only: 300 train.bin items × full eval-style 3,466-candidate pools
+(the v2 700-row cache overfits representation scoring); model selection on train-only gate-cal
+full-pool listwise NLL. Primary `repr_mlp` 66→64→1 **4,353 params** (ladder: repr_linear 67,
+crossattn32/64/128 76k/153k/305k; all <1M).
+
+- **Frozen v1 `cloze_open` (primary)**: base 4/144 (2.78%), NLL 6.418 → **16/144 = 11.11%**
+  (first-token 16), NLL **5.586** (Δ −0.832, CI [−1.115,−0.539]); book-cluster CI [5.56,11.81]pp,
+  task CI [3.47,13.89]pp, exact McNemar 14 up/2 down **p=0.0042** (Holm 0.0125 in the
+  4-comparison family), cluster sign-flip p=0.03125; all 3 seeds 16/144; all 6 books ≥ base.
+  v2 surface MLP 14/144, logistic 15/144 → primary +1.39pp over v2 surface (p=0.69, NLL NS).
+- **Controls**: shuffled surface 1/144, shuffled candidate representation 1/144 (p=6e-5),
+  wrong-prompt hidden states 6/144 (p=0.0020, ΔNLL −0.352 CI [−0.549,−0.127]), untrained null
+  0/144; **wrong-book kNN swap 13/144 (p=0.375), LOBO 14/144 (p=0.625)** → representation
+  pathway is content-specific, retrieval features still are not; in-store swap 65/144 ceiling.
+- **Splits**: all gains 1-token (16/114 vs 4/114, p=0.0042); multi-token 0/30 (candidate ceiling
+  8/30 > 0, reported separately). MC secondary: v2 gate abstains 144/144 → **104/144 = base
+  exactly**; ungated representation MLP degrades MC to 85/144 (gate required).
+- **Pareto (C)**: top-1 saturates at **K=25 LM-prior candidates** (0.09 ms/item verifier compute,
+  16/144, NLL 5.840) vs 11.9 ms for full 3,466-candidate scoring (NLL 5.586; best NLL 5.517 at
+  K=750); two-stage surface→repr top-100 = 16/144, NLL 5.578; 3-seed score averaging keeps
+  16/144 but worsens NLL (6.445); cross-attention arms score 13/144 at 2× compute.
+- **Blind untuned v2 replication** (run because the v1 bar cleared): **25/432 = 5.79%** vs base
+  13/432 (3.01%), +2.78pp CI [1.16,4.63], McNemar p=0.00049, NLL 6.211→5.704 (CI [−0.71,−0.31]);
+  without `pg1122` 22/396 (base 12/396); 22/221 1-token + 3/211 multi-token. Shuffled repr
+  0/432; wrong-prompt 19/432 (p=0.109 NS). **MC regression on v2**: v2 gate fires on 272/432
+  v2 MC pools → 262/432 vs base 290 (p=0.0015) — the v2 gate is v1-pool-shaped, MC
+  no-regression does not replicate.
+
 ### Benchmark audit & controls hardening — frozen GS suites v1/v2 (card `t_4f43a17d`)
 
 `benchmark_audit.py` (stages `cpu` / `leakage` / `oracle-probe1` / `oracle-probe1b` / `oracle-probe2` /
