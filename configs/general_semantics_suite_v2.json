@@ -1,0 +1,424 @@
+{
+ "suite": "general_semantics_v2",
+ "version": 2,
+ "blind_freeze": "Suite v2 was frozen before any new mechanism (retrieval readout, paraphrase robustness, reranker, memory-token bank, semantic memory, consolidation) was evaluated on it. No mechanism code was run or tuned against v2 tasks; only frozen v1-style baselines may be recorded.",
+ "seed": 20261224,
+ "seeds": {
+  "global": 20261224,
+  "selection": "f'{SEED}:select:{book_id}'",
+  "distractors": "f'{SEED}:mc:{book_id}:{item_index}'",
+  "note_controls": "f'{SEED}:shuffle:{task_id}' / f'{SEED}:wrongbook:{task_id}'"
+ },
+ "tokenizer": {
+  "path": "corpus_v2/bpe_16k.json",
+  "sha256": "dadd4e5a473a2df782ec92e82b011013e531da120a3acbd59209a97006452110",
+  "vocab_size": 16384
+ },
+ "cortex_checkpoint": {
+  "path": "runs\\abl_16k_fullkv_gelu_full\\best.pt",
+  "sha256": "9ccb5a81e314582152def9ac11abdd6d3d719d9ac2f2a2698d720cd0d9b578c8"
+ },
+ "unseen_split": {
+  "description": "12 English Project Gutenberg books downloaded fresh for suite v2 (fiction + non-fiction/essay/science + drama); none of their ids appear in corpus_v2 (train/val/stream), data/gutenberg_raw, v1's six books, or any memory store.",
+  "verification": {
+   "v2_book_ids": [
+    77,
+    222,
+    269,
+    166,
+    95,
+    326,
+    130,
+    168,
+    365,
+    1122,
+    383,
+    790
+   ],
+   "corpus_v2_ids": 261,
+   "gutenberg_raw_ids": 269,
+   "memory_x10_books_ids": 40,
+   "x10_store_and_eval_ids": 53,
+   "v1_book_ids": [
+    24,
+    62,
+    82,
+    121,
+    144,
+    165
+   ],
+   "overlap": []
+  },
+  "books": [
+   {
+    "id": 77,
+    "book": "pg77",
+    "title": "The House of the Seven Gables",
+    "author": "Hawthorne, Nathaniel, 1804-1864",
+    "genre": "fiction",
+    "url": "https://www.gutenberg.org/cache/epub/77/pg77.txt",
+    "clean_title": "The House of the Seven Gables",
+    "raw_sha256": "0d09eef49bec474dc4253b3035f298425280ec82d3e70b43befa443dd5e9819a",
+    "clean_sha256": "11c0fd4c2d59fd448c33c608f962b4c966ee451b9e36c2f274ec8138d6ec7d47",
+    "clean_chars": 611188,
+    "tokens": 158658,
+    "pg_markers": true
+   },
+   {
+    "id": 222,
+    "book": "pg222",
+    "title": "The Moon and Sixpence",
+    "author": "Maugham, W. Somerset (William Somerset), 1874-1965",
+    "genre": "fiction",
+    "url": "https://www.gutenberg.org/cache/epub/222/pg222.txt",
+    "clean_title": "The Moon and Sixpence",
+    "raw_sha256": "238ba5e2413c4f33d0b4ab3440902754078a2dfa2537bed52463408dd01d7869",
+    "clean_sha256": "035c9e1e8198e0da0ebf408e205326ae08b3b37e8028fafa7c94a78869a83d6a",
+    "clean_chars": 404919,
+    "tokens": 107399,
+    "pg_markers": true
+   },
+   {
+    "id": 269,
+    "book": "pg269",
+    "title": "Beasts and Super-Beasts",
+    "author": "Saki, 1870-1916",
+    "genre": "fiction_short_stories",
+    "url": "https://www.gutenberg.org/cache/epub/269/pg269.txt",
+    "clean_title": "Beasts and Super-Beasts",
+    "raw_sha256": "058d0cda5a3c8449cbce06e0698048251881be4c6fc8d06fd0bc3a1bb8ec8587",
+    "clean_sha256": "fc49927dd61e87e360468446ec85ee063a2ed3b45cb1fb74416e1f7fee048481",
+    "clean_chars": 354747,
+    "tokens": 94294,
+    "pg_markers": true
+   },
+   {
+    "id": 166,
+    "book": "pg166",
+    "title": "Summer",
+    "author": "Wharton, Edith, 1862-1937",
+    "genre": "fiction",
+    "url": "https://www.gutenberg.org/cache/epub/166/pg166.txt",
+    "clean_title": "Summer",
+    "raw_sha256": "a860fddffbaec1212c678e0ce3dd2aefaa2062729a550147c74596f04d219879",
+    "clean_sha256": "0320353dc5468db814846aab781d010e8692cb0cd8acdf67934dffb7154f3888",
+    "clean_chars": 314969,
+    "tokens": 81386,
+    "pg_markers": true
+   },
+   {
+    "id": 95,
+    "book": "pg95",
+    "title": "The prisoner of Zenda",
+    "author": "Hope, Anthony, 1863-1933",
+    "genre": "fiction",
+    "url": "https://www.gutenberg.org/cache/epub/95/pg95.txt",
+    "clean_title": "The prisoner of Zenda",
+    "raw_sha256": "10324b1967137ab1b40b60b20c383ad61c17731592be5df0915ae470812af828",
+    "clean_sha256": "c92f5ca97b9b1b98c8bbafc0c576efd0c90d3b947dd479295388ca2d2523335a",
+    "clean_chars": 288222,
+    "tokens": 80467,
+    "pg_markers": true
+   },
+   {
+    "id": 326,
+    "book": "pg326",
+    "title": "Steep Trails",
+    "author": "Muir, John, 1838-1914; Badè, William Frederic, 1871-1936 [Editor]",
+    "genre": "nonfiction_essay_nature",
+    "url": "https://www.gutenberg.org/cache/epub/326/pg326.txt",
+    "clean_title": "Steep Trails",
+    "raw_sha256": "06f822144a900e355567663e924b125bdd3e017b1f8dce78ebd0216add86d1f2",
+    "clean_sha256": "b76e60a5074d72cc134c492d1659beab829f0cbdef1161e2320a767b64f4ee0e",
+    "clean_chars": 472480,
+    "tokens": 120511,
+    "pg_markers": true
+   },
+   {
+    "id": 130,
+    "book": "pg130",
+    "title": "Orthodoxy",
+    "author": "Chesterton, G. K. (Gilbert Keith), 1874-1936",
+    "genre": "nonfiction_essay",
+    "url": "https://www.gutenberg.org/cache/epub/130/pg130.txt",
+    "clean_title": "Orthodoxy",
+    "raw_sha256": "ec525c93afddb05465bf6fa0af8f873078b8e42a2a24f9b999582994f054fdf2",
+    "clean_sha256": "ff19ac19f9b2e9da87856ba2b4a5763fa8924e358b9d82f2f1329b4b58bb81f1",
+    "clean_chars": 353531,
+    "tokens": 86606,
+    "pg_markers": true
+   },
+   {
+    "id": 168,
+    "book": "pg168",
+    "title": "The History and Practice of the Art of Photography",
+    "author": "Snelling, Henry Hunt, 1816-1897",
+    "genre": "nonfiction_science_history",
+    "url": "https://www.gutenberg.org/cache/epub/168/pg168.txt",
+    "clean_title": "The History and Practice of the Art of Photography",
+    "raw_sha256": "0e48fa5acb16d607f50cae7f8b2818b5ddb5c46cace03727b3cb20dc4f509eae",
+    "clean_sha256": "6d2233d9ed9fb55dc3900eefcf9e75a3296effb3f801f20aa8ba372f3b10dc86",
+    "clean_chars": 213795,
+    "tokens": 55511,
+    "pg_markers": true
+   },
+   {
+    "id": 365,
+    "book": "pg365",
+    "title": "The Land of Little Rain",
+    "author": "Austin, Mary, 1868-1934",
+    "genre": "nonfiction_nature",
+    "url": "https://www.gutenberg.org/cache/epub/365/pg365.txt",
+    "clean_title": "The Land of Little Rain",
+    "raw_sha256": "f7939de692b991b2a539e2e5e71a0d566762f352545f9fbd25aff76210702736",
+    "clean_sha256": "4c5b1034b6c67422e67f262fc2e458b34f892d402f0b17115ce7f84c9cc1162d",
+    "clean_chars": 196362,
+    "tokens": 52006,
+    "pg_markers": true
+   },
+   {
+    "id": 1122,
+    "book": "pg1122",
+    "title": "Hamlet",
+    "author": "Shakespeare, William, 1564-1616",
+    "genre": "drama",
+    "url": "https://www.gutenberg.org/cache/epub/1122/pg1122.txt",
+    "clean_title": "Hamlet",
+    "raw_sha256": "aac0eb6c63931e3ea1c5e53b6634ce042610589ceb22e76ce8c618654cecc005",
+    "clean_sha256": "c123eb8d91c1c60deb6047ef8cc399a2648db259b00226ef8aca9cffc136c96f",
+    "clean_chars": 164672,
+    "tokens": 52027,
+    "pg_markers": true
+   },
+   {
+    "id": 383,
+    "book": "pg383",
+    "title": "She Stoops to Conquer; Or, The Mistakes of a Night: A Comedy",
+    "author": "Goldsmith, Oliver, 1730?-1774",
+    "genre": "drama",
+    "url": "https://www.gutenberg.org/cache/epub/383/pg383.txt",
+    "clean_title": "She Stoops to Conquer; Or, The Mistakes of a Night: A Comedy",
+    "raw_sha256": "2a43bb86a2bded0ac888f59ebd08a674d3c9b58174a0c9bcdae551f68e468870",
+    "clean_sha256": "6052e56d76a8f2b9280ad1c62ed75b99917b2322dcb0365848ec390ae1137b6b",
+    "clean_chars": 127198,
+    "tokens": 38889,
+    "pg_markers": true
+   },
+   {
+    "id": 790,
+    "book": "pg790",
+    "title": "Lady Windermere's Fan",
+    "author": "Wilde, Oscar, 1854-1900",
+    "genre": "drama",
+    "url": "https://www.gutenberg.org/cache/epub/790/pg790.txt",
+    "clean_title": "Lady Windermere's Fan",
+    "raw_sha256": "779c1aa1de9e8b00e04a30ee502758f24136e331919c8b13911068c02b37f648",
+    "clean_sha256": "a5c909073113296298a18aec8a455952c2f5544d433483987b9645bfb6a0bf7f",
+    "clean_chars": 112571,
+    "tokens": 35399,
+    "pg_markers": true
+   }
+  ],
+  "v1_books_note": "suite v1 books pg24/82/121/144/62/165 remain frozen and are excluded from v2."
+ },
+ "task_params": {
+  "items_per_book": 36,
+  "paraphrase_items_per_book": 12,
+  "paraphrase_templates_per_item": 2,
+  "multi_token_quota_per_book": 8,
+  "min_multi_token_spans": 60,
+  "lm_block_tokens": 1024,
+  "lm_blocks_per_book": 2,
+  "lm_ctx": 256,
+  "prompt_max_tokens": 180,
+  "min_prompt_tokens": 20,
+  "max_answer_tokens": 3,
+  "min_word_len": 5,
+  "selection": "deterministic per-book RNG f'{SEED}:select:{book_id}'; target content words lowercase ASCII alpha >=5 chars not in STOP and not any template word; unique gold word across the whole suite (432/432); prompt >=6 words before blank (previous sentence prepended if shorter), never contains gold; token-exact boundary + contiguous-in-book check; each selected item must allow at least one distractor of each pre-registered type (same_left_word_frame, frequency_matched, entity_name_swap); up to 8 multi-token (2-3 BPE token) spans selected first per book",
+  "paraphrase_templates": {
+   "T1": "Question: What word is missing from this line?\nLine: \"{prefix} ____\"\nAnswer:",
+   "T2": "Fill the gap in the sentence below.\nSentence: \"{prefix} ____\"\nMissing word:",
+   "T3": "Read the passage and give the word that belongs in the blank.\nPassage: \"{prefix} ____\"\nAnswer:",
+   "T4": "The following sentence has one word removed. Supply it.\n\"{prefix} ____\"\nAnswer:",
+   "T5": "Complete the excerpt by choosing the exact word omitted.\nExcerpt: \"{prefix} ____\"\nWord:",
+   "T6": "What single word follows naturally in this text?\nText: \"{prefix} ____\"\nAnswer:"
+  },
+  "paraphrase_template_pairs": [
+   [
+    "T1",
+    "T2"
+   ],
+   [
+    "T3",
+    "T4"
+   ],
+   [
+    "T5",
+    "T6"
+   ]
+  ],
+  "distractor_rules": {
+   "same_left_word_frame": "lowercase content word following the same left word elsewhere in the same unseen book; same continuation token length; not in prompt",
+   "frequency_matched": "lowercase content word from the same unseen book with corpus_v2/v2_16k/train.bin first-token frequency within factor 2 of gold after +1 smoothing (|log2((c+1)/(g+1))| <= 1); same token length; not in prompt",
+   "entity_name_swap": "capitalized proper-name-like token from the same unseen book (appears capitalized only, not lowercase elsewhere; not STOP); same continuation token length with leading space; boundary-exact with prompt; not in prompt",
+   "balance": "every cloze_mc item has exactly one distractor of each type (4 options = gold + frame + frequency + entity); option order shuffled by per-item RNG"
+  },
+  "caveats": [
+   "paraphrase = question-wrapper rewordings of the same cloze targets (6 templates, 2 per item), not synonym paraphrase or reading-comprehension QA;",
+   "natural cloze = next-word prediction in held-out prose, no world-knowledge or multi-hop items;",
+   "entity_name_swap distractors are surface-capitalized names (case can act as a cue); report per-type diagnostics as exploratory;",
+   "leakage is 16-token shingle hash overlap; shorter shared phrases/quotations may still overlap;"
+  ]
+ },
+ "families": {
+  "cloze_open": {
+   "n": 432,
+   "answers": "arbitrary 1-3 BPE token spans; unique gold word per item/suite; multi-token spans: 211",
+   "answer_token_len_hist": {
+    "1": 221,
+    "2": 183,
+    "3": 28
+   },
+   "metrics": [
+    "span_exact_top1 (PRIMARY)",
+    "first_token_top1",
+    "nll_per_token (SECONDARY)"
+   ]
+  },
+  "cloze_mc": {
+   "n": 432,
+   "answers": "4 options (gold + one distractor of each type: same_left_word_frame, frequency_matched, entity_name_swap), same continuation token length, same unseen book, none in prompt",
+   "distractor_balance": {
+    "same_left_word_frame": 432,
+    "frequency_matched": 432,
+    "entity_name_swap": 432
+   },
+   "metrics": [
+    "accuracy (length-normalised logprob argmax) (PRIMARY)",
+    "nll_per_token (SECONDARY)"
+   ]
+  },
+  "paraphrase": {
+   "n": 288,
+   "answers": "144 items x 2 templates from 6 pre-registered templates (T1..T6, distinct from v1 A/B)",
+   "template_counts": {
+    "T1": 48,
+    "T2": 48,
+    "T3": 48,
+    "T4": 48,
+    "T5": 48,
+    "T6": 48
+   },
+   "metrics": [
+    "span_exact_top1 (SECONDARY)",
+    "nll_per_token",
+    "per-template accuracy",
+    "template agreement"
+   ]
+  },
+  "lm_block": {
+   "n": 24,
+   "answers": "contiguous 1024-token mid-book blocks scored in 256-token windows",
+   "metrics": [
+    "bpb (SECONDARY)",
+    "nll_per_token",
+    "top1"
+   ]
+  }
+ },
+ "baselines": {
+  "base_lm": "16k GELU cortex (runs/abl_16k_fullkv_gelu_full/best.pt, auto sleep LoRA), no memory; context = last <=255 tokens (== last-256 truncated for this ctx-256 model)",
+  "bigram": "interpolated Witten-Bell token bigram fit on the first 12M tokens of corpus_v2/v2_16k/train.bin",
+  "trigram": "interpolated Witten-Bell token trigram fit on the same 12M train tokens",
+  "bm25_note": "BM25 over the same book's other sentences; task sentence and any sentence containing the gold word excluded (v1-style note-exclusion rule); top-1 sentence prepended in note slot",
+  "shuffled_memory": "same prepend slot filled with a deterministic random sentence from a different unseen book (gold-word sentences excluded)",
+  "wrong_book_note": "same prepend slot filled with top-1 BM25 sentence retrieved from a deterministic different unseen book (gold-word sentences excluded); content-specific control",
+  "null_control": "base_lm (no memory slot) plus any memory mechanism's own zero/ablated state",
+  "oracle_context": "fill-in-the-blank pseudo-likelihood ceiling: logP(gold|prompt) + logP(sentence_suffix|prompt+gold) on MC candidates (right-context oracle; open family reports gold pseudo-NLL only)"
+ },
+ "primary_metrics": {
+  "cloze_open": "span_exact_top1 (open-vocabulary, exact gold span match)",
+  "cloze_mc": "accuracy (argmax length-normalised logprob over 4 same-token-length options)"
+ },
+ "secondary_metrics": {
+  "nll_per_token": "token NLL/token on gold answers (cloze_open, cloze_mc gold option, paraphrase, lm_block)",
+  "paraphrase_top1": "span_exact_top1 on paraphrase tasks",
+  "lm_block_bpb": "bits per byte on lm_block",
+  "diagnostics": "first_token_top1, per-book, per-template, per-distractor-type (exploratory)"
+ },
+ "stats": [
+  "wilson_95",
+  "mde_pp_approx (2.8*sqrt(2p(1-p)/n))",
+  "book_cluster_bootstrap_2000 paired diff CI vs base_lm",
+  "exact McNemar p vs base_lm",
+  "paired diff CI and NLL-delta CI vs each control (shuffled_memory, wrong_book_note, null/base)"
+ ],
+ "mde_table": {
+  "formula": "MDE_pp ~= 2.8 * sqrt(2 * max(p(1-p), 0.01) / n) * 100 (paired alpha=.05, power=.8)",
+  "by_n": {
+   "cloze_open": {
+    "n": 432,
+    "mde_pp_at_rates": {
+     "cloze_open_v1_base_0.0278": 3.13,
+     "paraphrase_v1_base_0.0": 1.91,
+     "p_0.05": 4.15,
+     "p_0.10": 5.72,
+     "p_0.20": 7.62,
+     "p_0.50": 9.53,
+     "cloze_mc_v1_base_0.7222": 8.53,
+     "p_0.80": 7.62
+    }
+   },
+   "cloze_mc": {
+    "n": 432,
+    "mde_pp_at_rates": {
+     "cloze_open_v1_base_0.0278": 3.13,
+     "paraphrase_v1_base_0.0": 1.91,
+     "p_0.05": 4.15,
+     "p_0.10": 5.72,
+     "p_0.20": 7.62,
+     "p_0.50": 9.53,
+     "cloze_mc_v1_base_0.7222": 8.53,
+     "p_0.80": 7.62
+    }
+   },
+   "paraphrase_tasks": {
+    "n": 288,
+    "mde_pp_at_rates": {
+     "cloze_open_v1_base_0.0278": 3.84,
+     "paraphrase_v1_base_0.0": 2.33,
+     "p_0.05": 5.09,
+     "p_0.10": 7.0,
+     "p_0.20": 9.33,
+     "p_0.50": 11.67,
+     "cloze_mc_v1_base_0.7222": 10.45,
+     "p_0.80": 9.33
+    }
+   }
+  }
+ },
+ "multiple_comparison": "Two co-primary endpoints (cloze_open span_exact_top1 and cloze_mc accuracy). A mechanism that claims a gain on both must use Holm-Bonferroni correction across the two tests at family-wise alpha=0.05 (equivalently require each two-sided p <= 0.025); a mechanism with a single pre-declared target family uses alpha=0.05 on that endpoint. Secondary metrics (NLL/token, paraphrase top-1, lm_block BPB), per-book, per-template and per-distractor-type slices are exploratory and are NOT pass criteria. Report every book/template; no per-slice cherry-picking; all pre-registered families are reported even when null.",
+ "success_definition": "For a later mechanism card to PASS on suite v2 it must satisfy ALL of: (1) top-1 gain over base_lm on a pre-declared primary endpoint with paired book-cluster bootstrap 95% CI excluding 0 (Holm-corrected if claiming both co-primary endpoints); (2) NLL/token gain vs base_lm on the same items (mean delta < 0 with book-cluster CI excluding 0); (3) content-specificity: the gain exceeds matched shuffled_memory, wrong_book_note and null controls in the same slot (paired top-1 diff CI excluding 0 vs each control and NLL delta vs base larger than the control's NLL delta); (4) retention: held-out corpus_v2/v2_16k/val.bin NLL delta <= +0.02 nats/token vs base_lm. Honest negatives must be reported as null; no mechanism result is part of suite v2 itself.",
+ "retention_check": {
+  "definition": "held-out val NLL (corpus_v2/v2_16k/val.bin) must not worsen (dNLL <= +0.02) vs base_lm",
+  "note": "any future memory-mechanism claim on suite v2 must report val NLL before/after"
+ },
+ "evaluation_commands": {
+  "build_check": "python3.13 build_general_semantics_v2.py --check",
+  "baseline_eval": "python3.13 eval_general_semantics_v2.py --families cloze_open,cloze_mc,paraphrase,lm_block --out general_semantics_v2_baseline_results.json",
+  "tests": "python3.13 -m unittest tests.test_general_semantics_v2 -v",
+  "slow_rebuild_test": "GS_V2_RUN_SLOW=1 python3.13 -m unittest tests.test_general_semantics_v2 -v",
+  "v1_untouched_check": "python3.13 build_general_semantics.py --check"
+ },
+ "v1_frozen_files_sha256": {
+  "general_semantics_tasks.jsonl": "d427378d7d3525d5145d4fb91984acab7837e7a4a6f578b94b44c7b19ce0195c",
+  "general_semantics_tasks.meta.json": "0ccb720b4228de6071fd83183b55c3118f5f26868d7cb1c58f02adf67b70888b",
+  "general_semantics_baseline_results.json": "45856e758898c01f3c14eeaae055d0744a0b2f6e2dd89f14caaba9a3a9953c89",
+  "general_semantics_protocol.md": "64b0a3ac2fd89e10a0dabb406690b582a35094614d30617708336266de37c4f0",
+  "general_semantics.py": "c09fdc3fdd79b2cfb91b70ba889a862f79d81a707b041d5da186ea8f53deeeac",
+  "build_general_semantics.py": "4af57596feaf4ca24f3f801804d01b4fa986f78a9f9fe6588bbf390c455023e7",
+  "eval_general_semantics.py": "acc988598188612a43dbe501b2e74ed321b866ef1ebc70136db5832168254583",
+  "configs/general_semantics_suite.json": "f784d77c5f83dc363cac9c1f3ccce8ed4d5a4f902afcf08f25e47196f2793946",
+  "tests/test_general_semantics.py": "d089163c8be58e9ef46bee3fc1030a933bc9bc5701e2d5d5a97a5829c9466f95"
+ }
+}

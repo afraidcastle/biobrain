@@ -561,6 +561,62 @@ natural text with **no shared answer pool** and **no generic query template**
   `general_semantics_tasks.meta.json`, `general_semantics_baseline_results.json`,
   `tests/test_general_semantics.py` (17 tests + 1 slow opt-in; 180 total tests pass).
 
+### Frozen general-semantics suite v2 — blind pre-registered replication ruler (`general_semantics_v2*`, 2026-12-23)
+
+Card `t_a3b2ff9f`. **Frozen BLIND before any mechanism was evaluated on it** (`t_60cbbe85` retrieval
+readout, `t_b8f3e58b` paraphrase robustness, `t_193af5d9` reranker or later): no mechanism code was run,
+inspected or tuned against v2 tasks; only the frozen v1-style baseline evaluator was recorded
+(`general_semantics_protocol_v2.md` is the pre-registered protocol; v2 task file sha
+`f90ccbea…`; suite v1 files verified byte-identical before/after and still pass `--check` + tests).
+
+- **Unseen multi-genre split** (12 fresh Gutenberg books, 3,614,654 clean chars / **963,153 tokens**,
+  each ≥112k chars / ≥35k tokens; none in `corpus_v2` 261 ids, `data/gutenberg_raw` 269 ids, v1's six
+  books, `memory_x10` store list (40) or x10 store/eval ids (53); overlap `[]`):
+  * fiction (5): `pg77` The House of the Seven Gables, `pg222` The Moon and Sixpence, `pg269` Beasts and
+    Super-Beasts, `pg166` Summer, `pg95` The Prisoner of Zenda;
+  * non-fiction / essay / science (4): `pg326` Steep Trails, `pg130` Orthodoxy, `pg168` The History and
+    Practice of the Art of Photography, `pg365` The Land of Little Rain;
+  * drama/dialogue (3): `pg1122` Hamlet, `pg383` She Stoops to Conquer, `pg790` Lady Windermere's Fan.
+  16-token shingle overlap vs `corpus_v2/v2_16k` train+val+stream = **302/962,973 = 0.0314%** (v1
+  0.0399%; matches concentrated in `pg1122` 183 and `pg222` 118, `pg790` 1, rest 0).
+- **Tasks** (`general_semantics_v2_tasks.jsonl`, **1,176**, seed 20261224, token-aligned 16k BPE):
+  `cloze_open` **432** (36/book; **432 unique gold words**, ≥144; 1–3-token spans: 221 one-token / 183
+  two-token / 28 three-token → **211 multi-token spans = 48.8%** ≥60; prompt 20–162 tokens, median 28,
+  201 prepend previous sentence), `cloze_mc` **432** (same items, 4 same-token-length options;
+  **balanced** distractors = exactly 1 `same_left_word_frame` + 1 `frequency_matched` (train freq
+  within 2× after +1) + 1 `entity_name_swap` (same-book proper name) per item → 432/432/432; all from
+  the same book, not in prompt), `paraphrase` **288** (144 items × 2 templates from **6 pre-registered
+  templates T1–T6**, 48 uses each, distinct from v1 A/B; same gold spans), `lm_block` **24** (12 books ×
+  2 × 1024-token mid-book blocks, 1020 scored tokens/block). No shared answer pool, no template word as
+  answer, v1 note-exclusion rule (task sentence + any gold-word sentence excluded).
+- **Pre-registered protocol** (`general_semantics_protocol_v2.md`): primary co-primary endpoints
+  `cloze_open` span-exact top-1 and `cloze_mc` accuracy; secondary NLL/token, paraphrase top-1,
+  lm_block BPB; per-book/per-template/per-distractor-type exploratory only. Pass bar for later
+  mechanism cards: **top-1 CI excluding 0 vs base_lm AND NLL gain vs base AND content-specific vs
+  shuffled/wrong-book/null controls AND retention val NLL delta ≤ +0.02**, with Holm-Bonferroni across
+  the two co-primary endpoints. MDE at v1 base rates: open 2.78% → **3.13 pp** (v1 5.42), MC 72.22%
+  → **8.53 pp** (v1 14.78), paraphrase floor 2.33 pp at n=288 (full power grid in protocol).
+- **Frozen baseline pass** (`general_semantics_v2_baseline_results.json`; frozen evaluator only, no
+  mechanism; 5 partial runs merged by family/shard, 588 s GPU total, every run ≤3 min):
+  `base_lm` (33.7M GELU 16k + sleep LoRA; == last-256 truncated) `cloze_open` **13/432 = 3.01%**
+  span-exact, NLL/token **6.211** (replicates v1 2.78% / 6.418); `cloze_mc` **290/432 = 67.13%**
+  (harder than v1 72.2%), NLL 6.211; `paraphrase` **0/288**, NLL 9.431 (wrapper OOD again);
+  `lm_block` **BPB 1.4915**, top-1 31.63% (multi-genre incl. verse drama harder than v1 1.351).
+  bigram/trigram: open 0% / 1.16% NLL 7.67/7.81; MC 42.1% / 47.2%; BPB 2.128 / 2.091.
+  Note controls in the same slot: `bm25_note` 66.9% (NLL 6.002), `shuffled_memory` 66.9% (6.131),
+  `wrong_book_note` 66.9% (6.108) — all ≈ base, paired CIs span 0 and the BM25 NLL shift (−0.21) is
+  largely reproduced by shuffled/wrong-book (−0.08/−0.10) → no retrieval-specific memory benefit yet,
+  same honest pattern as v1. `oracle_context` MC ceiling **346/430 = 80.47%** (2 tasks skipped: no
+  right context) = **+13.34 pp headroom** over base. No mechanism was evaluated on v2.
+- Files: `general_semantics_v2.py` (v2 constants/helpers; imports v1 utils read-only),
+  `build_general_semantics_v2.py` (`--check` reproduces frozen tasks byte-identically; curl-UA
+  download fallback), `eval_general_semantics_v2.py` (frozen baselines/controls incl. `wrong_book_note`;
+  `--shard i/n` + `--merge-files` for ≤3-min GPU runs), `general_semantics_v2_tasks.jsonl`,
+  `general_semantics_v2_tasks.meta.json`, `configs/general_semantics_suite_v2.json`,
+  `general_semantics_protocol_v2.md`, `general_semantics_v2_baseline_results.json`,
+  `tests/test_general_semantics_v2.py` (11 tests: 10 fast in ~6 s + 1 `GS_V2_RUN_SLOW=1` rebuild
+  check ~49 s).
+
 #### Diagnosis v1 (card `t_813d5bba`) — readout, not in-store retrieval, is the bottleneck
 
 `diagnose_general_semantics.py` (~8 s CPU analysis + ~73 s GPU pass) → `general_semantics_diagnosis.json`
@@ -825,7 +881,10 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    suite v1 now exists** (`general_semantics_tasks.jsonl`, 6 fresh unseen books, 144 unique arbitrary-answer
    spans, no shared pool/template; base MC 72.2% / open 2.78% / oracle ceiling 86.1% / BPB 1.351; see
    `general_semantics_protocol.md`); use it — not synthetic early-fact or the mutated 10× set — as the
-   general-semantics ruler.
+   general-semantics ruler. **Suite v2 is now frozen blind too** (`general_semantics_protocol_v2.md`;
+   12 fresh multi-genre books, 1,176 tasks, 6 templates, balanced 3-type distractors, 211 multi-token
+   spans; base open 3.01%, MC 67.1%, oracle 80.5%, BPB 1.492; MDE 3.13 pp open / 8.53 pp MC) and is
+   the pre-registered replication ruler for later mechanism cards alongside v1.
 4. **Task/post-training** — richer synthetic tasks, scratchpad/STaR, propose→verify, retention-safe multi-task
    adapters; arith_mcq task expert only .267 vs .200 base, sort .867 vs .733.
 5. **Inference efficiency** — KV-cache decoding, quantization/4-bit, batching, faster attention; ~24 tok/s naive.
@@ -904,6 +963,7 @@ python train_cortex.py --config configs/rental_8k.json
 
 Key files: `corpus_v2.py`, `tokenize_v2.py`, `train_cortex.py` (`configs/`), `benchmark_v2.py`,
 `general_semantics.py` / `build_general_semantics.py` / `eval_general_semantics.py` (frozen general-semantics suite v1),
+`general_semantics_v2.py` / `build_general_semantics_v2.py` / `eval_general_semantics_v2.py` (blind-frozen suite v2),
 `cortex_v2.py`, `migrate_cortex.py`, `lora_sleep.py`, `verifier.py`, `tasks_v1.py`, `think_eval.py`,
 `live.py`, `confidence.py`, `chat.py`, `RENTAL_RUNBOOK.md`, `lab_log.jsonl`, `lab_state.json`.
 See `bio-brain-project` skill for module map, invariants and hard-won gotchas.
