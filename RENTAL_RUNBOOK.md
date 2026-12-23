@@ -3,6 +3,13 @@
 Everything below is prepared and smoke-tested locally. Rent a GPU only for the
 `train_cortex.py` run; all data/tokenizer/benchmark prep is done.
 
+> **Integrated pathways pilot (card `t_d4b2ea2b`)**: use `PATHWAYS_RUNBOOK.md` and
+> `rental_pathways_run.sh` with `dist/pathways_16k.tgz` instead. That pilot continues the
+> published 16k cortex for 37,355,520 tokens per condition across 9 matched conditions
+> (C0 baseline, C1 objective shift, C2 pointer-copy decoder, C3 RETRO-lite + controls),
+> with its own bundle, base checkpoint and one-shot runner. This file only covers the
+> original from-scratch `train_cortex.py` stage-2 run.
+
 ## What is frozen locally
 
 **Corpus v2 (`corpus_v2.py`, `corpus_v2/meta.json`)**

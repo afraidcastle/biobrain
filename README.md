@@ -877,6 +877,73 @@ never read; no task edits. Every GPU stage < 3 min (15–89 s).
   72.2%** (same as 16k base 104/144, McNemar p=1.0), open span/first-token **9/144 = 6.2%**; gold
   NLL/token 6.117 is tokenizer-mismatched vs 16k BPE 6.418 (documented; paraphrase/lm_block not run).
 
+### Integrated pathways pilot — matched baseline + objective/data shift + pointer-copy decoder + RETRO-lite (card `t_d4b2ea2b`) — bundle built & smoke-tested; rental execution pending
+
+`pathways_16k.py` (subcommands `windows`/`leakage`/`episodes`/`store`/`merge-base`/`train`/`guard`/
+`eval`/`summarize`/`smoke`/`sanity`), protocol `pathways_16k_protocol.md`, runbook
+`PATHWAYS_RUNBOOK.md`, one-shot `rental_pathways_run.sh`, bundle builder `build_pathways_bundle.py`,
+`configs/pathways_16k.json` (constant mirror), bundle `dist/pathways_16k.tgz` + `dist/pathways_16k_manifest.json`, tests
+`tests/test_pathways_16k.py` (41 tests; full suite keeps passing). Gitignored artifacts under
+`runs/pathways_16k/` (merged base, windows, episode plan, retrieval store, smoke/sanity evidence,
+per-condition checkpoints). Frozen suite v1 sha verified before/after (`d427378d…`); **v2 never
+read**; no rental spend in this card; full 37.36M-token runs are NOT executed locally (3-min GPU
+cap) — only 2-step smokes, a tiny-model sanity check and the base reproduction were run.
+
+- **Base / ruler**: merged 16k cortex (`best.pt` sha `9ccb5a81…` + `sleep_lora.pt` merged exactly,
+  `W' = W + 2·(A@B)ᵀ`; 33,694,208 params; state sha `47291386216a…`; merge verified against
+  `OwnCortex(auto_lora=True)` max abs logit diff 2.0e-5). Merged base reproduces published frozen
+  v1 exactly: **open 4/144** (NLL 6.4178), **MC 104/144**, **paraphrase 0/144** (NLL 11.5577),
+  **lm_block BPB 1.3507** / top-1 0.3295; trainer-val NLL 3.6196 (bf16 grid). Eval scorer
+  `FrozenScorer` = fp32 next-token log-probs fed to the same `score_span`/`score_candidates`/
+  `lm_block` rows.
+- **Dose / optimisation**: **9,120 steps × batch 16 × ctx 256 = 37,355,520 tokens = 10.0 % of the
+  373,555,200-token base budget** (T3 trigger ≥ 37M), identical tokens/step and identical
+  deterministic window stream for every condition; lr 3e-5 (100-step warmup, cosine to 0.1×lr),
+  AdamW 0.9/0.95, wd 0.1, clip 1.0, bf16, L2-SP anchor 1e-3 to the merged base, retention guard
+  `Δval NLL ≤ +0.02` with rollback (exact trainer grid, 1,474,560 tokens), seed 20261223.
+- **Train-only data + guards**: 145,920 windows from `corpus_v2/v2_16k/train.bin` only (inside
+  single train books; 59 windows containing frozen v1/v2 16-token shingles rejected at sampling;
+  final shingle overlap **0/145,920**; book-id overlap `[]`). **Episodes** (`episodes.npz`,
+  deterministic): 36,480 = 18,280 in-context copy (gold span repeated in a 64-token context
+  passage from a different train location ≥ 1,024 tokens away + newline + masked 191-token body)
+  + 18,200 masked-span (1–3 token spans, each masked token replaced by blank sentinel id **93
+  (`~`)**, which occurs in train.bin but in **zero** v1 prompt/candidate/answer token ids;
+  1 fallback); no template strings. **RETRO store**: 119,066 chunks of 48 tokens (stride 384)
+  over train.bin, key = hashed TF-IDF unigram + 0.7·bigram vector (1,024 dims), 2 neighbours.
+- **Conditions (same base/seed/data/budget)**: `c0_ntp` plain continued NTP (0 added params);
+  `c1_objective` mixed objective 12 NTP + 4 episodes, loss `CE + 0.5·CE_ep`, no new arch (control
+  `c1_randomspan` = same episodes with random train-span targets); `c2_copy` = `PointerCopyHead`
+  **66,561 params** (rank-64 bilinear copy attention over prompt tokens, causal-inclusive;
+  learned gate mixing `(1−g)·p_vocab + g·p_copy`, gate bias init −4.0 → g≈0.018) trained in-loop
+  on the same mixed batch (control `c2_shuffled`; eval-time plug-ins `gateoff`, `gate1`);
+  `c3_retro` = `RetroStack` **578,562 params** (2 gated cross-attn blocks dim 128, 4 heads after
+  decoder blocks 1 and 4, zero-init gates → identity at init; neighbour embeddings; retrieval
+  active in training and eval; training-query exclusion ±2,048 tokens same book) with controls
+  `c3_random`, `c3_wrongbook` (25 % least-similar train books), `c3_noretrieval`, and eval-time
+  plug-ins `c3_retro@{random,wrongbook,none}`.
+- **Coverage diagnostics (reported before any claim)**: copyable coverage of frozen-v1 gold spans
+  in the prompt = **0/144 cloze_open, 0/144 cloze_mc (0/144 any candidate span), 1/144 paraphrase
+  (0.7 %)**; lm_block next-token-in-window **99.78 %** → the copy path cannot supply any v1
+  cloze answer by construction, so C2's mechanism-sensitive readout is lm_block BPB + gate
+  stats; retrieved-gold coverage computed per C3 eval. Pre-registered stats: audit two-test
+  convention (paired book-cluster bootstrap CI + exact McNemar, Holm m=3 primary family
+  `cloze_open` arm vs C0; Holm m=5 content-specific family; task CI, cluster sign-flip p,
+  per-book, MDE 5.42/14.78 pp); bar = top-1 CI>0 AND McNemar Holm p<.05 AND NLL gain AND
+  content-specific AND retention OK.
+- **Local verification (this card)**: 2-step GPU smoke for all 9 conditions (batch 2; peak VRAM
+  1.0–1.2 GB; ≤ 10 s; finite losses; `runs/pathways_16k/smoke/`); tiny random-init 40-step sanity
+  (d 64, 2 layers, ctx 64) loss decreases for all 9 (`sanity.json`); base eval 25 s and base guard
+  96 s on the RTX 3050 (steady-state train step 0.2–0.5 s per 4,096 tokens ≈ 8–20k tok/s);
+  mini 2-step pipeline (c0/c2/c3 train → guard → eval → gateoff/gate1 → summarize) exercised in
+  a temp dir; 41 unit/CPU tests (sentinel absence, episode masking/incopy, copy causality/gate
+  mixture, retro identity at init, retrieval exclusion/wrong-book/random modes, tiny LoRA merge
+  exactness, guard logic, bar/Holm logic, synthetic summarize end-to-end).
+- **Status**: **no results yet** — the 37.36M-token runs require the rented 24 GB GPU session
+  (`PATHWAYS_RUNBOOK.md`: upload `dist/pathways_16k.tgz`, `bash rental_pathways_run.sh`;
+  expected ≈ 60–90 min ≈ US$0.5–1.5, suggested cap 2.5 h ≈ $2; download results JSON/MD, evals,
+  guards, train JSONs, optional checkpoints). Suite v2 is eligible only if an arm clears the v1
+  bar.
+
 ### Meta-learning pilot — episodic first-order MAML readout head (card `t_ee4b5ba4`) — honest negative
 
 `meta_learning_pilot.py` (results `meta_learning_pilot_results.json` + `.md`, protocol
@@ -1309,6 +1376,7 @@ Key files: `corpus_v2.py`, `tokenize_v2.py`, `train_cortex.py` (`configs/`), `be
 `general_semantics.py` / `build_general_semantics.py` / `eval_general_semantics.py` (frozen general-semantics suite v1),
 `general_semantics_v2.py` / `build_general_semantics_v2.py` / `eval_general_semantics_v2.py` (blind-frozen suite v2),
 `benchmark_audit.py` / `leakage_audit.py` / `stats_conventions.py` (+ `.md`) (read-only benchmark audit & controls hardening),
+`pathways_16k.py` / `build_pathways_bundle.py` / `rental_pathways_run.sh` / `PATHWAYS_RUNBOOK.md` / `pathways_16k_protocol.md` (integrated pathways pilot: matched baseline, objective/data shift, pointer-copy decoder, RETRO-lite; rental bundle),
 `cortex_v2.py`, `migrate_cortex.py`, `lora_sleep.py`, `verifier.py`, `tasks_v1.py`, `think_eval.py`,
 `live.py`, `confidence.py`, `chat.py`, `RENTAL_RUNBOOK.md`, `lab_log.jsonl`, `lab_state.json`.
 See `bio-brain-project` skill for module map, invariants and hard-won gotchas.

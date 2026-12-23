@@ -1,0 +1,200 @@
+{
+ "schema": "pathways_16k_config_v1",
+ "note": "documentation mirror of the module constants in pathways_16k.py; the code constants are authoritative (tests assert equality)",
+ "model": {
+  "base_checkpoint": "runs/abl_16k_fullkv_gelu_full/best.pt",
+  "base_checkpoint_sha256": "9ccb5a81e314582152def9ac11abdd6d3d719d9ac2f2a2698d720cd0d9b578c8",
+  "sleep_lora": "runs/abl_16k_fullkv_gelu_full/sleep_lora.pt",
+  "merged_base": "runs/pathways_16k/merged_base.pt",
+  "params": 33694208,
+  "vocab_size": 16384,
+  "ctx": 256,
+  "d_model": 512
+ },
+ "dose": {
+  "steps": 9120,
+  "batch": 16,
+  "ctx": 256,
+  "tokens_per_step": 4096,
+  "tokens_total": 37355520,
+  "base_budget_tokens": 373555200,
+  "seed": 20261223,
+  "data_seed": 20261223
+ },
+ "optim": {
+  "lr": 3e-05,
+  "lr_min_frac": 0.1,
+  "warmup": 100,
+  "weight_decay": 0.1,
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "grad_clip": 1.0,
+  "anchor": 0.001,
+  "bf16": true,
+  "ckpt_every": 400
+ },
+ "guard": {
+  "tolerance_val_nll": 0.02,
+  "val_ctx": 256,
+  "val_eval_batches": 30,
+  "val_batch": 192,
+  "val_chunk": 48
+ },
+ "episodes": {
+  "slots_per_step": 4,
+  "beta": 0.5,
+  "sentinel_id": 93,
+  "sep_id": 198,
+  "span_min": 1,
+  "span_max": 3,
+  "min_pos": 8,
+  "incopy_frac": 0.5,
+  "ctx_passage": 64,
+  "margin": 1024,
+  "tries": 24,
+  "occ_sample_n": 4000000
+ },
+ "copy": {
+  "rank": 64,
+  "gate_init_bias": -4.0,
+  "gate_clamp": 1e-06,
+  "params": 66561
+ },
+ "retro": {
+  "chunk": 48,
+  "neighbours": 2,
+  "dim": 128,
+  "heads": 4,
+  "layers": [
+   1,
+   4
+  ],
+  "store_stride": 384,
+  "hash_dim": 1024,
+  "bigram_weight": 0.7,
+  "exclude_tokens": 2048,
+  "wrongbook_frac": 0.25,
+  "params": 578562
+ },
+ "conditions": {
+  "c0_ntp": {
+   "kind": "plain",
+   "objective": "ntp",
+   "targets": "true",
+   "retrieve": "none"
+  },
+  "c1_objective": {
+   "kind": "plain",
+   "objective": "mixed",
+   "targets": "true",
+   "retrieve": "none"
+  },
+  "c1_randomspan": {
+   "kind": "plain",
+   "objective": "mixed",
+   "targets": "random",
+   "retrieve": "none"
+  },
+  "c2_copy": {
+   "kind": "copy",
+   "objective": "mixed",
+   "targets": "true",
+   "retrieve": "none"
+  },
+  "c2_shuffled": {
+   "kind": "copy",
+   "objective": "mixed",
+   "targets": "random",
+   "retrieve": "none"
+  },
+  "c3_retro": {
+   "kind": "retro",
+   "objective": "ntp",
+   "targets": "true",
+   "retrieve": "true"
+  },
+  "c3_random": {
+   "kind": "retro",
+   "objective": "ntp",
+   "targets": "true",
+   "retrieve": "random"
+  },
+  "c3_wrongbook": {
+   "kind": "retro",
+   "objective": "ntp",
+   "targets": "true",
+   "retrieve": "wrongbook"
+  },
+  "c3_noretrieval": {
+   "kind": "retro",
+   "objective": "ntp",
+   "targets": "true",
+   "retrieve": "none"
+  }
+ },
+ "run_order": [
+  "c0_ntp",
+  "c1_objective",
+  "c1_randomspan",
+  "c2_copy",
+  "c2_shuffled",
+  "c3_retro",
+  "c3_random",
+  "c3_wrongbook",
+  "c3_noretrieval"
+ ],
+ "arms": [
+  "c1_objective",
+  "c2_copy",
+  "c3_retro"
+ ],
+ "arm_controls": {
+  "c1_objective": [
+   "c1_randomspan"
+  ],
+  "c2_copy": [
+   "c2_shuffled"
+  ],
+  "c3_retro": [
+   "c3_random",
+   "c3_wrongbook",
+   "c3_noretrieval"
+  ]
+ },
+ "eval_plugs": {
+  "c2_copy": [
+   "gateoff",
+   "gate1"
+  ],
+  "c3_retro": [
+   "random",
+   "wrongbook",
+   "none"
+  ]
+ },
+ "frozen_suite_v1_sha256": "d427378d7d3525d5145d4fb91984acab7837e7a4a6f578b94b44c7b19ce0195c",
+ "frozen_suite_v2_sha256": "f90ccbeafe84a0bcf84dfb39ed7e2c2cf07adb7ff9491d4ba080e187fa1c9e25",
+ "base_reference": {
+  "cloze_open": {
+   "n": 144,
+   "correct": 4,
+   "mean_nll_per_token": 6.4178
+  },
+  "cloze_mc": {
+   "n": 144,
+   "correct": 104
+  },
+  "paraphrase": {
+   "n": 144,
+   "correct": 0,
+   "mean_nll_per_token": 11.5577
+  },
+  "lm_block": {
+   "n_blocks": 12,
+   "bpb": 1.3507,
+   "top1": 0.3295
+  }
+ }
+}

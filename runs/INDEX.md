@@ -22,6 +22,7 @@ Checkpoints are large; do not move active paths used by chat/eval commands witho
 | `runs/ret_lora_8k/`, `runs/ret_lora_replay_8k/` | Earlier retention ablations | Small LoRA runs kept for reference. |
 | `runs/task_sft/`, `runs/task_sft_16k/` | Full-FT task SFT/STaR checkpoints (old, forgets) | Superseded by retention LoRA path; kept as negative/forgetting reference. |
 | `runs/tiny_local_4k/` | Tiny local test checkpoint | Used by benchmark/migrate smoke examples (`--tag 4k`). |
+| `runs/pathways_16k/` | Integrated pathways pilot artifacts (card `t_d4b2ea2b`) | `merged_base.pt` (merged 16k cortex, 33,694,208 params, state sha `47291386216a…`, reproduces frozen-v1 base exactly), `windows.json` (9,120×16), `episodes.npz` (36,480), `retro_store.npz` (119,066 chunks), `merge_verify.json`, `leakage.json` (0/145,920), `base_val.json` (val NLL 3.6196), `evals/eval_base.json`, `smoke/` (9 smoke + sanity). Per-condition checkpoints (`<cond>/ckpt.pt`) appear here only after the rental run. |
 
 ## Archived (`_archive/superseded_runs/`)
 
