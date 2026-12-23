@@ -779,6 +779,54 @@ windows; frozen six books disjoint, asserted); cortex frozen (no adapter, retent
   coverage caps the family (0/30 v1, 19/211 v2); MC secondary is a consistent negative. Not
   general semantics; in-store copy remains memorization.
 
+### Open-vocab reranker v2 — multi-token span coverage + MC-preserving gate (card `t_88f1a7e8`) — honest negative on strict bar (c); gate holds
+
+`open_vocab_reranker_v2.py` (results `open_vocab_reranker_v2_v1_results.json`, protocol
+`open_vocab_reranker_v2_protocol.md`; artifacts under gitignored
+`runs/metal_16k/open_vocab_reranker_v2/`, including 60-feature `reranker.pt` and `gate.pt`;
+tests `tests/test_open_vocab_reranker_v2.py`). Train-only, cortex frozen (checkpoint sha
+`9ccb5a81…` verified before/after; retention ΔNLL 0 by construction); frozen suite v1 sha
+`d427378d…` unchanged; 1,600 train items reused from `train.bin` only; deterministic seed
+20261223; every GPU stage < 180 s. **Suite v2 replication was not run** (v1 bar not met).
+
+- **Multi-token candidate coverage**: expanded LM word-start continuation stage — 512 eval /
+  128 train word-start seeds × top-16 / top-8 continuation pieces, top-2 valid prefixes per
+  seed extended by top-2 third pieces, valid `" " + lowercase alpha word` spans only, capped at
+  300 two-token + 150 three-token per item by LM span logprob; mean 3,466 candidates/item
+  (450 multi). Candidate ceiling v1 span **118/144 (81.9%)** vs v1 110/144; **2–3-token span
+  coverage 8/30 (v1 0/30**, all 8 from `lm_multi`); first-token 138/144. Five continuation /
+  relative-LM features appended to the 55 v1 features (60 total).
+- **MC-preserving gate**: explicit pool gate features (pool LM top-1 prob/margin/entropy,
+  fraction/availability of type-valid candidates, top-1 type validity, pool size, reranker
+  confidence); rerank only if pool has a type-valid span, `frac_type_valid < tau_frac`,
+  `lm_pool_top1_prob < tau_conf`, `n_candidates ≥ tau_min_pool`; thresholds selected on
+  train-only items only (96 train-val full-pool items + 89 train-only 4-option MC-like pools
+  built from each item's `train.bin` window with the frozen distractor rules). Selected
+  `tau_conf=0.95, tau_min_pool=2, tau_frac=0.95`: reranks 96/96 train open, 0/89 train MC-like;
+  reranker MLP 60→64→1 **3,969 params** (+ logistic 61), epoch selected on train-only full-pool
+  gate-cal listwise NLL.
+- **Frozen v1 `cloze_open` (gate)**: base 4/144 (2.78%), NLL 6.4178; **gate MLP 14/144 = 9.72%**
+  (Wilson [5.88,15.66]), NLL **5.6392** (Δ −0.7786, book-bootstrap CI [−0.9770,−0.5778]);
+  top-1 gain +6.94pp CI [3.47,10.42]pp, McNemar 11 up/1 down **p=0.0063**; logistic 15/144
+  (NLL 5.7254). Gate reranked all 144 open items. **MC with gate: 104/144 = 72.22% (diff 0 items,
+  CI [0,0], p=1.0; 0/144 reranked)** — target met; ungated v2 MC 95/144 (p=0.035) vs base 104.
+- **Controls (same gate)**: base-within-candidates 4/144 (6.4413), shuffled 1/144 (9.4036),
+  null 0/144 (7.7317), wrong-book kNN swap **15/144** (5.7015), LOBO 13/144 (5.6941), in-store
+  86/144 (3.3703; ceiling only). vs shuffled +13 (p=0.0010, NLL CI [−4.454,−3.011]); vs null
+  +14 (p=0.0001, NLL CI [−2.562,−1.609]); **vs wrong-book top-1 −1 item (14 vs 15, flips 2 up/
+  3 down, McNemar p=1.0 NS), NLL Δ −0.0623 CI [−0.0906,−0.0229] significantly better**.
+- **Splits**: 1-token 14/114 vs base 4/114; multi-token 0/30 (ceiling 8/30; all wins are
+  1-token, reranker still predicts no multi-token spans exactly); quartiles Q1 0/37, Q2 1/36,
+  Q3 5/36, Q4 8/35.
+- **Verdict**: pre-registered bar (a) top-1 CI>0 PASS, (b) NLL CI<0 PASS, (d) no MC regression
+  PASS, (e) retention PASS; **(c) strict content-specific control check FAIL** — primary 14/144
+  vs wrong-book kNN swap 15/144 (one-item reversal within noise; NLL significantly better;
+  top-1 separation NS). Honest negative: **no v2 replication run**. Positive: MC-preserving gate
+  holds exactly at 104/144, multi-token candidate coverage 0/30 → 8/30, and gated reranker
+  improves v1 open top-1 & NLL with CI-excluding-0 gains; multi-token candidates are not yet
+  converted into exact multi-token wins and top-1 content specificity vs wrong-book is not
+  established.
+
 ### Meta-learning pilot — episodic first-order MAML readout head (card `t_ee4b5ba4`) — honest negative
 
 `meta_learning_pilot.py` (results `meta_learning_pilot_results.json` + `.md`, protocol
