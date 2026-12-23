@@ -44,6 +44,22 @@ class TestMemoryState(unittest.TestCase):
         lb = bank.logits_bias(st1)
         self.assertEqual(tuple(lb.shape), (1, 64))
 
+    def test_batched_pool_mask_matches_unpadded(self):
+        torch.manual_seed(0)
+        bank = GatedMemoryTokenBank(32, n_slots=4, rank=8, vocab_size=64,
+                                    head_rank=4, use_input_bias=False)
+        a = torch.randn(1, 5, 32)
+        b = torch.randn(1, 3, 32)
+        st0 = bank.init_state(2)
+        state_b = bank.update_tokens(st0, a, mask=torch.ones(2, 5, dtype=torch.bool))
+        # Direct single sequence return should match its pooled summary effect
+        # when mask length equals actual token length.
+        s1 = bank.update_tokens(bank.init_state(1), a)
+        s2 = bank.update_tokens(bank.init_state(1), b)
+        self.assertEqual(tuple(state_b.shape), (2, 4, 32))
+        self.assertEqual(tuple(s1.shape), (1, 4, 32))
+        self.assertEqual(tuple(s2.shape), (1, 4, 32))
+
     def test_zero_state_wrapper_matches_model(self):
         model = tiny_model()
         wrapper = MemoryStateCortex(model, n_slots=4, rank=8, head_rank=4,

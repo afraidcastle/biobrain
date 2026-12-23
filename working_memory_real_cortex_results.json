@@ -1,0 +1,410 @@
+{
+  "schema": "working_memory_real_cortex_v1",
+  "created_utc": "2026-12-23T02:17:15Z",
+  "elapsed_seconds": 73.96,
+  "device": "cuda",
+  "cortex_checkpoint": "runs\\abl_16k_fullkv_gelu_full\\best.pt",
+  "cortex_params": 33694208,
+  "state_params": 857244,
+  "state_path": "runs\\metal_16k\\memory_state_16k.pt",
+  "state_sha256": "974c5bd5431199e5e7e8dcd5155f08ad7f6e112e70ec87d2518fc4f28cdd01ea",
+  "config": {
+    "n_slots": 6,
+    "rank": 80,
+    "head_rank": 32,
+    "epochs": 200,
+    "epochs_run": 21,
+    "lr": 0.02,
+    "stopped_early_time_cap": false
+  },
+  "carry_eval": {
+    "train": {
+      "n": 84,
+      "memory_top1": 0.3929,
+      "baseline_no_state_top1": 0.1548
+    },
+    "val": {
+      "n": 14,
+      "memory_top1": 0.1429,
+      "baseline_no_state_top1": 0.2143
+    },
+    "test": {
+      "n": 168,
+      "memory_top1": 0.2262,
+      "baseline_no_state_top1": 0.2083
+    }
+  },
+  "carry_fast_vs_full_max_abs_logit_diff": 0.0,
+  "natural_eval": {
+    "lm_truncated": {
+      "n": 60,
+      "top1": 0.4667,
+      "by_book": {
+        "11": {
+          "n": 10,
+          "top1": 0.5
+        },
+        "16": {
+          "n": 10,
+          "top1": 0.5
+        },
+        "35": {
+          "n": 10,
+          "top1": 0.6
+        },
+        "41": {
+          "n": 10,
+          "top1": 0.3
+        },
+        "46": {
+          "n": 10,
+          "top1": 0.8
+        },
+        "55": {
+          "n": 10,
+          "top1": 0.1
+        }
+      }
+    },
+    "lm_note": {
+      "n": 60,
+      "top1": 0.4,
+      "by_book": {
+        "11": {
+          "n": 10,
+          "top1": 0.2
+        },
+        "16": {
+          "n": 10,
+          "top1": 0.6
+        },
+        "35": {
+          "n": 10,
+          "top1": 0.5
+        },
+        "41": {
+          "n": 10,
+          "top1": 0.5
+        },
+        "46": {
+          "n": 10,
+          "top1": 0.5
+        },
+        "55": {
+          "n": 10,
+          "top1": 0.1
+        }
+      }
+    },
+    "memory_state": {
+      "n": 60,
+      "top1": 0.1833,
+      "by_book": {
+        "11": {
+          "n": 10,
+          "top1": 0.4
+        },
+        "16": {
+          "n": 10,
+          "top1": 0.1
+        },
+        "35": {
+          "n": 10,
+          "top1": 0.3
+        },
+        "41": {
+          "n": 10,
+          "top1": 0.1
+        },
+        "46": {
+          "n": 10,
+          "top1": 0.1
+        },
+        "55": {
+          "n": 10,
+          "top1": 0.1
+        }
+      }
+    }
+  },
+  "natural_n": 60,
+  "natural_places": [
+    "chest",
+    "box",
+    "bag",
+    "room",
+    "gate",
+    "door",
+    "wall",
+    "road",
+    "river",
+    "mountain",
+    "village",
+    "castle",
+    "bridge",
+    "garden",
+    "market",
+    "island",
+    "house",
+    "church",
+    "school",
+    "table",
+    "chair",
+    "window"
+  ],
+  "natural_examples": [
+    {
+      "book": 11,
+      "sentence": "So you see, Miss, we\u2019re doing our best, afore she comes, to\u2014\u201d At this moment Five, who had been anxiously looking across the garden, called out \u201cThe Queen!",
+      "gold": "garden",
+      "candidates": [
+        "river",
+        "door",
+        "garden",
+        "school"
+      ]
+    },
+    {
+      "book": 11,
+      "sentence": "After a while, finding that nothing more happened, she decided on going into the garden at once; but, alas for poor Alice!",
+      "gold": "garden",
+      "candidates": [
+        "castle",
+        "house",
+        "garden",
+        "room"
+      ]
+    },
+    {
+      "book": 11,
+      "sentence": "However, the Multiplication Table doesn\u2019t signify: let\u2019s try Geography.",
+      "gold": "table",
+      "candidates": [
+        "chair",
+        "church",
+        "mountain",
+        "table"
+      ]
+    },
+    {
+      "book": 11,
+      "sentence": "Once more she found herself in the long hall, and close to the little glass table.",
+      "gold": "table",
+      "candidates": [
+        "village",
+        "island",
+        "market",
+        "table"
+      ]
+    },
+    {
+      "book": 11,
+      "sentence": "then yours wasn\u2019t a really good school,\u201d said the Mock Turtle in a tone of great relief.",
+      "gold": "school",
+      "candidates": [
+        "church",
+        "school",
+        "box",
+        "window"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.1729,
+      "val_memory": 0.2143,
+      "val_base": 0.2143,
+      "test_memory": 0.2202,
+      "test_base": 0.2083,
+      "elapsed": 44.5
+    },
+    {
+      "epoch": 10,
+      "train_loss": 1.3917,
+      "val_memory": 0.2143,
+      "val_base": 0.2143,
+      "test_memory": 0.2381,
+      "test_base": 0.2083,
+      "elapsed": 45.2
+    },
+    {
+      "epoch": 20,
+      "train_loss": 1.3433,
+      "val_memory": 0.1429,
+      "val_base": 0.2143,
+      "test_memory": 0.2619,
+      "test_base": 0.2083,
+      "elapsed": 45.6
+    },
+    {
+      "epoch": 30,
+      "train_loss": 1.3289,
+      "val_memory": 0.1429,
+      "val_base": 0.2143,
+      "test_memory": 0.2262,
+      "test_base": 0.2083,
+      "elapsed": 46.2
+    },
+    {
+      "epoch": 40,
+      "train_loss": 1.3204,
+      "val_memory": 0.1429,
+      "val_base": 0.2143,
+      "test_memory": 0.2202,
+      "test_base": 0.2083,
+      "elapsed": 47.1
+    },
+    {
+      "epoch": 50,
+      "train_loss": 1.3181,
+      "val_memory": 0.2143,
+      "val_base": 0.2143,
+      "test_memory": 0.2202,
+      "test_base": 0.2083,
+      "elapsed": 47.9
+    },
+    {
+      "epoch": 60,
+      "train_loss": 1.3173,
+      "val_memory": 0.2143,
+      "val_base": 0.2143,
+      "test_memory": 0.2321,
+      "test_base": 0.2083,
+      "elapsed": 48.8
+    },
+    {
+      "epoch": 70,
+      "train_loss": 1.317,
+      "val_memory": 0.1429,
+      "val_base": 0.2143,
+      "test_memory": 0.2202,
+      "test_base": 0.2083,
+      "elapsed": 49.7
+    },
+    {
+      "epoch": 80,
+      "train_loss": 1.3169,
+      "val_memory": 0.2143,
+      "val_base": 0.2143,
+      "test_memory": 0.2202,
+      "test_base": 0.2083,
+      "elapsed": 50.5
+    },
+    {
+      "epoch": 90,
+      "train_loss": 1.3169,
+      "val_memory": 0.1429,
+      "val_base": 0.2143,
+      "test_memory": 0.2262,
+      "test_base": 0.2083,
+      "elapsed": 51.4
+    },
+    {
+      "epoch": 100,
+      "train_loss": 1.3169,
+      "val_memory": 0.1429,
+      "val_base": 0.2143,
+      "test_memory": 0.2262,
+      "test_base": 0.2083,
+      "elapsed": 52.3
+    },
+    {
+      "epoch": 110,
+      "train_loss": 1.3169,
+      "val_memory": 0.1429,
+      "val_base": 0.2143,
+      "test_memory": 0.2262,
+      "test_base": 0.2083,
+      "elapsed": 53.1
+    },
+    {
+      "epoch": 120,
+      "train_loss": 1.3169,
+      "val_memory": 0.1429,
+      "val_base": 0.2143,
+      "test_memory": 0.2262,
+      "test_base": 0.2083,
+      "elapsed": 54.1
+    },
+    {
+      "epoch": 130,
+      "train_loss": 1.3169,
+      "val_memory": 0.1429,
+      "val_base": 0.2143,
+      "test_memory": 0.2262,
+      "test_base": 0.2083,
+      "elapsed": 54.9
+    },
+    {
+      "epoch": 140,
+      "train_loss": 1.3169,
+      "val_memory": 0.1429,
+      "val_base": 0.2143,
+      "test_memory": 0.2262,
+      "test_base": 0.2083,
+      "elapsed": 55.8
+    },
+    {
+      "epoch": 150,
+      "train_loss": 1.3169,
+      "val_memory": 0.1429,
+      "val_base": 0.2143,
+      "test_memory": 0.2262,
+      "test_base": 0.2083,
+      "elapsed": 56.7
+    },
+    {
+      "epoch": 160,
+      "train_loss": 1.3169,
+      "val_memory": 0.1429,
+      "val_base": 0.2143,
+      "test_memory": 0.2262,
+      "test_base": 0.2083,
+      "elapsed": 57.5
+    },
+    {
+      "epoch": 170,
+      "train_loss": 1.3169,
+      "val_memory": 0.1429,
+      "val_base": 0.2143,
+      "test_memory": 0.2262,
+      "test_base": 0.2083,
+      "elapsed": 58.4
+    },
+    {
+      "epoch": 180,
+      "train_loss": 1.3169,
+      "val_memory": 0.1429,
+      "val_base": 0.2143,
+      "test_memory": 0.2262,
+      "test_base": 0.2083,
+      "elapsed": 59.4
+    },
+    {
+      "epoch": 190,
+      "train_loss": 1.3169,
+      "val_memory": 0.1429,
+      "val_base": 0.2143,
+      "test_memory": 0.2262,
+      "test_base": 0.2083,
+      "elapsed": 60.2
+    },
+    {
+      "epoch": 200,
+      "train_loss": 1.3169,
+      "val_memory": 0.1429,
+      "val_base": 0.2143,
+      "test_memory": 0.2262,
+      "test_base": 0.2083,
+      "elapsed": 60.6
+    }
+  ],
+  "notes": [
+    "Real 16k CortexLMv2 (33.69M) frozen; only gated memory bank + low-rank readout trained.",
+    "Part A: synthetic >256 key-value carry with real Gutenberg filler; unseen books/names/objects/template; answer-token pool shared across splits.",
+    "Part B: held-out natural-text early-fact tasks from 6 unseen books; early real sentence A contains one shared-pool place word, 250-token real filler puts A outside last-256, query asks for the earlier place.",
+    "lm_truncated sees last 256 tokens of full stream (no A); lm_note sees early sentence + query; memory_state sees chunks [A,B,C] with learned state.",
+    "Answer-token vocabulary is shared/trained (low-rank vocab readout cannot generalize to unseen output tokens); generic query template; not a general semantic/QA claim."
+  ]
+}

@@ -83,9 +83,18 @@ site: `docs/` (GitHub Pages-ready; publish from `main` → `/docs`).
   the retention guard (val NLL +0.0118 / +0.0303); accepted 20-step replay-heavy run val NLL delta **−0.0005**,
   held-out test top-1 **.4306→.4306**, gold mean log-prob **−5.9219→−5.8593** (+0.0626); adapter saved
   `runs/metal_16k/pointer_teacher_lora.pt`. Honest scope: modest consolidation signal, no top-1 gain yet.
+- **Real 16k cortex test of the learned memory state: NEGATIVE / NOT TRANSFERRED** (`working_memory_real_cortex.py`,
+  `working_memory_real_cortex_results.json`, `runs/metal_16k/memory_state_16k.pt`): ported the gated bank to the
+  frozen 33.69M 16k CortexLMv2 (857,244 params, fast/full wrapper diff 0.0). Synthetic >256 carry training stalled
+  (train loss ~1.317 vs chance 1.386; test **.2262** vs no-state **.2083**, n=168). On held-out natural-text
+  early-fact tasks (6 unseen books, 60 tasks, real early sentence + 250-token real filler with candidate tokens
+  filtered out): LM last-256 **.4667**, LM external-note **.4000**, learned memory state **.1833**. So the 8k
+  synthetic carry success did **not** transfer to the real 16k cortex/natural text; working memory + general
+  semantics remain unfinished.
 - **Working memory status**: explicit parameter-free buffer + learned pointer readout + token-span pointer + 8k
-  learned memory-state prototype exist; architecture priority 4 **~50–55%** (consolidation ~50–60%, still short of
-  general >256 language modeling). Corrected 10× general cloze remains null (`158/280`, p=1.0).
+  learned memory-state prototype exist, but the 16k state transfer failed; architecture priority 4 **~45–50%**
+  (consolidation ~50–60%, still short of general >256 language modeling). Corrected 10× general cloze remains null
+  (`158/280`, p=1.0).
 
 ---
 
@@ -663,7 +672,14 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    −1; sample-weighting added; held-out test at 1.0 ceiling both rounds (no measured gain; honest negative). Pointer
    teacher→last-2-layer rank-16 LoRA (`working_memory_consolidation.py`, 98,304 params): two long runs rejected by
    retention guard (+.0118/+ .0303 val NLL); replay-heavy 20-step run accepted (val NLL delta **−.0005**, test top-1
-   .4306→.4306, gold logprob −5.9219→−5.8593, +.0626), adapter `runs/metal_16k/pointer_teacher_lora.pt`. 157 tests OK.
+   .4306→.4306, gold logprob −5.9219→−5.8593, +.0626), adapter `runs/metal_16k/pointer_teacher_lora.pt`.
+   **Real 16k cortex test (NEGATIVE / not transferred)**: `working_memory_real_cortex.py` ported the gated memory bank
+   to frozen 33.69M 16k CortexLMv2 (857,244 params; fast/full wrapper diff 0.0). >256 synthetic carry training
+   stalled (train loss ~1.317 vs chance 1.386; test .2262 vs baseline .2083, n=168). Held-out natural-text early-fact
+   tasks (60 tasks, 6 unseen books, real early sentence + 250-token real filler with candidate tokens removed from
+   filler): LM truncated **.4667**, LM external-note **.4000**, learned state **.1833**. The 8k synthetic carry
+   success did not transfer to the real 16k cortex or natural text; next step is fixing the state/write/readout
+   bottleneck and evaluation at 16k before claiming general semantics. 158 tests OK.
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage

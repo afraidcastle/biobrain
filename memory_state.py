@@ -84,7 +84,7 @@ class GatedMemoryTokenBank(nn.Module):
         g = torch.sigmoid(self.gate(r)).unsqueeze(-1)
         return g * state + (1.0 - g) * cand
 
-    def pool_tokens(self, token_emb):
+    def pool_tokens(self, token_emb, mask=None):
         """Learned attention pooling over token embeddings: (B,T,d) -> (B,d)."""
         if token_emb.dim() == 2:
             token_emb = token_emb.unsqueeze(0)
@@ -92,10 +92,12 @@ class GatedMemoryTokenBank(nn.Module):
         scores = self.pool_query(token_emb).squeeze(-1)
         if T <= self.pool_pos.numel():
             scores = scores + self.pool_pos[:T].unsqueeze(0)
+        if mask is not None:
+            scores = scores.masked_fill(~mask.bool(), -1e9)
         w = torch.softmax(scores, dim=1)
         return (w.unsqueeze(-1) * token_emb).sum(dim=1)
 
-    def update_tokens(self, state, token_emb):
+    def update_tokens(self, state, token_emb, mask=None):
         """Write token embeddings (B,T,d) or (T,d) into gated state.
 
         Direct content path: pooled embedding -> per-slot gain/bias, mixed by
@@ -106,7 +108,7 @@ class GatedMemoryTokenBank(nn.Module):
             token_emb = token_emb.unsqueeze(0)
         if state.dim() == 2:
             state = state.unsqueeze(0)
-        summary = self.pool_tokens(token_emb)
+        summary = self.pool_tokens(token_emb, mask=mask)
         cand = summary.unsqueeze(1) * self.slot_gain.unsqueeze(0) + self.slot_bias.unsqueeze(0)
         g = torch.sigmoid(self.write_gate(summary)).unsqueeze(-1)
         return g * state + (1.0 - g) * cand
