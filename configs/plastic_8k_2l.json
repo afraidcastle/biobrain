@@ -1,0 +1,291 @@
+{
+ "schema": "plastic_8k_2l_config_v1",
+ "note": "documentation mirror of the constants in plastic_8k_2l.py; code is authoritative",
+ "card": "t_247094ac",
+ "parent_card": "t_b68d52d0",
+ "model": {
+  "arch": "2-layer 8k CortexLM (d384/2 layers/6 heads/ctx 256/vocab 8192/learned pos/LayerNorm/GELU/tied emb); exact CortexLM init skeleton",
+  "n_layers": 2,
+  "d_model": 384,
+  "n_heads": 6,
+  "d_ff_plain": 1536,
+  "d_ff_match": 2049,
+  "params": {
+   "2l-p0": 6786816,
+   "2l-p0b": 7574784,
+   "2l-p1": 7574800,
+   "2l-p2": 7574800,
+   "2l-p1-replace": 6590216,
+   "2l-p2-replace": 6590216
+  },
+  "from_scratch": true,
+  "no_checkpoint_init": true
+ },
+ "layouts": {
+  "fill": {
+   "plastic_layers": [
+    0,
+    1
+   ],
+   "desc": "attn->plastic->attn->plastic (side-path after both blocks)"
+  },
+  "replace": {
+   "replace_blocks": [
+    1
+   ],
+   "desc": "block 1 attention sublayer replaced by the plastic block (attn->plastic)"
+  }
+ },
+ "arms": {
+  "2l-p0": {
+   "layout": "plain",
+   "kind": "none",
+   "d_ff": 1536,
+   "plastic_layers": [],
+   "replace_blocks": [],
+   "params": 6786816,
+   "flops_per_token": 13764096,
+   "desc": "plain 2-layer 8k cortex baseline (d_ff 1536)"
+  },
+  "2l-p0b": {
+   "layout": "plain",
+   "kind": "none",
+   "d_ff": 2049,
+   "plastic_layers": [],
+   "replace_blocks": [],
+   "params": 7574784,
+   "flops_per_token": 15340032,
+   "desc": "parameter-matched plain baseline (d_ff 2049; -16 params vs 2l-p1/p2)"
+  },
+  "2l-p1": {
+   "layout": "fill",
+   "kind": "bio",
+   "d_ff": 1536,
+   "plastic_layers": [
+    0,
+    1
+   ],
+   "replace_blocks": [],
+   "params": 7574800,
+   "flops_per_token": 16254464,
+   "desc": "excitatory glutamatergic plastic side-path after BOTH blocks (attn->plastic->attn->plastic; parent bio FastWeightLayer math)"
+  },
+  "2l-p2": {
+   "layout": "fill",
+   "kind": "generic",
+   "d_ff": 1536,
+   "plastic_layers": [
+    0,
+    1
+   ],
+   "replace_blocks": [],
+   "params": 7574800,
+   "flops_per_token": 15926784,
+   "desc": "generic fast-weight ablation, identical fill layout/dims/params"
+  },
+  "2l-p1-replace": {
+   "layout": "replace",
+   "kind": "bio",
+   "d_ff": 1536,
+   "plastic_layers": [
+    1
+   ],
+   "replace_blocks": [
+    1
+   ],
+   "params": 6590216,
+   "flops_per_token": 13632256,
+   "desc": "bio plastic block REPLACES the attention sublayer of block 1 (attn->plastic; MLPs+residuals kept; <= 2l-p0 params)"
+  },
+  "2l-p2-replace": {
+   "layout": "replace",
+   "kind": "generic",
+   "d_ff": 1536,
+   "plastic_layers": [
+    1
+   ],
+   "replace_blocks": [
+    1
+   ],
+   "params": 6590216,
+   "flops_per_token": 13468416,
+   "desc": "generic fast-weight ablation of 2l-p1-replace (same layout/params)"
+  }
+ },
+ "flops_per_token": {
+  "2l-p0": 13764096,
+  "2l-p0b": 15340032,
+  "2l-p1": 16254464,
+  "2l-p2": 15926784,
+  "2l-p1-replace": 13632256,
+  "2l-p2-replace": 13468416
+ },
+ "plastic": {
+  "heads": 4,
+  "dk": 64,
+  "dv": 64,
+  "kwta": 32,
+  "math": "unchanged plastic_8k.FastWeightLayer (bio) / generic (p2)"
+ },
+ "default_budget": "fast",
+ "budgets": {
+  "fast": {
+   "steps": 300,
+   "warmup": 30,
+   "val_every": 0,
+   "ckpt_every": 1000,
+   "log_every": 25,
+   "tokens_total": 1228800,
+   "budget": "fast",
+   "tokens_per_step": 4096,
+   "seed": 20261224,
+   "tokens_per_param_2l_p1": 0.162,
+   "tokens_per_param_2l_p0": 0.181,
+   "evidence_label": "FAST 2-min plumbing/mechanism smoke pilot ONLY (~1.23M tokens = 0.16-0.18 tok/param, far below Chinchilla ~140M for 7.57M) \u2014 NOT semantic evidence; do not interpret accuracy/nulls as evidence. A positive/interesting signal => re-run with --budget full."
+  },
+  "full": {
+   "steps": 34179,
+   "warmup": 500,
+   "val_every": 2000,
+   "ckpt_every": 1000,
+   "log_every": 25,
+   "tokens_total": 139997184,
+   "budget": "full",
+   "tokens_per_step": 4096,
+   "seed": 20261224,
+   "tokens_per_param_2l_p1": 18.482,
+   "tokens_per_param_2l_p0": 20.628,
+   "evidence_label": "SINGLE-SEED PILOT at the pre-registered ~140M-token budget (18.5 tok/param for 7.57M): any positive is PILOT_POSITIVE_PENDING_REPLICATION and must replicate at seed 20261225 before any claim; honest negative accepted."
+  }
+ },
+ "fast_train_limit_s": 120.0,
+ "data": {
+  "plan": "frozen parent literal masked-recall episodes (episodes.npz) \u2014 100% literal; no paraphrase/abstract mixture",
+  "ep_beta": 1.0,
+  "sentinel_id": 93,
+  "ntp_slots": 8,
+  "ep_slots": 2,
+  "ep_len": 1024,
+  "windows_episodes_prefix_of_parent_plan": true,
+  "leakage": "runs/plastic_8k_2l/leakage_2l.json (0 hits both budget prefixes)"
+ },
+ "primary_comparisons": [
+  [
+   "2l-p1",
+   "2l-p0"
+  ],
+  [
+   "2l-p1",
+   "2l-p2"
+  ],
+  [
+   "2l-p1-replace",
+   "2l-p0"
+  ],
+  [
+   "2l-p1-replace",
+   "2l-p2-replace"
+  ],
+  [
+   "2l-p2",
+   "2l-p0"
+  ],
+  [
+   "2l-p0b",
+   "2l-p0"
+  ]
+ ],
+ "harm_families": [
+  "cloze_open",
+  "cloze_mc",
+  "recall_near"
+ ],
+ "plugs": {
+  "2l-p1": [
+   "gateoff",
+   "gate1",
+   "stateoff",
+   "randomwrite"
+  ],
+  "2l-p1-replace": [
+   "gateoff",
+   "gate1",
+   "stateoff",
+   "randomwrite"
+  ],
+  "2l-p2": [
+   "stateoff",
+   "randomwrite"
+  ],
+  "2l-p2-replace": [
+   "stateoff",
+   "randomwrite"
+  ]
+ },
+ "gate_diagnostics": {
+  "open_min": 0.05,
+  "saturated_max": 0.95,
+  "p0_near_floor": 0.05,
+  "classes": [
+   "ENGAGED_WITH_STATE_USE",
+   "NOT_ENGAGED_GATES_CLOSED",
+   "GATES_SATURATED_NO_SELECTIVITY",
+   "ENGAGED_NO_GAIN_CAPACITY_OR_UNDERPOWERED",
+   "INSUFFICIENT_EVIDENCE_NO_PLUGS",
+   "GENERIC_ABLATION_NO_BIOLOGICAL_GATE"
+  ]
+ },
+ "dev_ruler": {
+  "schema": "general_semantics_8k_dev_v1",
+  "tasks_sha256": "013f9f75d411f01fb5218759ef5675bc351937d7bbd8359751aa841fc98c408c",
+  "n_tasks": 696,
+  "families": {
+   "cloze_open": 174,
+   "cloze_mc": 174,
+   "recall_far": 232,
+   "recall_near": 87,
+   "lm_block": 29
+  },
+  "primary_family": "recall_far",
+  "v2_task_file_opened": false
+ },
+ "local_smoke_step_times": {
+  "2l-p0": {
+   "steady_step_s": 0.0587,
+   "peak_vram_mb": 404.2,
+   "tokens_per_s": 69807.9,
+   "estimated_fast_train_s": 17.6
+  },
+  "2l-p0b": {
+   "steady_step_s": 0.057,
+   "peak_vram_mb": 428.2,
+   "tokens_per_s": 71797.9,
+   "estimated_fast_train_s": 17.1
+  },
+  "2l-p1": {
+   "steady_step_s": 0.3258,
+   "peak_vram_mb": 685.7,
+   "tokens_per_s": 12574.1,
+   "estimated_fast_train_s": 97.7
+  },
+  "2l-p2": {
+   "steady_step_s": 0.2564,
+   "peak_vram_mb": 595.3,
+   "tokens_per_s": 15976.8,
+   "estimated_fast_train_s": 76.9
+  },
+  "2l-p1-replace": {
+   "steady_step_s": 0.182,
+   "peak_vram_mb": 478.6,
+   "tokens_per_s": 22504.7,
+   "estimated_fast_train_s": 54.6
+  },
+  "2l-p2-replace": {
+   "steady_step_s": 0.1442,
+   "peak_vram_mb": 445.6,
+   "tokens_per_s": 28414.2,
+   "estimated_fast_train_s": 43.2
+  }
+ },
+ "seed": 20261224
+}

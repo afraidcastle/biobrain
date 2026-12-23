@@ -1253,6 +1253,74 @@ no full-budget local training.**
   resumable every 1,000 steps). Suite v2 stays blind; frozen 16k v1 is the later confirmation
   ruler.
 
+### 2-layer minimal-cortex 8k plastic pilot — fast 2-min default smoke mode + full 140M option (card `t_247094ac`) — local build/tests/smoke + fast run done; full budget NOT run
+
+`plastic_8k_2l.py` (`leakage`/`train`/`val`/`eval`/`summarize`/`smoke`/`sanity`/`layout`),
+protocol addendum `plastic_8k_2l_protocol.md`, runbook `PLASTIC_2L_RUNBOOK.md`, one-shot
+resumable runner `rental_plastic_2l_run.sh`, bundle builder `build_plastic_2l_bundle.py`,
+config mirror `configs/plastic_8k_2l.json`, bundle `dist/plastic_8k_2l.tgz` (76.1 MB, 53
+files, sha `ba847bda…`) + `dist/plastic_8k_2l_manifest.json` (parent `dist/plastic_8k.tgz`
+untouched, sha `c3e6ae34…`), tests `tests/test_plastic_8k_2l.py` (20 tests). Built on the
+frozen parent module `plastic_8k.py` (unchanged primitives; the committed parent module also
+carries the sibling ext card's optional `ep_streams` argument; parent 16 tests still pass).
+Gitignored evidence under `runs/plastic_8k_2l/` (`smoke/`, `sanity.json`, `leakage_2l.json`,
+`fast/`). **No rental spend; no remote push; frozen 8k dev ruler v1 and v1/v2 books/tasks
+untouched; v2 task file never opened.**
+
+- **Role / model**: cheap **minimal-cortex** mechanism & iteration harness — 8k `CortexLM`
+  shrunk to **2 layers** (d_model 384, 6 heads, d_ff 1536, ctx 256, vocab 8192, learned pos,
+  tied embeddings, exact `CortexLM` skeleton init) to prototype the integrated plastic
+  mechanism faster and with fewer attention shortcuts. **Not evidence about scaling** — never
+  compare absolute numbers with the 6-layer 280M-token runs. Placement fix (2 layouts):
+  **fill** = plastic side-path after BOTH blocks (`attn→plastic→attn→plastic`, parent
+  `FastWeightLayer` bio math / generic ablation); **replace** = block 1's attention sublayer
+  replaced by the plastic block (`attn→plastic`, MLPs+residuals kept). 6 arms: `2l-p0`
+  6,786,816; `2l-p0b` 7,574,784 (d_ff 2049, param-matched to ±16); `2l-p1` bio fill 7,574,800
+  (+787,984); `2l-p2` generic fill 7,574,800; `2l-p1-replace` bio 6,590,216 (+393,992,
+  fewer than `2l-p0`); `2l-p2-replace` generic 6,590,216. Same data (frozen parent windows +
+  **literal-only** masked-recall episodes — no paraphrase/abstract mixture, identical per
+  arm), 8k tokenizer, seed 20261224, loss/AdamW/clip/bf16 rules; 16-token shingle audit
+  0 hits for both budget prefixes (fast 0/2,400 windows + 0/600 episodes; full 0/273,432 +
+  0/68,358; 0 boundary violations).
+- **Budgets** (`--budget fast|full`, default `fast`): **fast** = 300 × 4,096 = **1,228,800
+  tokens** (0.16–0.18 tok/param; warmup 30), fixed from the measured 4-step GPU smoke so the
+  slowest arm trains in ≤ 120 s on the local RTX 3050 (`2l-p1` 0.326 s/step; plain arms
+  0.057–0.059 s/step — plastic Python/kernel-launch overhead dominates, so the budget is 300
+  steps, not 1,000–2,000). Labelled **plumbing/mechanism smoke pilot ONLY — far below
+  Chinchilla (~140M for 7.57M), NOT semantic evidence**; verdict is always
+  `FAST_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE` (scientific verdict reported separately). **full**
+  = 34,179 × 4,096 = **139,997,184 tokens** (~140M = 20.6 tok/param for `2l-p0`, 18.5 for the
+  7.57M fill arms; warmup 500), selectable with `--budget full`; artifacts under
+  `runs/plastic_8k_2l/full/`, resumable checkpoint every 1,000 steps, chunkable locally with
+  `--max-seconds`/`--resume`.
+- **Pre-registered bar** (`plastic_8k_2l_protocol.md`): primary `recall_far` span-exact top-1,
+  Holm m=6 family `{2l-p1−2l-p0, 2l-p1−2l-p2, 2l-p1-replace−2l-p0, 2l-p1-replace−2l-p2-replace,
+  2l-p2−2l-p0, 2l-p0b−2l-p0}` (book-cluster + task bootstrap CIs exclude 0, exact McNemar
+  Holm p<.05); no-harm vs `2l-p0` on `cloze_open`/`cloze_mc`/`recall_near` (Holm m=5) and
+  `lm_block` BPB; positive also requires gate diagnostics `ENGAGED_WITH_STATE_USE` (stateoff
+  or gateoff plug-in shows a loss). Gate/openness classes distinguish
+  `NOT_ENGAGED_GATES_CLOSED` (tail gate η<0.05) / `GATES_SATURATED_NO_SELECTIVITY` (>0.95) /
+  `ENGAGED_WITH_STATE_USE` / `ENGAGED_NO_GAIN_CAPACITY_OR_UNDERPOWERED`; floor-aware MDE
+  reported when `2l-p0` is near floor (at p0=0 the normal-approx MDE degenerates; exact
+  McNemar after Holm m=6 needs ≥ 8 net discordant gains with zero losses = 3.45 pp on 232).
+  Verdicts (full): `PILOT_POSITIVE_PENDING_REPLICATION` / `HARM` / `NULL`; single seed
+  20261224, positives need seed 20261225 replication.
+- **Local verification**: 20 CPU tests pass (`tests/test_plastic_8k_2l.py`, 49 s; parent 16
+  pass); tiny 2-layer sanity loss 9.01 → 7.40–7.45 all 6 arms, gate/scale grads non-zero;
+  4-step GPU smoke per arm (RTX 3050 4 GB): steady **0.059 / 0.057 / 0.326 / 0.256 / 0.182 /
+  0.144 s/step**, peak VRAM **404–686 MB** (well under 1 GB); extracted bundle manifest shas,
+  `build_gs_8k_dev.py --check`, 2L 20 tests + parent 16 tests OK.
+- **Fast-mode run done locally (non-evidential)**: train **20.1 / 25.2 / 101.2 / 77.7 / 57.7 /
+  45.9 s** per arm (all ≤ 120 s), val 1.0–3.2 s, frozen-ruler eval 11.6 / 11.1 / 64.6 / 45.8 /
+  39.3 / 29.1 s, 12 plug-in evals; results `plastic_8k_2l_results_fast.{json,md}`: all arms
+  `recall_far` 0/232 (floor), `cloze_mc` 21–26 %, `cloze_open`/`recall_near` 0 %, `lm_block`
+  BPB 2.619–2.631, val NLL 6.695–6.725; gates open (tail mean η ≈ 0.286–0.290, slow gate
+  ≈ 0.276, ‖S‖ non-zero) but plug-in diffs ≈ 0 → `ENGAGED_NO_GAIN_CAPACITY_OR_UNDERPOWERED`
+  — expected for a 1.23M-token smoke, not semantic evidence. **Full 140M-token runs NOT
+  executed locally; rental pending** (`PLASTIC_2L_RUNBOOK.md`: unpack
+  `dist/plastic_8k_2l.tgz`, `bash rental_plastic_2l_run.sh`; ≈ 1.5–2.2 h ≈ US$0.8–2.0 on a
+  4090, cap 3 h; local chunked full run ≈ 9.7 h).
+
 ### Meta-learning pilot — episodic first-order MAML readout head (card `t_ee4b5ba4`) — honest negative
 
 `meta_learning_pilot.py` (results `meta_learning_pilot_results.json` + `.md`, protocol
@@ -1690,6 +1758,7 @@ Key files: `corpus_v2.py`, `tokenize_v2.py`, `train_cortex.py` (`configs/`), `be
 `plastic_8k_arch.py` / `build_plastic_8k_arch_bundle.py` / `rental_plastic_arch_run.sh` / `PLASTIC_ARCH_RUNBOOK.md` / `plastic_8k_arch_protocol.md` (8k plastic pilot architecture-reform extension: attention→plastic replacement in blocks 1&4, window-32 attention-minimal backbone + plastic after every block, generic fast-weight ablations; rental bundle),
 `plastic_8k_async.py` / `plastic_8k_audit.py` / `build_plastic_async_bundle.py` / `rental_plastic_async_run.sh` / `PLASTIC_ASYNC_RUNBOOK.md` / `plastic_8k_async_protocol.md` (8k plastic pilot addendum: chunk-commit C=64 async/delayed plasticity vs exact sync control, chunkwise-parallel validation, VRAM/CUDA-async audit; rental bundle),
 `plastic_8k_ext.py` / `episodes_8k_ext.py` / `build_gs_8k_dev_v2.py` / `build_plastic_ext_bundle.py` / `rental_plastic_ext_run.sh` / `PLASTIC_EXT_RUNBOOK.md` / `plastic_8k_ext_protocol.md` (8k plastic pilot episode/objective-reform extension: paraphrased + abstract role-binding + random episodes, `p1_mixed` vs parent `p1_literal_only` ablation, frozen 8k development ruler v2 with `recall_para` / `recall_role`; rental bundle),
+`plastic_8k_2l.py` / `build_plastic_2l_bundle.py` / `rental_plastic_2l_run.sh` / `PLASTIC_2L_RUNBOOK.md` / `plastic_8k_2l_protocol.md` (2-layer minimal-cortex 8k plastic pilot: 6.79M–7.57M model, fill/replace placements, fast 2-min default smoke budget + full 140M option, gate/openness diagnostics; rental bundle),
 `cortex_v2.py`, `migrate_cortex.py`, `lora_sleep.py`, `verifier.py`, `tasks_v1.py`, `think_eval.py`,
 `live.py`, `confidence.py`, `chat.py`, `RENTAL_RUNBOOK.md`, `lab_log.jsonl`, `lab_state.json`.
 See `bio-brain-project` skill for module map, invariants and hard-won gotchas.
