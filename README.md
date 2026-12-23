@@ -732,6 +732,53 @@ from frozen v1 A/B and from the six reserved v2 replication templates (v2 never 
   no-regression. v2 replication was not run (v1 bar not cleared). Remaining lever is answer generation /
   readout and capacity, not prompt-format robustness: bare open 4/144 with MC oracle 86.1%.
 
+### Open-vocab copy-and-verify reranker (card `t_193af5d9`) — modest positive open readout gain, mechanism = LM × word-type; MC degrades
+
+`open_vocab_reranker.py` (results `open_vocab_reranker_results.json`,
+`open_vocab_reranker_v2_results.json`, protocol `open_vocab_reranker_protocol.md`, artifact
+`runs/metal_16k/open_vocab_reranker/reranker.pt` gitignored, tests
+`tests/test_open_vocab_reranker.py`; 14 tests). Frozen suite v1/v2 untouched (sha verified
+`d427378d…` / `f90ccbea…`); candidate base-LM argmax reproduces all 144 v1 and 432 v2 base
+predictions exactly. Train items: 1,600 natural cloze items mined only from
+`corpus_v2/v2_16k/train.bin` (1,255/248/97 one/two/three-token golds, 1,273 unique golds, 237
+windows; frozen six books disjoint, asserted); cortex frozen (no adapter, retention ΔNLL 0).
+
+- **Candidates/features/reranker**: LM top-3,000, context copies + prompt word spans, train
+  n-gram top-k, train-only 1.5M-row kNN next tokens/continuations (256 neighbours, T=0.1), LM
+  continuation multi-token word spans; 55 features (LM logprob/rank/margin/entropy, train
+  uni/bi/trigram, kNN mass/count/sim/rank/span/frame, context counts, type/suffix/length);
+  MLP 55→64→1 **3,649 params** (+ logistic 56-param ablation), listwise CE, deterministic CPU,
+  epoch selected on train-val. Mean 3,159 candidates/item; candidate-set ceiling v1 span
+  110/144 (76.4%), first-token 138/144 (95.8%); 2–3-token span ceiling **0/30** (first-token
+  28/30) — word-piece fragmentation is the binding candidate-generation wall.
+- **v1 frozen `cloze_open`**: base 4/144 (2.78%), NLL 6.4178; **reranker 11/144 = 7.64%**
+  (Wilson [4.32,13.16]), first-token 11, **NLL 5.7413** (Δ −0.676, book-bootstrap CI
+  [−0.820,−0.521]; 50/50 base mixture NLL 5.875); paired top-1 +4.86pp CI [2.78,6.94]pp;
+  exact McNemar 10 up/3 down **p=0.092**. Logistic 9/144 (6.25%), NLL 5.824. Controls:
+  base-within-candidates 4/144 (NLL 6.412), shuffled 0/144 (10.60), null 0/144 (7.87),
+  wrong-book kNN swap 8/144 (6.081), LOBO 6/144 (6.139), in-store swap 40/144 (27.8%, 3.990;
+  ceiling only). vs wrong-book: top-1 +3 items NS (p=0.51), NLL CI [−0.470,−0.186] excludes 0.
+  Splits: 1-token 11/114 vs base 4/114; 2–3-token 0/30; freq quartiles Q1 0/37, Q2 1/36,
+  Q3 4/36, Q4 6/35. **Secondary `cloze_mc` degrades**: 92/144 vs base 104/144 (3 up/15 down,
+  p=0.0075; logistic 95/144 p=0.049) — reranker overrides strong LM with content-word type
+  prior when all 4 options are valid words.
+- **Ablations (frozen-eval diagnostics)**: `lm_only` 4/144 (NLL 6.454), `type_only` 1/144
+  (7.171), `lm_type` **16/144** (5.649), `no_type` 9/144, `lm_ngram` 9/144, `no_knn` 12/144
+  (5.589), `no_ctx` 12/144 (5.625) → gain is an LM × word-shape/type interaction (~LM × length
+  /suffix calibration), not kNN/context copying; ngram/kNN add little.
+- **Untuned v2 replication** (same reranker/constants, v2 never trained or selected on):
+  primary MLP 18/432 = 4.17% vs base 13/432 = 3.01% (+1.16pp CI [0.23,2.09]pp; McNemar 7 up/2
+  down p=0.180), NLL 5.6738 vs 6.2114 (Δ −0.538 CI [−0.790,−0.285]); logistic 25/432 = 5.79%
+  (+2.78pp CI [0.93,4.63]pp, p=0.0042). Coverage span 230/432 (one-token 211/221, multi
+  19/211), first-token 401/432; reranker multi-span 2/211; MC base 290 vs MLP 235 (p<0.001) /
+  logistic 272 (p=0.057).
+- **Verdict**: v1 rule bar cleared narrowly (CI-excluding-0 top-1 + NLL gain, beats
+  shuffled/null/wrong-book on NLL; top-1 separation from wrong-book NS; exact McNemar vs base
+  p=0.092) and the direction replicates untuned on v2 (primary +1.16pp, logistic +2.78pp, NLL
+  gain). Honest caveats: mechanism is largely LM × word-type calibration; multi-token span
+  coverage caps the family (0/30 v1, 19/211 v2); MC secondary is a consistent negative. Not
+  general semantics; in-store copy remains memorization.
+
 ### Beyond parameter scaling — prioritized non-parameter roadmap (start here)
 Scaling parameters is only one lever; the current evidence points to the following higher-leverage work at the
 same 33.7M size (parameter scaling remains a later controlled rung):
