@@ -187,3 +187,14 @@ confirmation ruler.
   identical episode plan and loss.
 - Single seed, single dose (280M tokens), 8k tier only; the plastic pathway is a research
   prototype and is not wired into chat.
+
+## Addendum (card `t_cd6b1204`) — asynchronous/delayed plasticity variant + chunkwise & VRAM validation
+
+This parent bundle (`dist/plastic_8k.tgz`) and everything above are unchanged. The follow-up
+engineering card adds the **chunk-commit C=64 async/delayed plasticity arm** (`p1_async`) with
+its **exact sync control** (`p1_sync` = parent `p1`), chunkwise-parallel validation and the
+VRAM/CUDA-async audit. Its own pre-registered protocol is `plastic_8k_async_protocol.md`, its
+runbook `PLASTIC_ASYNC_RUNBOOK.md`, its bundle `dist/plastic_8k_async.tgz` (42 files; sha256 in
+`dist/plastic_8k_async_manifest.json`) with one-shot runner `rental_plastic_async_run.sh`; when the parent `p0`/`p1`
+results are present they are reused (expected ≈ 1.3–2 h ≈ US$0.7–1.8, cap 2.25 h ≈ $2;
+standalone ≈ 2.5–3.5 h, cap 4 h ≈ $3.6). Do not edit this parent protocol after seeing results.

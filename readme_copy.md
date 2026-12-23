@@ -1052,6 +1052,130 @@ pathways pilot: train backbone + plastic pathway **jointly from random init** at
   download results JSON/MD, evals, val, train logs, optional checkpoints). Suite v2 stays
   blind; frozen 16k v1 is the later 16k confirmation ruler.
 
+### 8k plastic pilot addendum — async/delayed plasticity (chunk-commit C=64) vs exact sync control + chunkwise-parallel & VRAM/CUDA-async validation (card `t_cd6b1204`) — bundle built & smoke-tested; rental execution pending
+
+`plastic_8k_async.py` (subcommands `smoke`/`sanity`/`bench`/`train`/`val`/`eval`/`summarize`),
+`plastic_8k_audit.py` (VRAM / CUDA-async audit check script), protocol addendum
+`plastic_8k_async_protocol.md`, runbook `PLASTIC_ASYNC_RUNBOOK.md`, one-shot runner
+`rental_plastic_async_run.sh`, bundle builder `build_plastic_async_bundle.py`, config mirror
+`configs/plastic_8k_async.json`, bundle `dist/plastic_8k_async.tgz` (76.0 MB, 42 files, sha
+`14c33e45…`) + `dist/plastic_8k_async_manifest.json` (parent `dist/plastic_8k.tgz` untouched,
+sha `c3e6ae34…`), tests `tests/test_plastic_8k_async.py` (20 tests). Gitignored evidence under
+`runs/plastic_8k_async/` (`smoke/`, `sanity.json`, `audit.json`, `bench.json`). **v2 task file
+never opened; no rental spend; no full-budget local training; suite v2 untouched.**
+
+- **Arms** (same 8k backbone, data, 280.0M-token schedule, seed 20261224, frozen 8k dev ruler;
+  both arms are the parent `p1` architecture/params (14,658,832; +787,984) with bit-identical
+  init, differing only in read/write timing): `p1_sync` = exact sync control (= parent `p1`,
+  immediate per-token writes; outputs/states/stats bit-identical to parent
+  `FastWeightLayer`/`PlasticLM`; a completed parent `p1` checkpoint is reused when present);
+  `p1_async` = **chunk-commit C=64** delayed plasticity — reads at every token use the fast and
+  slow weight matrices + normalisers committed at the previous 64-token sub-chunk boundary
+  (read staleness `t % 64 + 1` tokens: mean 32.5, max 64), writes commit at each sub-chunk
+  boundary with the same λ-decay recurrence as sync (boundary states equal sync to float32
+  rounding; deterministic single grid, no races/atomics). Short streams (<64 tokens, zero
+  start state) give a zero plastic read by construction. Eval-time plugs on `p1_async`:
+  `gateoff/gate1/stateoff/randomwrite`.
+- **Pre-registered bar** (`plastic_8k_async_protocol.md`): primary endpoint `recall_far`
+  span-exact top-1, Holm m=2 over `p1_async−p1_sync` and `p1_async−p0`; `p1_async` is justified
+  iff it **beats or matches `p1_sync`** — superiority (cluster + task CI excluding 0, Holm
+  McNemar p<.05) or non-inferiority (cluster CI lower bound > −5.0 pp and NLL/token cluster-CI
+  upper bound < +0.10) — and does **no harm vs sync** on cloze_open/cloze_mc/recall_near
+  top-1 or lm_block BPB; verdicts `ASYNC_JUSTIFIED_SUPERIOR` / `ASYNC_JUSTIFIED_NONINFERIOR` /
+  `ASYNC_NULL_OR_WORSE` (honest negative; sync stays the default unless async is superior —
+  no compute advantage was measured). Single seed; positives need seed 20261225 replication.
+- **Chunkwise-parallel validation**: the parent already has the chunkwise form (inter-chunk
+  state carry + intra-chunk masked decay-weighted matmuls, per-token gates/decays); verified
+  rather than duplicated. Against slow token-by-token float64 references at real layer dims
+  (4 heads, d_k=d_v=64, T=256): max abs diff **< 1e-5** on reads and weight matrices for p1
+  sync, p1 chunk-commit (incl. partial sub-chunk T=100 and carried state) and p2 generic;
+  normalisers (scale 15–67) < 1e-5 relative; parallel-vs-sequential gradients < 1e-4. Benchmark
+  (`bench.json`, RTX 3050, B=8/T=256): p1 layer forward **15.7 ms vs 816 ms sequential (52×;
+  131k vs 2.5k tok/s)**, fwd+bwd 55.5 ms vs 4.64 s (84×); p2 forward 10.6 ms vs 578 ms (54×),
+  fwd+bwd 39.0 ms vs 2.14 s (55×); async chunk-commit fwd+bwd 1.0× sync in isolation but the
+  full 8k step is ~1.7× slower (0.78–0.82 s vs 0.47 s per 4,096 tokens on the 4 GB card).
+- **VRAM / CUDA-async audit** (`audit.json`): forward+backward of a full step with stats off =
+  **0 host syncs** (no item/tolist/numpy/cpu/float, no device→host copy, no cuda.synchronize),
+  independent of T=64/128/256; inner training loop stats-free (log steps only; stats-on = 26
+  float()/chunk = 13 per layer); every forward tensor on GPU, fp32 plastic math, 0 float64,
+  largest tensor = tied-head logits (B·T·V), no V×V; plastic state fp32 on GPU (B=1 262,240 B;
+  B=8 2,097,920 B; 1,048,960 B/layer); AdamW moments fp32 on GPU (117.3 MB); decay buffers
+  preallocated (345,868 B, stable across chunks); peak `torch.cuda.max_memory_allocated`
+  **1,035.6 MB** for a full step; H2D 49,152 B/step; only non_blocking copies are pinned→device
+  in `PinnedBatchPrefetcher`, bit-identical to the sync copy and 2-step training-equivalent
+  (0 unpinned); checkpoint/resume exact (loss/param diff 0.0, config round-trips
+  `plastic_async`/`plastic_async_chunk`).
+- **Local verification**: 20 new CPU/GPU tests (both plastic modules: 36 tests pass, full suite
+  keeps passing); tiny sanity (d=64, 2 layers, 40 steps) loss decreases for `p1_sync`
+  9.011→7.447 and `p1_async` 9.012→7.417 with non-zero gate gradients and lag stats logged;
+  2-step GPU smoke per arm: `p1_sync` losses [17.63838, 16.07142] (identical to parent p1
+  smoke), steady 0.47 s/step, peak 1.01 GB; `p1_async` [17.63824, 16.07525], steady
+  0.78–0.82 s/step, peak 0.87 GB; extracted-bundle `build_gs_8k_dev.py --check` (696 tasks,
+  sha `013f9f75d411…`) + 36 tests pass inside the tgz; tiny-model train/val/eval/plug pipeline
+  exercised end-to-end on the full 696-task ruler.
+- **Status**: **no results yet** — the `p1_async` 280M-token run (plus `p1_sync`/`p0` when the
+  parent run is not present) requires the rented 24 GB GPU (`PLASTIC_ASYNC_RUNBOOK.md`: upload
+  `dist/plastic_8k_async.tgz`, `bash rental_plastic_async_run.sh`; ≈ 1.3–2 h ≈ US$0.7–1.8 with
+  parent `p0`/`p1` results reused, suggested cap 2.25 h ≈ $2; standalone ≈ 2.5–3.5 h ≈
+  US$1.3–3.2, cap 4 h ≈ $3.6; resumable every 1,000 steps).
+
+### 8k plastic pilot extension — architecture-reform variants: attention→plastic replacement / attention-minimal window-32 backbone + generic ablations (card `t_aba6bdfd`) — bundle built & smoke-tested; rental execution pending
+
+`plastic_8k_arch.py` (subcommands `train`/`val`/`eval`/`summarize`/`smoke`/`sanity`/`layout`),
+protocol addendum `plastic_8k_arch_protocol.md`, runbook `PLASTIC_ARCH_RUNBOOK.md`, one-shot
+runner `rental_plastic_arch_run.sh`, bundle builder `build_plastic_8k_arch_bundle.py`, config
+mirror `configs/plastic_8k_arch.json`, bundle `dist/plastic_8k_arch.tgz` (76.0 MB, 42 files, sha
+`cc3fc64b…`) + `dist/plastic_8k_arch_manifest.json` (parent `dist/plastic_8k.tgz` untouched, sha
+`c3e6ae34…`), tests `tests/test_plastic_8k_arch.py` (18 tests). Parent module `plastic_8k.py`,
+the core plastic block math and the frozen 8k dev ruler v1 are unchanged (bundle carries the
+frozen parent files, verified against the parent manifest). Gitignored evidence under
+`runs/plastic_8k_arch/` (`smoke/`, `sanity.json`). **v2 task file never opened; no rental spend;
+no full-budget local training.**
+
+- **Question / 3 pre-registered structural variants (4 new runs)**, all at the parent p1/p2
+  parameter envelope **14,657,296–14,658,864 (±0.02 % of 14,658,832)**; `d_ff` solved per layout
+  (iso-parameter, not iso-width): `p1_hybrid_replace` (V1 bio) — the attention sublayer of
+  **blocks 1 & 4** (the parent p1 side-path placement) is removed and replaced by the unchanged
+  bio `FastWeightLayer` in the attention slot (4/6 full-attention blocks; attention params
+  −33.3 % = −1,181,184; attention bilinear FLOPs/token 0.79M vs 1.18M), MLPs + residuals kept
+  in all 6 blocks, d_ff 1792, **14,657,296** params; `p1_attn_min` (V2 bio) — causal
+  **local-window-32** attention in all 6 blocks (identical params; keys attended 30.06 vs 128.5,
+  attention bilinear −76 %) plus a bio plastic layer **after every block** (6 layers, 2,363,952
+  params) so the plastic state is the only long-range channel, d_ff 1194, **14,658,864** params
+  (iso-parameter and attention-light, *not* total-FLOP-light: 32.12M vs 30.26M FLOPs/token at
+  T=256; `recall_near` 120–220 tokens is no longer attention-reachable); `p2_hybrid_replace`,
+  `p2_attn_min` (V3 generic ablations) — same layouts/dims/params with the parent p2 generic
+  fast-weight block (separates architecture from biology). Comparators stay the parent arms
+  p0/p0b/p1/p2; same 8k tokenizer, frozen windows/episodes, 68,359×4,096 = 279,998,464 tokens,
+  seed 20261224, frozen 8k dev ruler (696 tasks, sha `013f9f75d411…`), plugs bio
+  `{gateoff,gate1,stateoff,randomwrite}` / generic `{stateoff,randomwrite}`. Exact skeleton-init
+  identity with `CortexLM(d_ff)`, plastic init stream identical to `plastic_8k.PlasticLM`, and
+  bio/generic counterparts share identical initial weights.
+- **Pre-registered bar** (`plastic_8k_arch_protocol.md`): primary endpoint `recall_far` top-1;
+  Holm m=4 family {V1−p0b, V1−V3_hyb, V2−p0b, V2−V3_amin}; a bio arm clears iff gain vs **p0b**
+  AND vs its generic counterpart (book-cluster + task bootstrap CI exclude 0, Holm McNemar
+  p<.05) + no harm vs p0b on cloze_open/cloze_mc/recall_near top-1 (Holm m=4) and lm_block BPB
+  + mechanism (learned > `@stateoff` and `@gateoff`); verdicts `ARCH_POSITIVE_PENDING_REPLICATION`
+  / `HARM` / `NULL`; single seed (positives need seed 20261225 replication); honest negative
+  accepted.
+- **Local verification**: 18 new CPU tests pass (analytic params == built models; exact
+  `CortexLM(d_ff)` skeleton init; plastic init stream == `plastic_8k.PlasticLM`; window-mask
+  semantics; hybrid structure + gateoff == MLP-only reference; arch forward == parent when the
+  reform is off; cfg/checkpoint round-trip; tiny train step with non-zero gate grads; tiny
+  streaming eval on all 5 families; tiny sanity; synthetic summarize POSITIVE/NULL/HARM; parent
+  module untouched; config mirror), parent 16 tests still pass, full suite keeps passing; tiny
+  sanity (d 64, 6 layers, 40 steps) loss 9.02 → 7.33–7.37 for all 4 arms; 4-step GPU smoke on
+  RTX 3050 4 GB: finite losses, peak VRAM 891–1,678 MB, steady **0.568 / 0.471 / 1.688 / 1.443 s**
+  per 4,096-token step (hybrid bio/generic, attn-min bio/generic) vs parent p0 0.11 / p1 0.38 /
+  p2 0.33 → FLOPs/token 30.80M / 30.48M / 32.12M / 31.14M; extracted bundle `build_gs_8k_dev.py
+  --check` + 34 tests pass, frozen parent files match the parent bundle manifest.
+- **Status**: **no results yet** — parent comparators (skipped when already complete) + 4 arch
+  runs need the rented 24 GB GPU (`PLASTIC_ARCH_RUNBOOK.md`: upload `dist/plastic_8k_arch.tgz`,
+  `bash rental_plastic_arch_run.sh`; parent ≈ 2–3.5 h + arch ≈ 6.5–11 h → one-shot ≈ 9.5–14.5 h
+  ≈ US$5–13, suggested one-shot cap 14 h; Stage A = parent + V1 hybrid pair ≈ 4–6.5 h cap 6.5 h
+  ≈ US$3–6; resumable every 1,000 steps). Suite v2 stays blind; frozen 16k v1 is the later 16k
+  confirmation ruler.
+
 ### Meta-learning pilot — episodic first-order MAML readout head (card `t_ee4b5ba4`) — honest negative
 
 `meta_learning_pilot.py` (results `meta_learning_pilot_results.json` + `.md`, protocol
@@ -1486,6 +1610,8 @@ Key files: `corpus_v2.py`, `tokenize_v2.py`, `train_cortex.py` (`configs/`), `be
 `benchmark_audit.py` / `leakage_audit.py` / `stats_conventions.py` (+ `.md`) (read-only benchmark audit & controls hardening),
 `pathways_16k.py` / `build_pathways_bundle.py` / `rental_pathways_run.sh` / `PATHWAYS_RUNBOOK.md` / `pathways_16k_protocol.md` (integrated pathways pilot: matched baseline, objective/data shift, pointer-copy decoder, RETRO-lite; rental bundle),
 `plastic_8k.py` / `build_gs_8k_dev.py` / `build_plastic_bundle.py` / `rental_plastic_run.sh` / `PLASTIC_RUNBOOK.md` / `plastic_8k_protocol.md` (8k from-scratch plastic-pathway pilot: excitatory glutamatergic fast-weight block vs plain baseline vs param-matched baseline vs generic fast-weight ablation; frozen 8k dev ruler; rental bundle),
+`plastic_8k_arch.py` / `build_plastic_8k_arch_bundle.py` / `rental_plastic_arch_run.sh` / `PLASTIC_ARCH_RUNBOOK.md` / `plastic_8k_arch_protocol.md` (8k plastic pilot architecture-reform extension: attention→plastic replacement in blocks 1&4, window-32 attention-minimal backbone + plastic after every block, generic fast-weight ablations; rental bundle),
+`plastic_8k_async.py` / `plastic_8k_audit.py` / `build_plastic_async_bundle.py` / `rental_plastic_async_run.sh` / `PLASTIC_ASYNC_RUNBOOK.md` / `plastic_8k_async_protocol.md` (8k plastic pilot addendum: chunk-commit C=64 async/delayed plasticity vs exact sync control, chunkwise-parallel validation, VRAM/CUDA-async audit; rental bundle),
 `cortex_v2.py`, `migrate_cortex.py`, `lora_sleep.py`, `verifier.py`, `tasks_v1.py`, `think_eval.py`,
 `live.py`, `confidence.py`, `chat.py`, `RENTAL_RUNBOOK.md`, `lab_log.jsonl`, `lab_state.json`.
 See `bio-brain-project` skill for module map, invariants and hard-won gotchas.
