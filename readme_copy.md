@@ -594,6 +594,44 @@ and rebuilt by 4 `--stage build-store` calls, ~3 min GPU total).
   + instruction formats), #2 33.7M representation/capacity (12.5% MC residue, median rank 91),
   #3 retrieval (not binding in-store; empty out-of-store by design)**.
 
+### Retrieval-conditioned readout that generalises across unseen contexts (card `t_60cbbe85`) — honest NULL
+
+`retrieval_readout.py` (results `retrieval_readout_results.json` + `.md`, protocol
+`retrieval_readout_protocol.md`, tests `tests/test_retrieval_readout.py`; artifact
+`cortex_v2/session/retrieval_store_16k.pt`, gitignored, rebuild with `--stage store`) tests whether a
+large-store probability-space kNN readout over a **train-only** context datastore can beat the frozen
+16k GELU cortex on contexts **not in the store** (six unseen books).
+
+- **Mechanism**: 1,517,568-row datastore = frozen-cortex hidden states at 6,144 blocks of
+  `corpus_v2/v2_16k/train.bin` only (values = observed next token; eval books never enter), top-1024
+  cosine neighbours, `p_mix = (1-λ) p_base + λ p_knn`, `cos` vs whitened (`white`) keys, temperature
+  × static-λ grid + L2 logistic gate (12 features) fitted on held-out `val.bin` halves only. Selected:
+  `white`, T=0.1, λ=0.05. No cortex weight/adapter modified (retention ΔNLL 0.0 by construction);
+  checkpoint + suite shas unchanged, base recompute matches frozen baseline (acc mismatches 0,
+  max NLL diff 1e-6).
+- **Frozen suite — no unseen-context top-1 gain**: `cloze_mc` **104/144 = 72.2%** flat for white
+  static/gate (0 flips); `cos` keys give 106/144 (+2 flips, McNemar p=0.5, paired CI [0.0, 0.0278]);
+  `cloze_open` **4/144 = 2.78%** flat; `paraphrase` 0/144. Mean NLL/token shift vs base is small
+  (6.418 → 6.362, CI [−0.111, −0.002]) but **outlier-driven** (per-task median *worsens* +0.026;
+  37/144 tasks improve) and **not content-specific**: null-uniform memory matches it within CI
+  (dNLL vs null −0.034, CI [−0.108, +0.043]; vs shuffled −0.085, CI [−0.146, −0.026]).
+  Shuffled-target NLL is worse (+0.029, CI excludes 0).
+- **Held-out val.bin diagnostic (in-distribution, 2,496 check positions)**: base 3.3543 → gate
+  3.3371 NLL/token (Δ +0.0172, CI [0.0055, 0.0315]; static Δ CI [0.0058, 0.0270]); shuffled 3.390 /
+  null 3.389 (both worse → content-specific on val), but accuracy is flat/slightly down
+  (dacc −0.0008) and the content-word gold slice (n=325, base NLL 6.093) is not significant
+  (Δ +0.019, CI [−0.006, 0.052]).
+- **Oracle ceiling (frozen SDR store of the six books, 865,754 rows, K=64, T=0.05)**:
+  in-store MC **99.31%** (143/144), open first-token 77.8% / span 70.1% at λ=0.5 (90.3% first-token at
+  λ=1.0), NLL 1.48; **LOBO (wrong book)** MC 74.3% at λ=0.1 (+3 flips, McNemar p=0.25, NLL CI
+  includes 0), open flat at base 2.78%; **shuffled** MC 72.2%, open 0.69%.
+- **Verdict**: honest negative — no material unseen-context top-1 or content-specific NLL gain; the
+  in-store 99.3% remains memorisation. What would move the needle: candidate-level learned readout
+  trained on train-stream cloze, or paraphrase/instruction robustness (see follow-up cards
+  `t_b8f3e58b`, `t_193af5d9`); scale/integration stay gated on those.
+- Files: `retrieval_readout.py`, `retrieval_readout_protocol.md`, `retrieval_readout_results.json`,
+  `retrieval_readout_results.md`, `tests/test_retrieval_readout.py` (21 tests).
+
 ### Beyond parameter scaling — prioritized non-parameter roadmap (start here)
 Scaling parameters is only one lever; the current evidence points to the following higher-leverage work at the
 same 33.7M size (parameter scaling remains a later controlled rung):
