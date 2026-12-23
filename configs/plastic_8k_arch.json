@@ -1,0 +1,504 @@
+{
+ "schema": "plastic_8k_arch_config_v1",
+ "note": "documentation mirror of the module constants in plastic_8k_arch.py (and the frozen parent constants in plastic_8k.py); code constants are authoritative",
+ "card": "t_aba6bdfd",
+ "parent_card": "t_b68d52d0",
+ "param_budget": 14658832,
+ "layouts": {
+  "hybrid_replace": {
+   "variant": "V1/V3",
+   "replace_blocks": [
+    1,
+    4
+   ],
+   "d_ff": 1792,
+   "note": "attention sublayer (ln1/qkv/proj) of blocks 1 & 4 replaced by the parent FastWeightLayer (bio or generic) in the attention slot; MLPs+residuals kept; blocks 0,2,3,5 exact CortexBlock; d_ff solved for the 14,658,832 envelope"
+  },
+  "attn_min": {
+   "variant": "V2/V3",
+   "window": 32,
+   "d_ff": 1194,
+   "plastic_layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "note": "causal local-window-32 attention in all 6 blocks (identical params) + FastWeightLayer side-path after every block (only long-range channel); d_ff solved for the 14,658,832 envelope"
+  }
+ },
+ "arms": {
+  "p1_hybrid_replace": {
+   "variant": "V1",
+   "layout": "hybrid_replace",
+   "kind": "bio",
+   "d_ff": 1792,
+   "replace_blocks": [
+    1,
+    4
+   ],
+   "window": 0,
+   "plastic_layers": [
+    1,
+    4
+   ],
+   "params": 14657296,
+   "desc": "V1 bio: attention sublayer of blocks 1 & 4 replaced by the excitatory glutamatergic fast-weight block (4/6 blocks keep attention), MLPs+residuals kept, d_ff 1792"
+  },
+  "p2_hybrid_replace": {
+   "variant": "V3",
+   "layout": "hybrid_replace",
+   "kind": "generic",
+   "d_ff": 1792,
+   "replace_blocks": [
+    1,
+    4
+   ],
+   "window": 0,
+   "plastic_layers": [
+    1,
+    4
+   ],
+   "params": 14657296,
+   "desc": "V3 generic ablation of V1: same layout/dims/params, generic linear-attention fast-weight block"
+  },
+  "p1_attn_min": {
+   "variant": "V2",
+   "layout": "attn_min",
+   "kind": "bio",
+   "d_ff": 1194,
+   "replace_blocks": [],
+   "window": 32,
+   "plastic_layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "params": 14658864,
+   "desc": "V2 bio: local-window-32 attention in all 6 blocks + bio fast-weight side-path after every block (only long-range channel), d_ff 1194"
+  },
+  "p2_attn_min": {
+   "variant": "V3",
+   "layout": "attn_min",
+   "kind": "generic",
+   "d_ff": 1194,
+   "replace_blocks": [],
+   "window": 32,
+   "plastic_layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "params": 14658864,
+   "desc": "V3 generic ablation of V2: same layout/dims/params, generic linear-attention fast-weight block"
+  }
+ },
+ "params": {
+  "p0": {
+   "total": 13870848,
+   "embedding": 3244800,
+   "attention": 3543552,
+   "mlp": 7082496,
+   "plastic": 0,
+   "n_attn_layers": 6,
+   "n_plastic_layers": 0,
+   "d_ff": 1536,
+   "window": 0,
+   "layout": "plain"
+  },
+  "p0b": {
+   "total": 14644992,
+   "embedding": 3244800,
+   "attention": 3543552,
+   "mlp": 7856640,
+   "plastic": 0,
+   "n_attn_layers": 6,
+   "n_plastic_layers": 0,
+   "d_ff": 1704,
+   "window": 0,
+   "layout": "plain"
+  },
+  "p1": {
+   "total": 14658832,
+   "embedding": 3244800,
+   "attention": 3543552,
+   "mlp": 7082496,
+   "plastic": 787984,
+   "n_attn_layers": 6,
+   "n_plastic_layers": 2,
+   "d_ff": 1536,
+   "window": 0,
+   "layout": "parent_sidepath"
+  },
+  "p2": {
+   "total": 14658832,
+   "embedding": 3244800,
+   "attention": 3543552,
+   "mlp": 7082496,
+   "plastic": 787984,
+   "n_attn_layers": 6,
+   "n_plastic_layers": 2,
+   "d_ff": 1536,
+   "window": 0,
+   "layout": "parent_sidepath"
+  },
+  "p1_hybrid_replace": {
+   "total": 14657296,
+   "embedding": 3244800,
+   "attention": 2362368,
+   "mlp": 8262144,
+   "plastic": 787984,
+   "n_attn_layers": 4,
+   "n_plastic_layers": 2,
+   "d_ff": 1792,
+   "window": 0,
+   "layout": "hybrid_replace"
+  },
+  "p1_attn_min": {
+   "total": 14658864,
+   "embedding": 3244800,
+   "attention": 3543552,
+   "mlp": 5506560,
+   "plastic": 2363952,
+   "n_attn_layers": 6,
+   "n_plastic_layers": 6,
+   "d_ff": 1194,
+   "window": 32,
+   "layout": "attn_min"
+  },
+  "p2_hybrid_replace": {
+   "total": 14657296,
+   "embedding": 3244800,
+   "attention": 2362368,
+   "mlp": 8262144,
+   "plastic": 787984,
+   "n_attn_layers": 4,
+   "n_plastic_layers": 2,
+   "d_ff": 1792,
+   "window": 0,
+   "layout": "hybrid_replace"
+  },
+  "p2_attn_min": {
+   "total": 14658864,
+   "embedding": 3244800,
+   "attention": 3543552,
+   "mlp": 5506560,
+   "plastic": 2363952,
+   "n_attn_layers": 6,
+   "n_plastic_layers": 6,
+   "d_ff": 1194,
+   "window": 32,
+   "layout": "attn_min"
+  }
+ },
+ "flops_per_token": {
+  "p0": 28709376,
+  "p0b": 30257664,
+  "p1": 31199744,
+  "p2": 30872064,
+  "p1_hybrid_replace": 30804992,
+  "p1_attn_min": 32121408,
+  "p2_hybrid_replace": 30477312,
+  "p2_attn_min": 31138368
+ },
+ "flops_per_token_detail": {
+  "p0": {
+   "total": 28709376,
+   "lm_head": 6291456,
+   "attn_proj": 7077888,
+   "attn_bilinear": 1184256,
+   "mlp": 14155776,
+   "plastic_proj": 0,
+   "plastic_read": 0,
+   "plastic_state": 0,
+   "keys_eff": 128.5,
+   "T": 256,
+   "n_attn_layers": 6,
+   "n_plastic_layers": 0,
+   "window": 0
+  },
+  "p0b": {
+   "total": 30257664,
+   "lm_head": 6291456,
+   "attn_proj": 7077888,
+   "attn_bilinear": 1184256,
+   "mlp": 15704064,
+   "plastic_proj": 0,
+   "plastic_read": 0,
+   "plastic_state": 0,
+   "keys_eff": 128.5,
+   "T": 256,
+   "n_attn_layers": 6,
+   "n_plastic_layers": 0,
+   "window": 0
+  },
+  "p1": {
+   "total": 31199744,
+   "lm_head": 6291456,
+   "attn_proj": 7077888,
+   "attn_bilinear": 1184256,
+   "mlp": 14155776,
+   "plastic_proj": 1572864,
+   "plastic_read": 786432,
+   "plastic_state": 131072,
+   "keys_eff": 128.5,
+   "T": 256,
+   "n_attn_layers": 6,
+   "n_plastic_layers": 2,
+   "window": 0
+  },
+  "p2": {
+   "total": 30872064,
+   "lm_head": 6291456,
+   "attn_proj": 7077888,
+   "attn_bilinear": 1184256,
+   "mlp": 14155776,
+   "plastic_proj": 1572864,
+   "plastic_read": 524288,
+   "plastic_state": 65536,
+   "keys_eff": 128.5,
+   "T": 256,
+   "n_attn_layers": 6,
+   "n_plastic_layers": 2,
+   "window": 0
+  },
+  "p1_hybrid_replace": {
+   "total": 30804992,
+   "lm_head": 6291456,
+   "attn_proj": 4718592,
+   "attn_bilinear": 789504,
+   "mlp": 16515072,
+   "plastic_proj": 1572864,
+   "plastic_read": 786432,
+   "plastic_state": 131072,
+   "keys_eff": 128.5,
+   "T": 256,
+   "n_attn_layers": 4,
+   "n_plastic_layers": 2,
+   "window": 0
+  },
+  "p1_attn_min": {
+   "total": 32121408,
+   "lm_head": 6291456,
+   "attn_proj": 7077888,
+   "attn_bilinear": 277056,
+   "mlp": 11003904,
+   "plastic_proj": 4718592,
+   "plastic_read": 2359296,
+   "plastic_state": 393216,
+   "keys_eff": 30.06,
+   "T": 256,
+   "n_attn_layers": 6,
+   "n_plastic_layers": 6,
+   "window": 32
+  },
+  "p2_hybrid_replace": {
+   "total": 30477312,
+   "lm_head": 6291456,
+   "attn_proj": 4718592,
+   "attn_bilinear": 789504,
+   "mlp": 16515072,
+   "plastic_proj": 1572864,
+   "plastic_read": 524288,
+   "plastic_state": 65536,
+   "keys_eff": 128.5,
+   "T": 256,
+   "n_attn_layers": 4,
+   "n_plastic_layers": 2,
+   "window": 0
+  },
+  "p2_attn_min": {
+   "total": 31138368,
+   "lm_head": 6291456,
+   "attn_proj": 7077888,
+   "attn_bilinear": 277056,
+   "mlp": 11003904,
+   "plastic_proj": 4718592,
+   "plastic_read": 1572864,
+   "plastic_state": 196608,
+   "keys_eff": 30.06,
+   "T": 256,
+   "n_attn_layers": 6,
+   "n_plastic_layers": 6,
+   "window": 32
+  }
+ },
+ "parent_arms": [
+  "p0",
+  "p0b",
+  "p1",
+  "p2"
+ ],
+ "arch_arms": [
+  "p1_hybrid_replace",
+  "p2_hybrid_replace",
+  "p1_attn_min",
+  "p2_attn_min"
+ ],
+ "bio_arms": [
+  "p1_hybrid_replace",
+  "p1_attn_min"
+ ],
+ "generic_counterpart": {
+  "p1_hybrid_replace": "p2_hybrid_replace",
+  "p2_hybrid_replace": "p1_hybrid_replace",
+  "p1_attn_min": "p2_attn_min",
+  "p2_attn_min": "p1_attn_min"
+ },
+ "primary_comparisons": [
+  [
+   "p1_hybrid_replace",
+   "p0b"
+  ],
+  [
+   "p1_hybrid_replace",
+   "p2_hybrid_replace"
+  ],
+  [
+   "p1_attn_min",
+   "p0b"
+  ],
+  [
+   "p1_attn_min",
+   "p2_attn_min"
+  ]
+ ],
+ "secondary_opponents": [
+  "p0",
+  "p1",
+  "p2"
+ ],
+ "harm_families": [
+  "cloze_open",
+  "cloze_mc",
+  "recall_near"
+ ],
+ "plugs": {
+  "p1_hybrid_replace": [
+   "gateoff",
+   "gate1",
+   "stateoff",
+   "randomwrite"
+  ],
+  "p2_hybrid_replace": [
+   "stateoff",
+   "randomwrite"
+  ],
+  "p1_attn_min": [
+   "gateoff",
+   "gate1",
+   "stateoff",
+   "randomwrite"
+  ],
+  "p2_attn_min": [
+   "stateoff",
+   "randomwrite"
+  ]
+ },
+ "dose": {
+  "steps": 68359,
+  "ntp_slots": 8,
+  "ep_slots": 2,
+  "tokens_per_step": 4096,
+  "tokens_total": 279998464,
+  "ep_len": 1024,
+  "ep_chunks": 4,
+  "ctx": 256,
+  "seed": 20261224,
+  "data_seed": 20261224,
+  "ep_beta": 1.0
+ },
+ "optim": {
+  "lr": 0.0005,
+  "lr_min": 5e-05,
+  "warmup": 500,
+  "weight_decay": 0.1,
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "grad_clip": 1.0,
+  "ckpt_every": 1000,
+  "val_every": 2000,
+  "val_eval_batches": 30,
+  "val_batch": 32
+ },
+ "episodes": {
+  "sentinel_id": 93,
+  "long_dist": [
+   300,
+   1000
+  ],
+  "short_dist": [
+   8,
+   186
+  ],
+  "q_min": 770
+ },
+ "plastic_core_unchanged": {
+  "heads": 4,
+  "dk": 64,
+  "dv": 64,
+  "kwta": 32,
+  "lam_f": 0.9,
+  "lam_s": 0.99,
+  "lam_tag": 0.995,
+  "gate_a_init": 1.0,
+  "gate_b_init": -1.0,
+  "generic_lam_init": 0.95,
+  "generic_beta_init": 0.5,
+  "norm_eps": 1e-05
+ },
+ "dev_ruler": {
+  "schema": "general_semantics_8k_dev_v1",
+  "tasks_sha256": "013f9f75d411f01fb5218759ef5675bc351937d7bbd8359751aa841fc98c408c",
+  "n_tasks": 696,
+  "families": {
+   "cloze_open": 174,
+   "cloze_mc": 174,
+   "recall_far": 232,
+   "recall_near": 87,
+   "lm_block": 29
+  },
+  "primary_family": "recall_far",
+  "held_out_ids": [
+   3253,
+   45,
+   61262,
+   708,
+   36,
+   1259,
+   78103,
+   78120,
+   223,
+   393,
+   10007,
+   23,
+   78118,
+   145,
+   2147,
+   78075,
+   2465,
+   78091,
+   3296,
+   78047,
+   78053,
+   78032,
+   1257,
+   1661,
+   1023,
+   78025,
+   16328,
+   5122,
+   59892
+  ]
+ }
+}
