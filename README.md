@@ -89,12 +89,19 @@ site: `docs/` (GitHub Pages-ready; publish from `main` → `/docs`).
   (train loss ~1.317 vs chance 1.386; test **.2262** vs no-state **.2083**, n=168). On held-out natural-text
   early-fact tasks (6 unseen books, 60 tasks, real early sentence + 250-token real filler with candidate tokens
   filtered out): LM last-256 **.4667**, LM external-note **.4000**, learned memory state **.1833**. So the 8k
-  synthetic carry success did **not** transfer to the real 16k cortex/natural text; working memory + general
-  semantics remain unfinished.
+  synthetic carry success did **not** transfer via the low-rank state readout to the real 16k cortex/natural text.
+- **True memory-token bank on real 16k cortex: works on carry, no natural-edge yet** (`memory_tokens.py`,
+  `working_memory_memory_token_bank.py`, `working_memory_memory_token_16k_results.json`,
+  `runs/metal_16k/memory_token_bank_16k.pt`): K=8 learned memory vectors written from chunk A are **prepended as
+  embeddings to the query chunk**, so frozen 16k self-attention reads them; **303,744 params**, no vocab readout
+  head. Carry test **.9226** vs query-only **.2202** (n=168; train 1.0, val .7857). Natural-text early-fact
+  (60 tasks): memory tokens **.4667**, LM truncated **.4667**, LM note **.4000**, prior low-rank state **.1833** —
+  a large gain over the prior state readout and it ties the truncated LM baseline, but does **not yet beat** that
+  baseline / show a general natural-text semantic gain.
 - **Working memory status**: explicit parameter-free buffer + learned pointer readout + token-span pointer + 8k
-  learned memory-state prototype exist, but the 16k state transfer failed; architecture priority 4 **~45–50%**
-  (consolidation ~50–60%, still short of general >256 language modeling). Corrected 10× general cloze remains null
-  (`158/280`, p=1.0).
+  learned memory-state prototype + **true 16k memory-token bank** exist; natural-text/general semantic gain is still
+  missing; architecture priority 4 **~50–55%** (consolidation ~50–60%, still short of general >256 language modeling).
+  Corrected 10× general cloze remains null (`158/280`, p=1.0).
 
 ---
 
@@ -680,6 +687,13 @@ same 33.7M size (parameter scaling remains a later controlled rung):
    filler): LM truncated **.4667**, LM external-note **.4000**, learned state **.1833**. The 8k synthetic carry
    success did not transfer to the real 16k cortex or natural text; next step is fixing the state/write/readout
    bottleneck and evaluation at 16k before claiming general semantics. 158 tests OK.
+   **True memory-token bank (follow-up, positive mechanism / neutral natural)**: `memory_tokens.py` writes K=8
+   memory tokens from chunk A and prepends them as embeddings to the query chunk so the frozen 16k self-attention
+   reads them directly (303,744 params, no vocab readout head; tests in `tests/test_memory_token_bank.py`). On the
+   same real-16k synthetic carry test: **.9226** vs query-only **.2202** (n=168; train 1.0, val .7857). On the same
+   held-out natural-text early-fact tasks: memory tokens **.4667**, LM truncated .4667, LM note .4000, prior
+   low-rank state .1833 — big improvement over the failed state readout and ties the truncated baseline, but no
+   natural-text edge yet. 162 tests OK.
 2. **Data & training budget** — more lawful open-access corpora/domains, dedupe, curriculum, longer training/epochs,
    dropout/regularization/LR-batch tuning, RoPE context 512+; current ~11 tokens/param is far below compute-optimal.
 3. **Measurement** — fix the aligned control ceiling (.875 base, target .25–.40), token-exact task coverage

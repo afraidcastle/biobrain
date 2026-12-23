@@ -1,0 +1,272 @@
+{
+  "schema": "working_memory_memory_token_bank_16k_v1",
+  "created_utc": "2026-12-23T02:27:08Z",
+  "elapsed_seconds": 107.25,
+  "device": "cuda",
+  "cortex_checkpoint": "runs\\abl_16k_fullkv_gelu_full\\best.pt",
+  "cortex_params": 33694208,
+  "bank_params": 303744,
+  "bank_path": "runs\\metal_16k\\memory_token_bank_16k.pt",
+  "bank_sha256": "bd745ae4eb269228cebb2128d537393e32156913ce431376efe90d5da1bd253b",
+  "config": {
+    "n_tokens": 8,
+    "rank": 64,
+    "epochs": 80,
+    "epochs_run": 17,
+    "batch": 16,
+    "lr": 0.005,
+    "stopped_early_time_cap": false
+  },
+  "carry_eval": {
+    "train": 1.0,
+    "val": 0.7857,
+    "test": 0.9226,
+    "baseline_query_only_test": 0.2202
+  },
+  "natural_eval": {
+    "lm_truncated": {
+      "n": 60,
+      "top1": 0.4667,
+      "by_book": {
+        "11": {
+          "n": 10,
+          "top1": 0.5
+        },
+        "16": {
+          "n": 10,
+          "top1": 0.5
+        },
+        "35": {
+          "n": 10,
+          "top1": 0.6
+        },
+        "41": {
+          "n": 10,
+          "top1": 0.3
+        },
+        "46": {
+          "n": 10,
+          "top1": 0.8
+        },
+        "55": {
+          "n": 10,
+          "top1": 0.1
+        }
+      }
+    },
+    "lm_note": {
+      "n": 60,
+      "top1": 0.4,
+      "by_book": {
+        "11": {
+          "n": 10,
+          "top1": 0.2
+        },
+        "16": {
+          "n": 10,
+          "top1": 0.6
+        },
+        "35": {
+          "n": 10,
+          "top1": 0.5
+        },
+        "41": {
+          "n": 10,
+          "top1": 0.5
+        },
+        "46": {
+          "n": 10,
+          "top1": 0.5
+        },
+        "55": {
+          "n": 10,
+          "top1": 0.1
+        }
+      }
+    },
+    "memory_tokens": {
+      "n": 60,
+      "top1": 0.4667,
+      "by_book": {
+        "11": {
+          "n": 10,
+          "top1": 0.5
+        },
+        "16": {
+          "n": 10,
+          "top1": 0.3
+        },
+        "35": {
+          "n": 10,
+          "top1": 0.7
+        },
+        "41": {
+          "n": 10,
+          "top1": 0.4
+        },
+        "46": {
+          "n": 10,
+          "top1": 0.6
+        },
+        "55": {
+          "n": 10,
+          "top1": 0.3
+        }
+      }
+    }
+  },
+  "natural_n": 60,
+  "prior_state_readout": {
+    "state_params": 857244,
+    "carry_eval": {
+      "train": {
+        "n": 84,
+        "memory_top1": 0.3929,
+        "baseline_no_state_top1": 0.1548
+      },
+      "val": {
+        "n": 14,
+        "memory_top1": 0.1429,
+        "baseline_no_state_top1": 0.2143
+      },
+      "test": {
+        "n": 168,
+        "memory_top1": 0.2262,
+        "baseline_no_state_top1": 0.2083
+      }
+    },
+    "natural_eval": {
+      "lm_truncated": 0.4667,
+      "lm_note": 0.4,
+      "memory_state": 0.1833
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.6088,
+      "val_top1": 0.2857,
+      "test_top1": 0.2798,
+      "elapsed": 28.1
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.1597,
+      "val_top1": 0.5714,
+      "test_top1": 0.8214,
+      "elapsed": 31.5
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0013,
+      "val_top1": 0.8571,
+      "test_top1": 0.869,
+      "elapsed": 35.7
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.0004,
+      "val_top1": 0.8571,
+      "test_top1": 0.8869,
+      "elapsed": 40.0
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.0003,
+      "val_top1": 0.7857,
+      "test_top1": 0.9107,
+      "elapsed": 44.1
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.0002,
+      "val_top1": 0.7857,
+      "test_top1": 0.9167,
+      "elapsed": 48.2
+    },
+    {
+      "epoch": 30,
+      "train_loss": 0.0002,
+      "val_top1": 0.7857,
+      "test_top1": 0.9167,
+      "elapsed": 52.3
+    },
+    {
+      "epoch": 35,
+      "train_loss": 0.0001,
+      "val_top1": 0.7857,
+      "test_top1": 0.9167,
+      "elapsed": 56.4
+    },
+    {
+      "epoch": 40,
+      "train_loss": 0.0001,
+      "val_top1": 0.7857,
+      "test_top1": 0.9167,
+      "elapsed": 60.5
+    },
+    {
+      "epoch": 45,
+      "train_loss": 0.0001,
+      "val_top1": 0.7857,
+      "test_top1": 0.9226,
+      "elapsed": 64.7
+    },
+    {
+      "epoch": 50,
+      "train_loss": 0.0001,
+      "val_top1": 0.7857,
+      "test_top1": 0.9226,
+      "elapsed": 68.9
+    },
+    {
+      "epoch": 55,
+      "train_loss": 0.0001,
+      "val_top1": 0.7857,
+      "test_top1": 0.9226,
+      "elapsed": 73.0
+    },
+    {
+      "epoch": 60,
+      "train_loss": 0.0001,
+      "val_top1": 0.7857,
+      "test_top1": 0.9226,
+      "elapsed": 77.1
+    },
+    {
+      "epoch": 65,
+      "train_loss": 0.0001,
+      "val_top1": 0.7857,
+      "test_top1": 0.9226,
+      "elapsed": 81.2
+    },
+    {
+      "epoch": 70,
+      "train_loss": 0.0,
+      "val_top1": 0.7857,
+      "test_top1": 0.9226,
+      "elapsed": 85.3
+    },
+    {
+      "epoch": 75,
+      "train_loss": 0.0,
+      "val_top1": 0.7857,
+      "test_top1": 0.9226,
+      "elapsed": 89.4
+    },
+    {
+      "epoch": 80,
+      "train_loss": 0.0,
+      "val_top1": 0.7857,
+      "test_top1": 0.9226,
+      "elapsed": 93.4
+    }
+  ],
+  "notes": [
+    "True memory-token bank: K=8 learned vectors written from chunk A are prepended as embeddings to query chunk C so frozen 16k self-attention reads them.",
+    "No vocabulary readout head; frozen 16k tied output head produces candidate logits.",
+    "Chunk B filler is not run through the bank path; it exists so last-256 truncated baseline cannot see A (stream >256).",
+    "Carry and natural tasks share the trained answer-place vocabulary across splits; natural filler is filtered to remove candidate tokens.",
+    "Compare against prior low-rank-state readout result in prior_state_readout and natural baselines."
+  ]
+}
