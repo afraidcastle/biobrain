@@ -1,0 +1,96 @@
+{
+  "schema": "instruction_robustness_train_lora_v1",
+  "created_utc": "2026-12-23T06:36:26Z",
+  "condition": "instr_multi",
+  "elapsed_seconds": 88.01,
+  "device": "cuda",
+  "frozen_tasks_sha256": "d427378d7d3525d5145d4fb91984acab7837e7a4a6f578b94b44c7b19ce0195c",
+  "trace_source": {
+    "train_bin": "corpus_v2/v2_16k/train.bin",
+    "tokens_used": 12000000,
+    "train_bin_sha256": "cb53d2b805dfc7a937180b6688b49ca2139def3ec872d6f46da79ae7f0c47ccb"
+  },
+  "traces": {
+    "condition": "instr_multi",
+    "total": 2400,
+    "kinds": {
+      "instr:T06": 174,
+      "instr:T04": 182,
+      "instr:T10": 174,
+      "instr:T07": 160,
+      "instr:T01": 155,
+      "instr:T03": 170,
+      "instr:T02": 167,
+      "instr:T13": 202,
+      "instr:T12": 173,
+      "instr:T05": 170,
+      "instr:T14": 176,
+      "instr:T08": 172,
+      "instr:T09": 162,
+      "instr:T11": 163
+    }
+  },
+  "lora": {
+    "layers": 2,
+    "rank": 16,
+    "targets": [
+      "qkv",
+      "o_proj"
+    ],
+    "modules": 4,
+    "params": 98304,
+    "steps": 500,
+    "steps_run": 500,
+    "lr": 5e-05,
+    "anchor": 0.1,
+    "replay_weight": 3.0,
+    "replay_ctx": 128,
+    "batch_trace": 12,
+    "batch_replay": 12,
+    "time_cap": 120.0,
+    "stopped_early_time_cap": false,
+    "val_log": [
+      {
+        "step": 100,
+        "val_nll_2048": 3.84376,
+        "delta_vs_base": 0.00778
+      },
+      {
+        "step": 200,
+        "val_nll_2048": 3.8884,
+        "delta_vs_base": 0.05241
+      },
+      {
+        "step": 300,
+        "val_nll_2048": 3.87542,
+        "delta_vs_base": 0.03943
+      },
+      {
+        "step": 400,
+        "val_nll_2048": 3.85988,
+        "delta_vs_base": 0.0239
+      },
+      {
+        "step": 500,
+        "val_nll_2048": 3.85382,
+        "delta_vs_base": 0.01784
+      }
+    ]
+  },
+  "retention_guard": {
+    "val_tokens": 8192,
+    "before_nll": 3.83598,
+    "after_nll": 3.85772,
+    "delta_nll": 0.02174,
+    "tolerance": 0.02,
+    "accepted": false,
+    "rolled_back": true,
+    "metric": "corpus_v2/v2_16k/val.bin first 8192 tokens, fp32 windows (same as eval_ids_own)"
+  },
+  "trace_loss_first": 11.794921875,
+  "trace_loss_last20": 5.9557,
+  "replay_loss_last20": 3.1674,
+  "adapter_path": null,
+  "adapter_sha256": null,
+  "raw_rejected_adapter_path": "runs\\metal_16k\\instruction_robustness\\lora_instr_multi_attempt3_rejected.pt"
+}

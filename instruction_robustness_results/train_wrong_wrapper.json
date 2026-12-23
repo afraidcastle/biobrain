@@ -1,0 +1,86 @@
+{
+  "schema": "instruction_robustness_train_lora_v1",
+  "created_utc": "2026-12-23T06:43:40Z",
+  "condition": "wrong_wrapper",
+  "elapsed_seconds": 129.92,
+  "device": "cuda",
+  "frozen_tasks_sha256": "d427378d7d3525d5145d4fb91984acab7837e7a4a6f578b94b44c7b19ce0195c",
+  "trace_source": {
+    "train_bin": "corpus_v2/v2_16k/train.bin",
+    "tokens_used": 12000000,
+    "train_bin_sha256": "cb53d2b805dfc7a937180b6688b49ca2139def3ec872d6f46da79ae7f0c47ccb"
+  },
+  "traces": {
+    "condition": "wrong_wrapper",
+    "total": 2400,
+    "kinds": {
+      "instr:W01": 614,
+      "instr:W02": 583,
+      "instr:W04": 617,
+      "instr:W03": 586
+    }
+  },
+  "lora": {
+    "layers": 2,
+    "rank": 16,
+    "targets": [
+      "qkv",
+      "o_proj"
+    ],
+    "modules": 4,
+    "params": 98304,
+    "steps": 750,
+    "steps_run": 750,
+    "lr": 5e-05,
+    "anchor": 0.1,
+    "replay_weight": 3.0,
+    "replay_ctx": 128,
+    "batch_trace": 12,
+    "batch_replay": 12,
+    "time_cap": 135.0,
+    "stopped_early_time_cap": false,
+    "val_log": [
+      {
+        "step": 150,
+        "val_nll_2048": 3.88429,
+        "delta_vs_base": 0.04831
+      },
+      {
+        "step": 300,
+        "val_nll_2048": 3.87689,
+        "delta_vs_base": 0.0409
+      },
+      {
+        "step": 450,
+        "val_nll_2048": 3.86065,
+        "delta_vs_base": 0.02466
+      },
+      {
+        "step": 600,
+        "val_nll_2048": 3.85402,
+        "delta_vs_base": 0.01804
+      },
+      {
+        "step": 750,
+        "val_nll_2048": 3.85035,
+        "delta_vs_base": 0.01437
+      }
+    ]
+  },
+  "retention_guard": {
+    "val_tokens": 8192,
+    "before_nll": 3.83598,
+    "after_nll": 3.85418,
+    "delta_nll": 0.0182,
+    "tolerance": 0.02,
+    "accepted": true,
+    "rolled_back": false,
+    "metric": "corpus_v2/v2_16k/val.bin first 8192 tokens, fp32 windows (same as eval_ids_own)"
+  },
+  "trace_loss_first": 11.626953125,
+  "trace_loss_last20": 5.2544,
+  "replay_loss_last20": 3.1462,
+  "adapter_path": "runs\\metal_16k\\instruction_robustness\\lora_wrong_wrapper.pt",
+  "adapter_sha256": "1c8fc84f50ac8422aded2c4dac85d30d6d8b7dd7d6f6e02e52f10b698f1ef310",
+  "raw_rejected_adapter_path": null
+}

@@ -688,6 +688,50 @@ large-store probability-space kNN readout over a **train-only** context datastor
 - Files: `retrieval_readout.py`, `retrieval_readout_protocol.md`, `retrieval_readout_results.json`,
   `retrieval_readout_results.md`, `tests/test_retrieval_readout.py` (21 tests).
 
+### Instruction / paraphrase robustness (card `t_b8f3e58b`) — honest negative on top-1; NLL gains are generic format calibration
+
+`instruction_robustness.py` (results `instruction_robustness_results.json`, per-run JSONs in
+`instruction_robustness_results/`, artifacts `runs/metal_16k/instruction_robustness/`, tests
+`tests/test_instruction_robustness.py`; 15 tests). Frozen suite v1 untouched (sha verified; base rerun
+reproduces k = 0 / 4 / 104 and BPB 1.3507 exactly). Training traces are 1,350 natural cloze items mined
+ONLY from `corpus_v2/v2_16k/train.bin` (1,200 train / 150 held-out items), rendered with **14 train
+templates**, **4 held-out internal-val templates** and **4 wrong-instruction templates** — all distinct
+from frozen v1 A/B and from the six reserved v2 replication templates (v2 never touched).
+
+- **Frozen paraphrase (144) base**: 0/144 span-exact, 0/144 first-token, NLL/token 11.558, A/B agreement
+  1.0; bare prefix without wrapper = 6/144 rows (3/72 items) at NLL 6.537 → **template penalty +5.021 nats**.
+- **Retention-safe delta LoRA** (last-2 blocks `qkv`+`o_proj`, rank 16, 98,304 params, replay 12×128
+  train tokens weight 3.0, L2 anchor 0.1, lr 5e-5, 750 steps, 130 s; val guard 8,192 tokens ≤ +0.02):
+  accepted for `instr_multi` (+0.01798), `shuffled` (+0.01568), `wrong_wrapper` (+0.01820); higher-lr
+  attempts rejected (+0.041 / +0.031 / +0.022) and rolled back. **`instr_multi` frozen paraphrase:
+  0/144 top-1 (span and first-token)**, NLL 11.558→**9.101** (Δ −2.456, CI [−3.064, −2.048]);
+  held-out internal-val NLL 11.401→**8.727** across all 4 unseen templates but still 0/300 top-1;
+  A/B agreement 1.0→0.778 (A and B now emit different *wrong* tokens). It also caused small but
+  CI-excluding-0 no-regression damage: bare `cloze_open` NLL 6.418→6.454 (+0.036 [0.0087, 0.0597]),
+  `lm_block` BPB 1.3507→1.3549 (+0.0042 [0.0024, 0.0064]), MC 104→102 (p=0.5).
+- **Gated instruction-conditioned readout head** (rank-4 low-rank + vocab bias, 83,968 params; applied
+  ONLY when the prompt ends with `Answer:` ids 32,1804,1475,25): **0/144 top-1**, NLL 11.558→**10.835**
+  (Δ −0.723 [−1.015, −0.435]); zero change on bare open/MC/lm_block and val by construction. Shuffled-answer
+  head is also negative on top-1 and improves NLL by −0.527; correct beats shuffled by only 0.196 nats.
+- **Controls / characterisation**: wrong-wrapper-trained LoRA matches correct-instruction LoRA exactly
+  (NLL 9.099 vs 9.101; Δ −2.458 vs −2.456), shuffled-answer LoRA −1.844; evaluating the instruction
+  adapter under semantically *wrong* wrappers gives the same NLL (9.044) as under correct wrappers, and
+  the head likewise (10.800 vs 10.835). No gain is **instruction-selective**: the LM learns a generic
+  "after `Answer:` emit a content word" format/bias calibration, not the instruction meaning.
+- **Few-shot / in-context**: held-out-template demos 0/144, NLL 11.556 (Δ −0.002 NS); template-matched
+  demos 0/144, 11.513 (Δ −0.045 [−0.078, −0.021]) — no in-context format induction at 33.7M.
+- **Template canonicalisation / wrapper removal (explicit cheat baseline)**: parser recovers the bare
+  prefix for 144/144 rows (identical to the frozen bare prompts); scores 6/144 = 4.17% (Wilson
+  [1.92%, 8.79%], NLL 6.537, Δ −5.021 CI [−5.543, −4.310], exact McNemar p=0.031 vs base 0) and equals
+  the base bare-prefix rows. This is wrapper removal, NOT instruction handling; it only quantifies the
+  template penalty.
+- **Verdict**: bar not met by any approach (paraphrase top-1 gain with CI excluding 0 AND NLL gain AND
+  content/instruction-specific vs controls AND no regression AND retention ≤ +0.02). Top-1 (span and
+  first-token) stays 0/144; NLL gains are generic non-instruction-selective calibration matched by the
+  wrong-wrapper control and partially by shuffled answers; LoRA also violates bare-prefix/lm_block
+  no-regression. v2 replication was not run (v1 bar not cleared). Remaining lever is answer generation /
+  readout and capacity, not prompt-format robustness: bare open 4/144 with MC oracle 86.1%.
+
 ### Beyond parameter scaling — prioritized non-parameter roadmap (start here)
 Scaling parameters is only one lever; the current evidence points to the following higher-leverage work at the
 same 33.7M size (parameter scaling remains a later controlled rung):

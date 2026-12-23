@@ -1,0 +1,127 @@
+{
+  "schema": "instruction_robustness_train_head_v1",
+  "created_utc": "2026-12-23T06:47:51Z",
+  "condition": "head_correct",
+  "elapsed_seconds": 34.1,
+  "device": "cuda",
+  "frozen_tasks_sha256": "d427378d7d3525d5145d4fb91984acab7837e7a4a6f578b94b44c7b19ce0195c",
+  "traces": {
+    "source_key": "instr_multi",
+    "total": 2400
+  },
+  "head": {
+    "d": 512,
+    "V": 16384,
+    "rank": 4,
+    "alpha": 8.0,
+    "params": 83968,
+    "steps": 600,
+    "lr": 0.0002,
+    "wd": 0.2,
+    "anchor": 0.05,
+    "best_step": 100,
+    "gating": "applied only when prompt token suffix == Answer: ids (32,1804,1475,25)"
+  },
+  "internal_val_first_token": {
+    "n": 300,
+    "base_nll": 12.4975,
+    "base_top1": 0.0,
+    "best_nll": 11.5796,
+    "best_top1": 0.0
+  },
+  "internal_val_span": {
+    "n": 300,
+    "span_exact_k": 0,
+    "first_token_k": 0,
+    "nll_per_token_mean": 10.551
+  },
+  "val_retention": {
+    "val_windows_with_answer_suffix": 0,
+    "base_nll": 3.83598,
+    "after_nll": 3.83598,
+    "delta_nll": 0.0,
+    "retention_unchanged": true
+  },
+  "history": [
+    {
+      "step": 1,
+      "train_loss": 12.0106,
+      "first_token_nll": 12.4975,
+      "first_token_top1": 0.0
+    },
+    {
+      "step": 50,
+      "train_loss": 11.7714,
+      "first_token_nll": 12.253,
+      "first_token_top1": 0.0
+    },
+    {
+      "step": 100,
+      "train_loss": 9.9091,
+      "first_token_nll": 11.5796,
+      "first_token_top1": 0.0
+    },
+    {
+      "step": 150,
+      "train_loss": 7.2092,
+      "first_token_nll": 11.6127,
+      "first_token_top1": 0.0067
+    },
+    {
+      "step": 200,
+      "train_loss": 6.3397,
+      "first_token_nll": 12.2759,
+      "first_token_top1": 0.0
+    },
+    {
+      "step": 250,
+      "train_loss": 6.8923,
+      "first_token_nll": 12.7538,
+      "first_token_top1": 0.0
+    },
+    {
+      "step": 300,
+      "train_loss": 6.5987,
+      "first_token_nll": 12.9794,
+      "first_token_top1": 0.0
+    },
+    {
+      "step": 350,
+      "train_loss": 6.4462,
+      "first_token_nll": 13.1828,
+      "first_token_top1": 0.0
+    },
+    {
+      "step": 400,
+      "train_loss": 6.629,
+      "first_token_nll": 13.3604,
+      "first_token_top1": 0.0
+    },
+    {
+      "step": 450,
+      "train_loss": 6.4897,
+      "first_token_nll": 13.4565,
+      "first_token_top1": 0.0
+    },
+    {
+      "step": 500,
+      "train_loss": 6.2781,
+      "first_token_nll": 13.5327,
+      "first_token_top1": 0.0
+    },
+    {
+      "step": 550,
+      "train_loss": 6.4296,
+      "first_token_nll": 13.5794,
+      "first_token_top1": 0.0
+    },
+    {
+      "step": 600,
+      "train_loss": 6.3649,
+      "first_token_nll": 13.6734,
+      "first_token_top1": 0.0
+    }
+  ],
+  "head_path": "runs\\metal_16k\\instruction_robustness\\head_correct.pt",
+  "head_sha256": "957cff4664dff123607cf59fabe6795ca2885de13dd9389571299ec076d52b03"
+}
