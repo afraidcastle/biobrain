@@ -1,0 +1,35 @@
+{
+ "created_utc": "2026-12-23T16:00:50Z",
+ "condition": "c0_ntp",
+ "val_nll": 3.605146,
+ "val_top1": 0.34009,
+ "base_val_nll": 3.619612,
+ "delta_val_nll": -0.014466,
+ "tolerance": 0.02,
+ "accepted": true,
+ "rolled_back": false,
+ "n_tokens": 1474560,
+ "elapsed_s": 2.2,
+ "train": {
+  "step": 9120,
+  "target_steps": 9120,
+  "tokens_seen": 37355520,
+  "train_seconds": 328.35,
+  "tok_per_s": 113767.0,
+  "n_backbone_params": 33694208,
+  "n_added_params": 0
+ },
+ "provenance": {
+  "checkpoint_sha256": null,
+  "sleep_lora_sha256": null,
+  "val_bin_sha256": "722e29646d77227c4d473a7e3a0a03d442b98fc48d7dc2e290a6b0a0014cba29",
+  "val_eval_batches": 30,
+  "val_batch": 192,
+  "val_chunk": 48,
+  "val_ctx": 256,
+  "n_starts": 5760,
+  "condition_ckpt_sha256": "55899e1465e4343c403c3f0a1941cb7d55c34fd6a2bef3e372d04f3530359a1e",
+  "device": "cuda",
+  "amp": true
+ }
+}
