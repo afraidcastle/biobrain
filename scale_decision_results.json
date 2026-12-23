@@ -1,0 +1,623 @@
+{
+ "schema": "scale_decision_gs_v12",
+ "card": "t_a1f7848d",
+ "decision": "do_not_scale",
+ "decision_rule": "A scale or context axis is justified only if BOTH hold: (1) gate met - at least one mechanism card clears the frozen GS v1 pre-registered bar (book-bootstrap 95% CI for paired top-1 gain excludes 0, NLL/token gain CI excludes 0, content-specific vs matched controls, retention delta val NLL <= +0.02); and (2) that mechanism's error analysis attributes the binding residual bottleneck to the axis it would buy (prompts/context beyond 256 tokens for context length; oracle-context-wrong residue for capacity; unique-token / data slope for data tokens; a non-noise val BPB decline for longer training). A falling BPB, a Chinchilla token deficit, or oracle MC headroom alone does not satisfy (2).",
+ "scope": "33.69M 16k cortex (runs/abl_16k_fullkv_gelu_full/best.pt) on frozen general-semantics suites v1 (444 tasks) and v2 (1,176 tasks)",
+ "gate": {
+  "mechanism_cards_checked": 5,
+  "cleared_v1_bar": [
+   "t_193af5d9"
+  ],
+  "honest_negative": [
+   "t_60cbbe85",
+   "t_b8f3e58b",
+   "t_ee4b5ba4",
+   "t_a61c83cc"
+  ],
+  "any_cleared": true,
+  "cleared_cards_unlocking_a_scale_axis": [],
+  "gate_met_for_scaling": false,
+  "ledger": [
+   {
+    "card": "t_60cbbe85",
+    "commit": "f4fa7de",
+    "artifact": "retrieval_readout_results.json",
+    "mechanism": "train-only 1.5M-row context datastore kNN readout (cos/white keys, val-fitted logistic gate)",
+    "bar_cleared": false,
+    "bar_criteria": {
+     "unseen_context_top1_gain_ci": false,
+     "unseen_context_nll_gain_ci": true,
+     "content_specific_acc": false,
+     "content_specific_nll": false,
+     "retention": true
+    },
+    "primary": {
+     "cloze_mc_acc": 0.7222,
+     "cloze_open_acc": 0.0278,
+     "base_nll_per_token": 6.41776,
+     "train_store_static_nll_per_token": 6.36203,
+     "train_store_static_dnll_ci": [
+      -0.1111,
+      -0.0021
+     ]
+    },
+    "controls": {
+     "in_store_mc_acc_lam0.5": 0.9931,
+     "in_store_open_first_token_lam0.5": 0.7778,
+     "lobo_mc_acc_lam0.1": 0.7431,
+     "shuffled_mc_acc_lam0.5": 0.7222
+    },
+    "verdict": "null_or_negative_no_content_specific_gain",
+    "scale_signal": "none - no unseen-context top-1 or content-specific gain; the in-store ceiling is a readout datapoint, not a capacity/context result"
+   },
+   {
+    "card": "t_b8f3e58b",
+    "commit": "e796800",
+    "artifact": "instruction_robustness_results.json",
+    "mechanism": "retention-safe multi-template delta LoRA, gated readout head, few-shot, wrapper-removal cheat baseline",
+    "bar_cleared": false,
+    "bar_criteria": {
+     "head_correct": false,
+     "head_shuffled": false,
+     "instr_multi": false,
+     "shuffled_lora": false,
+     "wrong_wrapper_lora": false
+    },
+    "primary": {
+     "paraphrase_base_span_k": 0,
+     "paraphrase_base_nll": 11.5577,
+     "paraphrase_instr_multi_span_k": 0,
+     "paraphrase_instr_multi_nll": 9.1013,
+     "wrong_wrapper_lora_paraphrase_nll": 9.0994,
+     "shuffled_lora_paraphrase_nll": 9.7137
+    },
+    "controls": {
+     "instruction_selective_vs_wrong_wrapper": false,
+     "wrong_wrapper_lora_paraphrase_span_k": 0
+    },
+    "verdict": "below_bar_nll_gain_without_top1_gain",
+    "scale_signal": "none - paraphrase top-1 stays 0/144 in every condition; NLL shift is matched by wrong-wrapper and shuffled controls (generic format calibration)"
+   },
+   {
+    "card": "t_193af5d9",
+    "commit": "8e8f5d0",
+    "artifact": "open_vocab_reranker_results.json",
+    "mechanism": "open-vocab copy-and-verify candidate reranker (55 features; MLP 3,649 params + logistic 56), cortex frozen",
+    "bar_cleared": true,
+    "bar_criteria": {
+     "top1_ci_excludes_0": true,
+     "nll_ci_excludes_0_improvement": true,
+     "content_specific_vs_controls": true,
+     "separation_from_wrong_book_top1_sig": false,
+     "separation_from_wrong_book_nll_sig": true
+    },
+    "primary": {
+     "base_within_candidates_k": 4,
+     "reranker_open_k": 11,
+     "reranker_open_acc": 0.0764,
+     "top1_gain_pp": 4.86,
+     "top1_gain_ci_pp": [
+      2.78,
+      6.94
+     ],
+     "top1_mcnemar_vs_base_p": 0.0923,
+     "nll_delta_vs_base": -0.6764,
+     "nll_delta_ci": [
+      -0.8198,
+      -0.5214
+     ]
+    },
+    "controls": {
+     "shuffled_features_k": 0,
+     "null_untrained_k": 0,
+     "wrong_book_k": 8,
+     "lobo_k": 6,
+     "in_store_k": 40
+    },
+    "candidate_ceiling": {
+     "n": 144,
+     "span_exact_covered": 110,
+     "span_exact_ceiling_acc": 0.7639,
+     "first_token_covered": 138,
+     "one_token": {
+      "n": 114,
+      "span_covered": 110,
+      "first_covered": 110
+     },
+     "multi_token": {
+      "n": 30,
+      "span_covered": 0,
+      "first_covered": 28
+     }
+    },
+    "ablations_k": {
+     "lm_only": 4,
+     "lm_type": 16,
+     "lm_ngram": 9,
+     "no_type": 9,
+     "no_knn": 12,
+     "type_only": 1,
+     "no_ctx": 12
+    },
+    "secondary_mc": {
+     "base_k": 104,
+     "reranker_k": 92,
+     "mcnemar_p": 0.0075
+    },
+    "v2_untuned_replication": {
+     "base_within_candidates_k": 12,
+     "reranker_open_k": 18,
+     "top1_gain_pp": 1.16,
+     "top1_gain_ci_pp": [
+      0.23,
+      2.09
+     ],
+     "nll_delta_ci": [
+      -0.7896,
+      -0.2845
+     ],
+     "mc_base_k": 290,
+     "mc_reranker_k": 235,
+     "multi_token_span_ceiling": "19/211"
+    },
+    "scale_signal": "readout only - mechanism is LM x word-type calibration; gain is 1-token only (11/114 vs 4/114 v1, multi-token span 0/30); does not implicate context length, capacity or data tokens"
+   },
+   {
+    "card": "t_ee4b5ba4",
+    "commit": "15ec568",
+    "artifact": "meta_learning_pilot_results.json",
+    "mechanism": "episodic first-order MAML readout head (262,656 params) on train-only natural cloze episodes",
+    "bar_cleared": false,
+    "bar_criteria": {
+     "open_top1_ci_excl_0": true,
+     "open_nll_ci_excl_0": false,
+     "content_specific_vs_shuffled": false,
+     "content_specific_vs_wrong": true,
+     "content_specific_vs_blank": true,
+     "retention_ok": true,
+     "retention_val_delta_nll": 0.0,
+     "all": false
+    },
+    "primary": {
+     "base_open_k": 4,
+     "base_open_nll": 6.4178,
+     "meta_open_k": 8,
+     "meta_open_nll": 6.2797,
+     "static_open_k": 11,
+     "shuffled_support_open_k": 9,
+     "mc_base_k": 104,
+     "mc_meta_k": 95
+    },
+    "controls": {
+     "shuffled_support_open_nll": 6.2621,
+     "static_open_nll": 5.964
+    },
+    "verdict": "honest_negative_not_cleared",
+    "scale_signal": "none - honest negative; matched by shuffled support and beaten by the static same-head control; MC regresses"
+   },
+   {
+    "card": "t_a61c83cc",
+    "commit": "1c9fa12",
+    "artifact": "data_supervision_pilots_results.json",
+    "mechanism": "retention-guarded fine-tunes on 4.096M train-only tokens: (A) next-2/next-4 tied-embedding MTP heads; (B) GPT-2-124M top-32 soft distillation",
+    "bar_cleared": false,
+    "bar_criteria": {
+     "arm_a": {
+      "open_top1_ci_excl_0": false,
+      "open_nll_ci_excl_0": false,
+      "retention_ok": true,
+      "retention_delta_val_nll": 0.006385,
+      "nll_better_than_ft_ntp": true,
+      "nll_better_than_ft_ntp_short": true,
+      "all": false
+     },
+     "arm_b": {
+      "open_top1_ci_excl_0": false,
+      "open_nll_ci_excl_0": false,
+      "retention_ok": true,
+      "retention_delta_val_nll": 0.007466,
+      "nll_better_than_ft_ntp": true,
+      "nll_better_than_ft_distill_shuffled": false,
+      "nll_better_than_ft_distill_blank": false,
+      "all": false
+     }
+    },
+    "primary": {
+     "base_open_k": 4,
+     "base_open_nll": 6.4178,
+     "ft_ntp_open_k": 2,
+     "ft_ntp_open_nll": 6.4334,
+     "ft_mtp_open_k": 2,
+     "ft_mtp_open_nll": 6.3814,
+     "ft_distill_open_k": 2,
+     "ft_distill_open_nll": 6.3004
+    },
+    "training": {
+     "tokens": 4096000,
+     "steps": 1000,
+     "local_tok_per_s": {
+      "ft_ntp": 26317.9,
+      "ft_ntp_short": 26355.7,
+      "ft_mtp": 18107.9,
+      "ft_distill": 18879.9,
+      "ft_distill_shuffled": 18856.0,
+      "ft_distill_blank": 18976.1
+     },
+     "train_seconds": {
+      "ft_ntp": 155.64,
+      "ft_ntp_short": 136.45,
+      "ft_mtp": 226.2,
+      "ft_distill": 216.95,
+      "ft_distill_shuffled": 217.22,
+      "ft_distill_blank": 215.85
+     }
+    },
+    "verdict": {
+     "arm_a_mtp": "honest_negative_not_cleared",
+     "arm_b_distill": "honest_negative_not_cleared",
+     "any_bar_cleared": false
+    },
+    "scale_signal": "weak negative at 4.096M tokens (1.1% of the base budget, lr capped by retention guard): no data/supervision slope at this budget; does not rule on a full-budget data axis"
+   }
+  ]
+ },
+ "context_length": {
+  "ctx": 256,
+  "v1": {
+   "cloze_open": {
+    "n": 144,
+    "min": 20,
+    "median": 27.0,
+    "p95": 124,
+    "max": 169,
+    "n_over_ctx": 0
+   },
+   "cloze_mc": {
+    "n": 144,
+    "min": 20,
+    "median": 27.0,
+    "p95": 124,
+    "max": 169,
+    "n_over_ctx": 0
+   },
+   "paraphrase": {
+    "n": 144,
+    "min": 48,
+    "median": 57.0,
+    "p95": 160,
+    "max": 176,
+    "n_over_ctx": 0
+   },
+   "lm_block": {
+    "n": 12,
+    "n_tokens_each": [
+     1024
+    ],
+    "scored_windows_at_ctx": 48
+   }
+  },
+  "v2": {
+   "cloze_open": {
+    "n": 432,
+    "min": 20,
+    "median": 28.0,
+    "p95": 84,
+    "max": 162,
+    "n_over_ctx": 0
+   },
+   "cloze_mc": {
+    "n": 432,
+    "min": 20,
+    "median": 28.0,
+    "p95": 84,
+    "max": 162,
+    "n_over_ctx": 0
+   },
+   "paraphrase": {
+    "n": 288,
+    "min": 43,
+    "median": 54.0,
+    "p95": 114,
+    "max": 155,
+    "n_over_ctx": 0
+   },
+   "lm_block": {
+    "n": 24,
+    "n_tokens_each": [
+     1024
+    ],
+    "scored_windows_at_ctx": 96
+   }
+  },
+  "v1_prompt_tasks": 432,
+  "v2_prompt_tasks": 1152,
+  "prompts_over_ctx_v1": 0,
+  "prompts_over_ctx_v2": 0,
+  "prompt_tasks_total": 1584,
+  "v1_max_prompt_tokens": 176,
+  "v2_max_prompt_tokens": 162,
+  "tasks_whose_logits_change_at_ctx_512": 0,
+  "lm_block_tasks_whose_windows_change_at_ctx_512": 36,
+  "reading": "Every cloze/paraphrase prompt fits the 256-token cortex context (v1 max 176, v2 max 162); 0/1584 frozen prompt tasks would receive a single different logit from ctx 512+. Only the lm_block family (12 v1 + 24 v2 tasks, 1024-token blocks scored as 4x256 windows, the BPB/retention metric) would be re-segmented."
+ },
+ "capacity": {
+  "model": {
+   "params": 33694208,
+   "d_model": 512,
+   "n_layers": 8,
+   "n_heads": 8,
+   "ctx": 256,
+   "vocab_size": 16384,
+   "checkpoint": "runs/abl_16k_fullkv_gelu_full/best.pt",
+   "checkpoint_sha256": "9ccb5a81e314582152def9ac11abdd6d3d719d9ac2f2a2698d720cd0d9b578c8"
+  },
+  "v1": {
+   "open_k": 4,
+   "open_n": 144,
+   "open_acc": 0.0278,
+   "open_nll_per_token": 6.4178,
+   "mc_k": 104,
+   "mc_n": 144,
+   "mc_acc": 0.7222,
+   "oracle_mc_k": 124,
+   "oracle_mc_valid_n": 144,
+   "oracle_mc_acc": 0.8611,
+   "oracle_mc_headroom_pp": 13.89,
+   "base_wrong_k": 40,
+   "oracle_context_wrong_k": 18,
+   "oracle_context_wrong_frac": 0.125,
+   "context_supply_gap_k": 22,
+   "oracle_flipped_down_k": 2,
+   "paraphrase_span_k": 0,
+   "paraphrase_nll": 11.5577,
+   "lm_block_bpb": 1.3507,
+   "representation_or_ambiguity_k": 18,
+   "representation_or_ambiguity_frac": 0.125
+  },
+  "v2": {
+   "open_k": 13,
+   "open_n": 432,
+   "open_acc": 0.0301,
+   "open_nll_per_token": 6.2114,
+   "mc_k": 290,
+   "mc_n": 432,
+   "mc_acc": 0.6713,
+   "oracle_mc_k": 346,
+   "oracle_mc_valid_n": 430,
+   "oracle_mc_acc": 0.8047,
+   "oracle_mc_headroom_pp": 13.34,
+   "base_wrong_k": 142,
+   "oracle_context_wrong_k": 71,
+   "oracle_context_wrong_frac": 0.1644,
+   "context_supply_gap_k": 71,
+   "oracle_flipped_down_k": 13,
+   "paraphrase_span_k": 0,
+   "paraphrase_nll": 9.4306,
+   "lm_block_bpb": 1.4915
+  },
+  "diagnosis": {
+   "bottleneck_ranking": [
+    {
+     "rank": 1,
+     "stage": "readout / memory-to-logits interface (episodic copy + instruction formats)",
+     "evidence": "exact target row top-1 93.8% / top-16 97.2%; ideal exact-copy ceiling 99.3% MC, 140/144 open first-token; actual additive mixing (alpha 0.2/0.5) MC 71.5%/72.9%, open first-token 43.1%/72.2%; exact-hit-but-mixing-not-fixed 37/40 base-wrong MC; oracle right-context MC 0.8611 (net +13.89 pp); paraphrase 0.0 (instruction-wrapper OOD)."
+    },
+    {
+     "rank": 2,
+     "stage": "representation / 33.7M cortex capacity",
+     "evidence": "MC wrong with oracle context 18/144 (12.5%); open gold rank top-1 2.78%, top-5 9.7%, top-50 40.3%, top-500 74.3%, median rank 91; 2-3-token spans 0/30 exact."
+    },
+    {
+     "rank": 3,
+     "stage": "retrieval (in-store not binding; out-of-store empty by design)",
+     "evidence": "in-store top-1 book match 99.3%; gate AUC in-store vs LOBO 0.9997; unseen-context LOBO MC acc 72.2% (base 72.2%); shuffled-target control MC 72.2% with NLL worse; BM25/shuffled note baselines no gain -> only in-store associative content has signal."
+    }
+   ],
+   "failure_taxonomy_mc_v1": {
+    "representation_or_ambiguity_gap": 18,
+    "context_supply_gap": 22,
+    "base_correct": 104
+   },
+   "oracle_context_wrong_mc_v1": 18,
+   "oracle_context_right_mc_v1": 22,
+   "base_wrong_mc_v1": 40,
+   "exact_hit_but_mixing_not_fixed": 37,
+   "readout_ceiling_exact_copy_mc_acc": 0.9931,
+   "open_gold_median_rank": 91,
+   "open_gold_rank500": 0.7431,
+   "multi_token_open_exact_v1": "0/30",
+   "in_store_mc_ceiling_lam0.5": 0.9931,
+   "in_store_open_first_token_lam0.5": 0.7778,
+   "lobo_mc_acc_lam0.1": 0.7431,
+   "lobo_open_first_token": 0.0278
+  },
+  "reading": "With oracle right context (not capacity) MC rises 72.22% -> 86.11% (+13.89pp, 22 tasks fixed; 18/144 = 12.5% still wrong; v2: +13.34pp, 71/432 = 16.4% residue, 2 skipped no_right_context items). That residue bounds the representation/ambiguity errors, while the measured readout gap is larger: in-store exact-copy ceiling 99.31% MC (LOBO = base: 74.31% in the retrieval parent, +3 flips p=0.25; 72.22% in the diagnosis SDR store) and open-vocab candidate-set span ceiling 110/144 (76.39%) vs 4/144 base / 11/144 reranker. 37/40 base-wrong MC tasks already had the exact target row in top-16 and were not fixed by additive mixing (readout, not retrieval).",
+  "capacity_residue_frac": {
+   "v1": 0.125,
+   "v2": 0.1644
+  },
+  "capacity_residue_note": "base-wrong tasks that stay wrong even with oracle right context: v1 18/144 (matches the diagnosis representation/ambiguity bucket 18); v2 71/432 (2 no_right_context items skipped)"
+ },
+ "data_tokens": {
+  "unique_train_tokens": 45721156,
+  "val_tokens": 2184881,
+  "stream_tokens": 3734124,
+  "vocab_size": 16384,
+  "bytes_per_token": 4.036,
+  "epochs_over_unique": 8.17,
+  "seen_tokens": 373555200,
+  "chinchilla_20x_tokens": 673884160,
+  "unique_over_chinchilla": 0.0678,
+  "seen_over_chinchilla": 0.5543,
+  "val_bpb": {
+   "n_evals": 19,
+   "first": {
+    "step": 400,
+    "bpb": 1.6254
+   },
+   "best": {
+    "step": 6800,
+    "bpb": 1.2899
+   },
+   "final": {
+    "step": 7600,
+    "bpb": 1.2913
+   },
+   "last_400_delta": 0.00044,
+   "last_1600_delta": -0.00105,
+   "plateau": true
+  },
+  "base_run": {
+   "tokens_seen": 373555200,
+   "steps": 7600,
+   "batch_size": 192,
+   "ctx": 256,
+   "train_seconds": 1344.3,
+   "tok_per_s_last": 277883.6,
+   "tok_per_s_mean": 277771.4
+  },
+  "reading": "The base is data-bound, not step-starved: 45.72M unique train tokens seen for 8.17 epochs, while Chinchilla 20x for 33.69M params (673.9M) would need 14.7 epochs of the same unique data. Val BPB plateaued - best 1.2899 at step 6800, final 1.2913 at 7600, last-400-step delta +0.00044. More steps on the same corpus have no measured LM headroom; more unique tokens or new supervision would be a new data axis, and the 4.096M-token data/supervision pilots (MTP heads, GPT-2-124M distillation) were null."
+ },
+ "compute_cost": {
+  "measured": {
+   "local_ft_4_096M_tokens_seconds": {
+    "ft_ntp": 155.64,
+    "ft_ntp_short": 136.45,
+    "ft_mtp": 226.2,
+    "ft_distill": 216.95,
+    "ft_distill_shuffled": 217.22,
+    "ft_distill_blank": 215.85
+   },
+   "local_ft_tok_per_s": {
+    "ft_ntp": 26317.9,
+    "ft_ntp_short": 26355.7,
+    "ft_mtp": 18107.9,
+    "ft_distill": 18879.9,
+    "ft_distill_shuffled": 18856.0,
+    "ft_distill_blank": 18976.1
+   },
+   "local_ft_tok_per_s_range": [
+    18107.9,
+    26355.7
+   ],
+   "base_run_seconds": 1344.3,
+   "base_run_tok_per_s": 277883.6,
+   "base_run_gpu_class": "rental-class 24 GB GPU (recorded in train_log.jsonl); local RTX 3050 4 GB for fine-tunes"
+  },
+  "projections_unrun": {
+   "method": "GPU time proportional to params x tokens, calibrated on the single measured base run; no rental price quoted and no GPU run performed for this card",
+   "local_full_base_budget_seconds": {
+    "at_26_3k_tok_s": 14174.0,
+    "at_18_9k_tok_s": 20629.0
+   },
+   "rental_16k_60m_same_tokens_seconds": 2387.0,
+   "rental_32k_60m_same_tokens_seconds": 2413.0,
+   "rental_32k_60m_config_tokens_seconds": 4127.0,
+   "rental_32k_60m_config_tokens": 638976000,
+   "note": "local full-budget time is split over many 3-min-capped chunk runs; 60M rungs assume rental (not tested locally on 4 GB VRAM)"
+  }
+ },
+ "options": [
+  {
+   "option": "longer context (RoPE/ALiBi ctx 512+)",
+   "verdict": "rejected_on_evidence",
+   "addresses_axis": "context length > 256 tokens",
+   "measured_axis_headroom": "0 frozen prompt tasks over ctx; max prompt 176 v1 / 162 v2 vs ctx 256; only 36 lm_block tasks re-segment",
+   "rationale": "A ctx-512 run would change zero logits on 1,584 frozen cloze/paraphrase tasks and cannot move the primary semantic bar; lm_block BPB is the retention metric and is already plateaued."
+  },
+  {
+   "option": "larger cortex (60M / 32k pre-existing configs)",
+   "verdict": "deferred_no_headroom",
+   "addresses_axis": "representation capacity",
+   "measured_axis_headroom": "oracle-context wrong residue 12.5% MC v1 / 16.4% MC v2; readout gap 99.31% in-store ceiling vs 72.22% base",
+   "rationale": "The measured binding bottleneck is readout/conditioning (rank 1), not capacity (rank 2, 12.5% v1 / 16.4% v2 MC residue even with oracle right context). The one cleared mechanism (reranker) is a readout reranker with 1-token-only gains; a bigger cortex does not change its mechanism. No cleared mechanism attributes residual error to capacity."
+  },
+  {
+   "option": "longer training (more epochs on the same 45.72M unique tokens)",
+   "verdict": "deferred_no_headroom",
+   "addresses_axis": "data tokens / optimization steps",
+   "measured_axis_headroom": "val BPB best 1.2899 @ 6800 -> final 1.2913 @ 7600; last-400 delta +0.00044",
+   "rationale": "The run is at 8.17 epochs and its val BPB has plateaued; the corpus (45.72M unique tokens) is the binding data limit (unique/Chinchilla = 0.068), so extra steps on the same data have no measured headroom."
+  },
+  {
+   "option": "new data tokens / supervision (extend pretraining data, larger teacher)",
+   "verdict": "deferred_no_slope",
+   "addresses_axis": "unique data tokens",
+   "measured_axis_headroom": "0 of 2 data/supervision arms cleared the v1 bar at 4.096M tokens (1.1% of base budget)",
+   "rationale": "The only data-axis measurement is a cheap 4.096M-token pilot that was null on both arms; a full-budget new-data axis remains untested but cannot be justified without a data-side pilot that clears the bar."
+  },
+  {
+   "option": "rent a GPU now for any of the above",
+   "verdict": "rejected_cost_local_first",
+   "addresses_axis": "compute",
+   "measured_axis_headroom": "not applicable - no axis has measured headroom",
+   "rationale": "User prefers local-first and cost restraint; with no hypothesis that clears the gate, rental spend is unjustified. If a trigger fires, the pre-existing rental_16k_60m / rental_32k_60m configs project to 40 min (60M, same tokens) and 69 min (32k/60M config tokens) on the measured GPU class."
+  }
+ ],
+ "reopen_triggers": [
+  {
+   "id": "T1-context",
+   "condition": "A mechanism card clears the GS v1 bar AND most of its remaining primary-family errors are attributable to context beyond 256 tokens (long-range copy/co-reference probes), or a new frozen suite has prompts > 256 tokens where base truncation demonstrably loses gold context.",
+   "then": "Run an equal-token ctx-512 (RoPE) control at fixed 33.69M params, 373.6M tokens, retention <= +0.02, scored on frozen v1 (and blind v2 replication)."
+  },
+  {
+   "id": "T2-capacity",
+   "condition": "A mechanism card clears the GS v1 bar AND the residual base-wrong set is dominated by oracle-context-wrong (representation/ambiguity) tasks - i.e. the capacity residue, not the readout gap, is the binding share.",
+   "then": "Train a 60M rung (rental_16k_60m) at equal tokens with the 33.69M run as the equal-token control and a same-GPU-seconds control; score frozen v1/v2 and retention."
+  },
+  {
+   "id": "T3-data",
+   "condition": "A data/supervision pilot at >= 10% of the base budget (>= 37M tokens) with new unique tokens or a stronger teacher with generation clears the GS v1 bar without breaking retention (+0.02).",
+   "then": "Justify a new-data pretraining chunk with an equal-token, equal-compute control and the same frozen rulers."
+  },
+  {
+   "id": "T4-longer-training",
+   "condition": "Val BPB resumes a non-noise decline (>= 0.005 BPB per 400 steps sustained) or a new unique-data corpus raises the unique/Chinchilla ratio materially.",
+   "then": "Test a longer-training / new-token budget at fixed 33.69M params before buying any scale."
+  }
+ ],
+ "not_triggered_by": [
+  "val BPB still falling - it has plateaued (best 1.2899 @6800, final 1.2913, last-400 delta +0.00044)",
+  "Chinchilla token deficit alone - 673.9M optimal tokens vs only 45.72M unique tokens available (data-bound at 8.17 epochs already)",
+  "oracle-context MC headroom alone - it is readout/conditioning-bound (in-store exact-copy ceiling 99.31% vs base 72.22%; LOBO = base: 74.31% retrieval parent +3 flips p=0.25, 72.22% diagnosis store)",
+  "disagreement on the frozen suite - the one narrowly cleared card (t_193af5d9 reranker) is a readout calibration gain, not a scale signal"
+ ],
+ "limitations": [
+  "Scoped to frozen GS v1/v2 (next-word cloze in held-out prose, 4-way MC, template paraphrase, lm_block) and the 33.69M 16k cortex; long-document QA / multi-hop / code regimes are untested here.",
+  "No GPU run for this card: every number is re-derived from existing artifacts. The conditional scale tests (ctx 512+, 60M rung, more tokens) were not executed because the gate plus axis-matched headroom precondition is not met.",
+  "The data/supervision pilot covered 4.096M tokens (1.1% of base) at lr capped by the retention guard, so a full-budget new-data axis is untested rather than ruled out.",
+  "Compute projections assume time proportional to params x tokens calibrated on one rental run; no rental price is quoted and local 60M feasibility on 4 GB VRAM was not tested.",
+  "The gate ledger is derived from each parent's own pre-registered bar and artifacts; no parent was re-evaluated on new data here."
+ ],
+ "inputs": {
+  "general_semantics_tasks.jsonl": "d427378d7d3525d5145d4fb91984acab7837e7a4a6f578b94b44c7b19ce0195c",
+  "general_semantics_tasks.meta.json": "0ccb720b4228de6071fd83183b55c3118f5f26868d7cb1c58f02adf67b70888b",
+  "general_semantics_v2_tasks.jsonl": "f90ccbeafe84a0bcf84dfb39ed7e2c2cf07adb7ff9491d4ba080e187fa1c9e25",
+  "general_semantics_v2_tasks.meta.json": "cb9ab604932dd25095d12b019e79c273164d14aac972e9e2300420db45a3defa",
+  "general_semantics_baseline_results.json": "45856e758898c01f3c14eeaae055d0744a0b2f6e2dd89f14caaba9a3a9953c89",
+  "general_semantics_v2_baseline_results.json": "7b80e8fd644d01e1e885b1ccc860de96b8b0a6f0d7ff59a6008d746a9f39de60",
+  "general_semantics_diagnosis.json": "045f2425f798de50d977da8b2ef28d5d41a428d6db6414509c78d2f717d07367",
+  "configs/general_semantics_suite.json": "f784d77c5f83dc363cac9c1f3ccce8ed4d5a4f902afcf08f25e47196f2793946",
+  "configs/general_semantics_suite_v2.json": "3fd848157e778d20cb8a774d96b9a57cee54f538cc4cfedfa572e5361cbb5a72",
+  "retrieval_readout_results.json": "326677dce15b8fc72aa67f436e8a1ed1786dc2fcd7ec334c0faf770826938713",
+  "instruction_robustness_results.json": "017b38d1c5e6008cc6f7540a93bb572f4782c791a48de37b35a2cd36ba507c6f",
+  "open_vocab_reranker_results.json": "e6af2bbb821d02fae4159f7d0ff58b594bcf101028ee5df7988654a03ed6a0dc",
+  "open_vocab_reranker_v2_results.json": "577cf4cfd4c4250b170bfa0dd5edd259e4869f13be08b16965b8578cb12342e1",
+  "meta_learning_pilot_results.json": "c07260d286ec7247ec064001ceda7778b92a26818304a912e5de7466033bf2ea",
+  "data_supervision_pilots_results.json": "742d27d26bd0b00624ab38718b351b4dac520d71a0dfd85c07d8ad9c2b52192b",
+  "runs/abl_16k_fullkv_gelu_full/run_meta.json": "91c2384f2de9caffbd5964a7e23c7c4db4eac7c9e296f3201fe0c42ee8891b03",
+  "runs/abl_16k_fullkv_gelu_full/train_log.jsonl": "e6714514adea2aebc380ca0fbc32ae36c6ddf549494a29df5238259822a9e82f",
+  "corpus_v2/v2_16k/meta.json": "917245626ae454035d390ab99bd9eb525e5105fc301903cb60fcb0b61a3508b7",
+  "configs/rental_16k_60m.json": "ded15f882896b5fbdb35bd44431ff8fa7f9a877219c6d11169b0bd8f0389ea15",
+  "configs/rental_32k_60m.json": "c188d6650885af980905d9001b0355ac734173fd95449e0c4f1cbb4752b3935f"
+ },
+ "frozen_untouched": {
+  "v1_tasks_sha256": "d427378d7d3525d5145d4fb91984acab7837e7a4a6f578b94b44c7b19ce0195c",
+  "v1_meta_sha256_expected": "d427378d7d3525d5145d4fb91984acab7837e7a4a6f578b94b44c7b19ce0195c",
+  "v2_tasks_sha256": "f90ccbeafe84a0bcf84dfb39ed7e2c2cf07adb7ff9491d4ba080e187fa1c9e25",
+  "v2_meta_sha256_expected": "f90ccbeafe84a0bcf84dfb39ed7e2c2cf07adb7ff9491d4ba080e187fa1c9e25",
+  "v1_unchanged": true,
+  "v2_unchanged": true
+ }
+}

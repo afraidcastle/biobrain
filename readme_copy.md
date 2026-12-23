@@ -688,50 +688,247 @@ large-store probability-space kNN readout over a **train-only** context datastor
 - Files: `retrieval_readout.py`, `retrieval_readout_protocol.md`, `retrieval_readout_results.json`,
   `retrieval_readout_results.md`, `tests/test_retrieval_readout.py` (21 tests).
 
-### Meta-learning pilot — episodic first-order MAML readout head (card `t_ee4b5ba4`, honest negative)
+### Instruction / paraphrase robustness (card `t_b8f3e58b`) — honest negative on top-1; NLL gains are generic format calibration
 
-`meta_learning_pilot.py` (protocol `meta_learning_pilot_protocol.md`, results
-`meta_learning_pilot_results.json`/`.md`, tests `tests/test_meta_learning_pilot.py`,
-artifacts under gitignored `runs/metal_16k/meta_learning/`). Train-only: 1,400 train + 140
-internal-val natural single-token cloze episodes from `corpus_v2/v2_16k/train.bin`; 20
-train books held out as book-disjoint internal validation; leakage 0/55,716 shingles, no
-v1/v2 book ids in corpus. Head 262,656 params: `(h(I+ΔA)+b)E^T = base + (hΔA+b)E^T`; inner
-loop k=3 SGD on last K=32 prompt causal positions (`lr_inner=0.02` selected by
-pre-registered train-only rule); outer loop first-order MAML batch 16, Adam 3e-4, 3
-epochs. Frozen v1 (base reproduced exactly: open 4/144 NLL 6.418, MC 104/144, paraphrase
-0/144; sha `d427378d…`; cortex/LoRA unchanged, retention ΔNLL 0): **open 4→8/144 meta**
-(NLL 6.280; acc CI [1.39,4.17]pp but NLL CI [−0.402,+0.108] includes 0; McNemar p=0.289),
-**matched by shuffled-support 9/144 (6.262)** and **beaten by static same-head 11/144
-(5.964)**; wrong-support 8/144 (7.104), random-init 5/144 (6.442), blank-support 0/144
-(29.4, meta-init uncalibrated without inner steps). MC regresses 104→95 (p=0.049);
-paraphrase 0/144 everywhere with generic NLL drops matched by controls. Verdict
-`honest_negative_not_cleared`: episodic support adaptation is generic calibration, not
-content-specific semantics; no v2 run; Arm B (consolidation rule) not implemented.
+`instruction_robustness.py` (results `instruction_robustness_results.json`, per-run JSONs in
+`instruction_robustness_results/`, artifacts `runs/metal_16k/instruction_robustness/`, tests
+`tests/test_instruction_robustness.py`; 15 tests). Frozen suite v1 untouched (sha verified; base rerun
+reproduces k = 0 / 4 / 104 and BPB 1.3507 exactly). Training traces are 1,350 natural cloze items mined
+ONLY from `corpus_v2/v2_16k/train.bin` (1,200 train / 150 held-out items), rendered with **14 train
+templates**, **4 held-out internal-val templates** and **4 wrong-instruction templates** — all distinct
+from frozen v1 A/B and from the six reserved v2 replication templates (v2 never touched).
 
-### Data/supervision ceiling pilots — multi-token heads + GPT-2-124M distillation (card `t_a61c83cc`, honest negative)
+- **Frozen paraphrase (144) base**: 0/144 span-exact, 0/144 first-token, NLL/token 11.558, A/B agreement
+  1.0; bare prefix without wrapper = 6/144 rows (3/72 items) at NLL 6.537 → **template penalty +5.021 nats**.
+- **Retention-safe delta LoRA** (last-2 blocks `qkv`+`o_proj`, rank 16, 98,304 params, replay 12×128
+  train tokens weight 3.0, L2 anchor 0.1, lr 5e-5, 750 steps, 130 s; val guard 8,192 tokens ≤ +0.02):
+  accepted for `instr_multi` (+0.01798), `shuffled` (+0.01568), `wrong_wrapper` (+0.01820); higher-lr
+  attempts rejected (+0.041 / +0.031 / +0.022) and rolled back. **`instr_multi` frozen paraphrase:
+  0/144 top-1 (span and first-token)**, NLL 11.558→**9.101** (Δ −2.456, CI [−3.064, −2.048]);
+  held-out internal-val NLL 11.401→**8.727** across all 4 unseen templates but still 0/300 top-1;
+  A/B agreement 1.0→0.778 (A and B now emit different *wrong* tokens). It also caused small but
+  CI-excluding-0 no-regression damage: bare `cloze_open` NLL 6.418→6.454 (+0.036 [0.0087, 0.0597]),
+  `lm_block` BPB 1.3507→1.3549 (+0.0042 [0.0024, 0.0064]), MC 104→102 (p=0.5).
+- **Gated instruction-conditioned readout head** (rank-4 low-rank + vocab bias, 83,968 params; applied
+  ONLY when the prompt ends with `Answer:` ids 32,1804,1475,25): **0/144 top-1**, NLL 11.558→**10.835**
+  (Δ −0.723 [−1.015, −0.435]); zero change on bare open/MC/lm_block and val by construction. Shuffled-answer
+  head is also negative on top-1 and improves NLL by −0.527; correct beats shuffled by only 0.196 nats.
+- **Controls / characterisation**: wrong-wrapper-trained LoRA matches correct-instruction LoRA exactly
+  (NLL 9.099 vs 9.101; Δ −2.458 vs −2.456), shuffled-answer LoRA −1.844; evaluating the instruction
+  adapter under semantically *wrong* wrappers gives the same NLL (9.044) as under correct wrappers, and
+  the head likewise (10.800 vs 10.835). No gain is **instruction-selective**: the LM learns a generic
+  "after `Answer:` emit a content word" format/bias calibration, not the instruction meaning.
+- **Few-shot / in-context**: held-out-template demos 0/144, NLL 11.556 (Δ −0.002 NS); template-matched
+  demos 0/144, 11.513 (Δ −0.045 [−0.078, −0.021]) — no in-context format induction at 33.7M.
+- **Template canonicalisation / wrapper removal (explicit cheat baseline)**: parser recovers the bare
+  prefix for 144/144 rows (identical to the frozen bare prompts); scores 6/144 = 4.17% (Wilson
+  [1.92%, 8.79%], NLL 6.537, Δ −5.021 CI [−5.543, −4.310], exact McNemar p=0.031 vs base 0) and equals
+  the base bare-prefix rows. This is wrapper removal, NOT instruction handling; it only quantifies the
+  template penalty.
+- **Verdict**: bar not met by any approach (paraphrase top-1 gain with CI excluding 0 AND NLL gain AND
+  content/instruction-specific vs controls AND no regression AND retention ≤ +0.02). Top-1 (span and
+  first-token) stays 0/144; NLL gains are generic non-instruction-selective calibration matched by the
+  wrong-wrapper control and partially by shuffled answers; LoRA also violates bare-prefix/lm_block
+  no-regression. v2 replication was not run (v1 bar not cleared). Remaining lever is answer generation /
+  readout and capacity, not prompt-format robustness: bare open 4/144 with MC oracle 86.1%.
+
+### Open-vocab copy-and-verify reranker (card `t_193af5d9`) — modest positive open readout gain, mechanism = LM × word-type; MC degrades
+
+`open_vocab_reranker.py` (results `open_vocab_reranker_results.json`,
+`open_vocab_reranker_v2_results.json`, protocol `open_vocab_reranker_protocol.md`, artifact
+`runs/metal_16k/open_vocab_reranker/reranker.pt` gitignored, tests
+`tests/test_open_vocab_reranker.py`; 14 tests). Frozen suite v1/v2 untouched (sha verified
+`d427378d…` / `f90ccbea…`); candidate base-LM argmax reproduces all 144 v1 and 432 v2 base
+predictions exactly. Train items: 1,600 natural cloze items mined only from
+`corpus_v2/v2_16k/train.bin` (1,255/248/97 one/two/three-token golds, 1,273 unique golds, 237
+windows; frozen six books disjoint, asserted); cortex frozen (no adapter, retention ΔNLL 0).
+
+- **Candidates/features/reranker**: LM top-3,000, context copies + prompt word spans, train
+  n-gram top-k, train-only 1.5M-row kNN next tokens/continuations (256 neighbours, T=0.1), LM
+  continuation multi-token word spans; 55 features (LM logprob/rank/margin/entropy, train
+  uni/bi/trigram, kNN mass/count/sim/rank/span/frame, context counts, type/suffix/length);
+  MLP 55→64→1 **3,649 params** (+ logistic 56-param ablation), listwise CE, deterministic CPU,
+  epoch selected on train-val. Mean 3,159 candidates/item; candidate-set ceiling v1 span
+  110/144 (76.4%), first-token 138/144 (95.8%); 2–3-token span ceiling **0/30** (first-token
+  28/30) — word-piece fragmentation is the binding candidate-generation wall.
+- **v1 frozen `cloze_open`**: base 4/144 (2.78%), NLL 6.4178; **reranker 11/144 = 7.64%**
+  (Wilson [4.32,13.16]), first-token 11, **NLL 5.7413** (Δ −0.676, book-bootstrap CI
+  [−0.820,−0.521]; 50/50 base mixture NLL 5.875); paired top-1 +4.86pp CI [2.78,6.94]pp;
+  exact McNemar 10 up/3 down **p=0.092**. Logistic 9/144 (6.25%), NLL 5.824. Controls:
+  base-within-candidates 4/144 (NLL 6.412), shuffled 0/144 (10.60), null 0/144 (7.87),
+  wrong-book kNN swap 8/144 (6.081), LOBO 6/144 (6.139), in-store swap 40/144 (27.8%, 3.990;
+  ceiling only). vs wrong-book: top-1 +3 items NS (p=0.51), NLL CI [−0.470,−0.186] excludes 0.
+  Splits: 1-token 11/114 vs base 4/114; 2–3-token 0/30; freq quartiles Q1 0/37, Q2 1/36,
+  Q3 4/36, Q4 6/35. **Secondary `cloze_mc` degrades**: 92/144 vs base 104/144 (3 up/15 down,
+  p=0.0075; logistic 95/144 p=0.049) — reranker overrides strong LM with content-word type
+  prior when all 4 options are valid words.
+- **Ablations (frozen-eval diagnostics)**: `lm_only` 4/144 (NLL 6.454), `type_only` 1/144
+  (7.171), `lm_type` **16/144** (5.649), `no_type` 9/144, `lm_ngram` 9/144, `no_knn` 12/144
+  (5.589), `no_ctx` 12/144 (5.625) → gain is an LM × word-shape/type interaction (~LM × length
+  /suffix calibration), not kNN/context copying; ngram/kNN add little.
+- **Untuned v2 replication** (same reranker/constants, v2 never trained or selected on):
+  primary MLP 18/432 = 4.17% vs base 13/432 = 3.01% (+1.16pp CI [0.23,2.09]pp; McNemar 7 up/2
+  down p=0.180), NLL 5.6738 vs 6.2114 (Δ −0.538 CI [−0.790,−0.285]); logistic 25/432 = 5.79%
+  (+2.78pp CI [0.93,4.63]pp, p=0.0042). Coverage span 230/432 (one-token 211/221, multi
+  19/211), first-token 401/432; reranker multi-span 2/211; MC base 290 vs MLP 235 (p<0.001) /
+  logistic 272 (p=0.057).
+- **Verdict**: v1 rule bar cleared narrowly (CI-excluding-0 top-1 + NLL gain, beats
+  shuffled/null/wrong-book on NLL; top-1 separation from wrong-book NS; exact McNemar vs base
+  p=0.092) and the direction replicates untuned on v2 (primary +1.16pp, logistic +2.78pp, NLL
+  gain). Honest caveats: mechanism is largely LM × word-type calibration; multi-token span
+  coverage caps the family (0/30 v1, 19/211 v2); MC secondary is a consistent negative. Not
+  general semantics; in-store copy remains memorization.
+
+### Meta-learning pilot — episodic first-order MAML readout head (card `t_ee4b5ba4`) — honest negative
+
+`meta_learning_pilot.py` (results `meta_learning_pilot_results.json` + `.md`, protocol
+`meta_learning_pilot_protocol.md`, artifacts under gitignored
+`runs/metal_16k/meta_learning/` (`meta_head.pt`, `static_head.pt`, train/eval caches,
+`train_boundaries.json`, `lr_selection.json`), partial evals in `meta_learning_results/`,
+tests `tests/test_meta_learning_pilot.py`, 13 tests). Frozen suite v1 sha verified
+before/after (`d427378d…`); base reproduced exactly from the cached forwards (open 4/144,
+NLL 6.4178; MC 104/144; paraphrase 0/144, NLL 11.5577). v2 not evaluated. Cortex + sleep
+LoRA shas unchanged (head is query-time only): val.bin retention ΔNLL = **0.0**.
+
+- **Train-only episodes/hygiene**: 1,400 train + 140 internal-val natural single-token
+  cloze episodes mined only from `corpus_v2/v2_16k/train.bin` (prompt 20–180 tokens,
+  content word ≥5 chars, gold word absent from prompt); 20 train books held out as
+  book-disjoint internal validation; train-book boundaries recomputed from
+  `corpus_v2/meta.json` + `bpe_16k` (232 books, drift −584 tokens) and episodes sampled
+  ≥2,000 tokens from boundaries. Leakage: book-id overlap `[]`, 16-token shingle overlap
+  vs v1+v2 books **0/55,716**.
+- **Mechanism**: readout head `head_logits(h) = (h(I+ΔA)+b)E^T = base_logits + (hΔA+b)E^T`
+  (ΔA 512×512 + b 512 = **262,656 params**, init ΔA=b=0 = base LM). Support = last K=32
+  causal prompt positions (`h_t → p_{t+1}`). Inner loop = k=3 SGD steps on support CE;
+  `lr_inner` chosen on internal-val episodes by pre-registered rule: grid
+  {0.02,0.05,0.2,1.0} gave support NLL 3.476→1.855 / 0.906 / 13.88 / 128.47 → selected
+  **0.02**. Outer loop = first-order MAML over 1,400 train episodes (batch 16, Adam 3e-4,
+  3 epochs, 264 steps, 8 s; 1e-3/3e-3 overfit internal val). Static control = same head
+  trained directly on train query CE (2.6 s). Internal-val query NLL/top-1: base
+  6.224/5.0%, meta 5.617/12.9%, static 5.408/15.0%.
+- **v1 frozen suite** (acc / NLL per token; book-bootstrap CIs vs base, exact McNemar):
+
+| condition | cloze_open | NLL/tok | cloze_mc | paraphrase |
+|---|---|---|---|---|
+| base | 4/144 (2.78%) | 6.418 | 104/144 (72.2%) | 0/144, 11.558 |
+| **meta** (first-order MAML) | **8/144 (5.56%)** | **6.280** | **95/144 (66.0%)** | 0/144, 10.172 |
+| static (same head, no inner loop) | 11/144 (7.64%) | 5.964 | 97/144 (67.4%) | 0/144, 9.545 |
+| shuffled_support | 9/144 (6.25%) | 6.262 | 95/144 (66.0%) | 0/144, 10.234 |
+| wrong_support | 8/144 (5.56%) | 7.104 | 100/144 (69.4%) | 0/144, 10.669 |
+| random_init + inner loop | 5/144 (3.47%) | 6.442 | 98/144 (68.1%) | 0/144, 12.129 |
+| blank_support (no inner steps) | 0/144 | 29.406 | 81/144 (56.3%) | 0/144, 45.990 |
+
+- **Open**: meta top-1 4→8/144, paired book-bootstrap CI [1.39, 4.17]pp excludes 0, but
+  **NLL CI [−0.402, +0.108] includes 0** and exact McNemar is **p=0.289** (6 up / 2 down).
+  **Not content-specific**: shuffled-support matches/exceeds it (9/144, NLL 6.262;
+  meta−shuffled NLL CI [−0.065, +0.092], acc CI [−2.08, 0.0]pp); wrong-support NLL CI
+  [−2.056, −0.032] only because wrong support hurts NLL (7.104) while top-1 ties; blank
+  support is badly calibrated (29.4) so meta-init alone is meaningless. Static beats meta
+  (meta−static NLL CI [+0.150, +0.465], acc CI [−3.47, −0.69]pp). Gain is composed
+  entirely of one-token items (8/114 vs base 4/114; 2–3-token 0/30 both; freq Q4 6/36 vs
+  base 1/36), i.e. generic support-adaptation/calibration from 32 prompt tokens.
+- **MC regresses**: meta 104→95 (CI [−11.8, −0.69]pp, McNemar p=0.049); shuffled identical
+  95; static 97 (p=0.092). **Paraphrase** stays 0/144 everywhere; NLL drops (meta −1.39,
+  shuffled −1.32, wrong −0.89, static −2.01) are generic wrapper calibration.
+- **Verdict**: bar not cleared (`open_top1_ci_excl_0` True; `open_nll_ci_excl_0` False;
+  `content_specific_vs_shuffled` False; retention True) → `honest_negative_not_cleared`.
+  No v2 evaluation. Arm B (Reptile/MAML-LoRA consolidation rule) not implemented — card
+  allows at least one arm; recorded as untested follow-up. Lesson: a meta-learned readout
+  initialization + inner-loop support adaptation at this scale acts as a generic
+  calibration/adaptation rule and does not add content-specific unseen-context semantics;
+  the diagnosed readout bottleneck #1 is not fixed by episodic head meta-learning alone
+  (static training of the same head is stronger on open and better on MC).
+
+### Data/supervision ceiling pilots — multi-token heads + GPT-2-124M distillation (card `t_a61c83cc`) — honest negative on both arms
 
 `data_supervision_pilots.py` (protocol `data_supervision_pilots_protocol.md`, results
-`data_supervision_pilots_results.json`/`.md`, tests `tests/test_data_supervision_pilots.py`,
-artifacts under gitignored `runs/metal_16k/data_supervision/`). Retention-guarded full
-fine-tunes from merged base (`best.pt` + `sleep_lora.pt`; base reproduced exactly: open
-4/144 NLL 6.418, MC 104/144, paraphrase 0/144, lm_block BPB 1.3507) on a shared train-only
-stream (1,000×16 windows ×256 = 4.096M tokens from `corpus_v2/v2_16k/train.bin`, seed
-20261223, 4 frozen-shingle windows rejected, leakage 0/3,856,000; AdamW lr 3e-5, warmup
-20, L2-SP anchor 1e-3, 100% NTP replay, guard val ΔNLL ≤ +0.02). Arm A: explicit
-next-2/next-4 tied-embedding residual heads (525,312 added params = 1.56%, identity init,
-CE + 0.2 CE2 + 0.2 CE4). Arm B: GPT-2-124M local (snapshot 607a30d…, MIT, logits only, no
-generation/prompts) soft top-k distillation (byte-boundary alignment 94.4% coverage, top-32
-matched mass ≥0.5 kept 75.8%, mean mass 0.797, CE + 0.5 softCE). Frozen v1 (v2 untouched):
-**ft_mtp** open 2/144 NLL 6.381, MC 103/144, paraphrase 0/144, BPB 1.3518, val Δ +0.0064;
-**ft_distill** open 2/144 NLL 6.300, MC 102/144, paraphrase 0/144, BPB 1.3594, val Δ
-+0.0075; controls **ft_ntp** open 2/144 NLL 6.433, MC 101/144, BPB 1.3499, val Δ +0.0009;
-**ft_ntp_short** (equal-wall-clock 878 steps) open 4/144 NLL 6.454, MC 104/144, BPB 1.3514,
-val Δ +0.0051. Both arms fail the pre-registered bar (top-1 CI vs base includes 0; NLL vs
-base CI includes 0). MTP NLL beats equal-token NTP (CI [−0.099,−0.003]) and distill NLL
-beats NTP (CI [−0.265,−0.014]) but with no top-1 gain and BPB flat/worse; shuffled/blank
-distill controls failed retention (+0.265/+0.069 val ΔNLL) and were rolled back per
-protocol, so content-specific comparisons vs them are unavailable. B(i) teacher-generated
-instruction/QA augmentation not implemented by pre-registered scope decision; no v2 run.
+`data_supervision_pilots_results.json` + `.md`, tests `tests/test_data_supervision_pilots.py`,
+22 tests; full suite 322 pass). Artifacts (condition checkpoints, GPT-2 top-k target cache,
+guards, evals, rejected checkpoints) under gitignored `runs/metal_16k/data_supervision/`.
+Frozen suite v1 sha verified before/after (`d427378d…`); **v2 never read/evaluated**. All
+conditions are retention-guarded full fine-tunes of the published merged baseline
+(`best.pt` + `sleep_lora.pt`; merge verified max logit diff 2.2e-5; base reproduced exactly:
+open 4/144, NLL 6.418; MC 104/144; paraphrase 0/144, NLL 11.558; lm_block BPB 1.3507).
+
+- **Shared train-only stream + hygiene**: 1,000 steps × batch 16 × 256 ctx = 4,096,000 token
+  positions (≈0.09 epoch) from `corpus_v2/v2_16k/train.bin` only, sampled inside single train
+  books from recomputed boundaries, seed 20261223, identical stream for every condition.
+  Book-id overlap corpus_v2 vs v1/v2 `[]`; 4 windows containing frozen-book 16-token
+  shingles rejected and redrawn at sampling; final 16-token shingle overlap
+  **0/3,856,000**.
+- **Optimization**: AdamW lr 3e-5 (20-step warmup), betas 0.9/0.95, wd 0.1, clip 1.0, bf16,
+  1,000 steps, 100% next-token CE replay + L2-SP anchor 1e-3 to the merged base; retention
+  guard = exact trainer val grid (1,474,560 tokens) ΔNLL ≤ +0.02 else rollback (lr 1e-4 had
+  exceeded +0.02 in 40 probe steps; lr 3e-5 selected). Timing probe: NTP 0.173 s/step, MTP
+  0.197 s/step (1.14× slower) → equal-wall-clock control `ft_ntp_short` = 878 steps
+  (3,596,288 tokens).
+- **Arm A — explicit next-2/next-4 auxiliary heads** (`ft_mtp`): tied-embedding residual
+  heads `(h W_k + b_k) Eᵀ`, 512×512+512 each = **525,312 added params** (1.56% of 33.69M),
+  identity init, loss `CE + 0.2·CE₂ + 0.2·CE₄`, discarded at inference. Retention
+  Δval NLL **+0.0064** (accepted). Frozen v1: **open 2/144, NLL 6.381** (acc CI [−2.78, 0]pp,
+  NLL CI [−0.172, +0.089] includes 0), MC 103/144, paraphrase 0/144 (11.413), lm_block BPB
+  1.3518. Equal-token NTP control `ft_ntp`: open 2/144, NLL 6.433, MC 101/144 (vs base acc
+  CI [−3.47, −0.69]pp), BPB **1.3499** (−0.0009); equal-wall-clock `ft_ntp_short`: open
+  4/144, NLL 6.454, MC 104/144, BPB 1.3514. MTP NLL is lower than both NTP controls
+  (ft_mtp−ft_ntp CI [−0.099, −0.003]; vs short [−0.114, −0.033]) but top-1 vs base CI
+  does not exclude 0 and NLL vs base CI includes 0 → bar not cleared.
+- **Arm B — GPT-2-124M soft top-k distillation** (`ft_distill`): local HF `gpt2` snapshot
+  `607a30d…` (124.4M, MIT modified OpenAI release; logits only, no generation, no prompt
+  templates; provenance recorded). Byte-level BPE alignment: both tokenizers mapped to exact
+  token byte strings; positions aligned where student and teacher next-token byte boundaries
+  coincide (**94.4%**); teacher top-32 supported tokens with matched mass ≥ 0.5 kept
+  (**75.8%** of student positions; mean matched mass 0.797); loss
+  `CE + 0.5·(logZ − Σ q_k logit_{s_k})`. Retention Δval NLL **+0.0075** (accepted). Frozen
+  v1: **open 2/144, NLL 6.300** (acc CI [−2.78, 0]pp, NLL CI [−0.315, +0.057] includes 0),
+  MC 102/144, paraphrase 0/144 (11.657), lm_block BPB **1.3594** (+0.0087 worse). Lower NLL
+  than `ft_ntp` (CI [−0.265, −0.014]) but no top-1 gain vs base and BPB regression; controls
+  `ft_distill_shuffled` (Δval NLL +0.265) and `ft_distill_blank` (+0.069) exceeded the
+  +0.02 retention guard and were rolled back per protocol (checkpoints moved to
+  `rejected/`, not evaluated on v1), so content-specificity vs those controls is unavailable.
+- **Verdict**: both arms `honest_negative_not_cleared`; no v2 evaluation. Caveats: budget is
+  tiny (4.1M tokens = 1.1% of the base 373.6M-token run) and lr was capped by the retention
+  guard; B(i) teacher-generated instruction/QA augmentation was not implemented by
+  pre-registered scope decision (raw-prose cloze primary, template-leakage risk; B(ii)
+  tests supervision per token directly); scope C not used. These pilots therefore do not
+  rule out data/supervision gains at larger token budgets — they show no cheap gain at
+  4.1M tokens / lr 3e-5 from MTP heads or GPT-2 top-32 distillation.
+
+### Scale/context decision — do NOT scale yet (card `t_a1f7848d`)
+
+`scale_decision.py` (CPU-only, deterministic: `--stage analyze|report|check`; results
+`scale_decision_results.json` + `scale_decision.md`; tests `tests/test_scale_decision.py`,
+21 tests; full suite 343 pass). Re-derives the gate ledger from the five parent mechanism
+artifacts and the axis-specific headroom from the frozen suites, the diagnosis, the base run
+log and the local fine-tune timing; no GPU run and no frozen file touched (v1/v2 shas verified).
+
+- **Decision: DO NOT SCALE** — no ctx 512+, no 60M/32k rung, no longer training, no new-data
+  pretraining spend, no GPU rental. Rule: an axis needs (1) a mechanism card clearing the GS v1
+  pre-registered bar AND (2) that mechanism attributing the binding residual bottleneck to the
+  axis the spend buys.
+- **Gate ledger (5 cards): 1/5 cleared narrowly** (`t_193af5d9` open-vocab reranker: open
+  4→11/144, NLL −0.676, v2 untuned +1.16pp — mechanism LM × word-type calibration, 1-token only,
+  multi-token span 0/30, MC degrades, wrong-book top-1 separation NS); **honest negatives**:
+  `t_60cbbe85` retrieval readout, `t_b8f3e58b` paraphrase/instruction, `t_ee4b5ba4` meta-learning,
+  `t_a61c83cc` MTP + distillation. No cleared card unlocks a scale axis.
+- **Context length: zero headroom.** All 1,584 frozen cloze/paraphrase prompts fit ctx 256 (v1
+  max 176, v2 max 162; 0 over ctx) → 0 logits change at ctx 512+; only the 36 `lm_block` tasks
+  (1024-token blocks scored as 4×256 windows, BPB/retention) would re-segment.
+- **Capacity: bounded residue smaller than the readout gap.** Oracle right context: v1 MC
+  72.22→86.11% (+13.89pp; 18/144 = 12.5% residue), v2 67.13→80.47% (+13.34pp; 71/432 = 16.4%
+  residue; 2 no-right-context skipped). Readout ceilings: in-store exact-copy 99.31% MC
+  (LOBO 74.3% retrieval parent / 72.2% diagnosis store ≈ base), open-vocab candidate ceiling
+  110/144 vs 11/144 achieved. Diagnosis ranks readout #1, representation #2, retrieval #3.
+- **Data: data-bound, BPB plateaued.** 45.72M unique train tokens × 8.17 epochs (373.6M seen);
+  Chinchilla 20× = 673.9M tokens → unique/Chinchilla 0.068, so more steps on the same corpus
+  have no measured headroom. Val BPB best 1.2899 @6800, final 1.2913 @7600, last-400 Δ +0.00044.
+- **Compute (projections only)**: local fine-tune 18.1–26.4k tok/s (4.096M tokens in 136–226 s);
+  base run 373.6M tokens in 1,344 s (22.4 min) on the rental-class GPU; 60M same-token rung ≈
+  40 min, 32k/60M config (639.0M tokens) ≈ 69 min; local full base budget ≈ 3.9–5.7 h chunked.
+- **Reopen triggers**: T1 ctx — a cleared mechanism's residual errors are context-bound (>256) or
+  a frozen suite has prompts >256; T2 capacity — a cleared mechanism's residual is dominated by
+  oracle-context-wrong; T3 data — a data/supervision pilot at ≥37M tokens clears the bar; T4
+  longer training — val BPB resumes a ≥0.005/400-step decline or unique/Chinchilla rises. Not
+  sufficient alone: BPB slope, Chinchilla deficit, oracle MC headroom.
 
 ### Beyond parameter scaling — prioritized non-parameter roadmap (start here)
 Scaling parameters is only one lever; the current evidence points to the following higher-leverage work at the
@@ -980,6 +1177,10 @@ no parity with Qwen/DeepSeek.
    `rental_32k_35m.json`, `rental_32k_60m.json`) when a GPU is available; each needs the same post-run suite
    (`benchmark_v2`, `migrate_cortex`, `compress_memory`, `think_eval`, `sleep_cortex`, `task_sft` — pass `--tag`, `--checkpoint`,
    and tag-specific `--out`/`--adapter-out`/`--out-dir` so 8k artifacts are not overwritten).
+   **Scale/context decision (`t_a1f7848d`)**: do not start the 60M/32k rungs or any ctx-512/deeper-training run yet —
+   1/5 mechanism cards cleared narrowly and only on readout calibration, ctx 512+ would change 0/1,584 frozen prompts
+   (max 176 tokens), capacity residue is 12.5–16.4% vs a larger readout gap, and val BPB plateaued at 8.17 epochs over
+   45.7M unique tokens; see the scale/context decision section for the reopen triggers (T1–T4).
 6. Keep the legacy word-500 hippocampus/Broca arm as a control, not the scale-up target.
 
 ---

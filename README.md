@@ -893,6 +893,43 @@ open 4/144, NLL 6.418; MC 104/144; paraphrase 0/144, NLL 11.558; lm_block BPB 1.
   rule out data/supervision gains at larger token budgets — they show no cheap gain at
   4.1M tokens / lr 3e-5 from MTP heads or GPT-2 top-32 distillation.
 
+### Scale/context decision — do NOT scale yet (card `t_a1f7848d`)
+
+`scale_decision.py` (CPU-only, deterministic: `--stage analyze|report|check`; results
+`scale_decision_results.json` + `scale_decision.md`; tests `tests/test_scale_decision.py`,
+21 tests; full suite 343 pass). Re-derives the gate ledger from the five parent mechanism
+artifacts and the axis-specific headroom from the frozen suites, the diagnosis, the base run
+log and the local fine-tune timing; no GPU run and no frozen file touched (v1/v2 shas verified).
+
+- **Decision: DO NOT SCALE** — no ctx 512+, no 60M/32k rung, no longer training, no new-data
+  pretraining spend, no GPU rental. Rule: an axis needs (1) a mechanism card clearing the GS v1
+  pre-registered bar AND (2) that mechanism attributing the binding residual bottleneck to the
+  axis the spend buys.
+- **Gate ledger (5 cards): 1/5 cleared narrowly** (`t_193af5d9` open-vocab reranker: open
+  4→11/144, NLL −0.676, v2 untuned +1.16pp — mechanism LM × word-type calibration, 1-token only,
+  multi-token span 0/30, MC degrades, wrong-book top-1 separation NS); **honest negatives**:
+  `t_60cbbe85` retrieval readout, `t_b8f3e58b` paraphrase/instruction, `t_ee4b5ba4` meta-learning,
+  `t_a61c83cc` MTP + distillation. No cleared card unlocks a scale axis.
+- **Context length: zero headroom.** All 1,584 frozen cloze/paraphrase prompts fit ctx 256 (v1
+  max 176, v2 max 162; 0 over ctx) → 0 logits change at ctx 512+; only the 36 `lm_block` tasks
+  (1024-token blocks scored as 4×256 windows, BPB/retention) would re-segment.
+- **Capacity: bounded residue smaller than the readout gap.** Oracle right context: v1 MC
+  72.22→86.11% (+13.89pp; 18/144 = 12.5% residue), v2 67.13→80.47% (+13.34pp; 71/432 = 16.4%
+  residue; 2 no-right-context skipped). Readout ceilings: in-store exact-copy 99.31% MC
+  (LOBO 74.3% retrieval parent / 72.2% diagnosis store ≈ base), open-vocab candidate ceiling
+  110/144 vs 11/144 achieved. Diagnosis ranks readout #1, representation #2, retrieval #3.
+- **Data: data-bound, BPB plateaued.** 45.72M unique train tokens × 8.17 epochs (373.6M seen);
+  Chinchilla 20× = 673.9M tokens → unique/Chinchilla 0.068, so more steps on the same corpus
+  have no measured headroom. Val BPB best 1.2899 @6800, final 1.2913 @7600, last-400 Δ +0.00044.
+- **Compute (projections only)**: local fine-tune 18.1–26.4k tok/s (4.096M tokens in 136–226 s);
+  base run 373.6M tokens in 1,344 s (22.4 min) on the rental-class GPU; 60M same-token rung ≈
+  40 min, 32k/60M config (639.0M tokens) ≈ 69 min; local full base budget ≈ 3.9–5.7 h chunked.
+- **Reopen triggers**: T1 ctx — a cleared mechanism's residual errors are context-bound (>256) or
+  a frozen suite has prompts >256; T2 capacity — a cleared mechanism's residual is dominated by
+  oracle-context-wrong; T3 data — a data/supervision pilot at ≥37M tokens clears the bar; T4
+  longer training — val BPB resumes a ≥0.005/400-step decline or unique/Chinchilla rises. Not
+  sufficient alone: BPB slope, Chinchilla deficit, oracle MC headroom.
+
 ### Beyond parameter scaling — prioritized non-parameter roadmap (start here)
 Scaling parameters is only one lever; the current evidence points to the following higher-leverage work at the
 same 33.7M size (parameter scaling remains a later controlled rung):
@@ -1140,6 +1177,10 @@ no parity with Qwen/DeepSeek.
    `rental_32k_35m.json`, `rental_32k_60m.json`) when a GPU is available; each needs the same post-run suite
    (`benchmark_v2`, `migrate_cortex`, `compress_memory`, `think_eval`, `sleep_cortex`, `task_sft` — pass `--tag`, `--checkpoint`,
    and tag-specific `--out`/`--adapter-out`/`--out-dir` so 8k artifacts are not overwritten).
+   **Scale/context decision (`t_a1f7848d`)**: do not start the 60M/32k rungs or any ctx-512/deeper-training run yet —
+   1/5 mechanism cards cleared narrowly and only on readout calibration, ctx 512+ would change 0/1,584 frozen prompts
+   (max 176 tokens), capacity residue is 12.5–16.4% vs a larger readout gap, and val BPB plateaued at 8.17 epochs over
+   45.7M unique tokens; see the scale/context decision section for the reopen triggers (T1–T4).
 6. Keep the legacy word-500 hippocampus/Broca arm as a control, not the scale-up target.
 
 ---
