@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioBrain blog — previous data vs the frozen general-semantics suite</title>
+  <meta name="description" content="BioBrain research note (2026-12-23): how earlier prototype numbers compare with the new frozen general-semantics suites v1 and v2, and the five honest negative mechanism cards that followed.">
+  <meta name="theme-color" content="#f3eddd">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3eddd'/%3E%3Crect x='3' y='3' width='26' height='26' fill='none' stroke='%231c1913' stroke-width='2'/%3E%3Ctext x='7' y='23' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%239e2b25'%3Eb%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap mast-row">
+      <div class="mast-brand">
+        <a class="site-name" href="./index.html">biobrain</a>
+        <span class="site-note">notes toward a smaller mind</span>
+      </div>
+      <nav class="topnav" id="nav" aria-label="Sections">
+        <a href="./index.html#thesis">thesis</a>
+        <a href="./index.html#architecture">architecture</a>
+        <a href="./index.html#results">results</a>
+        <a href="./index.html#log">log</a>
+        <a href="./index.html#limits">limits</a>
+        <a href="./index.html#roadmap">roadmap</a>
+      </nav>
+      <div class="mast-tools">
+        <button class="tiny-btn" id="themeBtn" type="button" aria-label="Toggle paper/ink theme">[dark]</button>
+        <a class="tiny-link" href="https://github.com/afraidcastle/biobrain" target="_blank" rel="noopener">github ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <article class="section" style="border-top:0; padding-top:34px;">
+      <div class="section-head">
+        <span class="kicker">blog / 2026-12-23 / general semantics</span>
+        <h2>Previous data vs the frozen suite:<br>what held up, and what didn&rsquo;t</h2>
+      </div>
+
+      <p class="prose">For most of this project I measured whatever seemed interesting next: stored-prefix
+      cloze, easy-distractor reading, SpanStore verbatim recall, synthetic working-memory and reward tasks.
+      Those numbers are real, but they were <strong>not a ruler</strong>: different task sets, no shared
+      protocol, no frozen unseen books, and often in-store or synthetic setups where copying or shared
+      templates could do the work. On 2026-12-23 two things changed: I froze a pre-registered
+      <strong>general-semantics suite v1</strong> (444 tasks, 6 fresh unseen Gutenberg books, 144 unique
+      arbitrary-answer spans, no answer pool; tasks sha <code>d427378d…</code>) and then a blind
+      <strong>suite v2</strong> (1,176 tasks, 12 fresh multi-genre books, 211 multi-token spans, 6 templates;
+      tasks sha <code>f90ccbea…</code>, commit <code>686205c</code>). Below is what the old site numbers look like
+      next to the frozen measurements.</p>
+
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th>what</th><th>previous data (prototype era)</th><th>current data (frozen suites v1 / v2)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>local 4-way cloze</b><br><span class="dim">natural prose, held-out books</span></td>
+              <td>bridge readout top-1 <b>.653 vs .639</b> gate-only on stored-prefix prompts; corrected 10× cloze <b>158/280 = base, p=1.0</b></td>
+              <td>v1 base <b>104/144 = 72.2%</b> (bigram 38.9%, trigram 46.5%, bm25-note 71.5%, shuffled 70.8%, <b>oracle right-context 86.1%</b>, +13.9 pp). v2 base <b>290/432 = 67.13%</b> (oracle 346/432 = 80.47%)</td>
+            </tr>
+            <tr>
+              <td><b>open-vocab arbitrary span</b><br><span class="dim">any 1–3 token answer; full 16k vocab</span></td>
+              <td>not measured on a frozen unseen suite; reading adapter+note .592→.742 in-dist / .733→.783 unseen paraphrase on an easy 4-way task</td>
+              <td>v1 base <b>4/144 = 2.78%</b> span-exact, NLL/tok <b>6.418</b> (oracle pseudo-NLL 4.082; gap 2.34 nats). Gold rank top-1 2.8%, top-5 9.7%, top-50 40.3%, top-500 74.3%, median <b>91</b> of 16,384; 2–3-token spans <b>0/30</b>. v2 base <b>13/432 = 3.01%</b>, NLL 6.211 (oracle 4.332)</td>
+            </tr>
+            <tr>
+              <td><b>paraphrase / instruction wrappers</b><br><span class="dim">question-worded cloze</span></td>
+              <td>unseen paraphrase reading .733→.783 (2 easy templates)</td>
+              <td>v1 <b>0/144</b>, NLL <b>11.56</b> vs 6.42 bare prefix (+5.14 nats, +80%); v2 <b>0/288</b>, NLL 9.43. Instruction LoRA, gated head, few-shot, wrapper-strip all <b>0/144</b>; NLL shift (11.56→9.10) matched by the wrong-wrapper control (9.099)</td>
+            </tr>
+            <tr>
+              <td><b>episodic memory</b><br><span class="dim">one-shot store + readout</span></td>
+              <td>SpanStore held-out recall <b>598/600</b> midblock, <b>320/320</b> long300; gate/bridge NLL 1.963 vs 2.308; corrected 10× memory-cloze = base 158/280, p=1.0</td>
+              <td>in-store recall is real: exact target row top-1 <b>93.8%</b> / top-16 <b>97.2%</b>; kNN readout in-store <b>99.3% MC</b>, 83.3% span. But unseen-context (leave-one-book-out): base <b>72.2%</b> vs memory <b>72.9%</b> MC (+3 flips, p=0.25), span 0.69%, NLL <b>7.65</b> (worse); shuffled 72.2%. Train-context store: 0 flips, gate AUC 0.41–0.54 → <b>0 pp unseen-context gain</b></td>
+            </tr>
+            <tr>
+              <td><b>memory-token bank</b><br><span class="dim">open-vocab K=8 prepended tokens, 304k params</span></td>
+              <td>synthetic carry .9226; natural early-fact .8000 vs truncated .4667 (different synthetic suite)</td>
+              <td>frozen v1: MC 104→<b>108/144</b> (75.0%), open 4→10/144, NLL 6.418→5.868 — but gold-masked <b>108</b>, wrong-book <b>107</b>, null bank <b>107</b> → content-specificity <b>false</b> everywhere (generic prefix/position effect)</td>
+            </tr>
+            <tr>
+              <td><b>semantic memory v2</b><br><span class="dim">train hidden-state kNN store, 63,232 rows, calibrated gate</span></td>
+              <td>prototype expectation: context-conditioned store helps generalisation; probability-space kNN fixes in-store</td>
+              <td>all conditions on frozen v1 equal base: MC <b>104/144</b>, open <b>4/144</b>, <b>0 flips</b>, NLL ≥ 6.43, gate AUC 0.41–0.54 → null. (In-store readout alone: MC 99.3%, span 83.3%, NLL 0.97 — memorisation)</td>
+            </tr>
+            <tr>
+              <td><b>sleep / natural-trace consolidation</b><br><span class="dim">last-2-layer delta LoRA, replay + anchor + guard</span></td>
+              <td>v6 tuned: val Δ <b>+0.0014</b>, stored .4667→.4917, memory-active .0588→.0784 (teacher .961)</td>
+              <td>natural train-stream cloze/QA traces: top-1 flat everywhere (open 4/144, MC 104/144, paraphrase 0/144); lm_block BPB 1.3507→1.3504; small NLL shift −0.04…−0.13 matched by shuffled/replay controls; retention guard rolled back stronger runs, borderline nondeterminism flagged</td>
+            </tr>
+            <tr>
+              <td><b>retrieval-conditioned readout</b><br><span class="dim">train-only 1,517,568-row hidden-state kNN store (top-1024), whitened keys, val-fitted gate</span></td>
+              <td>ideal ceiling: exact target row 93.8% top-1; in-store copy readout 99.3% MC / 140/144 open first-token</td>
+              <td>MC 104/144 flat (cos keys 106/144, +2 flips p=0.5); open <b>4/144</b> flat; paraphrase 0/144. Mean NLL shift vs base −0.056 (outlier-driven; per-task median worsens) and <b>not content-specific</b> (vs uniform-null CI −0.109…+0.039); held-out val.bin NLL +0.017 with no top-1 gain. In-store ceiling reproduced; LOBO 74.3% (p=0.25)</td>
+            </tr>
+            <tr>
+              <td><b>base language model</b><br><span class="dim">33.7M params, 373.6M tokens, ctx 256</span></td>
+              <td>val BPB <b>1.291–1.293</b>, val top-1 33.9%; benchmark slice 1.363 / 31.78%; GPT-2-124M 1.275 / 32.5%</td>
+              <td>frozen v1 lm_block (12×1020 tok): BPB <b>1.3507</b> / top-1 <b>32.95%</b> (bigram 1.938, trigram 1.883). v2 lm_block (24 blocks, harder multi-genre): BPB <b>1.4915</b> / top-1 <b>31.63%</b> (bigram 2.128, trigram 2.091). Val BPB was still falling at 7.6k steps (1.501@2k → 1.293@7.6k); only 45.7M unique tokens (~8 epochs, ~15× below Chinchilla-optimal for 33.7M)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fineprint">Note: rows are not apples-to-apples. "Previous" numbers are from varied prototype tasks (some synthetic, some stored-prefix, some in-store); they do not share tasks, splits, or controls with the frozen suites. They are shown to make the shift in evidence quality visible — not to claim a regression on the same task.</p>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">ruler vs ruler</span>
+        <h2>Frozen suite v1 vs frozen suite v2</h2>
+      </div>
+      <p class="prose">v2 was frozen blind (before any new mechanism was evaluated on it) to lower the noise floor and
+      reduce template/genre luck: 12 fresh books across fiction, non-fiction/science and drama; 432 open / 432 MC /
+      288 paraphrase (6 new templates) / 24 lm_block; 211 multi-token spans (v1: 30); leakage 0.0314% (v1 0.0399%).</p>
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead><tr><th>family</th><th>v1 baseline</th><th>v2 baseline</th><th>v2 oracle / control</th></tr></thead>
+          <tbody>
+            <tr><td><b>cloze_open</b><br><span class="dim">arbitrary span, span-exact</span></td><td>4/144 · 2.78% · NLL 6.418</td><td>13/432 · <b>3.01%</b> · NLL 6.211</td><td>oracle NLL 4.332; bigram 0%, trigram 1.16%</td></tr>
+            <tr><td><b>cloze_mc</b><br><span class="dim">4-way, same token length</span></td><td>104/144 · <b>72.2%</b></td><td>290/432 · <b>67.13%</b></td><td>oracle 346/432 = 80.47% (+13.34 pp); bigram 42.1%, trigram 47.2%, bm25/shuffled/wrong-book ≈ 66.9%</td></tr>
+            <tr><td><b>paraphrase</b><br><span class="dim">templates ×2 / item</span></td><td>0/144 · NLL 11.56</td><td><b>0/288</b> · NLL 9.43</td><td>all baselines 0%; bigram/trigram NLL 9.40/9.84</td></tr>
+            <tr><td><b>lm_block</b><br><span class="dim">held-out prose BPB</span></td><td>1.3507 · top-1 32.95%</td><td><b>1.4915</b> · top-1 31.63%</td><td>bigram 2.128 / trigram 2.091</td></tr>
+            <tr><td><b>approx MDE</b><br><span class="dim">n per family</span></td><td>≈ 14.8 pp MC · 5.4 pp open (n=144)</td><td>≈ 9.1 pp MC · 5.8 pp open · 6.5 pp paraphrase (n=432/288)</td><td>frozen pass bar: CI-excluding-0 top-1 AND NLL + content-specific vs shuffled/null/wrong-book + retention ≤ +0.02</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-up" style="margin-top:24px;">
+        <div class="flat-box">
+          <h3><span class="tag">what changed our mind</span> controls &amp; ceilings</h3>
+          <ul class="plain-list">
+            <li><b>content-specificity is required now.</b> Shuffled-target, gold-masked, wrong-book and null-uniform controls caught every apparent gain so far (e.g. memory-token bank's +4 MC tasks was matched by a null bank; paraphrase lowering matched by wrong-wrapper).</li>
+            <li><b>Memorisation is not generalisation.</b> With an SDR store of all six unseen books, exact target row is top-1 93.8% / top-16 97.2% and kNN readout reaches <b>99.3% MC</b>; leave-one-book-out drops to <b>72.9%</b> (base 72.2%) and train-context store is null. That power is in-store copy.</li>
+            <li><b>Readout is bottleneck #1, capacity #2, retrieval #3.</b> Ideal exact-copy readout ceiling is 99.3% MC / 140/144 open first-token, but additive mixing fixes only 2/40 base-wrong MC tasks (37/40 exact-hit-but-not-fixed); even with oracle right context, 18/144 = <b>12.5%</b> MC tasks stay wrong; open gold median rank 91.</li>
+            <li><b>Priors/shortcuts weren't it either.</b> Unigram-prior MC 29.2%; copy predictions 0/27 correct; TokenBridgeStore open top-1 0/144, MC 26.4% (&lt; bigram 38.9%).</li>
+          </ul>
+        </div>
+        <div class="flat-box">
+          <h3><span class="tag blue">what we're testing next</span> beyond the five nulls</h3>
+          <ul class="plain-list blue-marks">
+            <li><b>Five mechanism cards are honest negatives:</b> memory-token bank, semantic memory v2, natural-trace LoRA consolidation, retrieval readout, instruction/paraphrase LoRA — all with full controls and CIs.</li>
+            <li><b>Open-vocab reranker</b> (card t_193af5d9) — does the gold token already in top-500 (74.3% v1) convert to top-1 with a learned copy-and-verify scorer? Tests representation vs readout.</li>
+            <li><b>Data/supervision pilots</b> (card t_a61c83cc): multi-token/auxiliary heads and bigger-teacher distillation/augmentation — the base is undertrained (45.7M unique tokens, ~15× below Chinchilla budget).</li>
+            <li><b>Meta-learning pilot</b> (card t_ee4b5ba4): episodic outer loop for a memory readout policy or a learned consolidation rule across books — none of the previous adapters was trained with a support→query outer loop.</li>
+            <li><b>Suite v2 stays blind</b> as replication unless a mechanism clears the frozen v1 bar; scale/context decision (t_a1f7848d) is gated on those results.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="pull-quote">&ldquo;The old numbers weren&rsquo;t wrong; they were answers to easier questions. The frozen suites cost us
+      several flattering results and gave us something more useful: a ruler that refuses to be fooled by
+      memorisation, shared templates, or generic NLL calibration.&rdquo;</p>
+
+      <p class="prose" style="margin-top:22px;"><b>Bottom line (2026-12-23):</b> on the frozen ruler the 33.7M cortex is a
+      competent local text predictor (MC 72.2% v1 / 67.1% v2 against a 86.1% / 80.5% oracle ceiling; open span-exact
+      2.8% / 3.0%; paraphrase 0%), with an in-store memory layer that copies near-perfectly but currently adds
+      <b>0 pp</b> on unseen contexts. None of the six post-freeze mechanism cards produced a content-specific gain.
+      The next read is the reranker, then the data and meta-learning pilots; if those are null, the scale card
+      will have the cleanest evidence yet that the ceiling is capacity/data/training — not another memory adapter.</p>
+
+      <p class="fineprint">Source files: <code>general_semantics_tasks.jsonl</code> (sha d427378d…),
+      <code>general_semantics_baseline_results.json</code>, <code>general_semantics_diagnosis.json</code>,
+      <code>memory_tokens_openvocab_results.json</code>, <code>semantic_memory_v2_results.json</code>,
+      <code>natural_trace_consolidation_results.json</code>, <code>retrieval_readout_results.json</code>,
+      <code>instruction_robustness_results.json</code>, <code>general_semantics_v2_tasks.meta.json</code>,
+      <code>general_semantics_v2_baseline_results.json</code>, <code>general_semantics_protocol_v2.md</code>.
+      Full detail: <a href="https://github.com/afraidcastle/biobrain/blob/main/README.md">README.md</a>.</p>
+
+      <p class="prose" style="margin-top:16px;"><a class="arrow-link" href="./index.html">← back to biobrain</a></p>
+    </article>
+
+    <footer class="site-footer">
+      <div class="foot-grid">
+        <div>
+          <a class="site-name" href="./index.html">biobrain</a>
+          <p>Independent research notes on compressed, biologically inspired memory for small transformers. Corpus: public-domain Project Gutenberg. Code and notes on GitHub; checkpoints and raw corpora stay local.</p>
+        </div>
+        <div class="foot-links">
+          <a href="https://github.com/afraidcastle/biobrain" target="_blank" rel="noopener">repository ↗</a>
+          <a href="https://github.com/afraidcastle/biobrain/blob/main/README.md" target="_blank" rel="noopener">full README ↗</a>
+          <a href="https://github.com/afraidcastle/biobrain/blob/main/runs/INDEX.md" target="_blank" rel="noopener">run index ↗</a>
+          <a href="https://github.com/afraidcastle" target="_blank" rel="noopener">@afraidcastle ↗</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>BioBrain research notebook · blog post 2026-12-23</span>
+        <span>hand-written static page · no trackers · no build step</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
