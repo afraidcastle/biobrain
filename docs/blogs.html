@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>biobrain — blog</title>
+  <meta name="description" content="BioBrain research notes and blog: frozen general-semantics suites, mechanism cards, honest negatives, and scale/audit decisions.">
+  <meta name="theme-color" content="#f3eddd">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3eddd'/%3E%3Crect x='3' y='3' width='26' height='26' fill='none' stroke='%231c1913' stroke-width='2'/%3E%3Ctext x='7' y='23' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%239e2b25'%3Eb%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap mast-row">
+      <div class="mast-brand">
+        <a class="site-name" href="./index.html">biobrain</a>
+        <span class="site-note">notes toward a smaller mind</span>
+      </div>
+      <nav class="topnav" id="nav" aria-label="Sections">
+        <a href="./index.html#thesis">thesis</a>
+        <a href="./index.html#architecture">architecture</a>
+        <a href="./index.html#results">results</a>
+        <a href="./index.html#log">log</a>
+        <a href="./blogs.html">blog</a>
+        <a href="./index.html#limits">limits</a>
+        <a href="./index.html#roadmap">roadmap</a>
+      </nav>
+      <div class="mast-tools">
+        <button class="tiny-btn" id="themeBtn" type="button" aria-label="Toggle paper/ink theme">[dark]</button>
+        <a class="tiny-link" href="https://github.com/afraidcastle/biobrain" target="_blank" rel="noopener">github ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <section class="section" style="border-top:0; padding-top:34px;">
+      <div class="section-head">
+        <span class="kicker">blog / all posts</span>
+        <h2>Notes from the worklog</h2>
+      </div>
+      <p class="prose">Long-form notes on the frozen general-semantics suites, the mechanism cards, and the decisions
+      that came after them. Newest first; paging between posts is generated from the same index
+      (<code>docs/blogs.js</code>) that renders this list, so a new post only needs one entry at the top of
+      <code>BIOBRAIN_BLOGS</code> plus the two pager placeholders.</p>
+
+      <ol class="blog-index" id="blogIndexList">
+        <li>
+          <div class="bi-date">2026-12-23 · 01 / 02</div>
+          <h3><a href="./blog-2026-12-23-bolt-ons-scale-decision-audit.html">Six more cards, a stricter ruler, and a decision not to scale</a></h3>
+          <p>Meta-learning and data/supervision pilots are null, the gated reranker reaches 14/144 open span-exact but fails content specificity, scale/context says DO NOT SCALE, and the benchmark audit keeps v1 clean while flagging one v2 drama book.</p>
+        </li>
+        <li>
+          <div class="bi-date">2026-12-23 · 02 / 02</div>
+          <h3><a href="./blog-2026-12-23-general-semantics.html">Previous data vs the frozen suite: what held up, and what didn&rsquo;t</a></h3>
+          <p>How prototype-era numbers compare with the two frozen general-semantics suites and the five honest-negative mechanism cards that followed.</p>
+        </li>
+      </ol>
+
+      <p class="prose" style="margin-top:20px;"><a class="arrow-link" href="./index.html">← back to biobrain</a></p>
+    </section>
+
+    <footer class="site-footer">
+      <div class="foot-grid">
+        <div>
+          <a class="site-name" href="./index.html">biobrain</a>
+          <p>Independent research notes on compressed, biologically inspired memory for small transformers. Corpus: public-domain Project Gutenberg. Code and notes on GitHub; checkpoints and raw corpora stay local.</p>
+        </div>
+        <div class="foot-links">
+          <a href="https://github.com/afraidcastle/biobrain" target="_blank" rel="noopener">repository ↗</a>
+          <a href="https://github.com/afraidcastle/biobrain/blob/main/README.md" target="_blank" rel="noopener">full README ↗</a>
+          <a href="https://github.com/afraidcastle/biobrain/blob/main/runs/INDEX.md" target="_blank" rel="noopener">run index ↗</a>
+          <a href="https://github.com/afraidcastle" target="_blank" rel="noopener">@afraidcastle ↗</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>BioBrain research notebook · blog index</span>
+        <span>hand-written static page · no trackers · no build step</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./blogs.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

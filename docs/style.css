@@ -192,3 +192,21 @@ h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.8rem, 3.4vw
   body { background: #fff; color: #000; }
   .flat-box, .ascii-arch, .table-wrap { box-shadow: none; }
 }
+
+/* blog paging + blog index (rendered by docs/blogs.js) */
+.blog-pager { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin: 18px 0 0; padding: 10px 0; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); font-family: var(--mono); font-size: .74rem; }
+.blog-pager a { text-decoration: none; }
+.blog-pager a:hover { text-decoration: underline; }
+.blog-pager .pager-title { display: block; font-family: var(--serif); font-size: .82rem; color: var(--muted); margin-top: 2px; max-width: 300px; }
+.blog-pager .pager-prev { text-align: left; }
+.blog-pager .pager-next { margin-left: auto; text-align: right; }
+.blog-pager .pager-all { color: var(--muted); }
+.blog-pager .pager-empty { color: var(--faint); }
+.blog-pager .pager-empty.pager-next { margin-left: auto; text-align: right; }
+.blog-index { list-style: none; margin: 22px 0 0; padding: 0; }
+.blog-index li { border-top: 1px dashed var(--line); padding: 14px 0; }
+.blog-index .bi-date { font-family: var(--mono); font-size: .7rem; color: var(--muted); }
+.blog-index h3 { margin: 4px 0 6px; font-size: 1.12rem; }
+.blog-index h3 a { text-decoration: none; }
+.blog-index h3 a:hover { text-decoration: underline; }
+.blog-index p { margin: 0; color: var(--muted); font-size: .9rem; }
