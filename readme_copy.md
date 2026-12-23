@@ -708,6 +708,31 @@ paraphrase 0/144 everywhere with generic NLL drops matched by controls. Verdict
 `honest_negative_not_cleared`: episodic support adaptation is generic calibration, not
 content-specific semantics; no v2 run; Arm B (consolidation rule) not implemented.
 
+### Data/supervision ceiling pilots — multi-token heads + GPT-2-124M distillation (card `t_a61c83cc`, honest negative)
+
+`data_supervision_pilots.py` (protocol `data_supervision_pilots_protocol.md`, results
+`data_supervision_pilots_results.json`/`.md`, tests `tests/test_data_supervision_pilots.py`,
+artifacts under gitignored `runs/metal_16k/data_supervision/`). Retention-guarded full
+fine-tunes from merged base (`best.pt` + `sleep_lora.pt`; base reproduced exactly: open
+4/144 NLL 6.418, MC 104/144, paraphrase 0/144, lm_block BPB 1.3507) on a shared train-only
+stream (1,000×16 windows ×256 = 4.096M tokens from `corpus_v2/v2_16k/train.bin`, seed
+20261223, 4 frozen-shingle windows rejected, leakage 0/3,856,000; AdamW lr 3e-5, warmup
+20, L2-SP anchor 1e-3, 100% NTP replay, guard val ΔNLL ≤ +0.02). Arm A: explicit
+next-2/next-4 tied-embedding residual heads (525,312 added params = 1.56%, identity init,
+CE + 0.2 CE2 + 0.2 CE4). Arm B: GPT-2-124M local (snapshot 607a30d…, MIT, logits only, no
+generation/prompts) soft top-k distillation (byte-boundary alignment 94.4% coverage, top-32
+matched mass ≥0.5 kept 75.8%, mean mass 0.797, CE + 0.5 softCE). Frozen v1 (v2 untouched):
+**ft_mtp** open 2/144 NLL 6.381, MC 103/144, paraphrase 0/144, BPB 1.3518, val Δ +0.0064;
+**ft_distill** open 2/144 NLL 6.300, MC 102/144, paraphrase 0/144, BPB 1.3594, val Δ
++0.0075; controls **ft_ntp** open 2/144 NLL 6.433, MC 101/144, BPB 1.3499, val Δ +0.0009;
+**ft_ntp_short** (equal-wall-clock 878 steps) open 4/144 NLL 6.454, MC 104/144, BPB 1.3514,
+val Δ +0.0051. Both arms fail the pre-registered bar (top-1 CI vs base includes 0; NLL vs
+base CI includes 0). MTP NLL beats equal-token NTP (CI [−0.099,−0.003]) and distill NLL
+beats NTP (CI [−0.265,−0.014]) but with no top-1 gain and BPB flat/worse; shuffled/blank
+distill controls failed retention (+0.265/+0.069 val ΔNLL) and were rolled back per
+protocol, so content-specific comparisons vs them are unavailable. B(i) teacher-generated
+instruction/QA augmentation not implemented by pre-registered scope decision; no v2 run.
+
 ### Beyond parameter scaling — prioritized non-parameter roadmap (start here)
 Scaling parameters is only one lever; the current evidence points to the following higher-leverage work at the
 same 33.7M size (parameter scaling remains a later controlled rung):

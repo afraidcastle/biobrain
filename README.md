@@ -839,6 +839,60 @@ LoRA shas unchanged (head is query-time only): val.bin retention ΔNLL = **0.0**
   the diagnosed readout bottleneck #1 is not fixed by episodic head meta-learning alone
   (static training of the same head is stronger on open and better on MC).
 
+### Data/supervision ceiling pilots — multi-token heads + GPT-2-124M distillation (card `t_a61c83cc`) — honest negative on both arms
+
+`data_supervision_pilots.py` (protocol `data_supervision_pilots_protocol.md`, results
+`data_supervision_pilots_results.json` + `.md`, tests `tests/test_data_supervision_pilots.py`,
+22 tests; full suite 322 pass). Artifacts (condition checkpoints, GPT-2 top-k target cache,
+guards, evals, rejected checkpoints) under gitignored `runs/metal_16k/data_supervision/`.
+Frozen suite v1 sha verified before/after (`d427378d…`); **v2 never read/evaluated**. All
+conditions are retention-guarded full fine-tunes of the published merged baseline
+(`best.pt` + `sleep_lora.pt`; merge verified max logit diff 2.2e-5; base reproduced exactly:
+open 4/144, NLL 6.418; MC 104/144; paraphrase 0/144, NLL 11.558; lm_block BPB 1.3507).
+
+- **Shared train-only stream + hygiene**: 1,000 steps × batch 16 × 256 ctx = 4,096,000 token
+  positions (≈0.09 epoch) from `corpus_v2/v2_16k/train.bin` only, sampled inside single train
+  books from recomputed boundaries, seed 20261223, identical stream for every condition.
+  Book-id overlap corpus_v2 vs v1/v2 `[]`; 4 windows containing frozen-book 16-token
+  shingles rejected and redrawn at sampling; final 16-token shingle overlap
+  **0/3,856,000**.
+- **Optimization**: AdamW lr 3e-5 (20-step warmup), betas 0.9/0.95, wd 0.1, clip 1.0, bf16,
+  1,000 steps, 100% next-token CE replay + L2-SP anchor 1e-3 to the merged base; retention
+  guard = exact trainer val grid (1,474,560 tokens) ΔNLL ≤ +0.02 else rollback (lr 1e-4 had
+  exceeded +0.02 in 40 probe steps; lr 3e-5 selected). Timing probe: NTP 0.173 s/step, MTP
+  0.197 s/step (1.14× slower) → equal-wall-clock control `ft_ntp_short` = 878 steps
+  (3,596,288 tokens).
+- **Arm A — explicit next-2/next-4 auxiliary heads** (`ft_mtp`): tied-embedding residual
+  heads `(h W_k + b_k) Eᵀ`, 512×512+512 each = **525,312 added params** (1.56% of 33.69M),
+  identity init, loss `CE + 0.2·CE₂ + 0.2·CE₄`, discarded at inference. Retention
+  Δval NLL **+0.0064** (accepted). Frozen v1: **open 2/144, NLL 6.381** (acc CI [−2.78, 0]pp,
+  NLL CI [−0.172, +0.089] includes 0), MC 103/144, paraphrase 0/144 (11.413), lm_block BPB
+  1.3518. Equal-token NTP control `ft_ntp`: open 2/144, NLL 6.433, MC 101/144 (vs base acc
+  CI [−3.47, −0.69]pp), BPB **1.3499** (−0.0009); equal-wall-clock `ft_ntp_short`: open
+  4/144, NLL 6.454, MC 104/144, BPB 1.3514. MTP NLL is lower than both NTP controls
+  (ft_mtp−ft_ntp CI [−0.099, −0.003]; vs short [−0.114, −0.033]) but top-1 vs base CI
+  does not exclude 0 and NLL vs base CI includes 0 → bar not cleared.
+- **Arm B — GPT-2-124M soft top-k distillation** (`ft_distill`): local HF `gpt2` snapshot
+  `607a30d…` (124.4M, MIT modified OpenAI release; logits only, no generation, no prompt
+  templates; provenance recorded). Byte-level BPE alignment: both tokenizers mapped to exact
+  token byte strings; positions aligned where student and teacher next-token byte boundaries
+  coincide (**94.4%**); teacher top-32 supported tokens with matched mass ≥ 0.5 kept
+  (**75.8%** of student positions; mean matched mass 0.797); loss
+  `CE + 0.5·(logZ − Σ q_k logit_{s_k})`. Retention Δval NLL **+0.0075** (accepted). Frozen
+  v1: **open 2/144, NLL 6.300** (acc CI [−2.78, 0]pp, NLL CI [−0.315, +0.057] includes 0),
+  MC 102/144, paraphrase 0/144 (11.657), lm_block BPB **1.3594** (+0.0087 worse). Lower NLL
+  than `ft_ntp` (CI [−0.265, −0.014]) but no top-1 gain vs base and BPB regression; controls
+  `ft_distill_shuffled` (Δval NLL +0.265) and `ft_distill_blank` (+0.069) exceeded the
+  +0.02 retention guard and were rolled back per protocol (checkpoints moved to
+  `rejected/`, not evaluated on v1), so content-specificity vs those controls is unavailable.
+- **Verdict**: both arms `honest_negative_not_cleared`; no v2 evaluation. Caveats: budget is
+  tiny (4.1M tokens = 1.1% of the base 373.6M-token run) and lr was capped by the retention
+  guard; B(i) teacher-generated instruction/QA augmentation was not implemented by
+  pre-registered scope decision (raw-prose cloze primary, template-leakage risk; B(ii)
+  tests supervision per token directly); scope C not used. These pilots therefore do not
+  rule out data/supervision gains at larger token budgets — they show no cheap gain at
+  4.1M tokens / lr 3e-5 from MTP heads or GPT-2 top-32 distillation.
+
 ### Beyond parameter scaling — prioritized non-parameter roadmap (start here)
 Scaling parameters is only one lever; the current evidence points to the following higher-leverage work at the
 same 33.7M size (parameter scaling remains a later controlled rung):
