@@ -135,3 +135,18 @@ the exact floor is reported (Holm m=6 needs ≥ 8 net discordant gains with zero
   `ENGAGED_NO_GAIN_CAPACITY_OR_UNDERPOWERED` — expected for a 1.23M-token smoke; directional
   only, NOT semantic evidence.
 - Full 140M-token runs NOT executed locally; no rental spend; no push.
+
+## Follow-up card `t_a1582744` — gate-selectivity fast rerun (see `PLASTIC_2L_GATE_RUNBOOK.md`)
+
+`plastic_8k_2l_gate.py` / `posthoc_gate_selectivity_2l_gate.py` / `local_2l_gate_fast_run.sh`
+add three pre-registered changes on the unchanged `2l-p1` arm at the same fast budget (300 ×
+4,096, seed 20261224): (1) gate-only AdamW group with lr 5× / 10× base, warmup 0, wd 0.0
+(rest of the model unchanged); (2) explicit query-memory coincidence gate features
+[cos(q_t,k_mem), L2(q_t,k_mem), cos(q_t,k_t)] from a fixed-decay causal outer-product key
+memory per head (chunkwise exact); (3) train-only in-batch wrong-book + shuffled negatives
+with auxiliary gate BCE (λ 1.0) and readout InfoNCE (λ 0.5, τ 1.0). New arms `p1_gate5x`,
+`p1_gate10x`, `p1_gate5x_noneg` (+16 params → 7,574,816; +2.0 % FLOPs/token). Protocol
+`plastic_8k_2l_gate_protocol.md`, config `configs/plastic_8k_2l_gate.json`, tests
+`tests/test_plastic_8k_2l_gate.py`. Old arms / parent modules untouched. Local fast runs only
+(no rent, no full/mid budget, no push); success is mechanism-only gate selectivity on
+`recall_far` (true vs wrong-book / shuffled, 29-book cluster bootstrap CIs).

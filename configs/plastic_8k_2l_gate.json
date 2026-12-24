@@ -1,0 +1,147 @@
+{
+ "schema": "plastic_8k_2l_gate_config_v1",
+ "card": "t_a1582744",
+ "parent_card": "t_247094ac",
+ "protocol": "plastic_8k_2l_gate_protocol.md",
+ "base_arm": "2l-p1",
+ "budget": "fast",
+ "budget_spec": {
+  "steps": 300,
+  "warmup": 30,
+  "val_every": 0,
+  "ckpt_every": 1000,
+  "log_every": 25,
+  "tokens_total": 1228800,
+  "budget": "fast",
+  "tokens_per_step": 4096,
+  "seed": 20261224,
+  "tokens_per_param_2l_p1": 0.162,
+  "tokens_per_param_2l_p0": 0.181,
+  "evidence_label": "FAST 2-min plumbing/mechanism smoke pilot ONLY (~1.23M tokens = 0.16-0.18 tok/param, far below Chinchilla ~140M for 7.57M) \u2014 NOT semantic evidence; do not interpret accuracy/nulls as evidence. A positive/interesting signal => re-run with --budget full."
+ },
+ "seed": 20261224,
+ "gate_features": [
+  "cos_qm",
+  "l2_qm",
+  "cos_qk"
+ ],
+ "gate_feature_note": "for unit-normalized vectors L2^2 = 2 - 2*cos, so cos_qm and l2_qm are monotone-correlated; both are kept and their stats logged",
+ "gate_lam_k": 0.99,
+ "gate_init_w": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "gate_init_b": -1.0,
+ "eta0_a": 1.0,
+ "eta0_b": -1.0,
+ "eta0_note": "key-memory write weight eta0 = sigmoid(cos(q_t,k_t)-1) is FIXED (old gate at init constants, not learned) so the key memory is chunk-parallel exact; using the learned gate inside its own recurrence would be nonlinear/sequential",
+ "gate_warmup": 0,
+ "gate_wd": 0.0,
+ "base_lr": 0.0005,
+ "base_lr_min": 5e-05,
+ "base_wd": 0.1,
+ "base_warmup_fast": 30,
+ "lam_bce": 1.0,
+ "lam_nce": 0.5,
+ "tau_nce": 1.0,
+ "negatives": {
+  "wrong_book": "raw 1024-token stream of a different-book train episode: other slot of the same batch step when the book differs, else forward scan (<=64 steps) of the frozen train episode plan",
+  "shuffled": "permutation of the same episode token multiset (SeedSequence [20261224, step, slot])",
+  "source": "corpus_v2/v2_8k/train.bin frozen episode plan (runs/gs8k_dev/episodes.npz) only"
+ },
+ "gate_log_every": 50,
+ "sat_lo": 0.02,
+ "sat_hi": 0.98,
+ "arm_order": [
+  "p1_gate5x",
+  "p1_gate10x",
+  "p1_gate5x_noneg"
+ ],
+ "arms": {
+  "p1_gate5x": {
+   "base": "2l-p1",
+   "gate_lr_mult": 5.0,
+   "aux_negatives": true,
+   "params": 7574816,
+   "added_params": 788000,
+   "param_breakdown": {
+    "total": 7574816,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2360832,
+    "plastic": 788000,
+    "n_attn_layers": 2,
+    "n_plastic_layers": 2,
+    "d_ff": 1536,
+    "layout": "fill",
+    "gate_params_per_layer": 16,
+    "gate_params_total": 32
+   },
+   "flops_per_token": 16582192,
+   "gate_extra_flops_per_token": 327728,
+   "desc": "2l-p1 + query-memory cos/L2 gate features + gate group 5x (wd 0, no warmup) + wrong-book/shuffled negatives (gate BCE + InfoNCE)"
+  },
+  "p1_gate10x": {
+   "base": "2l-p1",
+   "gate_lr_mult": 10.0,
+   "aux_negatives": true,
+   "params": 7574816,
+   "added_params": 788000,
+   "param_breakdown": {
+    "total": 7574816,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2360832,
+    "plastic": 788000,
+    "n_attn_layers": 2,
+    "n_plastic_layers": 2,
+    "d_ff": 1536,
+    "layout": "fill",
+    "gate_params_per_layer": 16,
+    "gate_params_total": 32
+   },
+   "flops_per_token": 16582192,
+   "gate_extra_flops_per_token": 327728,
+   "desc": "same as p1_gate5x with gate group 10x"
+  },
+  "p1_gate5x_noneg": {
+   "base": "2l-p1",
+   "gate_lr_mult": 5.0,
+   "aux_negatives": false,
+   "params": 7574816,
+   "added_params": 788000,
+   "param_breakdown": {
+    "total": 7574816,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2360832,
+    "plastic": 788000,
+    "n_attn_layers": 2,
+    "n_plastic_layers": 2,
+    "d_ff": 1536,
+    "layout": "fill",
+    "gate_params_per_layer": 16,
+    "gate_params_total": 32
+   },
+   "flops_per_token": 16582192,
+   "gate_extra_flops_per_token": 327728,
+   "desc": "p1_gate5x WITHOUT auxiliary negative/contrastive loss (attribution arm)"
+  }
+ },
+ "baseline": {
+  "arm": "2l-p1",
+  "params": 7574800,
+  "flops_per_token": 16254464
+ },
+ "gate_selection_verdicts": [
+  "MECHANISM_SELECTIVE_BOTH_CONTROLS",
+  "PARTIAL_SELECTIVE_ONE_CONTROL",
+  "NON_SELECTIVE_DELTA_APPROX_0",
+  "SATURATED_GATES",
+  "COLLAPSED_CLOSED_GATES",
+  "SATURATED_OR_CLOSED"
+ ],
+ "success_definition": "mechanism-only: non-saturated gates AND per-head eta(true) > eta(wrong_book) and eta(true) > eta(shuffled) with 29-book cluster bootstrap 95% CI lower bound > 0 (all-token gates; last-token reported alongside)",
+ "evidence_label": "FAST 2-min plumbing/mechanism smoke pilot ONLY (~1.23M tokens = 0.16-0.18 tok/param, far below Chinchilla ~140M for 7.57M) \u2014 NOT semantic evidence; do not interpret accuracy/nulls as evidence. A positive/interesting signal => re-run with --budget full."
+}
