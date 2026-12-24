@@ -17,6 +17,28 @@ compressing experience into reusable memory without catastrophic forgetting.
 site: `docs/` (GitHub Pages-ready; publish from `main` → `/docs`).
 
 **Latest additions (2026-12-24):**
+- **E1 oracle-memory ceiling — exploratory mid POSITIVE, fast smoke null** (`oracle_memory_ceiling.py`,
+  card `t_d0b7cb05`): the unchanged 2L/8k models were asked to copy a target span (1–3 tokens)
+  supplied **directly in context** (`A [KEY] slot [QUERY] A [ANS] -> T`; markers 149–152 absent
+  from train.bin and the 29 dev books; ctx 256), trained on an oracle-copy + NTP 50/50 token mix
+  (4,096 tok/step; deterministic 39,128-episode train plan from `train.bin` only + 64 probe
+  episodes; 348 held-out dev examples from the 29 dev books; 0/156,512 leakage hits; 15 tests).
+  **Fast 300-step smoke** (1.23M tokens, `FAST_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE`):
+  `oracle-2l-p0` 9/348 oracle vs 6/348 wrong_book/none and `oracle-2l-p1` 6/348 vs 7/7
+  (`ORACLE_MEMORY_NOT_USABLE`), `oracle-2l-p1-replace` 13/348 (all `L=1`) `ORACLE_MEMORY_PARTIAL`.
+  **Exploratory mid** (4,883 steps = 20,000,768 tokens, isolated snapshot,
+  `EXPLORATORY_MID_NOT_PREREGISTERED`): **all 3 arms `ORACLE_MEMORY_USABLE`** — oracle
+  span-exact **330/348 (94.8%)** `p0`, **333/348 (95.7%)** `p1`, **329/348 (94.5%)** `p1-replace`
+  vs **0/348** wrong_book, **0/348** none and **0/232** `L≥2` shuffled (Holm m=3 p≈0; cluster CI
+  lower ≥ 89.2 pp; `L=1` 98–99%, `L=2` 94–97%, `L=3` 90–92%); train-domain probe 0% → 0.95–0.98
+  while controls stay 0.0. **Reading: the 2L backbone can exploit directly supplied memory → the
+  earlier 2L `recall_far` failure (0–1/232 at mid) is memory delivery/selectivity, not backbone
+  incapacity.** Gates open (η tail 0.286–0.296) but `gateoff`/`gate1`/`randomwrite` change
+  dev-oracle top-1 by ≤1 task and `stateoff` is identical → the copy is attention-driven, not
+  plastic-state-driven; bio fill ≈ plain (95.7% vs 94.8%). Frozen ruler v1: **no harm**; all
+  arms better than parent mid baseline (BPB 1.893–1.918 vs 2.311–2.356; `cloze_mc` 47–51% vs
+  31–36%; `recall_far` 11–12/232 vs 0–1/232 — secondary, exploratory). Single seed 20261224;
+  exact-copy ceiling, not semantics; E2/E3 follow.
 - **8k from-scratch plastic-pathway pilot built + bundled** (`plastic_8k.py`, commit `d16a932`):
   frozen 8k dev ruler (696 tasks / 29 held-out books, sha `013f9f75…`), 4 core arms (`p0`
   13.87M, `p0b` 14.64M, `p1` excitatory-glutamatergic fast-weight 14.66M, `p2` generic
@@ -1442,6 +1464,85 @@ untouched; v2 task file never opened.**
   excluding 0. **No rental spend; no remote push; frozen 8k dev ruler v1/v2 and 16k v1/v2
   untouched.**
 
+### E1 oracle-memory ceiling — can the 2L/8k model exploit directly supplied target spans? (card `t_d0b7cb05`)
+
+Motivation: `neuroscience_memory_review.md` E1. `oracle_memory_ceiling.py` (+
+`oracle_memory_ceiling_protocol.md`, `ORACLE_MEMORY_CEILING_RUNBOOK.md`,
+`configs/oracle_memory_ceiling.json`, `tests/test_oracle_memory_ceiling.py` 15 CPU tests,
+`local_oracle_memory_ceiling_run.sh`; results `oracle_memory_ceiling_results_fast.{json,md}` +
+`oracle_memory_ceiling_results_mid.{json,md}`). Parent modules and frozen v1/v2 suites untouched
+(v2 never opened); local only (RTX 3050 4 GB), single seed 20261224, no rent, no push.
+
+- **Task (exact-copy ceiling, not semantics)**: markers `KEY=149`, `QUERY=150`, `ANS=151`,
+  `PAD=152` (single vocab ids with **0 occurrences** in train.bin 49,219,644 tokens and the 29
+  dev books 6,376,710 tokens); template `A(120 tok) [KEY] slot(L) [QUERY] A(120) [ANS] -> T(L)`
+  (`L ∈ {1,2,3}`, prompt 243+L, example 243+2L ≤ 249 ≤ 256; answer loss at positions
+  242+L…242+2L-1). Conditions with identical query/answer positions: `oracle` slot = T;
+  `wrong_book` slot = W (same L, different book, W ≠ T); `shuffled` slot = perm(T) (L=2 swap,
+  L=3 left rotation; `perm(T) ≠ T` enforced; L=1 has no non-identity permutation → excluded
+  from the shuffled comparison, `L≥2` subset 232); `none` slot = `[PAD]×L`.
+- **Plans / audit**: deterministic train plan 39,128 episodes (`train.bin` only; 39,064
+  training + 64 never-trained probe episodes; `L` 13,045/12,911/13,108; `SeedSequence
+  [20261224, 1, i]`; reject dev-shingle hits) + dev plan 348 examples = 29 books × 12
+  (4 per L per book; eval-only, never trained on). 16-token shingle audit of **all 4 condition
+  streams** of every train-plan episode vs the 29 dev books: **0 hits** (fast 0/9,600, mid
+  0/156,256, probe 0/256, full plan 0/156,512), 0 boundary/marker/perm violations, 0 dev-plan
+  violations. Smoke: 0.074/0.161/0.116 s/step, peak VRAM 407/726/532 MB for
+  `oracle-2l-p0`/`oracle-2l-p1`/`oracle-2l-p1-replace` (unchanged parent models, init bitwise
+  equal to parent arms; 6,786,816 / 7,574,800 / 6,590,216 params).
+- **Training**: 4,096 tokens/step = 8 frozen parent NTP windows + 8 oracle episodes (single
+  256-token chunk, fresh state), 50/50 token mix; loss `CE_ntp + 1.0·CE_oracle_answer`; AdamW
+  5e-4→5e-5 cosine, wd 0.1, clip 1.0, bf16 autocast, fp32 plastic math, from scratch.
+  Fast = 300 steps (1,228,800 tokens, warmup 30, `FAST_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE`);
+  **mid** = 4,883 steps (20,000,768 tokens, warmup 300, isolated snapshot under
+  `runs/oracle_memory_ceiling/exploratory_mid_snapshot/` with `snapshot_manifest.json` hashes +
+  code copy, **NOT pre-registered**, `EXPLORATORY_MID_NOT_PREREGISTERED`).
+- **Fast smoke (non-evidential)**: `oracle-2l-p0` 9/348 oracle vs 6/348 wrong_book, 6/348 none
+  (`ORACLE_MEMORY_NOT_USABLE`, P1 +0.86 pp CI [0, 2.01] p=.25); `oracle-2l-p1` 6/348 vs 7/7
+  (`NOT_USABLE`); `oracle-2l-p1-replace` 13/348 (all `L=1`) vs 3/1 (`ORACLE_MEMORY_PARTIAL`,
+  P1 +2.87 pp CI [1.15, 5.17] Holm p=.0055, P3 +3.45 pp CI [1.15, 6.03] Holm p=.0055, P2 `L≥2`
+  0 vs 0 not cleared). Nothing at `L≥2` is learned in 300 steps; ruler v1 no harm (cloze_mc
+  29.3% vs parent 20.7–22.4%; BPB 2.58–2.60 vs 2.62–2.63).
+- **Exploratory mid (decisive reading, NOT pre-registered)**: all three arms
+  **`ORACLE_MEMORY_USABLE`** on the 348 held-out dev examples —
+
+  | arm | oracle span-exact | first-tok | wrong_book | shuffled `L≥2` | none | P1/P2/P3 (Holm m=3) |
+  |---|---|---|---|---|---|---|
+  | `oracle-2l-p0` | 330/348 = 94.8% (NLL/tok 0.486) | 98.6% | 0/348 | 0/232 | 0/348 | +94.83/+93.10/+94.83 pp; cluster CI [92.82,96.84]/[90.09,96.12]/[92.82,96.84]; task CI lower ≥89.66; p≈0 → cleared |
+  | `oracle-2l-p1` | 333/348 = 95.7% (0.485) | 98.0% | 0/348 | 0/232 | 0/348 | +95.69/+94.40/+95.69 pp; cluster CI [93.68,97.70]/[90.95,97.41]/[93.68,97.70]; p≈0 → cleared |
+  | `oracle-2l-p1-replace` | 329/348 = 94.5% (0.469) | 98.6% | 0/348 | 0/232 | 0/348 | +94.54/+92.24/+94.54 pp; cluster CI [92.24,96.55]/[89.22,95.26]/[92.24,96.55]; p≈0 → cleared |
+
+  By `L` (oracle): `L=1` 98.3/98.3/99.1%, `L=2` 95.7/96.5/94.0%, `L=3` 90.5/92.2/90.5%.
+  Train-domain probe (64 never-trained episodes): oracle acc 0.0% → 0.19 @250 → 0.80 @1,000 →
+  final 0.953/0.984/0.984; `wrong_book`/`none` stay 0.0; `shuffled` 0.391–0.422 (= the `L=1`
+  identity third); CE/tok oracle 0.60/0.60/0.57 vs wrong_book 13.04/12.92/12.88 vs none
+  10.86/10.04/10.10. **Reading: `PLAIN_ARM_EXPLOITS_SUPPLIED_MEMORY_BACKBONE_OK_DELIVERY_SELECTIVITY_IS_THE_BOTTLENECK`**
+  — the 2L backbone and objective can exploit directly supplied memory; the earlier 2L recall
+  failure is memory delivery/selectivity, not "the backbone cannot use memory". E2/E3 follow.
+- **Gate / plastic diagnostics (diagnostic only)**: gates open (η tail 0.286 / 0.296; slow gate
+  0.267 / 0.277); dev-oracle plugs `p1`: learned 95.7% vs `gateoff` 95.4% (+0.29 pp, cluster CI
+  [−0.58, 1.15], McNemar p=1; NLL +0.023 worse without gates CI [0.008, 0.043]), `gate1` 95.4%
+  (+0.29 pp, p=1), `randomwrite` 95.4% (+0.29 pp, p=1), `stateoff` identical; `p1-replace`:
+  learned 94.5% vs `gateoff` 93.7% (+0.86 pp, CI [−0.29, 2.01], p=.375), `gate1` 94.8% (−0.29
+  pp), `randomwrite` 94.2%, `stateoff` identical. The plastic state adds ≤ ~0.02–0.04 NLL/tok
+  and no detectable top-1: the oracle copy is attention-driven; bio fill ≈ plain (95.7% vs
+  94.8%, 3 tasks).
+- **Frozen 8k dev ruler v1 (no-harm)**: no harm for any arm at either budget. At mid all arms
+  are *better* than the parent same-budget baseline: `cloze_mc` 86/88/82 of 174 (49.4/50.6/
+  47.1%) vs 54/60/63 (31.0/34.5/36.2%); `recall_far` 11/12/11 of 232 vs 0/0/1; `recall_near`
+  5/87 each vs 0/0/1; `lm_block` BPB 1.893/1.905/1.918 vs 2.316/2.356/2.311 (−0.39…−0.45, CIs
+  exclude 0); `cloze_open` 1/1/0 of 174 vs 0/0/0 — the oracle-copy+NTP objective is also a
+  better NTP curriculum at this budget (secondary, exploratory, not a pre-registered claim).
+- **Timing**: mid train 270.8/623.0/396.4 s (≤150 s chunks, `--resume`), eval 14.4/60.4/37.8 s,
+  plugs 35.6–62.3 s each; fast train 30.8/50.7/40.8 s. **Caveats**: single seed 20261224; mid
+  ~7× below the 140M budget and NOT pre-registered; exact-copy toy task (single pair, no
+  interference/selection) — a ceiling, not semantics; fast (1.23M tokens) shows no usable
+  signal (copy circuit forms between ~1.2M and 20M tokens). Any positive needs seed 20261225 +
+  full budget replication; nothing here is evidence about the 6L/16k models or general semantics.
+  Snapshot note: the mid code copy differs from the final module only in a reporting-only
+  `parent_baseline_eval` archive-path lookup added after the runs (the parent mid baseline was
+  moved under `_archive/local_snapshots/plastic_8k_2l_20261224/` by the cleanup commit).
+
 ### Meta-learning pilot — episodic first-order MAML readout head (card `t_ee4b5ba4`) — honest negative
 
 `meta_learning_pilot.py` (results `meta_learning_pilot_results.json` + `.md`, protocol
@@ -1881,6 +1982,7 @@ Key files: `corpus_v2.py`, `tokenize_v2.py`, `train_cortex.py` (`configs/`), `be
 `plastic_8k_ext.py` / `episodes_8k_ext.py` / `build_gs_8k_dev_v2.py` / `build_plastic_ext_bundle.py` / `rental_plastic_ext_run.sh` / `PLASTIC_EXT_RUNBOOK.md` / `plastic_8k_ext_protocol.md` (8k plastic pilot episode/objective-reform extension: paraphrased + abstract role-binding + random episodes, `p1_mixed` vs parent `p1_literal_only` ablation, frozen 8k development ruler v2 with `recall_para` / `recall_role`; rental bundle),
 `plastic_8k_2l.py` / `build_plastic_2l_bundle.py` / `rental_plastic_2l_run.sh` / `PLASTIC_2L_RUNBOOK.md` / `plastic_8k_2l_protocol.md` (2-layer minimal-cortex 8k plastic pilot: 6.79M–7.57M model, fill/replace placements, fast 2-min default smoke budget + full 140M option, gate/openness diagnostics; rental bundle),
 `plastic_8k_2l_gate.py` / `posthoc_gate_selectivity_2l_gate.py` / `PLASTIC_2L_GATE_RUNBOOK.md` / `plastic_8k_2l_gate_protocol.md` / `local_2l_gate_fast_run.sh` / `configs/plastic_8k_2l_gate.json` (2L p1 gate-selectivity fast rerun, card `t_a1582744`: query-memory cos/L2 gate features, boosted gate AdamW group 5×/10×, wrong-book/shuffled negatives + gate BCE/InfoNCE; arms `p1_gate5x`/`p1_gate10x`/`p1_gate5x_noneg`; honest negative on selectivity),
+`oracle_memory_ceiling.py` / `oracle_memory_ceiling_protocol.md` / `ORACLE_MEMORY_CEILING_RUNBOOK.md` / `local_oracle_memory_ceiling_run.sh` / `configs/oracle_memory_ceiling.json` (E1 oracle-memory ceiling, card `t_d0b7cb05`: 2L/8k oracle-copy task with KEY/QUERY/ANS markers 149–151, 4 conditions oracle/wrong_book/shuffled/none, deterministic train/dev plans, fast 300-step smoke + exploratory mid 4,883-step isolated snapshot; mid: all 3 arms `ORACLE_MEMORY_USABLE` 94.5–95.7% vs 0% controls → delivery/selectivity is the bottleneck; results `oracle_memory_ceiling_results_fast.{json,md}` + `_mid.{json,md}`),
 `cortex_v2.py`, `migrate_cortex.py`, `lora_sleep.py`, `verifier.py`, `tasks_v1.py`, `think_eval.py`,
 `live.py`, `confidence.py`, `chat.py`, `RENTAL_RUNBOOK.md`, `lab_log.jsonl`, `lab_state.json`.
 See `bio-brain-project` skill for module map, invariants and hard-won gotchas.

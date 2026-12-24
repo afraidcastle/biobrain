@@ -1,0 +1,358 @@
+{
+ "schema": "oracle_memory_ceiling_config_v1",
+ "card": "t_d0b7cb05",
+ "parent_card": "t_247094ac",
+ "protocol": "oracle_memory_ceiling_protocol.md",
+ "question": "E1 oracle-memory ceiling: can the 2L/8k model exploit directly supplied target spans? (exact-copy ceiling, not semantic evidence)",
+ "task": {
+  "markers": {
+   "key": 149,
+   "query": 150,
+   "ans": 151,
+   "pad": 152
+  },
+  "marker_note": "single vocab ids with 0 occurrences in train.bin and all 29 dev books",
+  "ctx_a_len": 120,
+  "target_lens": [
+   1,
+   2,
+   3
+  ],
+  "template": "A [KEY] slot [QUERY] A [ANS] -> T",
+  "prompt_len_formula": "243 + L",
+  "example_len_formula": "243 + 2L (<= 249 <= ctx 256)",
+  "answer_loss_positions": "242+L .. 242+2L-1 (ANS marker then gold answer prefix)",
+  "conditions": {
+   "oracle": "slot = T (true target span supplied in context)",
+   "wrong_book": "slot = W: same L, span from a different book (train: different train book; dev: different dev book), W != T token-wise, must NOT be the answer",
+   "shuffled": "slot = perm(T): L=2 swap, L=3 left rotation (t2,t3,t1); perm(T) != T enforced at plan build; L=1 has no non-identity permutation -> excluded from the shuffled comparison (L>=2 subset only)",
+   "none": "slot = [PAD]*L (no oracle span; true no-memory baseline)"
+  }
+ },
+ "train_plan": {
+  "n_plan": 39128,
+  "n_train_ep_mid": 39064,
+  "n_fast_ep": 2400,
+  "n_probe": 64,
+  "probe_start_idx": 39064,
+  "l_probs": [
+   0.333333,
+   0.333333,
+   0.333333
+  ],
+  "seed_sequence": "[20261224, 1, i]",
+  "shingle_k": 16,
+  "source": "corpus_v2/v2_8k/train.bin only",
+  "reject": "any 16-token shingle hit vs the 29 dev books; perm(T)==T; marker ids",
+  "measured": {
+   "counts_by_L": {
+    "1": 13045,
+    "2": 12911,
+    "3": 13108
+   },
+   "n_books_used": 231,
+   "marker_histogram": {
+    "train": {
+     "149": 0,
+     "150": 0,
+     "151": 0,
+     "152": 0
+    },
+    "dev": {
+     "149": 0,
+     "150": 0,
+     "151": 0,
+     "152": 0
+    },
+    "train_tokens": 49219644,
+    "dev_tokens": 6376710
+   },
+   "train_bin_sha256": "e53f54f0a191d613ac806053e10dc1f43237997fab4c77cbceeb2af608ccf8b6",
+   "heldout_books_sha256": "2d8b89703cfa3c175675af2b5a9168f9c9be3b681aeb276427d9228906e09d69",
+   "plan_npz_sha256": "ffff1c49bc8557581db070a08e570e239c01fcad91ba41d3b57b0353aeb23855"
+  }
+ },
+ "dev_plan": {
+  "n_examples": 348,
+  "n_books": 29,
+  "examples_per_book": 12,
+  "l_per_book": [
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3
+  ],
+  "seed_sequence": "[20261224, 2, book_index, j]",
+  "source": "runs/gs8k_dev/heldout_books.npz (29 dev books) \u2014 eval only, never trained on",
+  "shuffled_subset_L_ge2": 232,
+  "measured": {
+   "counts_by_L": {
+    "1": 116,
+    "2": 116,
+    "3": 116
+   },
+   "counts_by_L_ge2": 232,
+   "heldout_books_sha256": "2d8b89703cfa3c175675af2b5a9168f9c9be3b681aeb276427d9228906e09d69",
+   "plan_npz_sha256": "a4e2f6638fd229aa162f98b7577037804cf3525fadc50fe016b8d27e76372d52",
+   "book_names": [
+    "pg10007",
+    "pg1023",
+    "pg1257",
+    "pg1259",
+    "pg145",
+    "pg16328",
+    "pg1661",
+    "pg2147",
+    "pg223",
+    "pg23",
+    "pg2465",
+    "pg3253",
+    "pg3296",
+    "pg36",
+    "pg393",
+    "pg45",
+    "pg5122",
+    "pg59892",
+    "pg61262",
+    "pg708",
+    "pg78025",
+    "pg78032",
+    "pg78047",
+    "pg78053",
+    "pg78075",
+    "pg78091",
+    "pg78103",
+    "pg78118",
+    "pg78120"
+   ]
+  }
+ },
+ "training": {
+  "tokens_per_step": 4096,
+  "ntp_slots": 8,
+  "ep_slots": 8,
+  "ctx": 256,
+  "ntp_source": "frozen parent runs/gs8k_dev/windows.json same order",
+  "episode_chunk": "single 256-token chunk, fresh state (state=None)",
+  "loss": "CE_ntp + 1.0 * CE_oracle_answer",
+  "loss_ep_beta": 1.0,
+  "train_condition": "oracle only (no negative contexts in the loss)",
+  "optimiser": "AdamW",
+  "lr": 0.0005,
+  "lr_min": 5e-05,
+  "wd": 0.1,
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "grad_clip": 1.0,
+  "amp": "bf16 autocast on CUDA; float32 plastic math",
+  "probe_every": {
+   "fast": 50,
+   "mid": 250
+  },
+  "probe_set": "64 train-domain probe episodes (indices 39,064..39,127), never trained on"
+ },
+ "budgets": {
+  "fast": {
+   "steps": 300,
+   "warmup": 30,
+   "log_every": 25,
+   "probe_every": 50,
+   "ckpt_every": 50,
+   "tokens_total": 1228800,
+   "budget": "fast",
+   "tokens_per_step": 4096,
+   "seed": 20261224,
+   "tokens_per_param_p1": 0.162,
+   "tokens_per_param_p0": 0.181,
+   "label": "FAST_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE \u2014 300 steps x 4,096 = 1,228,800 tokens (0.16-0.18 tok/param, far below Chinchilla); plumbing/mechanism smoke only, NOT semantic evidence. A positive/interesting signal => exploratory mid / full needed.",
+   "pre_registered": true
+  },
+  "mid": {
+   "steps": 4883,
+   "warmup": 300,
+   "log_every": 50,
+   "probe_every": 250,
+   "ckpt_every": 250,
+   "tokens_total": 20000768,
+   "budget": "mid",
+   "tokens_per_step": 4096,
+   "seed": 20261224,
+   "tokens_per_param_p1": 2.64,
+   "tokens_per_param_p0": 2.947,
+   "label": "EXPLORATORY_MID_NOT_PREREGISTERED \u2014 4,883 steps x 4,096 = 20,000,768 tokens (2.64 tok/param oracle-2l-p1), isolated snapshot, NOT pre-registered: directional probe only, far below the ~140M full budget; do not treat accuracy/nulls as semantic evidence.",
+   "pre_registered": false
+  }
+ },
+ "arms": {
+  "oracle-2l-p0": {
+   "base": "2l-p0",
+   "layout": "plain",
+   "kind": "none",
+   "d_ff": 1536,
+   "params": 6786816,
+   "added": 0,
+   "desc": "plain 2-layer 8k attention backbone (PRIMARY falsification arm)",
+   "param_breakdown": {
+    "total": 6786816,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2360832,
+    "plastic": 0,
+    "n_attn_layers": 2,
+    "n_plastic_layers": 0,
+    "d_ff": 1536,
+    "layout": "plain"
+   },
+   "flops_per_token": {
+    "total": 13764096,
+    "lm_head": 6291456,
+    "attn_proj": 2359296,
+    "attn_bilinear": 394752,
+    "mlp": 4718592,
+    "plastic_proj": 0,
+    "plastic_read": 0,
+    "plastic_state": 0,
+    "keys_eff": 128.5,
+    "T": 256,
+    "n_attn_layers": 2,
+    "n_plastic_layers": 0
+   }
+  },
+  "oracle-2l-p1": {
+   "base": "2l-p1",
+   "layout": "fill",
+   "kind": "bio",
+   "d_ff": 1536,
+   "params": 7574800,
+   "added": 787984,
+   "desc": "bio plastic side-path after both blocks (unchanged FastWeightLayer)",
+   "param_breakdown": {
+    "total": 7574800,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2360832,
+    "plastic": 787984,
+    "n_attn_layers": 2,
+    "n_plastic_layers": 2,
+    "d_ff": 1536,
+    "layout": "fill"
+   },
+   "flops_per_token": {
+    "total": 16254464,
+    "lm_head": 6291456,
+    "attn_proj": 2359296,
+    "attn_bilinear": 394752,
+    "mlp": 4718592,
+    "plastic_proj": 1572864,
+    "plastic_read": 786432,
+    "plastic_state": 131072,
+    "keys_eff": 128.5,
+    "T": 256,
+    "n_attn_layers": 2,
+    "n_plastic_layers": 2
+   }
+  },
+  "oracle-2l-p1-replace": {
+   "base": "2l-p1-replace",
+   "layout": "replace",
+   "kind": "bio",
+   "d_ff": 1536,
+   "params": 6590216,
+   "added": 393992,
+   "desc": "bio plastic block replaces block-1 attention (optional arm)",
+   "param_breakdown": {
+    "total": 6590216,
+    "embedding": 3244800,
+    "attention": 590592,
+    "mlp": 2360832,
+    "plastic": 393992,
+    "n_attn_layers": 1,
+    "n_plastic_layers": 1,
+    "d_ff": 1536,
+    "layout": "replace"
+   },
+   "flops_per_token": {
+    "total": 13632256,
+    "lm_head": 6291456,
+    "attn_proj": 1179648,
+    "attn_bilinear": 197376,
+    "mlp": 4718592,
+    "plastic_proj": 786432,
+    "plastic_read": 393216,
+    "plastic_state": 65536,
+    "keys_eff": 128.5,
+    "T": 256,
+    "n_attn_layers": 1,
+    "n_plastic_layers": 1
+   }
+  }
+ },
+ "fast_arms": [
+  "oracle-2l-p0",
+  "oracle-2l-p1"
+ ],
+ "mid_arms": [
+  "oracle-2l-p0",
+  "oracle-2l-p1"
+ ],
+ "max_arms": 3,
+ "primary": {
+  "endpoint": "span-exact top-1 (all L gold tokens greedy-argmax exact, teacher-forced)",
+  "comparisons": [
+   {
+    "id": "P1",
+    "diff": "oracle - wrong_book",
+    "task_set": "all"
+   },
+   {
+    "id": "P2",
+    "diff": "oracle - shuffled",
+    "task_set": "L>=2"
+   },
+   {
+    "id": "P3",
+    "diff": "oracle - none",
+    "task_set": "all"
+   }
+  ],
+  "holm_m": 3,
+  "n_boot": 4000,
+  "cleared": "diff_pp > 0 AND book-cluster bootstrap 95% CI lower > 0 AND task bootstrap 95% CI lower > 0 AND Holm-adjusted exact two-sided McNemar p < 0.05",
+  "verdicts": [
+   "ORACLE_MEMORY_USABLE",
+   "ORACLE_MEMORY_PARTIAL",
+   "ORACLE_MEMORY_NOT_USABLE"
+  ],
+  "falsification": "plain arm oracle-2l-p0 not usable at the decisive budget -> backbone/objective cannot exploit supplied memory (do not blame the gate)"
+ },
+ "frozen_ruler": {
+  "tasks": "general_semantics_8k_dev_tasks.jsonl",
+  "n_tasks": 696,
+  "tasks_sha256": "013f9f75d411f01fb5218759ef5675bc351937d7bbd8359751aa841fc98c408c",
+  "families": [
+   "cloze_open",
+   "cloze_mc",
+   "recall_far",
+   "recall_near",
+   "lm_block"
+  ],
+  "primary_family": "recall_far",
+  "harm": "any of cloze_open/cloze_mc/recall_near top-1 vs parent baseline of the same budget with book-cluster 95% CI < 0 and Holm (m=3 per family) McNemar p < .05, or lm_block BPB block-bootstrap 95% CI lower > 0"
+ },
+ "parent_baselines": {
+  "fast": "runs/plastic_8k_2l/fast/evals/eval_<base>.json",
+  "mid": "local/archived exploratory snapshot: _plastic_8k_2l_local/plastic_8k_2l/runs/plastic_8k_2l/mid/evals/eval_<base>.json (or _archive/local_snapshots/*/plastic_8k_2l/runs/plastic_8k_2l/mid/evals/eval_<base>.json)"
+ },
+ "seed": 20261224,
+ "mid_note": "mid is NOT pre-registered (exploratory isolated snapshot); no constant of the pre-registered fast protocol changes for it"
+}
