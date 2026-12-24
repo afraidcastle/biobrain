@@ -22,7 +22,7 @@ site: `docs/` (GitHub Pages-ready; publish from `main` → `/docs`).
   13.87M, `p0b` 14.64M, `p1` excitatory-glutamatergic fast-weight 14.66M, `p2` generic
   fast-weight ablation; 280M tokens each, literal masked-recall episodes) + `dist/plastic_8k.tgz`;
   leakage 0; 450 tests pass; **full 280M runs not executed** (local `p0` resumable checkpoint
-  paused at step 1,120/68,359 in the untracked `_plastic_8k_local/` snapshot; rental pending).
+  paused at step 1,120/68,359 in the archived `_archive/local_snapshots/plastic_8k_20261224/` snapshot; rental pending).
 - **Three extension bundles built & smoke-tested** (local only; commits `2257c80`, `8907c92`,
   `c9ef6e3`): async/delayed plasticity (chunk-commit C=64 vs sync, chunkwise-parallel
   equivalence <1e-5, VRAM/CUDA audit), architecture reform (`p1_hybrid_replace`,
@@ -1386,10 +1386,10 @@ untouched; v2 task file never opened.**
   4090, cap 3 h; local chunked full run ≈ 9.7 h).
 - **Exploratory mid-budget run done locally (2026-12-24; NOT pre-registered)**: a `mid` budget
   (4,883 × 4,096 = **20,000,768 tokens** = 2.64 tok/param, ~1/7 of full) was added **only inside
-  the isolated snapshot** `_plastic_8k_2l_local/` (repo/protocol untouched) and run chunked on
+  the isolated snapshot** `_archive/local_snapshots/plastic_8k_2l_20261224/` (repo/protocol untouched) and run chunked on
   the RTX 3050 in 150 s slices; train 322.6 / 396.4 / 2,252.4 / 1,195.2 / 877.7 / 696.3 s per
   arm, val 1.6–3.3 s, evals 10.6–57.6 s, 4 plug-in evals; results
-  `_plastic_8k_2l_local/plastic_8k_2l/plastic_8k_2l_results_mid.{json,md}` (exploratory,
+  `_archive/local_snapshots/plastic_8k_2l_20261224/plastic_8k_2l/plastic_8k_2l_results_mid.{json,md}` (exploratory,
   non-evidential):
   | arm | recall_far | cloze_mc | lm_block BPB | val NLL |
   |---|---|---|---|---|
