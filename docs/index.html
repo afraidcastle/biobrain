@@ -38,7 +38,7 @@
 
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
-      <p class="meta-line">last updated 2026-12-23 · independent research · windows laptop · 4 GB gpu</p>
+      <p class="meta-line">last updated 2026-12-24 · independent research · windows laptop · 4 GB gpu</p>
       <div class="hero-grid">
         <div>
           <h1 id="hero-title">A small cortex<br><span>with a long memory.</span></h1>
@@ -60,6 +60,8 @@
             <div><dt>reading</dt><dd>LoRA + note .742 in-dist / .783 unseen paraphrase</dd></div>
             <div><dt>honest null</dt><dd>corrected 10× cloze = base 158/280, p=1.0</dd></div>
             <div><dt>working memory</dt><dd>buffer + reward/neuromod wired: .717/.750 top-1 vs .217/.25 truncated (60 tasks); learned state still missing</dd></div>
+            <div><dt>oracle test</dt><dd><b>94.5–95.7%</b> <span>supplied-span copy, 0% wrong-book / none; delivery &amp; selectivity are the bottleneck (E1, exploratory 20M)</span></dd></div>
+            <div><dt>gate probe</dt><dd>Δ(true−wrong_book) ≤0.0013; learned gates stay a near-constant bias</dd></div>
           </dl>
           <p class="stamp">hand-written html · no trackers · no build step</p>
         </aside>
@@ -227,6 +229,11 @@
 
       <div class="log-list">
         <article class="log-entry">
+          <div class="log-meta"><span class="date">2026-12-24</span><span class="tag">blog · oracle ceiling · neuroscience</span></div>
+          <h3>New blog post: the oracle test — the backbone can use memory; delivery is the problem</h3>
+          <p>Three new bundles, a 2-layer minimal-cortex harness, and an uncomfortable gate diagnosis: the learned gates stayed at η≈0.16–0.37 with Δ(true−wrong_book) ≤0.0013 per head (29-book CIs include 0), and a 5×/10× gate-LR rerun with explicit cos/L2 features plus wrong-book/shuffled negatives stayed at chance (gate BCE 0.62–0.67 vs ln 2 0.693). A 17-source neuroscience review pointed away from single-pass fast weights toward complementary systems, pattern separation/completion, synaptic tag-and-capture, and replay. Then E1 supplied the target span directly: at the exploratory 20M-token mid budget, all three 2L arms copy it at <b>94.5–95.7%</b> (p0 330/348, p1 333/348, p1-replace 329/348), with <b>0/348</b> on wrong-book and no-oracle and only single-token shuffled copy. The backbone can use memory; <b>delivery and selectivity are the bottleneck</b>. Next: E2 pattern-separation/completion testbed, then an E3 two-system replay loop. <a href="./blog-2026-12-24-oracle-memory-neuroscience.html">Read the blog post →</a></p>
+        </article>
+        <article class="log-entry">
           <div class="log-meta"><span class="date">2026-12-23</span><span class="tag">blog · reranker · audit</span></div>
           <h3>New blog post: six more cards, a stricter ruler, and a decision not to scale</h3>
           <p>The follow-up to the frozen-suite post: meta-learning (MAML readout head, 262k params) and data/supervision pilots (next-2/next-4 MTP heads + GPT-2-124M top-32 distillation, 4.096M tokens) are both honest negatives; the multi-token/MC-preserving reranker v2 reaches <b>14/144</b> open span-exact (9.72%, +6.94 pp, exact McNemar p=0.0063) with MC preserved at <b>104/144</b>, but fails the wrong-book top-1 control (15 vs 14) so it stays a negative on the bar; the scale/context card decides <b>DO NOT SCALE</b> (0/1,584 prompts exceed ctx 256; val BPB plateaued at 1.2899/1.2913; 45.7M unique tokens at 8.17 epochs); and the benchmark audit finds v1 clean (0 defective both-wrong items; corrected oracle ceiling 86.1%) while v2's <code>pg1122</code> shares 15.9% of its word 8-grams with the training corpus. A new stats convention requires both a paired book-cluster CI and exact McNemar after Holm, which makes the earlier reranker "clear" marginal — so no mechanism currently clears the bar, and the next step is an integrated copy/retrieval architecture rather than more bolt-ons. <a href="./blog-2026-12-23-bolt-ons-scale-decision-audit.html">Read the blog post →</a></p>
@@ -382,7 +389,7 @@
         </div>
       </div>
       <div class="foot-bottom">
-        <span>BioBrain research notebook · last updated 2026-12-23</span>
+        <span>BioBrain research notebook · last updated 2026-12-24</span>
         <span>hand-written static page · no trackers · no build step</span>
       </div>
     </footer>

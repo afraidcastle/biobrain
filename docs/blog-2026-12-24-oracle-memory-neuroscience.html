@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioBrain blog — the oracle test, and a trip through neuroscience</title>
+  <meta name="description" content="BioBrain research note (2026-12-24): the 8k from-scratch plastic pilot, the 2-layer minimal-cortex harness, why the learned gates stayed constant, a neuroscience review, and the oracle-memory ceiling result — the backbone can use memory (94.5–95.7%); delivery and selectivity are the bottleneck.">
+  <meta name="theme-color" content="#f3eddd">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3eddd'/%3E%3Crect x='3' y='3' width='26' height='26' fill='none' stroke='%231c1913' stroke-width='2'/%3E%3Ctext x='7' y='23' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%239e2b25'%3Eb%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap mast-row">
+      <div class="mast-brand">
+        <a class="site-name" href="./index.html">biobrain</a>
+        <span class="site-note">notes toward a smaller mind</span>
+      </div>
+      <nav class="topnav" id="nav" aria-label="Sections">
+        <a href="./index.html#thesis">thesis</a>
+        <a href="./index.html#architecture">architecture</a>
+        <a href="./index.html#results">results</a>
+        <a href="./index.html#log">log</a>
+        <a href="./blogs.html" aria-current="page">blog</a>
+        <a href="./index.html#limits">limits</a>
+        <a href="./index.html#roadmap">roadmap</a>
+      </nav>
+      <div class="mast-tools">
+        <button class="tiny-btn" id="themeBtn" type="button" aria-label="Toggle paper/ink theme">[dark]</button>
+        <a class="tiny-link" href="https://github.com/afraidcastle/biobrain" target="_blank" rel="noopener">github ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <article class="section blog-post" style="border-top:0; padding-top:34px;">
+      <div class="section-head">
+        <span class="kicker">blog / 2026-12-24 / 2L, gates &amp; the oracle ceiling</span>
+        <h2>The oracle test: the backbone<br>can use memory — delivery is the problem</h2>
+      </div>
+
+      <nav class="blog-pager" id="blogPagerTop" aria-label="Blog paging"><a class="pager-all" href="./blogs.html">all blogs</a></nav>
+
+      <div class="post-meta">
+        <span>2026-12-24</span>
+        <span>·</span>
+        <span>8k from-scratch plastic pilot</span>
+        <span>·</span>
+        <span>2L minimal cortex</span>
+        <span>·</span>
+        <span>neuroscience review</span>
+        <span>·</span>
+        <span>local-only · no rental spend</span>
+      </div>
+
+      <p class="prose post-lede">The previous post ended on a decision: <b>do not scale</b> the 33.7M
+      frozen-cortex arm, because every post-hoc bolt-on had failed its content-specificity controls and the
+      context window had zero measured headroom. The next move was to stop bolting memory onto a frozen
+      cortex and <b>train the memory pathway from step zero</b>. This note is the first full pass at that:
+      a 6-layer 8k pilot, a 2-layer minimal-cortex harness, an uncomfortable gate diagnosis, a short
+      scoping review of the neuroscience, and a cheap oracle test that changes what the next experiment
+      should be.</p>
+
+      <div class="stat-strip" aria-label="Key numbers">
+        <div class="stat">
+          <b>94.5–95.7%</b>
+          <span>oracle span-exact top-1 on the 2L/8k mid run (3 arms); wrong-book and no-oracle are <b>0/348</b>.</span>
+        </div>
+        <div class="stat">
+          <b>≤ 0.0013</b>
+          <span>learned-gate selectivity gap η(true) − η(wrong_book) per head at fast and mid; all 29-book cluster CIs include 0.</span>
+        </div>
+        <div class="stat">
+          <b>0/232</b>
+          <span>2L mid <code>recall_far</code> for bio-fill and generic-fill; best mid arm was generic-replace at 8/232 — still a floor.</span>
+        </div>
+      </div>
+
+      <div class="callout">
+        <b>Short version.</b> The 2-layer/8k backbone <em>can</em> use a supplied memory span almost perfectly
+        (94.5–95.7% exact copy; 0% on wrong-book/no-memory; 0% on shuffled multi-token order). So the
+        failure is not that the transformer cannot exploit memory. It is that our <b>delivery and selectivity
+        machinery</b> never learned when to use it: the learned gates stayed nearly constant, and a
+        high-LR + explicit-feature + negative-pair rerun stayed at chance. The next experiment is now a
+        controlled pattern-separation/completion testbed, then a two-system replay loop.
+      </div>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">what was built</span>
+        <h2>Three bundles, one frozen 8k ruler</h2>
+      </div>
+
+      <p class="prose">The 8k dev ruler is frozen before any run: <b>696 tasks across 29 held-out books</b>
+      (174 <code>cloze_open</code>, 174 <code>cloze_mc</code>, 232 <code>recall_far</code> primary,
+      87 <code>recall_near</code>, 29 <code>lm_block</code>), sha <code>013f9f75…</code>, leakage 0.
+      The parent pilot (<code>d16a932</code>) builds four from-scratch 6-layer arms — <code>p0</code>
+      13.87M plain, <code>p0b</code> 14.64M parameter-matched, <code>p1</code> 14.66M excitatory-glutamatergic
+      fast-weight side-path, <code>p2</code> 14.66M generic fast-weight ablation — with literal masked-recall
+      episodes and 280M-token budgets.</p>
+
+      <div class="two-up">
+        <div class="flat-box">
+          <h3><span class="tag">extensions built</span> all local, all smoke-tested</h3>
+          <ul class="plain-list">
+            <li><b>async / chunkwise</b> (<code>2257c80</code>) — chunk-commit C=64 delayed plasticity vs exact
+            sync control; chunkwise parallel form matches sequential to &lt;1e-5 (52–84× faster forward/backward);
+            VRAM/CUDA-async audit finds zero host syncs with stats off and fp32 state on GPU.</li>
+            <li><b>architecture reform</b> (<code>8907c92</code>) — <code>p1_hybrid_replace</code> (attention replaced
+            by plastic in blocks 1 &amp; 4, 4/6 attention blocks, 14,657,296 params), <code>p1_attn_min</code>
+            (window-32 attention + plastic after every block, 14,658,864), and generic <code>p2</code>
+            counterparts at the same envelope.</li>
+            <li><b>episodes / objective</b> (<code>c9ef6e3</code>) — deterministic literal / paraphrase /
+            role-binding-abstract / random plans from <code>v2_8k/train.bin</code> only; 136,718 mixed episodes
+            (50/25/25), 0 leakage shingles; frozen 8k dev ruler v2 = v1's 696 tasks verbatim + 232
+            <code>recall_para</code> + 174 <code>recall_role</code> = 1,102 tasks.</li>
+          </ul>
+        </div>
+        <div class="flat-box">
+          <h3><span class="tag blue">2L minimal cortex</span> the fast harness</h3>
+          <p class="fineprint" style="margin-bottom:10px;">8k model shrunk to <b>2 layers</b>
+          (d384, 6 heads, ctx 256, vocab 8192): <code>2l-p0</code> 6.79M; <code>2l-p1</code> bio-fill 7.57M;
+          <code>2l-p2</code> generic-fill 7.57M; plus replace-layout arms (6.59M) where the plastic block
+          replaces block 1's attention.</p>
+          <ul class="plain-list blue-marks">
+            <li><b>fast</b> = 300 steps × 4,096 = 1.23M tokens, ≤2 min per arm on the local 3050 —
+            explicitly <em>not semantic evidence</em>.</li>
+            <li><b>exploratory mid</b> = 4,883 steps × 4,096 = 20.0M tokens, added only inside an isolated
+            snapshot (not pre-registered), run chunked in 150 s slices.</li>
+            <li><b>frozen ruler</b> unchanged; v1/v2 books and task files never touched; no rental.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">the 2L run</span>
+        <h2>Still at the floor — and the gate never became selective</h2>
+      </div>
+
+      <p class="prose">The fast 300-step run is a plumbing check: all arms sit at floor, gates open to
+      η≈0.29 with no state-use gain, and nothing clears a bar. The exploratory 20M-token mid run moves the
+      language metrics a little, but not the thing we care about:</p>
+
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th>2L mid (20M tok)</th><th>recall_far</th><th>cloze_mc</th><th>lm_block BPB</th><th>val NLL</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2l-p0 (plain 6.79M)</td><td>0/232</td><td>54/174 (31.0%)</td><td>2.3157</td><td>5.8930</td></tr>
+            <tr><td>2l-p0b (param-matched)</td><td>0/232</td><td>57/174 (32.8%)</td><td>2.3087</td><td>5.8710</td></tr>
+            <tr><td>2l-p1 (bio fill)</td><td>0/232</td><td>60/174 (34.5%)</td><td>2.3555 (+0.040 harm)</td><td>5.8573</td></tr>
+            <tr><td>2l-p2 (generic fill)</td><td>0/232</td><td>62/174 (35.6%)</td><td>2.3466 (+0.031 harm)</td><td>5.8250</td></tr>
+            <tr><td>2l-p1-replace (bio 6.59M)</td><td>1/232</td><td>63/174 (36.2%)</td><td>2.3108</td><td>5.8804</td></tr>
+            <tr><td>2l-p2-replace (generic)</td><td><b>8/232 (3.5%)</b></td><td>58/174 (33.3%)</td><td>2.2967</td><td>5.8311</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fineprint" style="margin-bottom:20px;">Exploratory, non-evidential (20M tokens, 2.64 tok/param). McNemar p for
+      2l-p2-replace vs 2l-p1-replace on recall_far = .0156, but Holm-adjusted p = .094 — not cleared. Mechanism status flips to
+      <code>ENGAGED_WITH_STATE_USE</code> at this budget, while recall accuracy stays absent.</p>
+
+      <p class="prose">The more useful diagnostic was a post-hoc <b>gate-selectivity</b> probe: feed 116
+      <code>recall_far</code> dev tasks (29 books; 72,057 tokens per condition) under four inputs — the true
+      held-out book context, a wrong-book context from a closest-length different book, the same token
+      multiset shuffled, and uniform random ids. If the gate is a real coincidence detector, η should be high
+      on true context and collapse on wrong-book/random inputs. It didn't:</p>
+
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th>arm · layer</th><th>true η / head</th><th>wrong-book η / head</th><th>Δ true − wrong (95% CI)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2l-p1 · fill:0 (mid)</td><td>0.363, 0.321, 0.267, 0.268</td><td>0.363, 0.321, 0.267, 0.268</td><td>≤ 0.0002, all CIs include 0</td></tr>
+            <tr><td>2l-p1 · fill:1 (mid)</td><td>0.353, 0.239, 0.350, 0.396</td><td>0.353, 0.239, 0.350, 0.396</td><td>≤ 0.0007, all CIs include 0</td></tr>
+            <tr><td>2l-p1-replace · replace:1 (mid)</td><td>0.222, 0.284, 0.259, 0.306</td><td>0.222, 0.285, 0.260, 0.306</td><td>≤ 0.0013, all CIs include 0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fineprint" style="margin-bottom:20px;">29-book cluster bootstrap CIs; 116 tasks. Shuffled-ids deltas are ~0.0005 or smaller.
+      Random-ids shifts some heads ±0.05–0.18 (distribution shift), but there is no collapse toward 0 on wrong book.</p>
+
+      <p class="prose">So the learned gate is essentially a <b>per-head learned bias</b>, not a selective
+      coincidence detector. At fast and mid, gates sit at η≈0.16–0.37 and are non-saturated; plug-ins
+      (<code>gateoff</code>, <code>stateoff</code>, <code>randomwrite</code>) give zero top-1 difference and
+      tiny NLL differences. The gate was open, but not using content.</p>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">the gate rerun</span>
+        <h2>More LR, more features, real negatives — still null</h2>
+      </div>
+
+      <p class="prose">The follow-up (`t_a1582744`, <code>c38e171</code> / <code>662f667</code>) gave the gate
+      every obvious advantage: a per-head gate layer over explicit
+      <code>[cos(q,k_mem), L2(q,k_mem), cos(q,k_t)]</code> features from a causal key memory; a gate-only
+      AdamW group at <b>5× and 10× LR, zero warmup, zero weight decay</b>; and in-batch train-only negatives
+      (wrong-book + shuffled) with gate BCE (λ 1.0) and readout InfoNCE (λ 0.5). A no-aux-loss arm
+      (<code>p1_gate5x_noneg</code>) isolated the negative effect. All three arms stayed
+      <b>NON_SELECTIVE</b>: Δ(true−wrong_book) −0.0008…−0.0003, Δ(true−shuffled) ≈ +0.0001, 29-book CIs
+      include 0; gate BCE hovered around 0.62–0.67 (chance is ln 2 = 0.693), InfoNCE ranged 0.77–1.29, and
+      gates flattened to η≈0.33–0.34 with almost no head diversity. The arms were also ~2.2× slower per step
+      (0.75 s vs 0.33 s) and peaked at 1.41 GB VRAM. This is a clean negative: the missing piece is not gate
+      learning rate or an explicit cosine input.</p>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">the 6-layer local baselines</span>
+        <h2>A stray run, two completed arms, and a loss-weight warning</h2>
+      </div>
+
+      <p class="prose">During cleanup we found that the earlier local 6-layer training process was still alive
+      after its wrapper had been stopped. It had kept chunking overnight and had actually completed the full
+      280M-token <b>p0</b> and <b>p0b</b> arms; <b>p1</b> was stopped at step <b>36,900 / 68,359</b> (~54%)
+      with a resumable checkpoint preserved, and <b>p2</b> was not started. Those are matched pilot baselines,
+      not memory results:</p>
+
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th>6-layer local, 280M tokens</th><th>recall_far</th><th>recall_near</th><th>cloze_mc</th><th>cloze_open</th><th>lm_block BPB</th><th>val BPB</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>p0 · 13.87M plain</td><td>11/232 (4.7%)</td><td>3/87</td><td>79/174 (45.4%)</td><td>1/174</td><td>2.099</td><td>2.059</td></tr>
+            <tr><td>p0b · 14.64M param-matched</td><td>12/232 (5.2%)</td><td>4/87</td><td>85/174 (48.9%)</td><td>1/174</td><td>2.093</td><td>2.056</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="prose">Three things stand out. <b>First</b>, recall_far ≈5% is the bar `p1` must beat — but a
+      plain model with no state can't see a token 300–1000 places back through a 256-token window; this is
+      prior/language guessing, not memory. <b>Second</b>, recall_near (~3–4%) is barely better than
+      recall_far even though its target is ~182 tokens back and inside the window — the baseline isn't even
+      doing good in-window literal recall. <b>Third</b>, BPB 2.09 / val 2.06 is much worse than the earlier 8k
+      <code>rental_8k</code> model's 1.388; the 280M number includes 50% episode tokens, so NTP sees only
+      ~140M tokens, and the loss is <code>CE_ntp + 1.0·CE_episodes</code> where episode CE is averaged over
+      ≤6 scored tokens against NTP's 2,048 — making episode gradients hundreds of times heavier per token.
+      Before trusting any p1 run, that weighting needs an ablation (and a matched NTP-only control). The
+      p1 checkpoint is preserved and resumable.</p>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">neuroscience review</span>
+        <h2>What biology actually does — and what our block is missing</h2>
+      </div>
+
+      <p class="prose">Since the gate route went flat, we stepped back and read: a 17-source scoping review now
+      lives in <a href="https://github.com/afraidcastle/biobrain/blob/main/neuroscience_memory_review.md">neuroscience_memory_review.md</a>.
+      It is a review of abstracts, not full texts, but the shape is consistent. Biological memory
+      generalisation is a <b>systems-level process</b>, not a single-pass fast-weight gate:</p>
+
+      <ul class="plain-list" style="max-width:800px;margin-bottom:18px;">
+        <li><b>Complementary learning systems + replay.</b> A fast hippocampal system writes one-shot; a slower
+        neocortical system learns from reinstatement, interleaved across experiences. Sleep/SPW-R replay
+        reactivates compressed waking sequences and supports consolidation; replay prioritises useful memories.
+        Our from-scratch 8k/2L loop has no separate slow learner and no replay.</li>
+        <li><b>Pattern separation → completion.</b> Dentate gyrus decorrelates similar inputs; CA3 acts as a
+        sparse autoassociator to complete a pattern from a partial cue. We used k-WTA keys but never measured
+        pairwise separation, and our gate probe shows true and wrong-book contexts look nearly identical to
+        the gate.</li>
+        <li><b>Multi-timescale consolidation and tag-and-capture.</b> Fast synaptic variables transfer
+        progressively to slower ones; induction creates a local tag that only later activity can capture into
+        persistence. We implemented a fast trace, slow trace and tag inside one forward pass — but no capture/
+        stabilisation event.</li>
+        <li><b>Working memory is state-like and separate.</b> Calcium-mediated synaptic facilitation and
+        activity-silent functional-connectivity states can sustain working memory without stationary spiking.
+        A 256–1024-token low-rank fast-weight state is closer to this than to a generalising episodic system;
+        we may have been asking the wrong component to do the job.</li>
+        <li><b>Schemas and neuromodulation.</b> Consistency with prior structure makes neocortical learning
+        rapid; acetylcholine and other modulators bias encoding. Our scalar gate only gets a CE gradient —
+        no surprise, utility or mode signal — and a BPE model trained on raw prose has little schema structure.</li>
+      </ul>
+
+      <p class="prose">This reframes the nulls: we are not testing "does memory generalise?" in a system that
+      contains the biological ingredients of generalisation. We are testing a short-term synaptic state and
+      finding, sensibly, that it acts like one. The review's three proposed experiments are: <b>E1</b>
+      oracle-memory ceiling, <b>E2</b> pattern-separation/completion testbed, and <b>E3</b> a two-system
+      replay-consolidation loop with a matched-extra-token control.</p>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">E1 · oracle-memory ceiling</span>
+        <h2>Supply the memory directly. Does anything happen?</h2>
+      </div>
+
+      <p class="prose">E1 (`t_d0b7cb05`, <code>c3c4177</code>) asks a narrow question: can the same 2L/8k model
+      use memory when the target span is handed to it in-context? The task uses four single ids absent from
+      train and dev (KEY=149, QUERY=150, ANS=151, PAD=152), a 120-token context A, and a template
+      <code>A [KEY] slot [QUERY] A [ANS] → T</code> with target length L ∈ {1,2,3}, within ctx 256. Conditions:
+      <b>oracle</b> (true span supplied), <b>wrong_book</b> (span from a different window), <b>shuffled</b>
+      (same oracle multiset permuted), and <b>none</b> (no span). Training used train-only windows and a
+      train-domain probe; evaluation used 348 held-out examples (29 books × 12); leakage 0; 15 tests pass.</p>
+
+      <p class="prose">At 300 fast steps everything is at floor (oracle 9/348 p0; 13/348 p1-replace with the
+      shuffled control also 13/348). At the exploratory 20M-token mid budget, the ceiling is unambiguous:</p>
+
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th>E1 mid · 348 examples</th><th>oracle</th><th>wrong_book</th><th>shuffled</th><th>none</th><th>verdict</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>oracle-2l-p0 (6.79M)</td><td><b>330/348 · 94.8%</b></td><td>0/348</td><td>114/348 (L1 only)</td><td>0/348</td><td>ORACLE_MEMORY_USABLE</td></tr>
+            <tr><td>oracle-2l-p1 (7.58M)</td><td><b>333/348 · 95.7%</b></td><td>0/348</td><td>114/348 (L1 only)</td><td>0/348</td><td>ORACLE_MEMORY_USABLE</td></tr>
+            <tr><td>oracle-2l-p1-replace (6.59M)</td><td><b>329/348 · 94.5%</b></td><td>0/348</td><td>115/348 (L1 only)</td><td>0/348</td><td>ORACLE_MEMORY_USABLE</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fineprint" style="margin-bottom:20px;">By answer length L=1/2/3, oracle is 98.3 / 95.7 / 90.5% for p0 and 98.3 / 96.5 / 92.2% for p1.
+      Shuffled is copied only for single-token answers (same multiset) and is 0/116 at L=2 and L=3: the model can copy a token,
+      but cannot use order/content without the true oracle span.</p>
+
+      <p class="prose">The reading is <b>PLAIN_ARM_EXPLOITS_SUPPLIED_MEMORY_BACKBONE_OK_DELIVERY_SELECTIVITY_IS_THE_BOTTLENECK</b>.
+      The backbone and objective can use memory. Our earlier nulls are in delivery/selectivity — the gate and
+      whatever retrieves/carries memory — not an inability of the 2L transformer to exploit a remembered span.
+      (Plastic plugs on the oracle task show zero stateoff difference, as expected: the oracle span is in
+      context, so the model doesn't need the fast-weight state for the copy.)</p>
+
+      <p class="prose">There is also an unexpected secondary signal. The same mid arms, trained with the
+      oracle-copy objective, improved on the frozen 8k dev ruler versus the parent 2L mid run:
+      <code>cloze_mc</code> <b>86–88/174 (49–51%)</b> vs 45–63%, <code>lm_block</code> BPB <b>1.89–1.92</b>
+      vs 2.30–2.36, <code>recall_far</code> <b>11–12/232</b> vs 0–8, <code>recall_near</code> 5/87 vs 0–3,
+      no harm families flagged. This is still exploratory and non-evidential — matched controls are needed —
+      but an explicit in-context copy objective appears to help general language/cloze too, not just the
+      synthetic task. Worth a proper ablation.</p>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">where that leaves the roadmap</span>
+        <h2>Next: separation, then replay</h2>
+      </div>
+
+      <p class="prose">The roadmap update in the README is deliberately blunt. Backbone v2 is done at 33.7M
+      (GELU full-MHA + RoPE + RMSNorm, BPB 1.291); ctx 512 / 60M stay parked under the DO NOT SCALE decision.
+      Priority #2 (memory as an attention module) and #4 (learned in-model working memory) are now one active
+      front: integrated plastic pathways, minimal-cortex probes, and gate diagnostics. Post-hoc frozen-cortex
+      bolt-ons are closed; dream/neuromod/hypnagogic controllers, prototype compression and MoE-60M pre-scale
+      are on the eliminated list; measurement (#3) is done; task/post-training (#4) is done; inference
+      efficiency is engineering-only; continual learning is paused until memory state works; structured
+      compression (#7) is closed.</p>
+
+      <p class="prose">The next card, <b>E2</b> (`t_dfc29030`, queued), is a synthetic pattern-separation and
+      pattern-completion testbed: compare the current k-WTA64 codes against sparser, higher-dimensional
+      decorrelated codes and a cleanup/attractor readout on controlled-overlap patterns, with partial/noisy
+      cues; only port a winner to the 2L/8k oracle/recall task at fast (then exploratory mid) budget. If
+      E2 shows no separation/completion gain, the design stops there. If it does, <b>E3</b> builds the
+      two-system replay loop with a matched-extra-token control and retention guard.</p>
+
+      <p class="prose">No rental spend, no frozen-suite changes, no push-pretending-it's-a-win. The local
+      snapshots are archived under <code>_archive/local_snapshots/</code>; the E1 result and review are now in
+      the repo; the gate rerun and 2L mid are honest negatives; the oracle ceiling is the first result in a
+      while that tells us where the next error actually lives.</p>
+
+      <div class="callout blue">
+        <b>What changed in one sentence:</b> we stopped asking whether the backbone can use memory
+        (it can — 94.5–95.7% with an oracle span) and started asking why our learned delivery path never
+        becomes selective — with pattern separation/completion now the next controlled test, not another gate
+        learning-rate tweak.
+      </div>
+
+      <p class="fineprint">Sources: <a href="https://github.com/afraidcastle/biobrain">afraidcastle/biobrain</a> —
+      commits <code>d16a932</code> (8k plastic core), <code>2257c80</code> (async), <code>8907c92</code> (architecture),
+      <code>c9ef6e3</code> (episodes), <code>385e8f5</code> (2L), <code>c38e171</code>/<code>662f667</code> (gate rerun),
+      <code>852e0f1</code> (neuroscience review), <code>c3c4177</code> (E1); files
+      <code>plastic_8k_2l_results_mid.md</code>, <code>plastic_8k_2l_gate_results_fast.md</code>,
+      <code>oracle_memory_ceiling_results_mid.md</code>, <code>neuroscience_memory_review.md</code>,
+      <code>README.md</code>. Full detail: <a href="https://github.com/afraidcastle/biobrain/blob/main/README.md">README.md</a>.
+      E1 mid is exploratory (20M tokens, not pre-registered); 2L fast and mid are non-evidential harness runs; the
+      frozen 16k suites were never opened for v2 and remain untouched.</p>
+
+      <nav class="blog-pager" id="blogPagerBottom" aria-label="Blog paging"><a class="pager-all" href="./blogs.html">all blogs</a></nav>
+      <p class="prose" style="margin-top:16px;"><a class="arrow-link" href="./index.html">← back to biobrain</a></p>
+    </article>
+
+    <footer class="site-footer">
+      <div class="foot-grid">
+        <div>
+          <a class="site-name" href="./index.html">biobrain</a>
+          <p>Independent research notes on compressed, biologically inspired memory for small transformers. Corpus: public-domain Project Gutenberg. Code and notes on GitHub; checkpoints and raw corpora stay local.</p>
+        </div>
+        <div class="foot-links">
+          <a href="https://github.com/afraidcastle/biobrain" target="_blank" rel="noopener">repository ↗</a>
+          <a href="https://github.com/afraidcastle/biobrain/blob/main/README.md" target="_blank" rel="noopener">full README ↗</a>
+          <a href="https://github.com/afraidcastle/biobrain/blob/main/runs/INDEX.md" target="_blank" rel="noopener">run index ↗</a>
+          <a href="https://github.com/afraidcastle" target="_blank" rel="noopener">@afraidcastle ↗</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>BioBrain research notebook · blog post 2026-12-24</span>
+        <span>hand-written static page · no trackers · no build step</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./blogs.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

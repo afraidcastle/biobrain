@@ -6,6 +6,12 @@
  */
 window.BIOBRAIN_BLOGS = [
   {
+    file: 'blog-2026-12-24-oracle-memory-neuroscience.html',
+    date: '2026-12-24',
+    title: 'The oracle test: the backbone can use memory — delivery is the problem',
+    summary: 'The 8k from-scratch plastic pilot, the 2-layer minimal-cortex harness, why the learned gates stayed constant, a neuroscience review, and the oracle-memory ceiling: supplied spans are usable at 94.5–95.7%, wrong-book and no-oracle are 0%, so delivery and selectivity are the bottleneck.'
+  },
+  {
     file: 'blog-2026-12-23-bolt-ons-scale-decision-audit.html',
     date: '2026-12-23',
     title: 'Six more cards, a stricter ruler, and a decision not to scale',
