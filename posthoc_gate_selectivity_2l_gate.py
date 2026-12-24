@@ -116,7 +116,7 @@ def eval_arm(budget, arm, tasks, device, per_book, force=False):
     layer_H = {k: mod.H for k, mod in plastic_refs}
     conds = ["true", "wrong_book", "shuffled", "random_ids"]
     acc = {c: {k: {"sum": np.zeros(layer_H[k]), "n": 0, "last_sum": np.zeros(layer_H[k]), "last_n": 0,
-                   "feat_sum": np.zeros(3), "per_task": []} for k in plastic_keys} for c in conds}
+                   "feat_sum": np.zeros(3), "feat_n": 0, "per_task": []} for k in plastic_keys} for c in conds}
     cap = {}
     handles = []
     for layer_key, mod in plastic_refs:

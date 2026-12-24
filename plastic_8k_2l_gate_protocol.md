@@ -179,3 +179,54 @@ An honest negative (saturation or Δ ≈ 0) is an accepted outcome; no re-tuning
 `plastic_8k_2l_gate_results_fast.{json,md}`, gate-selectivity JSONs under
 `runs/plastic_8k_2l_gate/gate_selectivity/`, leakage audit JSON; README / readme_copy /
 PROJECT_INDEX sync.
+
+## Results — fast budget, local, single seed 20261224 (**honest negative, mechanism-only**)
+
+All three new arms trained to completion at the pre-registered fast budget (300 steps) and
+were evaluated on the frozen ruler v1 + post-hoc gate selectivity. Evidence class:
+`FAST_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE`. Full tables in `plastic_8k_2l_gate_results_fast.md`.
+
+- **Leakage audit** (`leakage_gate_negatives.json`): fast prefix 0/600 wrong-book + 0/600
+  shuffled streams with dev shingles; full prefix 0/68,358 + 0/68,358; 0 same-book negatives;
+  0 boundary violations.
+- **Mechanism-only outcome: NOT selective → honest negative.** Post-hoc gate selectivity on
+  `recall_far` (116 tasks, 29 books, all-token gates; last-token identical to 4 decimals):
+
+  | arm | η(true) fill:0/1 | η(wrong_book) | η(shuffled) | Δ(true−wrong_book) (CI lo, hi) | Δ(true−shuffled) (CI lo, hi) | verdict |
+  |---|---|---|---|---|---|---|
+  | `2l-p1` (baseline) | 0.208–0.346 | ≈ same | ≈ same | −0.0007 … +0.0008 (CIs include 0) | −0.0003 … +0.0002 (CIs include 0) | `NON_SELECTIVE_DELTA_APPROX_0` |
+  | `p1_gate5x` | 0.331–0.337 | −0.0003 … −0.0005 | +0.0001 | −0.0005 … −0.0003 (CIs include 0) | +0.0001 (CIs include 0) | `NON_SELECTIVE_DELTA_APPROX_0` |
+  | `p1_gate10x` | 0.336–0.338 | −0.0008 … −0.0002 | +0.0000 … +0.0004 | −0.0008 … −0.0002 (CIs include 0) | +0.0000 … +0.0004 (CIs include 0) | `NON_SELECTIVE_DELTA_APPROX_0` |
+  | `p1_gate5x_noneg` | 0.190–0.326 | −0.0005 … +0.0007 | −0.0003 … +0.0005 | CIs include 0 | 2/8 heads tiny positive (CI lo 2e-5, 2e-6) | `PARTIAL_SELECTIVE_ONE_CONTROL` (not success) |
+
+  Gates are **non-saturated** (η ≈ 0.33–0.34 for the aux arms, 0.19–0.33 for `noneg`, 0.16–0.36
+  baseline; no head ≤ 0.02 or ≥ 0.98), and no arm has η(true) > both controls with CI-excluding
+  0 Δ for both controls (0/8 heads for the aux arms, 0/8 both-control for `noneg`; the ordered
+  `true > wrong_book & true > shuffled` per-head condition is False for every arm). The
+  `noneg` "partial" flag is 2 heads with Δ(true−shuffled) ≈ +1.7e-4 / +7e-5 CI lower bounds
+  2e-5 / 2e-6 and Δ(true−wrong_book) CIs including 0 — effectively noise, not a mechanism
+  success.
+- **Why (mechanistic reading of the training logs):** the auxiliary objectives did not learn
+  to separate on train data — gate BCE stayed at 0.62–0.67 (chance level of the mixed
+  +1/0/0 target is 0.64) and InfoNCE at 0.77–1.29 (3-way chance = ln 3 = 1.099) over 300
+  steps. The learned gate weights did move (`gate_w` cos_qm/l2_qm columns from 0 → ±0.03–0.18,
+  `gate_b` −1.0 → −0.86…−1.0) but the query-position feature means show the query-memory
+  coincidence is **higher for shuffled context than for true context** on train episodes
+  (step 300 L0: cos_qm 0.31 true vs 0.46 shuffled; cos_qk 0.24 vs 0.41) — within-book token
+  repeats in a permuted stream raise key-memory overlap, so this feature points the wrong way
+  for "true vs shuffled" discrimination at recall-query tokens. A 300-step fast run with this
+  feature set is therefore insufficient (and possibly mis-specified for the shuffled negative);
+  boosting gate LR 5×/10× did not rescue it.
+- **Ruler / plugs (non-evidential):** all arms `recall_far` 0/232 (floor), `cloze_open` 0/174,
+  `recall_near` 0/87; `cloze_mc` 44/44/40 vs baseline 39 (noise at floor); `lm_block` BPB
+  2.6284/2.6282/2.6252 vs 2.6274; val NLL 6.7158/6.7129/6.7090 vs 6.7156. Plug-ins: top-1
+  diff 0.00 pp everywhere; `gateoff` NLL/token +0.0036 (5×) / +0.0056 (10×) with CIs excluding 0
+  (the only detectable plug effect — the learned gates' writes are marginally useful), all
+  other plugs ±0.0007 NLL. No harm claimed, no semantic claim.
+- **Cost:** train 235.1 s / 220.5 s / 135.2 s (aux arms ≈ 0.72–0.78 s/step vs baseline 0.34 s;
+  `noneg` 0.45 s), val ≈ 1–2 s, frozen-ruler eval ≈ 69–70 s per arm, plug evals ≈ 62–75 s;
+  clean 3-step smoke on idle GPU: steady **0.746 s / 0.717 s / 0.413 s**, peak VRAM **1410 /
+  1405 / 833 MB** (aux negative batch adds ~0.58 GB over the 833 MB feature-only model).
+- **Old arms unchanged:** `plastic_8k.py` / `plastic_8k_2l.py` untouched; `2l-p1` init
+  bitwise equal for all shared weights; `tests/test_plastic_8k_2l_gate.py` 23 tests + parent
+  `tests/test_plastic_8k_2l.py` 20 tests pass.

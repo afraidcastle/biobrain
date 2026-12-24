@@ -66,14 +66,31 @@ the step index and the shuffle RNG is seeded per (step, slot), so a resumed run 
 equivalent** to an uninterrupted one (covered by a CPU unit test). The runner loops
 `--max-seconds 150 --resume` until `train.json` reports `"completed": true`.
 
-## Results and success criterion
+## Results (fast budget, local, seed 20261224) — honest negative (mechanism-only)
 
-See `plastic_8k_2l_gate_results_fast.md` (tables: mechanism-only verdict, gate-selectivity
-η per layer/head with Δ and 29-book CIs, params/FLOPs/timings/VRAM, frozen-ruler summaries,
-plugs, training gate curves) and the gate-selectivity JSONs. Success is **mechanism-only**:
-non-saturated gates AND per-head η(true) > η(wrong_book) and η(true) > η(shuffled) with 95 %
-book-cluster CI lower bound > 0. Accuracy at the fast budget is expected at floor — **not
-semantic evidence** (`FAST_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE`); an honest negative is accepted.
+All three arms completed 300 steps; frozen-ruler evals + 4 plugs each; summarize + post-hoc
+gate selectivity on 116 `recall_far` tasks (29 books). Full tables: `plastic_8k_2l_gate_results_fast.md`
+and `runs/plastic_8k_2l_gate/gate_selectivity/*.json`.
+
+| arm | selection verdict | η(true) | Δ(true−wrong_book) 95% CI | Δ(true−shuffled) 95% CI | train s | steady step s | peak VRAM |
+|---|---|---|---|---|---|---|---|
+| `2l-p1` (baseline) | NON_SELECTIVE_DELTA_APPROX_0 | 0.208–0.346 | −0.0007…+0.0008, all include 0 | −0.0003…+0.0002, all include 0 | 101.2 | 0.326 | 686 MB |
+| `p1_gate5x` | NON_SELECTIVE_DELTA_APPROX_0 | 0.331–0.337 | −0.0005…−0.0003, CIs include 0 | +0.0001, CIs include 0 | 235.1 | 0.746 | 1410 MB |
+| `p1_gate10x` | NON_SELECTIVE_DELTA_APPROX_0 | 0.336–0.338 | −0.0008…−0.0002, CIs include 0 | +0.0000…+0.0004, CIs include 0 | 220.5 | 0.717 | 1405 MB |
+| `p1_gate5x_noneg` | PARTIAL_SELECTIVE_ONE_CONTROL (not success) | 0.190–0.326 | CIs include 0 | 2/8 heads +1.7e-4/+7e-5 (CI lo 2e-5/2e-6) | 135.2 | 0.413 | 833 MB |
+
+- **No arm is gate-selective** (0 heads with CI-excluding-0 Δ for both controls; gates
+  non-saturated η ≈ 0.33, none closed ≤0.02 or saturated ≥0.98). Honest negative at the fast
+  budget. Training logs show why: gate BCE stayed 0.62–0.67 (mixed-target chance 0.64) and
+  InfoNCE 0.77–1.29 (3-way chance 1.099), and the query-memory cos feature is **higher** for
+  shuffled than true context at recall query positions on train episodes (0.46 vs 0.31 at step
+  300) — permuted within-book repeats raise key-memory overlap.
+- Ruler (non-evidential): `recall_far` 0/232 all arms (floor), `cloze_mc` 44/44/40 vs 39
+  baseline, `lm_block` BPB 2.6284/2.6282/2.6252 vs 2.6274, val NLL 6.7158/6.7129/6.7090 vs
+  6.7156. Plugs: top-1 diff 0.00 pp; only `gateoff` NLL/token +0.0036 (5×) / +0.0056 (10×)
+  with CI excluding 0.
+- Leakage audit: fast 0/600 wb + 0/600 sh, full 0/68,358 + 0/68,358 dev shingles; 0 same-book;
+  0 boundary violations. Tests: 23 new + 20 parent pass.
 
 ## What was NOT done (this card)
 

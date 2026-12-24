@@ -1413,17 +1413,30 @@ untouched; v2 task file never opened.**
   `[0.222, 0.285, 0.260, 0.306]` (Δ ≤0.0013, CIs include 0); random-ids shifts some heads
   ±0.05–0.18 (distribution shift, no collapse to 0). Gates act as learned per-head biases, not
   selective coincidence detectors.
-- **Gate-selectivity rerun built; fast run in progress** (`plastic_8k_2l_gate.py`, commit
-  `c38e171`, card `t_a1582744`): GateFeatureLayer adds a causal key-memory state with direct
-  `[cos(q,k_mem), L2(q,k_mem), cos(q,k_t)]` gate inputs; gate-only AdamW group (`p1_gate5x` 5×,
-  `p1_gate10x` 10×) warmup 0, wd 0; train-only wrong-book + shuffled negatives with gate BCE
-  (λ=1.0) + readout InfoNCE (λ=0.5, τ=1.0); ablation `p1_gate5x_noneg`; 7,574,816 params (+16),
-  +2.0% FLOPs; old arms unchanged; 23 CPU tests, 0 leakage hits, 3-arm smoke; post-hoc
-  selectivity script `posthoc_gate_selectivity_2l_gate.py`. Fast 300-step rerun started
-  2026-12-24 11:10 on the RTX 3050; early `p1_gate5x` log at step 200: gate BCE ≈0.64–0.67
-  (near ln 2), InfoNCE 0.89→1.29, gate_mean 0.27–0.37 — not yet separating, pending final arms
-  and selectivity. **No rental spend; no remote push; frozen 8k dev ruler v1/v2 and 16k
-  v1/v2 untouched.**
+- **Gate-selectivity rerun — fast run DONE: honest negative (mechanism-only)** (`plastic_8k_2l_gate.py`,
+  `posthoc_gate_selectivity_2l_gate.py`, commit `c38e171` + results commit, card `t_a1582744`):
+  GateFeatureLayer adds a causal key-memory state with direct `[cos(q,k_mem), L2(q,k_mem),
+  cos(q,k_t)]` gate inputs; gate-only AdamW group (`p1_gate5x` 5×, `p1_gate10x` 10×) warmup 0,
+  wd 0; train-only wrong-book + shuffled negatives with gate BCE (λ=1.0) + readout InfoNCE
+  (λ=0.5, τ=1.0); ablation `p1_gate5x_noneg`; 7,574,816 params (+16), +2.0% FLOPs; old arms
+  unchanged; 23 CPU tests (+20 parent pass), 0 leakage hits (fast 0/600+0/600, full
+  0/68,358+0/68,358 negatives), clean 3-step smoke (0.746/0.717/0.413 s/step; peak VRAM
+  1410/1405/833 MB). All three arms completed the fast 300-step budget (train 235/220/135 s)
+  with frozen-ruler evals + 4 plugs; results `plastic_8k_2l_gate_results_fast.{json,md}`,
+  selectivity JSONs `runs/plastic_8k_2l_gate/gate_selectivity/*.json`. **All arms
+  NON-SELECTIVE** (post-hoc `recall_far`, 116 tasks, 29-book CIs): `p1_gate5x` Δ(true−wrong_book)
+  −0.0003…−0.0005 and Δ(true−shuffled) +0.0001 (all CIs include 0), `p1_gate10x` same
+  (−0.0008…−0.0002 / +0.0000…+0.0004, CIs include 0), `noneg` 2/8 heads tiny shuffled-only
+  Δ ≈ +1.7e-4 (CI lo 2e-5; wrong-book CIs include 0; `PARTIAL_SELECTIVE_ONE_CONTROL`, not
+  success); baseline `2l-p1` same null pattern (Δ ≤0.0008). Gates non-saturated η ≈ 0.33–0.34
+  (none ≤0.02 or ≥0.98). Why: gate BCE stayed 0.62–0.67 (chance 0.64), InfoNCE 0.77–1.29
+  (3-way chance 1.099), and train-time query-memory cos is *higher* for shuffled than true
+  context (0.46 vs 0.31 at step 300) — permuted within-book repeats raise key-memory overlap.
+  Ruler (non-evidential): `recall_far` 0/232 all arms (floor), `cloze_mc` 44/44/40 vs 39
+  baseline, `lm_block` BPB 2.6284/2.6282/2.6252 vs 2.6274, val NLL 6.7158/6.7129/6.7090 vs
+  6.7156; plugs top-1 diff 0.00 pp, only `gateoff` NLL/token +0.0036/+0.0056 with CI
+  excluding 0. **No rental spend; no remote push; frozen 8k dev ruler v1/v2 and 16k v1/v2
+  untouched.**
 
 ### Meta-learning pilot — episodic first-order MAML readout head (card `t_ee4b5ba4`) — honest negative
 
@@ -1863,6 +1876,7 @@ Key files: `corpus_v2.py`, `tokenize_v2.py`, `train_cortex.py` (`configs/`), `be
 `plastic_8k_async.py` / `plastic_8k_audit.py` / `build_plastic_async_bundle.py` / `rental_plastic_async_run.sh` / `PLASTIC_ASYNC_RUNBOOK.md` / `plastic_8k_async_protocol.md` (8k plastic pilot addendum: chunk-commit C=64 async/delayed plasticity vs exact sync control, chunkwise-parallel validation, VRAM/CUDA-async audit; rental bundle),
 `plastic_8k_ext.py` / `episodes_8k_ext.py` / `build_gs_8k_dev_v2.py` / `build_plastic_ext_bundle.py` / `rental_plastic_ext_run.sh` / `PLASTIC_EXT_RUNBOOK.md` / `plastic_8k_ext_protocol.md` (8k plastic pilot episode/objective-reform extension: paraphrased + abstract role-binding + random episodes, `p1_mixed` vs parent `p1_literal_only` ablation, frozen 8k development ruler v2 with `recall_para` / `recall_role`; rental bundle),
 `plastic_8k_2l.py` / `build_plastic_2l_bundle.py` / `rental_plastic_2l_run.sh` / `PLASTIC_2L_RUNBOOK.md` / `plastic_8k_2l_protocol.md` (2-layer minimal-cortex 8k plastic pilot: 6.79M–7.57M model, fill/replace placements, fast 2-min default smoke budget + full 140M option, gate/openness diagnostics; rental bundle),
+`plastic_8k_2l_gate.py` / `posthoc_gate_selectivity_2l_gate.py` / `PLASTIC_2L_GATE_RUNBOOK.md` / `plastic_8k_2l_gate_protocol.md` / `local_2l_gate_fast_run.sh` / `configs/plastic_8k_2l_gate.json` (2L p1 gate-selectivity fast rerun, card `t_a1582744`: query-memory cos/L2 gate features, boosted gate AdamW group 5×/10×, wrong-book/shuffled negatives + gate BCE/InfoNCE; arms `p1_gate5x`/`p1_gate10x`/`p1_gate5x_noneg`; honest negative on selectivity),
 `cortex_v2.py`, `migrate_cortex.py`, `lora_sleep.py`, `verifier.py`, `tasks_v1.py`, `think_eval.py`,
 `live.py`, `confidence.py`, `chat.py`, `RENTAL_RUNBOOK.md`, `lab_log.jsonl`, `lab_state.json`.
 See `bio-brain-project` skill for module map, invariants and hard-won gotchas.
