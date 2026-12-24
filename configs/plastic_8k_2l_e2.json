@@ -1,0 +1,38 @@
+{
+ "schema": "plastic_8k_2l_e2_config_v1",
+ "card": "t_f70a94e0",
+ "parent_card_2l": "t_247094ac",
+ "e2_card": "t_dfc29030",
+ "protocol": "plastic_8k_2l_e2_protocol.md",
+ "module": "plastic_8k_2l_e2.py",
+ "question": "Does the E2 synthetic winner bio key geometry (sparse high-d d_k=512, k-WTA=16) beat the matched parent 2L/8k bio arm (d_k=64, k-WTA=32) and a parameter-matched plain control on the frozen 8k dev ruler v1 recall_far in the 2L/8k plastic language pilot (where memory is required), at fast smoke and exploratory mid?",
+ "e2_source": {
+  "winner": "sparse_highd_512_16",
+  "verdict": "SUPPORTED_CURRENT_CODES_HIGH_OVERLAP_SPARSE_HIGHD_WINS",
+  "code_cosine_rho0": {"current_kwta64": 0.496, "sparse_highd_256_16": 0.070, "sparse_highd_512_16": 0.039},
+  "completion_full_pattern_exact_op_point": {"current_kwta64": 0.0, "sparse_highd_256_16": 0.112, "sparse_highd_512_16": 0.412, "generic_delta": 0.181},
+  "completion_readout_ported": false,
+  "completion_readout_note": "iterative top-a completion readout has no streaming form in FastWeightLayer; not ported",
+  "e1_oracle_fast_port": {"arm": "oracle-2l-p1-e2-d512k16", "budget": "fast", "result": "AT_FLOOR (dev oracle 9/348 vs none 5/348, P3 Holm .375) - uninformative; E2b tests where memory is required"}
+ },
+ "change_vs_parent": {"plastic_dk": [64, 512], "plastic_kwta": [32, 16], "k_over_d": [0.5, 0.03125], "dv": 64, "plastic_heads": 4, "layout": "fill", "fastweight_math": "unchanged parent plastic_8k.FastWeightLayer bio code"},
+ "arms": {
+  "2l-p0": {"status": "REUSED_PARENT", "layout": "plain", "kind": "none", "d_ff": 1536, "params": 6786816, "added": 0},
+  "2l-p0b": {"status": "REUSED_PARENT", "layout": "plain", "kind": "none", "d_ff": 2049, "params": 7574784, "added": 0},
+  "2l-p1": {"status": "REUSED_PARENT_MATCHED_PARENT_BIO", "layout": "fill", "kind": "bio", "d_ff": 1536, "dk": 64, "kwta": 32, "k_over_d": 0.5, "dv": 64, "plastic_heads": 4, "params": 7574800, "added": 787984, "flops_per_token": 16254464},
+  "2l-p0-wide": {"status": "NEW_CONTROL", "layout": "plain", "kind": "none", "d_ff": 3841, "params": 10327296, "added": 0, "param_matched_to": "2l-p1-e2-d512k16 (-16 params, 0.0002%)", "flops_per_token": 20845056},
+  "2l-p1-e2-d256k16": {"status": "NEW_SECONDARY", "layout": "fill", "kind": "bio", "d_ff": 1536, "dk": 256, "kwta": 16, "k_over_d": 0.0625, "dv": 64, "plastic_heads": 4, "params": 8754448, "added": 1967632, "flops_per_token": 19793408},
+  "2l-p1-e2-d512k16": {"status": "NEW_PRIMARY", "layout": "fill", "kind": "bio", "d_ff": 1536, "dk": 512, "kwta": 16, "k_over_d": 0.03125, "dv": 64, "plastic_heads": 4, "params": 10327312, "added": 3540496, "flops_per_token": 24512000}
+ },
+ "budgets": {
+  "fast": {"steps": 300, "tokens_per_step": 4096, "tokens_total": 1228800, "warmup": 30, "log_every": 25, "ckpt_every": 100, "pre_registered": true, "label": "FAST_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE", "run_arms": ["2l-p1-e2-d512k16", "2l-p1-e2-d256k16", "2l-p0-wide"], "reused_parent_refs": ["2l-p0", "2l-p0b", "2l-p1"]},
+  "mid": {"steps": 4883, "tokens_per_step": 4096, "tokens_total": 20000768, "warmup": 300, "log_every": 50, "ckpt_every": 250, "val_every": 1000, "pre_registered": false, "exploratory": true, "isolated_snapshot": true, "label": "EXPLORATORY_MID_NOT_PREREGISTERED", "run_arms": ["2l-p1", "2l-p0-wide", "2l-p1-e2-d512k16"], "optional_arms": ["2l-p1-e2-d256k16", "2l-p0b"], "chunk_seconds": 150}
+ },
+ "data_objective": {"train_text": "corpus_v2/v2_8k/train.bin only", "plan": "frozen parent literal plan runs/gs8k_dev/windows.json + episodes.npz (100% literal)", "loss": "CE_ntp + 1.0*CE_episodes", "seed": 20261224, "ruler": "general_semantics_8k_dev_tasks.jsonl (696 tasks, sha 013f9f75d411f01fb5218759ef5675bc351937d7bbd8359751aa841fc98c408c), recall_far primary (232), recall_near 87, cloze_open 174, cloze_mc 174, lm_block 29 BPB"},
+ "primary_endpoint": {"family": "recall_far", "metric": "span-exact top-1 (n=232)", "holm_m": 2, "comparisons": [["2l-p1-e2-d512k16", "2l-p1"], ["2l-p1-e2-d512k16", "2l-p0-wide"]], "cleared": "diff>0 AND paired 29-book cluster bootstrap 95% CI excludes 0 AND task bootstrap 95% CI excludes 0 AND exact two-sided McNemar Holm p<.05", "no_harm": "vs 2l-p1: none of cloze_open/cloze_mc/recall_near cluster CI below 0 with Holm p<.05; lm_block BPB cluster CI lower bound not > 0"},
+ "secondary": ["2l-p1-e2-d256k16 - 2l-p1", "2l-p1-e2-d256k16 - 2l-p0-wide", "2l-p0-wide - 2l-p1", "2l-p1-e2-d512k16 - 2l-p0b (if run)", "vs E2 oracle fast port oracle-2l-p1-e2-d512k16 (cross-objective diagnostic only)"],
+ "plug_controls": {"bio_arms": ["gateoff", "gate1", "stateoff", "randomwrite"], "plain_arms": []},
+ "decision_rule": {"SUPPORTED": "both primary comparisons cleared and no-harm -> candidate for E3 (not 6L)", "HARM": "harm family or lm_block BPB harm vs 2l-p1", "AT_FLOOR_OR_UNINFORMATIVE": "no primary gain cleared and parent 2l-p1 recall_far < 5% -> not evidence against E2", "NULL_NO_GAIN_AT_MID": "no primary gain cleared and parent 2l-p1 recall_far >= 5% -> record params/geometry/delivery attribution; do not port to 6L"},
+ "isolated_outputs": {"artifacts": "runs/plastic_8k_2l_e2/", "mid_snapshot": "runs/plastic_8k_2l_e2/exploratory_mid_snapshot/", "results": ["plastic_8k_2l_e2_results_fast.{json,md}", "plastic_8k_2l_e2_results_mid.{json,md}"], "parent_artifacts_untouched": ["runs/plastic_8k_2l/**", "runs/oracle_memory_ceiling*/**", "plastic_8k_2l.py", "plastic_8k.py"]},
+ "constraints": {"local_only": true, "no_rent": true, "no_push": true, "no_subagents": true, "frozen_suites_untouched": true, "no_full_budget": true, "no_website_or_docs_edits": true}
+}

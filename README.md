@@ -17,6 +17,26 @@ compressing experience into reusable memory without catastrophic forgetting.
 site: `docs/` (GitHub Pages-ready; publish from `main` → `/docs`).
 
 **Latest additions (2026-12-24):**
+- **E2b sparse key geometry (d_k 512, k-WTA 16) in the 2L/8k plastic language pilot — exploratory mid at the `recall_far` floor → uninformative (not evidence against E2)** (`plastic_8k_2l_e2.py`,
+  card `t_f70a94e0`): ports the E2 winning bio key geometry (d_k 64→512, k-WTA 32→16, k/d 0.03125;
+  dv 64, 4 heads, parent `FastWeightLayer` math unchanged) into the 2L/8k language pilot (literal
+  masked-recall episodes + NTP, frozen 8k dev ruler v1, primary `recall_far`), with `d_k=256,k=16`
+  secondary and a **parameter-matched plain control** `2l-p0-wide` (d_ff 3841, 10,327,296 = d512
+  −16 params) plus reused parent refs `2l-p0`/`2l-p0b`/`2l-p1`. Fast 300-step smoke (1.23M tokens,
+  non-evidential): all new arms `recall_far` 0/232 floor, no-harm, reading `AT_FLOOR_OR_UNINFORMATIVE`.
+  **Exploratory mid** (4,883×4,096 = 20,000,768 tokens, isolated snapshot, NOT pre-registered):
+  `2l-p1-e2-d512k16` 0/232, matched parent `2l-p1` 0/232, plain `2l-p0-wide` 2/232 (0.86%) on
+  `recall_far`; `cloze_mc` 32.8% d512 / 36.2% p1 (−3.45 pp, ns, no harm) / 35.1% p0-wide;
+  `lm_block` BPB 2.3550 / 2.3596 / 2.3018; val NLL 5.8335 / 5.8565 / 5.8688. Primary comparisons
+  (Holm m=2) not cleared (`d512 − p1` +0.00 pp p=1; `d512 − p0-wide` −0.86 pp Holm 1) → parent at
+  0/232 means the endpoint is at the floor (Holm m=2 MDE ≥ 7 net discordant gains = 3.02 pp) →
+  **`AT_FLOOR_OR_UNINFORMATIVE`, NOT evidence against E2**; do not port to 6L, not an E3
+  candidate. Plug-ins: `gateoff`/`randomwrite` hurt NLL/BPB (writes used) but `stateoff` slightly
+  improves NLL/BPB in both arms (within-chunk plasticity used, carried cross-chunk state not yet
+  useful); post-hoc gate-selectivity probe (116 `recall_far` tasks × true/wrong_book/shuffled/
+  random_ids, 29-book CIs) shows **no content selectivity** in either arm. 14 CPU tests; leakage
+  0 hits fast 0/2,400+0/600, mid 0/39,064+0/9,766; local only, no rent/push/full; results
+  `plastic_8k_2l_e2_results_{fast,mid}.{json,md}` + `plastic_8k_2l_e2_gate_selectivity_results_mid.md`.
 - **E2 pattern separation / completion testbed — SUPPORTED (synthetic, deterministic, CPU only)** (`pattern_separation_completion.py`,
   card `t_dfc29030`): controlled associative-memory testbed (binary 1024-d stored patterns, 32 active;
   overlap rungs ρ∈{0,0.1,0.2,0.4} via a shared core; partial cue = mask 0/25/50% of the active bits;
@@ -1686,6 +1706,88 @@ fixed random projections); parent modules and frozen v1/v2 untouched; local only
   **Next step if pursued**: a mid-budget (4,883-step) run of `oracle-2l-p1-e2-d512k16` would be the
   first informative port test (needs the fast gate waived or a mid budget pre-registered).
 
+### E2b sparse key geometry (d_k 512, k-WTA 16) in the 2L/8k plastic language pilot — fast at floor; exploratory mid at the `recall_far` floor → uninformative, not evidence against E2 (card `t_f70a94e0`)
+
+Motivation: E2 showed the parent k-WTA(32/64) codes sit at the ~0.484 pigeonhole overlap floor and
+complete stored patterns at 0.0% (synthetic), while sparse high-d codes (`d=512, k=16`) separate
+and complete (41.2%). The E2 fast 2L/8k oracle port was at floor and uninformative because the E1
+oracle task supplies the answer in context and 300 steps is below the floor of detectability. E2b
+therefore tests the E2 winning key geometry **where memory is required**: the 2L/8k plastic
+language pilot (literal masked-recall episodes + NTP, frozen 8k dev ruler v1, primary
+`recall_far`). Files: `plastic_8k_2l_e2.py` (add-on over frozen `plastic_8k_2l.py` /
+`plastic_8k.py`, neither modified), `plastic_8k_2l_e2_protocol.md` (pre-registered before runs +
+post-run notes), `configs/plastic_8k_2l_e2.json`, `tests/test_plastic_8k_2l_e2.py` (14 CPU tests),
+`local_plastic_8k_2l_e2_run.sh` (chunked ≤150 s runner), `posthoc_gate_selectivity_2l_e2.py`,
+results `plastic_8k_2l_e2_results_{fast,mid}.{json,md}` +
+`plastic_8k_2l_e2_gate_selectivity_results_mid.md`, artifacts under gitignored
+`runs/plastic_8k_2l_e2/` (smoke, sanity, `leakage_2l_e2.json`, `fast/`, `exploratory_mid_snapshot/`
+with `snapshot_manifest.json` + code copy, `gate_selectivity/`). Local only: no rent, no push, no
+subagents, no full 140M budget, frozen suites/snapshots untouched.
+
+- **Arms** (fill layout, parent bio `FastWeightLayer` math unchanged except key geometry; dv 64,
+  4 heads; same seed 20261224, literal plan, loss, lr):
+  - `2l-p1-e2-d512k16` (NEW primary): d_k 64→**512**, k-WTA 32→**16** (k/d 0.03125) — 10,327,312
+    params (+3,540,496; flops/token 24.51M vs 16.25M).
+  - `2l-p1-e2-d256k16` (NEW secondary): d_k 64→**256**, k-WTA 32→**16** (k/d 0.0625) — 8,754,448
+    params.
+  - `2l-p0-wide` (NEW parameter-matched plain control): d_ff 3841 — 10,327,296 params (−16 vs d512
+    arm, 0.0002%), flops/token 20.85M.
+  - Reused parent references (read-only at fast): `2l-p0` 6,786,816, `2l-p0b` 7,574,784, matched
+    parent bio `2l-p1` 7,574,800 (d_k 64, k-WTA 32); `2l-p1` also trained at mid in the isolated
+    snapshot. Backbone init bitwise equal to parent (tested); the E2 K=3 completion readout is NOT
+    ported (no streaming form).
+- **Budgets / isolation / leakage**: fast 300×4,096 = 1,228,800 tokens (warmup 30;
+  `FAST_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE`); exploratory mid 4,883×4,096 = 20,000,768 tokens
+  (warmup 300; `EXPLORATORY_MID_NOT_PREREGISTERED`, isolated snapshot module sha `f54d41bb0c0f`,
+  frozen ruler sha `013f9f75…`, chunked 150 s slices with resume). Leakage 16-token shingles vs
+  29 dev books: fast 0/2,400 windows + 0/600 episodes; mid 0/39,064 windows + 0/9,766 episodes;
+  0 boundary violations.
+- **Fast (non-evidential)**: new arms `recall_far` 0/232 all (floor); `cloze_mc` 23.6% d512 /
+  23.0% d256 / 23.0% p0-wide (parents 22.4% p1, 25.9% p0b, 20.7% p0); `lm_block` BPB 2.6231 /
+  2.6223 / 2.6058 (parent p1 2.6274); no-harm vs `2l-p1` passes; primary comparisons not cleared;
+  reading `AT_FLOOR_OR_UNINFORMATIVE`.
+- **Exploratory mid (primary result)**:
+
+  | arm | d_k / k-WTA | params | `cloze_open` | `cloze_mc` | `recall_far` | `recall_near` | `lm_block` BPB | val NLL | train s |
+  |---|---|---|---|---|---|---|---|---|---|
+  | `2l-p1-e2-d512k16` | 512 / 16 | 10,327,312 | 0/174 | 57/174 (32.8%) | **0/232** (nll 8.099) | 0/87 | 2.3550 | 5.8335 | 1538.6 |
+  | `2l-p1` (matched parent) | 64 / 32 | 7,574,800 | 0/174 | 63/174 (36.2%) | **0/232** (nll 8.101) | 0/87 | 2.3596 | 5.8565 | 1551.9 |
+  | `2l-p0-wide` (plain control) | — | 10,327,296 | 0/174 | 61/174 (35.1%) | **2/232** (0.86%, nll 7.586) | 1/87 | 2.3018 | 5.8688 | 386.4 |
+
+  - Primary endpoint (`recall_far` top-1, 29-book cluster + task bootstrap CIs, exact McNemar,
+    Holm m=2): `d512 − 2l-p1` **+0.00 pp** (0/232 vs 0/232; p=1; NLL diff −0.002 CI [−0.065,
+    +0.060]); `d512 − 2l-p0-wide` **−0.86 pp** (0/232 vs 2/232; cluster CI [−2.16, 0.0]; McNemar
+    p=.5, Holm p=1; NLL diff +0.512 CI [+0.446, +0.579]). **Neither cleared.**
+  - No-harm vs `2l-p1`: `cloze_open` 0=0, `recall_near` 0=0, `cloze_mc` −3.45 pp CI [−8.62,
+    +1.72] Holm p=.263 (ns), `lm_block` BPB −0.0046 CI [−0.0092, −0.0002] (no harm; tiny BPB
+    gain); `2l-p0-wide` BPB −0.0578 vs p1. Reading: **`AT_FLOOR_OR_UNINFORMATIVE`** — parent
+    `2l-p1` is 0/232, and the pre-registered floor-aware MDE (Holm m=2) needs ≥ 7 net discordant
+    gains (3.02 pp); the endpoint is at the floor, so this is **NOT evidence against E2**.
+    Optional mid d256 not run (secondary; fast 0/232 floor; no pre-registered decision depends on
+    it).
+  - Plug-ins (same checkpoint): `recall_far` top-1 diff 0/232 for every plug; NLL/BPB show
+    `gateoff` clearly hurts both arms (d512 NLL 8.554 vs 8.099, BPB 2.438 vs 2.355) and
+    `randomwrite` hurts d512 NLL (8.206 vs 8.099) → gates/writes used; `stateoff` slightly
+    **improves** NLL/BPB (d512 7.582 / 2.293; p1 7.576 / 2.299) → within-chunk plasticity helps,
+    carried cross-chunk streaming state is not yet useful at this budget (both arms). Gate η tail
+    .264 (d512) / .301 (p1); parent mechanism class `ENGAGED_WITH_STATE_USE`. Gate-selectivity
+    probe (true/wrong_book/shuffled/random_ids, 116 `recall_far` tasks, 29-book CIs): **no content
+    selectivity in either arm** (wrong_book Δ ~1e-4–1e-3, all 8 per-head CIs include 0 both arms;
+    shuffled likewise, only 2/8 parent-head CIs exclude 0 with opposite signs; random_ids moves
+    gates with mixed signs).
+  - Diagnostic vs E2 oracle fast port (cross-objective, not comparable): `recall_far` 0/232 both;
+    `lm_block` BPB 2.355 (d512 mid, language pilot) vs 2.580 (oracle fast port).
+- **Decision/reading**: endpoint at floor → **uninformative, not evidence against E2**; do **not**
+  port to 6L and not an E3 candidate from this run. Secondary metrics are consistent with "extra
+  capacity or sparse geometry neither delivers recall at 20M tokens": d512 ≈ matched parent p1 on
+  cloze_mc (slightly lower, ns), tiny BPB/val-NLL edge (BPB −0.0046, val NLL −0.023), while the
+  parameter-matched plain `2l-p0-wide` has the best BPB (2.3018) and is the only arm with any
+  `recall_far` hits (2/232, 0.86%, non-significant). Attribution of the null (params vs geometry
+  vs delivery) cannot be made at a floor endpoint; the plug/selectivity diagnostics point to the
+  same delivery/selectivity bottleneck as E1 and the parent 2L gate rerun. Single seed, exploratory
+  mid, literal episodes only, 2L minimal-cortex harness (do NOT compare absolute numbers with 6L
+  runs); an informative test needs the full ~140M budget / seed replication.
+
 ### Meta-learning pilot — episodic first-order MAML readout head (card `t_ee4b5ba4`) — honest negative
 
 `meta_learning_pilot.py` (results `meta_learning_pilot_results.json` + `.md`, protocol
@@ -2128,6 +2230,7 @@ Key files: `corpus_v2.py`, `tokenize_v2.py`, `train_cortex.py` (`configs/`), `be
 `oracle_memory_ceiling.py` / `oracle_memory_ceiling_protocol.md` / `ORACLE_MEMORY_CEILING_RUNBOOK.md` / `local_oracle_memory_ceiling_run.sh` / `configs/oracle_memory_ceiling.json` (E1 oracle-memory ceiling, card `t_d0b7cb05`: 2L/8k oracle-copy task with KEY/QUERY/ANS markers 149–151, 4 conditions oracle/wrong_book/shuffled/none, deterministic train/dev plans, fast 300-step smoke + exploratory mid 4,883-step isolated snapshot; mid: all 3 arms `ORACLE_MEMORY_USABLE` 94.5–95.7% vs 0% controls → delivery/selectivity is the bottleneck; results `oracle_memory_ceiling_results_fast.{json,md}` + `_mid.{json,md}`),
 `pattern_separation_completion.py` / `pattern_separation_completion_protocol.md` / `configs/pattern_separation_completion.json` (E2 pattern separation/completion testbed, card `t_dfc29030`: synthetic deterministic CPU testbed — binary 1024-d patterns, 32 active; overlap ρ∈{0,0.1,0.2,0.4}; partial cue mask 0/25/50%; capacity N∈{8…256}; 5 worlds; fixed random codes (no training); conditions `current_kwta64` (parent k-WTA 32/64 key ops, unit-tested equal to `FastWeightLayer`), `sparse_highd_256_16`, `sparse_highd_512_16`, `generic_delta`; controls `random_projection_dense64`, `orthogonal_sparse_256_16`, `random_codes_256_16`, shuffled cue / wrong memory / no memory; readouts raw linear vs `completion_iter3`; current k-WTA(32/64) code cosine 0.496 at ρ=0 (pigeonhole floor 0.484) / 0.653 at ρ=0.4, completion full-pattern exact 0.0% at the operating point vs 11.2%/41.2%/18.1% for 256/16, 512/16 (winner), Δ-rule; cleanup readout HELPS only 512/16 (+13.1 pp); verdict `SUPPORTED_CURRENT_CODES_HIGH_OVERLAP_SPARSE_HIGHD_WINS`, port gate `PORT_RECOMMENDED`; 27 CPU tests; results `pattern_separation_completion_results.{json,md}`),
 `oracle_memory_ceiling_e2.py` / `configs/oracle_memory_ceiling_e2.json` (E2 → 2L/8k port, card `t_dfc29030`: arm `oracle-2l-p1-e2-d512k16` = E1 `oracle-2l-p1` bio fill arm with only the key geometry swapped `plastic_dk` 64→512, `plastic_kwta` 32→16; 10,327,312 params vs 7,574,800 (+36.4%, not param-matched); backbone init bitwise equal to parent; same seed/plans/loss/conditions/eval; isolated artifacts `runs/oracle_memory_ceiling_e2/`; fast 300 steps 52.9 s: dev oracle 9/348 (2.6%) vs none 5/348, P1/P3 not cleared, `ORACLE_MEMORY_NOT_USABLE`; ruler v1 no harm; fast gate `AT_FLOOR` → no mid run, honest uninformative port; 10 CPU tests; results `oracle_memory_ceiling_e2_results.{json,md}`),
+`plastic_8k_2l_e2.py` / `posthoc_gate_selectivity_2l_e2.py` / `local_plastic_8k_2l_e2_run.sh` / `plastic_8k_2l_e2_protocol.md` / `configs/plastic_8k_2l_e2.json` (E2b sparse key geometry d_k 512/k-WTA 16 in the 2L/8k plastic language pilot, card `t_f70a94e0`: add-on over frozen parent 2L module; arms `2l-p1-e2-d512k16` 10,327,312 / `2l-p1-e2-d256k16` 8,754,448 / parameter-matched plain `2l-p0-wide` d_ff 3841 10,327,296 + reused parent refs `2l-p0`/`2l-p0b`/`2l-p1`; fast 300×4,096 smoke + exploratory mid 4,883×4,096 = 20,000,768 tokens in isolated snapshot, NOT pre-registered; leakage 0/2,400+0/600 fast, 0/39,064+0/9,766 mid; fast all arms 0/232 floor; mid primary `2l-p1-e2-d512k16` 0/232 vs `2l-p1` 0/232 vs `2l-p0-wide` 2/232, primary comparisons (Holm m=2) not cleared → `AT_FLOOR_OR_UNINFORMATIVE` (not evidence against E2; no 6L port); `cloze_mc` 32.8/36.2/35.1%, BPB 2.3550/2.3596/2.3018, val NLL 5.8335/5.8565/5.8688; gate off/randomwrite hurt NLL/BPB, stateoff slightly improves (cross-chunk state not yet useful), gate-selectivity probe non-selective; results `plastic_8k_2l_e2_results_{fast,mid}.{json,md}` + `plastic_8k_2l_e2_gate_selectivity_results_mid.md`),
 `cortex_v2.py`, `migrate_cortex.py`, `lora_sleep.py`, `verifier.py`, `tasks_v1.py`, `think_eval.py`,
 `live.py`, `confidence.py`, `chat.py`, `RENTAL_RUNBOOK.md`, `lab_log.jsonl`, `lab_state.json`.
 See `bio-brain-project` skill for module map, invariants and hard-won gotchas.
