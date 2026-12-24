@@ -21,8 +21,12 @@ site: `docs/` (GitHub Pages-ready; publish from `main` → `/docs`).
   frozen 8k dev ruler (696 tasks / 29 held-out books, sha `013f9f75…`), 4 core arms (`p0`
   13.87M, `p0b` 14.64M, `p1` excitatory-glutamatergic fast-weight 14.66M, `p2` generic
   fast-weight ablation; 280M tokens each, literal masked-recall episodes) + `dist/plastic_8k.tgz`;
-  leakage 0; 450 tests pass; **full 280M runs not executed** (local `p0` resumable checkpoint
-  paused at step 1,120/68,359 in the archived `_archive/local_snapshots/plastic_8k_20261224/` snapshot; rental pending).
+  leakage 0; 450 tests pass; **local full-budget 280M-token runs completed for `p0` and `p0b`**
+  (chunked locally 02:20–08:11; frozen-ruler eval: `cloze_mc` 79/174 and 85/174, `recall_far`
+  11/232 and 12/232, `cloze_open` 1/174, `lm_block` BPB 2.099 / 2.093; val BPB 2.059 / 2.056;
+  results in `_archive/local_snapshots/plastic_8k_20261224/`). `p1` was stopped mid-run at
+  step 36,900/68,359 (resumable checkpoint preserved there); `p2` not run; extension and rental
+  runs still pending.
 - **Three extension bundles built & smoke-tested** (local only; commits `2257c80`, `8907c92`,
   `c9ef6e3`): async/delayed plasticity (chunk-commit C=64 vs sync, chunkwise-parallel
   equivalence <1e-5, VRAM/CUDA audit), architecture reform (`p1_hybrid_replace`,
