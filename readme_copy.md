@@ -16,6 +16,44 @@ compressing experience into reusable memory without catastrophic forgetting.
 `runs/INDEX.md`. Rental bundles: `dist/`. Superseded checkpoints: `_archive/superseded_runs/`. Static portfolio
 site: `docs/` (GitHub Pages-ready; publish from `main` → `/docs`).
 
+**Latest additions (2026-12-24):**
+- **8k from-scratch plastic-pathway pilot built + bundled** (`plastic_8k.py`, commit `d16a932`):
+  frozen 8k dev ruler (696 tasks / 29 held-out books, sha `013f9f75…`), 4 core arms (`p0`
+  13.87M, `p0b` 14.64M, `p1` excitatory-glutamatergic fast-weight 14.66M, `p2` generic
+  fast-weight ablation; 280M tokens each, literal masked-recall episodes) + `dist/plastic_8k.tgz`;
+  leakage 0; 450 tests pass; **full 280M runs not executed** (local `p0` resumable checkpoint
+  paused at step 1,120/68,359 in the untracked `_plastic_8k_local/` snapshot; rental pending).
+- **Three extension bundles built & smoke-tested** (local only; commits `2257c80`, `8907c92`,
+  `c9ef6e3`): async/delayed plasticity (chunk-commit C=64 vs sync, chunkwise-parallel
+  equivalence <1e-5, VRAM/CUDA audit), architecture reform (`p1_hybrid_replace`,
+  `p1_attn_min` + generic ablations at 14.66M), and episode/objective reform (literal /
+  paraphrase / role-binding-abstract / random train-only plans; frozen 8k dev ruler v2 = v1 +
+  `recall_para` 232 + `recall_role` 174 = 1,102 tasks; `p1_mixed` vs `p1_literal_only`); all
+  pending full runs.
+- **2-layer minimal-cortex pilot built + fast/mid exploratory runs** (`plastic_8k_2l.py`,
+  commit `385e8f5`): 6.59–7.57M, 6 arms (fill vs replace, p0/p0b/p1/p2); fast 300-step
+  (1.23M tok) and exploratory **mid 20.0M-token** (4,883 steps, added only in the isolated
+  snapshot, NOT pre-registered) runs on the RTX 3050. Non-evidential: all arms at/near floor
+  on `recall_far` (0–8/232; best is generic `p2-replace` 8/232, p1 0–1/232), `cloze_open`
+  0/174, `cloze_mc` 21–36%, `lm_block` BPB 2.30–2.63; `p1` fill harms BPB at mid (+0.040).
+  Frozen dev v1/v2 untouched; full 140M-token 2L run not executed; no rental.
+- **Gate-selectivity diagnostic**: post-hoc eval (`posthoc_gate_selectivity_2l.py`; 116
+  `recall_far` tasks / 29 books; true vs wrong-book vs shuffled vs random-ids) shows learned
+  gates are content-insensitive — Δ(true−wrong_book) ≤0.0013 per head (29-book cluster CIs
+  include 0) at fast and mid; gates behave as learned per-head biases, not selective
+  coincidence detectors. Fix under test: `plastic_8k_2l_gate.py` (commit `c38e171`) adds
+  explicit query-memory cos/L2 gate features, a gate-only AdamW group (5×/10× LR, warmup 0,
+  wd 0), and in-batch wrong-book/shuffled negatives (gate BCE + readout InfoNCE); fast rerun
+  in progress.
+- **Roadmap status (evidence-based)**: #1 Backbone v2 done at 33.7M (GELU full-MHA best
+  BPB 1.291), ctx512/60M deferred by the DO NOT SCALE decision; #2/#4 active via integrated
+  8k plastic + 2L + gate-selectivity probes; #3 LoRA bank/router prototype done, MoE-60M
+  deferred; #5 STaR/task + verifier v3 readout done, meta-MAML null. Non-parameter #3
+  measurement done, #7 compression closed, #5 efficiency engineering-only, #6 continual
+  paused, #2 data/training budget gated (T3/T4). Closed/eliminated: post-hoc frozen-cortex
+  bolt-ons, dream/neuromod/hypnagogic controllers, prototype-compression follow-ups, MoE-60M
+  pre-scale, meta-routing, synthetic early-fact showpieces. Full details below.
+
 **Latest additions (2026-12-22):**
 - **10× memory root + SpanStore**: 318,680 raw eps / 22.32 MB, 160,864 surprise-50 / 11.44 MB, 40 docs,
   0.75 MB SpanStore; 10× heldout midblock 598/600, long300 320/320, chained 39/40, false triggers 0/2000.
@@ -416,6 +454,32 @@ Priority order:
    (LoRA r64 + 50% replay), scratchpad traces; optional meta-learned routing/plasticity.
 Not doing: fine-grained spiking, unstructured pruning, averaging independent runs, more memory compression before the
 attention-level read path, 60M training without retention and memory re-encoding.
+
+**Roadmap status (2026-12-24; evidence-based):**
+- **#1 Backbone v2 — done at 33.7M** (GELU full-MHA + RoPE + RMSNorm best: BPB 1.291 / top-1 33.89%); ctx512 and
+  60M parked by the DO NOT SCALE decision (T1–T4 triggers).
+- **#2 Memory as attention module — not achieved via frozen-cortex bolt-ons (closed)**; the active route is the
+  integrated from-scratch plastic pathway (8k core + extensions built; 2L minimal-cortex and gate-selectivity probes).
+  Full 280M/140M runs have not been executed; no positive on the frozen rulers yet.
+- **#3 Sparse conditional compute — LoRA expert bank/router prototype positive and wired in chat**; MoE-60M deferred
+  until scaling reopens.
+- **#4 Working memory + consolidation — external buffer + KV cache done; learned in-model >256 state still unsolved.**
+  The 8k from-scratch plastic pathway is the active bet (2L fast/mid exploratory runs at floor on `recall_far`; gates
+  content-insensitive); consolidation gain is weak, sleep/guard plumbing kept.
+- **#5 System-2 control — retention-safe STaR/task experts done; verifier v3 representation readout gave a first
+  v1-clearing readout gain** (16/144 open, replicated untuned v2 25/432, but v2 MC regression); meta-MAML readout
+  null; full propose→verify loop not wired.
+- **Non-parameter roadmap**: **#1 memory useful = active front**; #2 data/training budget gated (T3 ≥37M-token
+  data/teacher pilot, T4 BPB slope); **#3 measurement done** (frozen v1/v2, audit, two-test stats convention, 8k dev
+  ruler v1/v2); #4 task/post-training done; #5 inference efficiency closed as engineering; #6 continual learning
+  paused; **#7 structured compression closed**; #8 System-2 mostly paused except verifier/abstention.
+- **Eliminated / do not re-open without new evidence**: post-hoc frozen-cortex memory/readout bolt-ons (verifier
+  remains a diagnostic/readout, not a memory module); dream/neuromod/hypnagogic/cortisol/subject-head/
+  divided-attention controllers; prototype/summary compression; MoE-60M pre-scale; meta-learned routing/plasticity;
+  synthetic early-fact/share-vocab showpieces as headline evidence.
+- **Proposed exploratory data-axis probes (not run)**: orthographic/glyph-shape token side information (render the 8k
+  vocab across fonts → tiny CNN → fuse embedding; morphology/rare-token/context-use hypothesis) and a
+  text-diversity mixture; both need pre-registration and 0-leakage audits.
 
 Prototype status (local 8k, RTX 3050, <3 min runs):
 - **Backbone v2 — verified gain + speed-optimized** (`arch_v2.py`, `proto_arch_v2.py`, `verify_arch_v2.py`,
@@ -1253,7 +1317,7 @@ no full-budget local training.**
   resumable every 1,000 steps). Suite v2 stays blind; frozen 16k v1 is the later confirmation
   ruler.
 
-### 2-layer minimal-cortex 8k plastic pilot — fast 2-min default smoke mode + full 140M option (card `t_247094ac`) — local build/tests/smoke + fast run done; full budget NOT run
+### 2-layer minimal-cortex 8k plastic pilot — fast 2-min default smoke mode + full 140M option (card `t_247094ac`) — local build/tests/smoke + fast + exploratory mid runs done; full budget NOT run
 
 `plastic_8k_2l.py` (`leakage`/`train`/`val`/`eval`/`summarize`/`smoke`/`sanity`/`layout`),
 protocol addendum `plastic_8k_2l_protocol.md`, runbook `PLASTIC_2L_RUNBOOK.md`, one-shot
@@ -1320,6 +1384,46 @@ untouched; v2 task file never opened.**
   executed locally; rental pending** (`PLASTIC_2L_RUNBOOK.md`: unpack
   `dist/plastic_8k_2l.tgz`, `bash rental_plastic_2l_run.sh`; ≈ 1.5–2.2 h ≈ US$0.8–2.0 on a
   4090, cap 3 h; local chunked full run ≈ 9.7 h).
+- **Exploratory mid-budget run done locally (2026-12-24; NOT pre-registered)**: a `mid` budget
+  (4,883 × 4,096 = **20,000,768 tokens** = 2.64 tok/param, ~1/7 of full) was added **only inside
+  the isolated snapshot** `_plastic_8k_2l_local/` (repo/protocol untouched) and run chunked on
+  the RTX 3050 in 150 s slices; train 322.6 / 396.4 / 2,252.4 / 1,195.2 / 877.7 / 696.3 s per
+  arm, val 1.6–3.3 s, evals 10.6–57.6 s, 4 plug-in evals; results
+  `_plastic_8k_2l_local/plastic_8k_2l/plastic_8k_2l_results_mid.{json,md}` (exploratory,
+  non-evidential):
+  | arm | recall_far | cloze_mc | lm_block BPB | val NLL |
+  |---|---|---|---|---|
+  | 2l-p0 | 0/232 | 54/174 (31.0%) | 2.3157 | 5.8930 |
+  | 2l-p0b | 0/232 | 57/174 (32.8%) | 2.3087 | 5.8710 |
+  | 2l-p1 | 0/232 | 60/174 (34.5%) | 2.3555 (+0.040 harm) | 5.8573 |
+  | 2l-p2 | 0/232 | 62/174 (35.6%) | 2.3466 (+0.031 harm) | 5.8250 |
+  | 2l-p1-replace | 1/232 | 63/174 (36.2%) | 2.3108 | 5.8804 |
+  | 2l-p2-replace | 8/232 (3.5%) | 58/174 (33.3%) | 2.2967 | 5.8311 |
+  `cloze_open` 0/174 and `recall_near` ≤3/87 everywhere; no arm clears the bar. Directional
+  oddity: generic `2l-p2-replace` 8/232 vs bio `2l-p1-replace` 1/232 (McNemar p=.0156, Holm
+  p=.094, not cleared). Mechanism class flips to `ENGAGED_WITH_STATE_USE` at this budget
+  (plug-in deltas non-zero) but recall is still absent. **Not semantic evidence; full 140M runs
+  still NOT executed.**
+- **Post-hoc gate-selectivity diagnostic (fast + mid; non-evidential)**: `posthoc_gate_selectivity_2l.py`
+  feeds 116 `recall_far` dev tasks (29 books; 72,057 tokens/condition) under true / wrong-book
+  (closest-length different book) / shuffled-ids / random-ids. Gates are content-insensitive at
+  both budgets: mid `2l-p1` fill L0 η/head true `[0.363, 0.321, 0.267, 0.268]` vs wrong-book
+  `[0.363, 0.321, 0.267, 0.268]` (Δ ≤0.0002, 29-book cluster CIs include 0), shuffled same
+  within ~0.0005; mid `2l-p1-replace` true `[0.222, 0.284, 0.259, 0.306]` vs wrong-book
+  `[0.222, 0.285, 0.260, 0.306]` (Δ ≤0.0013, CIs include 0); random-ids shifts some heads
+  ±0.05–0.18 (distribution shift, no collapse to 0). Gates act as learned per-head biases, not
+  selective coincidence detectors.
+- **Gate-selectivity rerun built; fast run in progress** (`plastic_8k_2l_gate.py`, commit
+  `c38e171`, card `t_a1582744`): GateFeatureLayer adds a causal key-memory state with direct
+  `[cos(q,k_mem), L2(q,k_mem), cos(q,k_t)]` gate inputs; gate-only AdamW group (`p1_gate5x` 5×,
+  `p1_gate10x` 10×) warmup 0, wd 0; train-only wrong-book + shuffled negatives with gate BCE
+  (λ=1.0) + readout InfoNCE (λ=0.5, τ=1.0); ablation `p1_gate5x_noneg`; 7,574,816 params (+16),
+  +2.0% FLOPs; old arms unchanged; 23 CPU tests, 0 leakage hits, 3-arm smoke; post-hoc
+  selectivity script `posthoc_gate_selectivity_2l_gate.py`. Fast 300-step rerun started
+  2026-12-24 11:10 on the RTX 3050; early `p1_gate5x` log at step 200: gate BCE ≈0.64–0.67
+  (near ln 2), InfoNCE 0.89→1.29, gate_mean 0.27–0.37 — not yet separating, pending final arms
+  and selectivity. **No rental spend; no remote push; frozen 8k dev ruler v1/v2 and 16k
+  v1/v2 untouched.**
 
 ### Meta-learning pilot — episodic first-order MAML readout head (card `t_ee4b5ba4`) — honest negative
 
