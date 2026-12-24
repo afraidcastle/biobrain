@@ -17,6 +17,24 @@ compressing experience into reusable memory without catastrophic forgetting.
 site: `docs/` (GitHub Pages-ready; publish from `main` → `/docs`).
 
 **Latest additions (2026-12-24):**
+- **E2 pattern separation / completion testbed — SUPPORTED (synthetic, deterministic, CPU only)** (`pattern_separation_completion.py`,
+  card `t_dfc29030`): controlled associative-memory testbed (binary 1024-d stored patterns, 32 active;
+  overlap rungs ρ∈{0,0.1,0.2,0.4} via a shared core; partial cue = mask 0/25/50% of the active bits;
+  capacity N∈{8…256}; 5 worlds, seed 20261224; fixed random projections, no training; 7 encoder configs
+  = 4 conditions + 3 controls; 27 CPU tests). **Current k-WTA(32/64) keys have pairwise code cosine 0.496
+  at ρ=0 (distinct contexts) — at the 0.484 pigeonhole floor for any 32-of-64 code — and 0.653 at ρ=0.4,
+  vs 0.070/0.229 (`sparse_highd_256_16`) and 0.039/0.169 (`sparse_highd_512_16`).** Operating point
+  (ρ=0.4, mask 0.25, N=32, 160 paired probes): completion full-pattern exact **0.0%** for k-WTA(32/64) vs
+  **11.2%** (256/16), **41.2%** (512/16, winner), **18.1%** (generic Δ-rule d=64) — all Holm m=3 p≤8e-6
+  cleared; raw-readout top-1 53.8% vs 97.5/98.8/73.8%. The K=3 iterative cleanup readout **helps only
+  `sparse_highd_512_16`** (28.1%→41.2%, +13.1 pp, Holm p=2e-4) and is neutral elsewhere. Controls
+  (shuffled cue / wrong memory / no memory / random codes) at chance; capacity curves (256/16 ρ=0,m=0:
+  1.0 up to N=64, 0.38@128; 512/16: 1.0 to N=64, 0.99@128, 0.63@256; current 0.0 everywhere);
+  dual-trace diagnostic (parent λ_f=.9/λ_s=.99 weights wipe the oldest quartile: Q1 0.00 vs 0.38 static
+  for 256/16). **Port (pre-registered gate)**: winner geometry (d_k=512, k-WTA 16) swapped into the 2L/8k
+  E1 bio fill arm (`oracle-2l-p1-e2-d512k16`, 10.33M vs 7.57M params, backbone init bitwise equal) →
+  **fast 300-step port is at the floor** (dev oracle 9/348 = 2.6% vs none 5/348; P3 not cleared, Holm
+  p=.375; ruler v1 no harm) → gate `AT_FLOOR`, no mid run, **honest uninformative port**.
 - **E1 oracle-memory ceiling — exploratory mid POSITIVE, fast smoke null** (`oracle_memory_ceiling.py`,
   card `t_d0b7cb05`): the unchanged 2L/8k models were asked to copy a target span (1–3 tokens)
   supplied **directly in context** (`A [KEY] slot [QUERY] A [ANS] -> T`; markers 149–152 absent
@@ -1543,6 +1561,131 @@ Motivation: `neuroscience_memory_review.md` E1. `oracle_memory_ceiling.py` (+
   `parent_baseline_eval` archive-path lookup added after the runs (the parent mid baseline was
   moved under `_archive/local_snapshots/plastic_8k_2l_20261224/` by the cleanup commit).
 
+### E2 pattern separation / completion testbed — k-WTA(32/64) codes overlap at ~0.50; sparse high-d codes + cleanup readout win (synthetic); fast 2L/8k port at floor (card `t_dfc29030`)
+
+Motivation: `neuroscience_memory_review.md` E2, after E1 (mid: the 2L/8k backbone can exploit
+supplied memory at 94.5–95.7% → delivery/selectivity is the bottleneck). `pattern_separation_completion.py`
+(+ `pattern_separation_completion_protocol.md` pre-registered before any run, `configs/pattern_separation_completion.json`,
+`tests/test_pattern_separation_completion.py` 27 CPU tests; results `pattern_separation_completion_results.{json,md}`)
+and the isolated port `oracle_memory_ceiling_e2.py` (+ `configs/oracle_memory_ceiling_e2.json`,
+`tests/test_oracle_memory_ceiling_e2.py` 10 CPU tests; `oracle_memory_ceiling_e2_results.{json,md}`).
+Synthetic testbed only: no text/dev/frozen-suite files read; **no training anywhere** (all codes are
+fixed random projections); parent modules and frozen v1/v2 untouched; local only (no rent, no push).
+
+- **Testbed (deterministic, CPU, 5 worlds, master seed 20261224)**: stored raw patterns are binary
+  `1024-d` with `32` active (`3.125%`); **overlap rungs** `ρ∈{0, 0.1, 0.2, 0.4}` = shared core of
+  `round(ρ·32)` active dims common to the store (+ random complement; measured input overlap
+  0.032/0.119/0.207/0.417); **capacity** `N∈{8,16,32,64,128,256}` nested prefixes; **key→value**
+  memory (value = the stored pattern itself): Hebbian `S=Σ v_i k_iᵀ` with the parent's normalized
+  coincidence read `r = S c / (Σ k_i·c + ε)` for non-negative sparse keys, plain `r = S c` for dense
+  signed, or generic Δ-rule `S ← S + η(v_i − S k_i)k_iᵀ` (`η=1`); **partial cue** = mask
+  `round(m·32)` of the probed item's active bits, `m∈{0, 0.25, 0.5}` (eval streams disjoint from
+  store streams); decode: top-1 = `argmax_i cos(r, v_i)`, **full-pattern exact** = top-32 dims of `r`
+  equal the stored support, NLL = `−log softmax_i(10·cos)_j`. **Readouts**: `raw` linear state read;
+  `completion_iter3` = 3× (`top-a` binarize → re-encode with the same encoder → re-read), no stored
+  dictionary lookup. **Codes**: `current_kwta64` (d=64, k=32, k/d=0.5; parent `FastWeightLayer` bio key
+  ops = Gaussian projection → softplus → top-k → L2 norm, unit-tested equal to the parent key path),
+  `sparse_highd_256_16` (k/d 0.0625), `sparse_highd_512_16` (k/d 0.03125), `generic_delta` (dense
+  signed d=64, Δ-rule), controls `random_projection_dense64`, `orthogonal_sparse_256_16`
+  (QR-orthonormalized projection), `random_codes_256_16` (random codebook floor).
+- **Separation (N=32 store, mean pairwise code cosine over 5 worlds; input overlap in brackets)**:
+
+  | config | ρ=0 (distinct) | ρ=0.1 | ρ=0.2 | ρ=0.4 (similar) | margin ρ.4−ρ0 | d′ | support overlap (ρ=0 / ρ=.4) | pigeonhole floor |
+  |---|---|---|---|---|---|---|---|---|
+  | `current_kwta64` | **0.496** | 0.540 | 0.576 | **0.653** | +0.157 | 2.48 | 0.508 / 0.635 | 0.484 |
+  | `sparse_highd_256_16` | **0.070** | 0.092 | 0.129 | **0.229** | +0.160 | 1.98 | 0.070 / 0.219 | 0.032 |
+  | `sparse_highd_512_16` | **0.039** | 0.054 | 0.086 | **0.169** | +0.130 | 1.85 | 0.039 / 0.162 | 0.000 |
+  | `generic_delta` | 0.033 | 0.124 | 0.196 | 0.402 | +0.369 | 3.22 | dense | — |
+  | `random_projection_dense64` | 0.032 | 0.122 | 0.193 | 0.402 | +0.370 | 3.04 | dense | — |
+  | `orthogonal_sparse_256_16` | 0.072 | 0.096 | 0.133 | 0.208 | +0.136 | 1.70 | 0.072 / 0.201 | 0.032 |
+  | `random_codes_256_16` | 0.064 | 0.062 | 0.062 | 0.064 | −0.001 | −0.01 | — | — |
+
+  The current 32-of-64 non-negative sparse code sits at its **analytic floor** `max(0, Nk/d−1)/(N−1)`
+  = 0.484 for *any* 32-of-64 code assignment (learned or random): at 50% active, "distinct" contexts
+  already share half their active dims. Dense signed 64-d codes and sparse high-d codes are far
+  lower; the orthogonalized projection changes little (0.208 vs 0.229). Separation contrasts vs
+  current at ρ=0.4 (pair bootstrap, 2,480 pairs): reductions +0.424 (256/16), +0.485 (512/16), +0.251
+  (generic) — item CIs [0.420,0.428]/[0.480,0.489]/[0.247,0.256], world-cluster CIs exclude 0, all ≥
+  the 0.20 bar → **cleared**.
+- **Operating point (ρ=0.4, cue mask 0.25, N=32; 160 paired probes; chance top-1 = 3.1%)**:
+
+  | config | readout | top-1 | full-pattern exact | NLL |
+  |---|---|---|---|---|
+  | `current_kwta64` | raw | 53.8% | **0.0%** | 3.367 |
+  | `current_kwta64` | completion_iter3 | 4.4% | **0.0%** | 3.467 |
+  | `sparse_highd_256_16` | raw | 97.5% | 10.0% | 2.888 |
+  | `sparse_highd_256_16` | completion_iter3 | 25.6% | **11.2%** | 3.247 |
+  | `sparse_highd_512_16` | raw | 98.8% | 28.1% | 2.676 |
+  | `sparse_highd_512_16` | completion_iter3 | 53.1% | **41.2%** | 2.856 |
+  | `generic_delta` | raw | 73.8% | 20.6% | 1.190 |
+  | `generic_delta` | completion_iter3 | 38.1% | **18.1%** | 3.665 |
+  | `random_projection_dense64` | raw / comp | 99.4% / 10.6% | 3.8% / 1.2% | 3.024 / 3.405 |
+  | `orthogonal_sparse_256_16` | raw / comp | 98.8% / 36.9% | 13.8% / 21.2% | 2.817 / 3.139 |
+  | `random_codes_256_16` (floor) | raw | 5.0% | 0.0% | 3.477 |
+
+  **Primary endpoint** (completion_iter3 full-pattern exact vs `current_kwta64` 0/160, Holm m=3):
+  256/16 18/160 (11.2%) +11.25 pp, task CI [6.88, 16.25], cluster CI [6.25, 16.88], McNemar 8e-6 →
+  **cleared**; 512/16 66/160 (41.2%) +41.25 pp, CI [33.75, 48.75], p≈0 → **cleared**; generic 29/160
+  (18.1%) +18.12 pp, CI [12.5, 24.38], p≈0 → **cleared**. Raw-readout full exact: 10.0% / 28.1% /
+  20.6% vs 0.0% (all cleared, p ≤ 3e-5). Top-1 contrasts: +43.8 / +45.0 / +20.0 pp (all cleared);
+  raw NLL −0.48 / −0.69 / −2.18 vs current. **Verdict: `SUPPORTED_CURRENT_CODES_HIGH_OVERLAP_SPARSE_HIGHD_WINS`**;
+  winner **`sparse_highd_512_16`** (highest completion full-pattern exact; clears both separation
+  and completion). **Readout gain** (completion vs raw, within condition, Holm m=4): **HELPS only
+  `sparse_highd_512_16`** +13.12 pp (task CI [7.5, 19.4], cluster CI [8.1, 18.1], McNemar 4.9e-5,
+  Holm 2e-4); neutral for 256/16 (+1.25 pp, p=.5), generic_delta (−2.50 pp, p=.42; task CI includes
+  0) and current (0/0); top-1 of the hard-cleanup readout *drops* for weaker codes (current 53.8→4.4%,
+  256/16 97.5→25.6%) because a wrong top-a binarization poisons the re-query — cleanup only pays when
+  the first read is already accurate.
+- **Controls (operating point)**: shuffled cue / wrong memory / no memory / `random_codes` all at
+  chance (top-1 1.2–5.0%, full-pattern exact 0.0%, NLL 3.47–4.26). **Geometry-only reference**:
+  random k=16-of-256 codebook with a masked-code cue identifies the item 100% at N=32 at every mask
+  (the sparse encoders' raw top-1 97.5–98.8% is near that geometry ceiling; full-pattern exact is
+  limited by cue encoding + value-space crowding, not by item ID).
+- **Capacity (full-pattern exact, mean over worlds; ρ=0 / mask 0 unless noted)**:
+  `current_kwta64` **0.000 in every cell** (all ρ, masks, N=8…256 — top-a decode of a convex
+  mixture with ~0.5 pairwise weights fails even at N=8); 256/16 ρ=0,m=0 1.00 at N=8–32, 0.98@64,
+  0.38@128, 0@256; 512/16 1.00 at N=8–64, 0.99@128, 0.63@256; generic_delta 1.00/1.00/0.66/0.39/0.18/0.09
+  (N=8→256, d=64 rank-limited); dense64 1.00/1.00/0.66/0.28/0/0. With a 25% mask at ρ=0.4: 256/16
+  raw 0.75/0.56/0.22/0… and completion 0.88/0.69/0.22/0…; 512/16 raw 0.88/0.63/0.28/0… and completion
+  1.00/0.88/0.34/0…; cleanup readout adds capacity mostly at small N and high mask.
+- **Dual-trace diagnostic (parent `dual_trace_read` weighting λ_f=0.9, λ_s=0.99, ρ=0.4, mask=0, N=32)**:
+  static read 256/16 full exact 0.463 (Q1 oldest 0.375, Q4 newest 0.475) → dual-trace weighting
+  **0.244 (Q1 0.000, Q2 0.000, Q3 0.125, Q4 0.850)**: the parent's fast decay wipes the oldest
+  quartile at 32 stored items; the slow trace alone carries them. `current_kwta64` 0.000 static /
+  0.006 dual-trace. Diagnostic only — the parent's dual-trace state is a recency-biased reader, which
+  compounds the key-overlap problem for old items.
+- **Port (pre-registered gate in protocol §5; isolated `oracle_memory_ceiling_e2.py`)**: ported the
+  winner's key geometry only — `oracle-2l-p1-e2-d512k16` = E1 bio fill arm `2l-p1` with
+  `plastic_dk` 64→512, `plastic_kwta` 32→16 (dv 64, 4 heads, learned `w_k`, dual-trace read
+  unchanged; backbone init **bitwise equal** to parent; 10,327,312 vs 7,574,800 params = +36.4%,
+  flops/token 24.51M vs 16.25M → **not** parameter matched). Same seed, E1 train/dev plans, loss,
+  4 conditions, eval protocol, frozen 8k dev ruler v1; artifacts only under
+  `runs/oracle_memory_ceiling_e2/`. **Fast 300 steps = 1,228,800 tokens in 52.9 s (23.2k tok/s),
+  eval 65.5 s**: dev oracle 9/348 (2.6%, all `L=1` 7.8%) vs wrong_book 6/348 (1.7%), shuffled
+  9/348 (2.6%), none 5/348 (1.4%); P1 +0.86 pp (CI [0, 2.01], McNemar .25), P3 +1.15 pp (CI [0,
+  2.59], Holm .375) → **no cleared comparison, `ORACLE_MEMORY_NOT_USABLE`** at fast — the same floor
+  as E1 fast parents (p0 9/348, p1 6/348, p1-replace 13/348). Fast gate: oracle ≥ 10% (≥ 35/348) and
+  P3 cleared → **not met** → **`PORT_FAST_AT_FLOOR_NOT_INFORMATIVE_HONEST_NEGATIVE`, no mid run**.
+  Ruler v1 **no harm** (cloze_open 0/174; cloze_mc 50/174 = 28.7% vs parent `2l-p1` fast baseline
+  22.4%, +6.3 pp CI [2.3, 10.3] Holm p=.157; recall_far 0/232; recall_near 0/87; lm_block BPB 2.580
+  vs parent 2.627). Gate open (η tail .266). The completion readout was **not** ported (needs top-a
+  binarization over stored value supports; no streaming form in the FastWeightLayer read).
+- **Honest reading**: (1) the parent's k-WTA(32/64) code is geometrically unable to separate
+  contexts — at 50% active the mean pairwise overlap of distinct codes is ≥0.484 for *any* encoder,
+  and the measured 0.496 sits at that floor; completion from partial cues fails (0.0% full-pattern
+  exact at every capacity) even though raw top-1 is 53.8% (weak item ID from the convex read). (2)
+  Sparser high-dimensional codes (d=256/512, k=16) separate far better (0.070/0.039 at ρ=0) and
+  complete (11.2%/41.2% at the hard operating point, ~100% at N≤64 with clean cues); the iterative
+  cleanup readout adds +13.1 pp only for the best-separated code. (3) The synthetic win does **not**
+  port at the pre-registered fast 300-step budget because the E1 oracle task itself is at the floor
+  at 1.23M tokens (nothing is learned by any arm until ~20M tokens) — the fast port is uninformative
+  about the geometry, not a negative for sparse keys. (4) Caveats: synthetic binary patterns, fixed
+  random projections (no learned `w_k`; a learned projection cannot beat the 0.484 floor at k/d=0.5,
+  but could reshape the ρ=0.4 leak), no LayerNorm on raw patterns, top-a decode with known active
+  count, static store, 5 worlds, single seed; the port is parameter-unmatched (+36.4%) and fast-only.
+  **Next step if pursued**: a mid-budget (4,883-step) run of `oracle-2l-p1-e2-d512k16` would be the
+  first informative port test (needs the fast gate waived or a mid budget pre-registered).
+
 ### Meta-learning pilot — episodic first-order MAML readout head (card `t_ee4b5ba4`) — honest negative
 
 `meta_learning_pilot.py` (results `meta_learning_pilot_results.json` + `.md`, protocol
@@ -1983,6 +2126,8 @@ Key files: `corpus_v2.py`, `tokenize_v2.py`, `train_cortex.py` (`configs/`), `be
 `plastic_8k_2l.py` / `build_plastic_2l_bundle.py` / `rental_plastic_2l_run.sh` / `PLASTIC_2L_RUNBOOK.md` / `plastic_8k_2l_protocol.md` (2-layer minimal-cortex 8k plastic pilot: 6.79M–7.57M model, fill/replace placements, fast 2-min default smoke budget + full 140M option, gate/openness diagnostics; rental bundle),
 `plastic_8k_2l_gate.py` / `posthoc_gate_selectivity_2l_gate.py` / `PLASTIC_2L_GATE_RUNBOOK.md` / `plastic_8k_2l_gate_protocol.md` / `local_2l_gate_fast_run.sh` / `configs/plastic_8k_2l_gate.json` (2L p1 gate-selectivity fast rerun, card `t_a1582744`: query-memory cos/L2 gate features, boosted gate AdamW group 5×/10×, wrong-book/shuffled negatives + gate BCE/InfoNCE; arms `p1_gate5x`/`p1_gate10x`/`p1_gate5x_noneg`; honest negative on selectivity),
 `oracle_memory_ceiling.py` / `oracle_memory_ceiling_protocol.md` / `ORACLE_MEMORY_CEILING_RUNBOOK.md` / `local_oracle_memory_ceiling_run.sh` / `configs/oracle_memory_ceiling.json` (E1 oracle-memory ceiling, card `t_d0b7cb05`: 2L/8k oracle-copy task with KEY/QUERY/ANS markers 149–151, 4 conditions oracle/wrong_book/shuffled/none, deterministic train/dev plans, fast 300-step smoke + exploratory mid 4,883-step isolated snapshot; mid: all 3 arms `ORACLE_MEMORY_USABLE` 94.5–95.7% vs 0% controls → delivery/selectivity is the bottleneck; results `oracle_memory_ceiling_results_fast.{json,md}` + `_mid.{json,md}`),
+`pattern_separation_completion.py` / `pattern_separation_completion_protocol.md` / `configs/pattern_separation_completion.json` (E2 pattern separation/completion testbed, card `t_dfc29030`: synthetic deterministic CPU testbed — binary 1024-d patterns, 32 active; overlap ρ∈{0,0.1,0.2,0.4}; partial cue mask 0/25/50%; capacity N∈{8…256}; 5 worlds; fixed random codes (no training); conditions `current_kwta64` (parent k-WTA 32/64 key ops, unit-tested equal to `FastWeightLayer`), `sparse_highd_256_16`, `sparse_highd_512_16`, `generic_delta`; controls `random_projection_dense64`, `orthogonal_sparse_256_16`, `random_codes_256_16`, shuffled cue / wrong memory / no memory; readouts raw linear vs `completion_iter3`; current k-WTA(32/64) code cosine 0.496 at ρ=0 (pigeonhole floor 0.484) / 0.653 at ρ=0.4, completion full-pattern exact 0.0% at the operating point vs 11.2%/41.2%/18.1% for 256/16, 512/16 (winner), Δ-rule; cleanup readout HELPS only 512/16 (+13.1 pp); verdict `SUPPORTED_CURRENT_CODES_HIGH_OVERLAP_SPARSE_HIGHD_WINS`, port gate `PORT_RECOMMENDED`; 27 CPU tests; results `pattern_separation_completion_results.{json,md}`),
+`oracle_memory_ceiling_e2.py` / `configs/oracle_memory_ceiling_e2.json` (E2 → 2L/8k port, card `t_dfc29030`: arm `oracle-2l-p1-e2-d512k16` = E1 `oracle-2l-p1` bio fill arm with only the key geometry swapped `plastic_dk` 64→512, `plastic_kwta` 32→16; 10,327,312 params vs 7,574,800 (+36.4%, not param-matched); backbone init bitwise equal to parent; same seed/plans/loss/conditions/eval; isolated artifacts `runs/oracle_memory_ceiling_e2/`; fast 300 steps 52.9 s: dev oracle 9/348 (2.6%) vs none 5/348, P1/P3 not cleared, `ORACLE_MEMORY_NOT_USABLE`; ruler v1 no harm; fast gate `AT_FLOOR` → no mid run, honest uninformative port; 10 CPU tests; results `oracle_memory_ceiling_e2_results.{json,md}`),
 `cortex_v2.py`, `migrate_cortex.py`, `lora_sleep.py`, `verifier.py`, `tasks_v1.py`, `think_eval.py`,
 `live.py`, `confidence.py`, `chat.py`, `RENTAL_RUNBOOK.md`, `lab_log.jsonl`, `lab_state.json`.
 See `bio-brain-project` skill for module map, invariants and hard-won gotchas.

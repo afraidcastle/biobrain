@@ -1,0 +1,100 @@
+{
+ "schema": "pattern_separation_completion_config_v1",
+ "card": "t_dfc29030",
+ "protocol": "pattern_separation_completion_protocol.md",
+ "module": "pattern_separation_completion.py",
+ "question": "E2 pattern separation/completion testbed: do current k-WTA(32/64) keys separate overlapping stored contexts and complete stored patterns from partial cues; do sparser/higher-d decorrelated codes + an iterative completion readout fix it?",
+ "synthetic_only": true,
+ "reads_no_text_or_frozen_suite_files": true,
+ "seed": 20261224,
+ "worlds": 5,
+ "world_seed_rule": "SeedSequence([20261224, 7, world]) -> spawns store/cue/shuffled/encoder streams; eval (cue mask, shuffled cue) streams disjoint from store stream",
+ "raw_pattern": {
+  "dim": 1024,
+  "active": 32,
+  "active_fraction": 0.03125,
+  "kind": "binary 0/1 sparse"
+ },
+ "overlap_rhos": [0.0, 0.1, 0.2, 0.4],
+ "overlap_rule": "per (world, rho) store: shared core of round(rho*32) active dims common to all stored patterns; each pattern = core U random (32-c) dims of the complement; rho=0 independent 32-subsets",
+ "cue_masks": [0.0, 0.25, 0.5],
+ "cue_rule": "mask (set to 0) round(m*32) of the probed item's active raw dims; mask RNG from the eval stream",
+ "capacities": [8, 16, 32, 64, 128, 256],
+ "completed_readout_iters": 3,
+ "nll_tau": 10.0,
+ "operating_point": {"rho": 0.4, "cue_mask": 0.25, "capacity": 32},
+ "separation_store_n": 32,
+ "conditions": {
+  "current_kwta64": {"role": "condition", "kind": "bio_kwta", "d": 64, "k": 32, "k_over_d": 0.5, "proj": "gaussian", "read": "norm"},
+  "sparse_highd_256_16": {"role": "condition", "kind": "bio_kwta", "d": 256, "k": 16, "k_over_d": 0.0625, "proj": "gaussian", "read": "norm"},
+  "sparse_highd_512_16": {"role": "condition", "kind": "bio_kwta", "d": 512, "k": 16, "k_over_d": 0.03125, "proj": "gaussian", "read": "norm"},
+  "generic_delta": {"role": "condition", "kind": "dense_delta", "d": 64, "k": null, "proj": "gaussian", "read": "linear", "eta": 1.0},
+  "random_projection_dense64": {"role": "control", "kind": "dense_hebb", "d": 64, "k": null, "proj": "gaussian", "read": "linear"},
+  "orthogonal_sparse_256_16": {"role": "control", "kind": "bio_kwta", "d": 256, "k": 16, "proj": "semi_orthogonal", "read": "norm"},
+  "random_codes_256_16": {"role": "control", "kind": "random_sparse", "d": 256, "k": 16, "proj": "none", "read": "norm"}
+ },
+ "primary_conditions": ["current_kwta64", "sparse_highd_256_16", "sparse_highd_512_16", "generic_delta"],
+ "encoder_controls": ["random_projection_dense64", "orthogonal_sparse_256_16", "random_codes_256_16"],
+ "readout_controls": ["shuffled_cue", "wrong_memory", "no_memory"],
+ "projection": {
+  "trained": false,
+  "note": "codes are FIXED RANDOM (no training anywhere in E2 synthetic); projection seed per (world, condition) from SeedSequence([20261224, 4, world, cond_index])",
+  "gaussian": "R ~ N(0, sigma^2), sigma = proj_zstd/sqrt(32); z = x R^T has per-dim std proj_zstd=0.4 (parent w_k.LN(h) init scale 0.02*sqrt(384)~0.39)",
+  "proj_zstd": 0.4,
+  "semi_orthogonal": "B random (1024, d), Q,_=qr(B), R = Q^T rescaled so z per-dim std = proj_zstd"
+ },
+ "key_ops": {
+  "bio_kwta": "z = x R^T -> softplus -> top-k -> L2 normalize (exact ops of plastic_8k.FastWeightLayer bio key path; LayerNorm omitted, see protocol limitations)",
+  "dense_signed": "z = x R^T -> L2 normalize",
+  "random_sparse": "keys are random k-of-d binary codes independent of x (floor control)"
+ },
+ "memory": {
+  "hebbian": "S = sum_i v_i k_i^T (values v_i = stored raw 0/1 pattern); read normalized r = S c / (sum_i k_i.c + eps) for nonneg sparse keys; plain r = S c for signed dense keys",
+  "delta": "S <- S + eta (v_i - S k_i) k_i^T per item in store order 0..N-1, eta=1.0; read r = S c",
+  "eps": 1e-08
+ },
+ "decode": {
+  "top1": "argmax_i cos(r, v_i) over the N stored value patterns",
+  "full_pattern_exact": "top-a (a=32) dims of r equal the stored value pattern support exactly",
+  "nll": "-log softmax_i(tau * cos(r, v_i))_j at the true item j, tau=10"
+ },
+ "completion_readout": "K=3 iterations: p_t = top-a binary(r_{t-1}); c_t = E(p_t) with the same encoder; r_t = read(S, c_t); no stored-value dictionary lookup; final decode of r_3",
+ "dual_trace_diagnostic": {
+  "conditions": ["current_kwta64", "sparse_highd_256_16"],
+  "lam_f": 0.9,
+  "lam_s": 0.99,
+  "read": "r_f = sum_t 0.5*lam_f^(N-1-t) (c.k_t) v_t / sum_t 0.5*lam_f^(N-1-t) s_k(t); r_s likewise lam_s; r_dt = r_f + r_s (parent dual_trace_read weighting); static = uniform weights",
+  "report": "full-pattern exact by position quartile, static vs dual-trace, at rho=0.4, mask=0, N=32"
+ },
+ "geometry_diagnostic": "geometry_randomcodes_256_16: random k=16-of-256 codebook with cue = masked copy of the stored code (round(m*16) active dims dropped) -> pure code-geometry reference, NOT a learned/encoded condition",
+ "pigeonhole_bound": "analytic support-overlap floor for ANY N k-of-d binary code assignment (learned or random): overlap/k >= max(0, N*k/d - 1)/(N-1), rho-independent; at N=32: current_kwta64 >= 0.484, sparse_highd_256_16 >= 0.032, sparse_highd_512_16 >= 0.000",
+ "primary_endpoint": {
+  "name": "E2 completion full-pattern exact at the operating point (rho=0.4, cue mask 0.25, N=32) with the K=3 completion readout",
+  "n_probes": 160,
+  "contrasts_vs": "current_kwta64",
+  "contrast_set": ["sparse_highd_256_16", "sparse_highd_512_16", "generic_delta"],
+  "test": "exact two-sided McNemar on paired probes + task bootstrap 95% CI (items) + world-cluster bootstrap 95% CI (5 worlds, fragile) ; Holm m=3",
+  "cleared": "diff > 0 AND task CI excludes 0 AND world-cluster CI excludes 0 AND Holm p < 0.05"
+ },
+ "secondary_endpoints": {
+  "separation_primary": "mean pairwise code cosine at N=32, rho=0.4; cleared reduction vs current_kwta64 iff task-pair bootstrap CI and world-cluster CI of (current - contrast) exclude 0 AND reduction >= 0.2 absolute",
+  "separation_secondary": ["mean pairwise code cosine at rho=0 (distinct)", "support overlap at rho and rho=0", "separation margin = code_cos(rho) - code_cos(0)", "d' = (mean_sim - mean_dist)/sqrt(0.5*(var_sim+var_dist))", "measured input overlap", "pigeonhole bound"],
+  "completion_raw_readout": "same endpoint with the raw linear state read",
+  "top1_and_nll": "at the operating point, raw and completion readout",
+  "readout_gain": "within-condition completion_iter3 vs raw full-pattern exact at the operating point (McNemar + CIs, Holm m=4 over primary conditions)"
+ },
+ "verdict_rules": {
+  "current_codes_high_overlap": "code_cos(rho=0, N=32, current_kwta64) >= 0.30",
+  "supported": "current_codes_high_overlap AND at least one primary contrast sep_cleared AND at least one primary contrast comp_cleared",
+  "falsified_no_separation": "no primary contrast sep_cleared",
+  "falsified_no_completion": "no primary contrast comp_cleared",
+  "winner": "among primary conditions: highest completion full-pattern exact at the operating point; must clear sep and comp vs current; ties broken by lower code_cos(rho=0.4) then lower NLL",
+  "completion_readout": "HELPS iff point diff > 0 AND task CI and world-cluster CI exclude 0 AND Holm p < 0.05 for some primary condition; HURTS iff point diff < 0 and both CIs lie below 0 for some primary condition; else NEUTRAL",
+  "port_gate": "PORT_RECOMMENDED iff verdict supported AND a winner exists; else NO_PORT"
+ },
+ "local_only": true,
+ "no_rent": true,
+ "no_push": true,
+ "no_subagents": true,
+ "frozen_suites_untouched": true
+}

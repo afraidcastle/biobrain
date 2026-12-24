@@ -1,0 +1,62 @@
+{
+ "schema": "oracle_memory_ceiling_e2_config_v1",
+ "card": "t_dfc29030",
+ "parent_card": "t_d0b7cb05",
+ "protocol": "pattern_separation_completion_protocol.md (section 5)",
+ "module": "oracle_memory_ceiling_e2.py",
+ "question": "Does the E2 synthetic winner key geometry (bio k-WTA d_k=512, k=16) port into the 2L/8k E1 oracle-copy bio fill arm, or is the fast port at the floor / non-portable?",
+ "e2_synthetic_source": {
+  "winner": "sparse_highd_512_16",
+  "verdict": "SUPPORTED_CURRENT_CODES_HIGH_OVERLAP_SPARSE_HIGHD_WINS",
+  "completion_full_pattern_exact_operating_point": 0.4125,
+  "current_kwta64_completion_full_pattern_exact": 0.0,
+  "key_ops": "projection -> softplus -> k-WTA -> L2 normalize (parent FastWeightLayer bio)",
+  "readout_ported": false,
+  "readout_note": "iterative top-a completion readout has no streaming form in FastWeightLayer; not ported"
+ },
+ "port_arm": "oracle-2l-p1-e2-d512k16",
+ "base_arm": "2l-p1",
+ "change": {"plastic_dk": 512, "plastic_kwta": 16, "k_over_d": 0.03125},
+ "unchanged": {
+  "plastic_dv": 64,
+  "plastic_heads": 4,
+  "w_k": "learned (parent code)",
+  "read": "parent dual-trace normalized coincidence read",
+  "seed": 20261224,
+  "data": "E1 train/dev plans + parent NTP windows (plan files read-only)",
+  "loss": "CE_ntp + 1.0*CE_oracle_answer",
+  "conditions": ["oracle", "wrong_book", "shuffled", "none"],
+  "eval": "E1 dev 348 examples + frozen 8k dev ruler v1 no-harm"
+ },
+ "params": {
+  "port_total": 10327312,
+  "port_added": 3540496,
+  "parent_total": 7574800,
+  "parent_added": 787984,
+  "ratio": 1.3634,
+  "parameter_matched": false,
+  "note": "dk 64->512 grows w_q and w_k 8x per plastic layer (+2,752,512 params); stated caveat"
+ },
+ "budget": {
+  "fast": {"steps": 300, "tokens_total": 1228800, "pre_registered": true,
+           "label": "FAST_PORT_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE"},
+  "mid": {"steps": 4883, "tokens_total": 20000768, "only_if_fast_promising": true,
+          "exploratory": true, "isolated_snapshot": true}
+ },
+ "fast_port_gate": {
+  "rule": "oracle span-exact top-1 >= 10% (>= 35/348) AND P3 (oracle - none) cleared (Holm m=3 p<0.05, both CIs, diff>0)",
+  "acc_min": 0.10,
+  "k_min": 35,
+  "on_not_promising": "AT_FLOOR -> stop; no mid run; honest uninformative-port report"
+ },
+ "isolated_outputs": {
+  "artifacts": "runs/oracle_memory_ceiling_e2/fast/",
+  "results": ["oracle_memory_ceiling_e2_results.json", "oracle_memory_ceiling_e2_results.md"],
+  "parent_artifacts_untouched": ["runs/oracle_memory_ceiling/**", "oracle_memory_ceiling_results*.{json,md}"]
+ },
+ "local_only": true,
+ "no_rent": true,
+ "no_push": true,
+ "no_subagents": true,
+ "frozen_suites_untouched": true
+}
