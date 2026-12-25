@@ -1,0 +1,445 @@
+{
+ "schema": "plastic_8k_2l_e7_config_v1",
+ "card": "t_ddb5987a",
+ "parent_e3_card": "t_ae000ebd",
+ "parent_e6_card": "t_b8deb988",
+ "protocol": "plastic_8k_2l_e7_protocol.md",
+ "module": "plastic_8k_2l_e7.py",
+ "status": "PRE_REGISTERED_BEFORE_ANY_RUN",
+ "question": "From-scratch 2L/8k synthetic associative carry testbed: does a learned in-model working-memory state (e7-wm-state: gated low-rank linear-recurrent state) improve NEAR-TERM carry (queries 6..32 tokens after the fact) over the plain parent 2l-p0, the dense fast-weight parent 2l-p1, a parameter-matched wide ungated-state control (e7-wm-state-wide) and a matched zero-state control (e7-wm-state-zero), while LONG-GAP episodic recall (241..276 tokens, across the chunk boundary) is measured separately (predicted working-memory-vs-consolidation dissociation)? Fresh taskbed, no text, seed 20261224.",
+ "taskbed": {
+  "card_e7": "t_ddb5987a",
+  "new_taskbed": true,
+  "text_data_used": false,
+  "ep_len": 512,
+  "ep_chunks": 2,
+  "ctx": 256,
+  "episodes_per_step": 8,
+  "tokens_per_step": 4096,
+  "n_pairs": 8,
+  "pair_len": 2,
+  "key_symbols": 8,
+  "value_symbols": 8,
+  "facts_mapping": "fresh per-episode permutations of the 8 key symbols and the 8 value symbols (distinct, one-to-one; no value-copy shortcut above chance)",
+  "write_mark_pos": 0,
+  "write_start": 1,
+  "write_end": 16,
+  "distractor_start": 17,
+  "distractor_end": 20,
+  "q_len": 3,
+  "near_start": 21,
+  "near_end": 44,
+  "near_slots": 8,
+  "near_loss_global": [
+   22,
+   25,
+   28,
+   31,
+   34,
+   37,
+   40,
+   43
+  ],
+  "near_gap_max": 32,
+  "near_gap_min_theory": 6,
+  "far_start": 256,
+  "far_end": 279,
+  "far_slots": 8,
+  "far_loss_global": [
+   257,
+   260,
+   263,
+   266,
+   269,
+   272,
+   275,
+   278
+  ],
+  "far_loss_local": [
+   1,
+   4,
+   7,
+   10,
+   13,
+   16,
+   19,
+   22
+  ],
+  "far_gap_min": 241,
+  "far_gap_max": 276,
+  "gap_formula_near": "gap(i,j) = 20 + 3j - 2i (pair i value pos 2+2i, near slot j key pos 22+3j)",
+  "gap_formula_far": "gap(i,j) = 255 + 3j - 2i (far slot j key pos 257+3j)",
+  "answer_tokens_per_episode": 16,
+  "supervised_tokens_per_step": 128,
+  "token_ids": {
+   "key_ids": [
+    6000,
+    6001,
+    6002,
+    6003,
+    6004,
+    6005,
+    6006,
+    6007
+   ],
+   "value_ids": [
+    6100,
+    6101,
+    6102,
+    6103,
+    6104,
+    6105,
+    6106,
+    6107
+   ],
+   "fill_id": 6200,
+   "write_mark": 6300,
+   "cue_mark": 6301,
+   "mask_partial": 6303,
+   "sentinel": 6304
+  },
+  "cue_train_probs": [
+   0.7,
+   0.15,
+   0.15
+  ],
+  "cue_modes": [
+   "true",
+   "noisy_key",
+   "mask_key"
+  ],
+  "dev_conditions": [
+   "true",
+   "noisy_key",
+   "mask_key",
+   "shuffled_memory",
+   "random_write",
+   "no_write",
+   "wrong_value"
+  ],
+  "dev_episodes": 512,
+  "queries_per_episode": 16,
+  "dev_query_rows": 8192,
+  "train_seed": 20261224,
+  "dev_seed": 20261225,
+  "split_tags": {
+   "train": 101,
+   "dev": 201
+  },
+  "chance_top1": 0.125,
+  "loss": "pooled mean CE over 128 answer tokens/step (8 near + 8 far per episode, equal weight)"
+ },
+ "wm_module": {
+  "class": "WMStateLayer",
+  "dk": 64,
+  "dv": 32,
+  "gate_hidden": 16,
+  "read_amp_init": 0.1,
+  "lam_init": 0.99,
+  "gate_w_init": 0.05,
+  "w_out_init": 0.01,
+  "write_trigger": "content-triggered: value-symbol token immediately preceded by a key-symbol token (E3 rule; no oracle cue, no boundary marker)",
+  "recurrence": "S_t = lam_t * S_{t-1} + write_mask_t * eta_t * (k(ids_{t-1}) outer v(ids_t)); read r_t = k(ids_t)^T S_{t-1} at key tokens; out_t = read_amp * w_out(rg_t * r_t); x_out = x + out (fp32 inside module)",
+  "encoders": "k = normalize(W_k LN_k emb(ids)); v = normalize(W_v LN_v emb(ids))",
+  "gates": "gate_mlp: 384->16->2 (Tanh), lam_t = sigmoid(a_lam), eta_t = sigmoid(a_eta); read gate rg_t = sigmoid(w_r . h_t + b_r) from the backbone hidden h_t",
+  "no_detach": true,
+  "oracle_cue": false
+ },
+ "arms": {
+  "2l-p0": {
+   "role": "REUSED_PARENT_DEF (plain 2L/8k no-memory parent, trained fresh on the E7 stream)"
+  },
+  "2l-p1": {
+   "role": "REUSED_PARENT_DEF (dense fast-weight plastic parent, trained fresh on E7 stream)"
+  },
+  "e7-wm-state": {
+   "role": "PRIMARY confirmatory candidate: gated low-rank linear-recurrent WM state",
+   "wm": {
+    "variant": "gated",
+    "dk": 64,
+    "dv": 32,
+    "gate_hidden": 16,
+    "read_amp_init": 0.1,
+    "lam_init": 0.99
+   }
+  },
+  "e7-wm-state-wide": {
+   "role": "CONTROL: parameter-matched wide ungated-state control",
+   "wm": {
+    "variant": "wide",
+    "dk": 81,
+    "dv": 32,
+    "gate_hidden": 16,
+    "read_amp_init": 0.1,
+    "lam_init": 0.99
+   }
+  },
+  "e7-wm-state-zero": {
+   "role": "CONTROL: matched zero-state control (same params as primary, state forced off)",
+   "wm": {
+    "variant": "zero",
+    "dk": 64,
+    "dv": 32,
+    "gate_hidden": 16,
+    "read_amp_init": 0.1,
+    "lam_init": 0.99
+   }
+  }
+ },
+ "variant_specs": {
+  "e7-wm-state": {
+   "arm": "e7-wm-state",
+   "variant": "gated",
+   "role": "PRIMARY confirmatory candidate: gated low-rank linear-recurrent WM state",
+   "wm": {
+    "variant": "gated",
+    "dk": 64,
+    "dv": 32,
+    "gate_hidden": 16,
+    "read_amp_init": 0.1,
+    "lam_init": 0.99
+   },
+   "params_added_analytic": 57268,
+   "state_floats": 2048,
+   "rule": "learned content-addressed key/value encoders; per-token learned decay lam_t = sigmoid(gate_mlp(h_t)[0]) and write gain eta_t = gate_mlp(h_t)[1]; learned read gate rg_t = sigmoid(w_r.h_t + b_r); state S in R^{dk x dv}, S_t = lam_t S_{t-1} + write_mask_t eta_t (k_{t-1} v_t^T); read at key tokens r_t = k_t^T S_{t-1}, out_t = read_amp * w_out(rg_t r_t); no detach; no oracle cue"
+  },
+  "e7-wm-state-wide": {
+   "arm": "e7-wm-state-wide",
+   "variant": "wide",
+   "role": "CONTROL: parameter-matched wide ungated-state control",
+   "wm": {
+    "variant": "wide",
+    "dk": 81,
+    "dv": 32,
+    "gate_hidden": 16,
+    "read_amp_init": 0.1,
+    "lam_init": 0.99
+   },
+   "params_added_analytic": 57217,
+   "state_floats": 2592,
+   "rule": "parameter-matched wide UNGATED state control: same encoders/readout, no gate MLP and no read gate (lam=eta=rg=1 fixed); generic additive linear-recurrent state; dk widened 64 -> 81 to match added params within 0.1%"
+  },
+  "e7-wm-state-zero": {
+   "arm": "e7-wm-state-zero",
+   "variant": "zero",
+   "role": "CONTROL: matched zero-state control (same params as primary, state forced off)",
+   "wm": {
+    "variant": "zero",
+    "dk": 64,
+    "dv": 32,
+    "gate_hidden": 16,
+    "read_amp_init": 0.1,
+    "lam_init": 0.99
+   },
+   "params_added_analytic": 57268,
+   "state_floats": 2048,
+   "rule": "matched zero-state control: identical module/params to e7-wm-state but the state path is forced off in training and eval (no writes, readout 0) -> forward bitwise equals plain 2l-p0 at identical init"
+  }
+ },
+ "plugs": {
+  "2l-p0": [],
+  "2l-p1": [
+   "chunkreset"
+  ],
+  "e7-wm-state": [
+   "stateoff",
+   "gateoff",
+   "chunkreset"
+  ],
+  "e7-wm-state-wide": [
+   "stateoff",
+   "chunkreset"
+  ],
+  "e7-wm-state-zero": [
+   "stateoff"
+  ]
+ },
+ "plug_descriptions": {
+  "stateoff": "flags={\"wm\":\"off\"}: WM state path fully disabled (writes off, readout 0) -> backbone-only readout on the same checkpoint",
+  "gateoff": "flags={\"wm\":\"gateoff\"}: trained encoders/readout run ungated (lam=eta=rg=1) on the same checkpoint (isolates learned gating at eval)",
+  "chunkreset": "WM/plastic state reset to zero at the start of chunk 1 (isolates cross-chunk carry; E2c stateoff convention for 2l-p1)"
+ },
+ "extra_conditions": {
+  "carry_prev": "WM arms only: initial state = final state of the preceding dev episode (cross-episode interference)"
+ },
+ "efficiency_spec": {
+  "base_plain_params": 6786816,
+  "base_plain_flops_per_token": 13764096,
+  "dense_parent_added_params": 787984,
+  "dense_parent_total_params": 7574800,
+  "dense_parent_total_flops_per_token": 16254464,
+  "dense_parent_plastic_flops_per_token": 2490368,
+  "dense_parent_fast_state_floats": 32768,
+  "wm_gated_params": 57268,
+  "wm_wide_dk": 81,
+  "wm_wide_params": 57217,
+  "wm_wide_param_diff": -51,
+  "wm_wide_param_match_within_tol": true,
+  "wm_added": {
+   "e7-wm-state": {
+    "added_flops_per_token": 22016,
+    "total_flops_per_token": 13786112,
+    "breakdown": {
+     "encode": 3456.0,
+     "gates": 13120.0,
+     "state_update": 4096.0,
+     "read": 1344.0
+    },
+    "added_params": 57268,
+    "state_floats_per_episode": 2048
+   },
+   "e7-wm-state-wide": {
+    "added_flops_per_token": 10851,
+    "total_flops_per_token": 13774947,
+    "breakdown": {
+     "encode": 4272.0,
+     "gates": 0.0,
+     "state_update": 5184.0,
+     "read": 1395.0
+    },
+    "added_params": 57217,
+    "state_floats_per_episode": 2592
+   },
+   "e7-wm-state-zero": {
+    "added_flops_per_token": 0,
+    "total_flops_per_token": 13764096,
+    "breakdown": {
+     "note": "state path skipped in forward -> 0 added FLOPs; params unused"
+    },
+    "added_params": 57268,
+    "state_floats_per_episode": 2048
+   }
+  },
+  "note": "FLOPs are analytic algorithmic counts (2 x MACs; LN/softmax skipped) amortized over the 512-token episode for the sequential recurrence: per-token gate + per-token state update + reads only at the 24 key positions. The implementation evaluates the within-chunk recurrence in an equivalent vectorized T x T form for speed; Python/kernel overhead is not in FLOPs (measured wall-clock reported)."
+ },
+ "budgets": {
+  "fast": {
+   "steps": 300,
+   "warmup": 30,
+   "ckpt_every": 100,
+   "log_every": 25,
+   "tokens_total": 1228800,
+   "budget": "fast",
+   "tokens_per_step": 4096,
+   "seed": 20261224,
+   "pre_registered": true,
+   "tokens_per_param": {
+    "2l-p0": 0.1811,
+    "2l-p1": 0.1622,
+    "e7-wm-state": 0.1795,
+    "e7-wm-state-wide": 0.1795,
+    "e7-wm-state-zero": 0.1795
+   },
+   "evidence_label": "FAST_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE \u2014 300 steps x 4,096 = 1,228,800 tokens (0.18 tok/param, far below any capability budget); plumbing/learnability smoke only, NOT semantic evidence about a learned working-memory state.",
+   "episodes_per_step": 8,
+   "ep_len": 512,
+   "supervised_tokens_per_step": 128
+  },
+  "mid": {
+   "steps": 4883,
+   "warmup": 300,
+   "ckpt_every": 250,
+   "log_every": 50,
+   "tokens_total": 20000768,
+   "budget": "mid",
+   "tokens_per_step": 4096,
+   "seed": 20261224,
+   "pre_registered": false,
+   "tokens_per_param": {
+    "2l-p0": 2.947,
+    "2l-p1": 2.6404,
+    "e7-wm-state": 2.9223,
+    "e7-wm-state-wide": 2.9224,
+    "e7-wm-state-zero": 2.9223
+   },
+   "evidence_label": "EXPLORATORY_MID_NOT_PREREGISTERED \u2014 4,883 steps x 4,096 = 20,000,768 tokens, isolated snapshot, single seed 20261224; directional probe only, NOT pre-registered evidence.",
+   "episodes_per_step": 8,
+   "ep_len": 512,
+   "supervised_tokens_per_step": 128
+  }
+ },
+ "endpoints": {
+  "primary_family": {
+   "arm": "e7-wm-state",
+   "condition": "true",
+   "subset": "near",
+   "holm_m": 4,
+   "comparisons": [
+    [
+     "e7-wm-state",
+     "2l-p0",
+     "E-A near-term carry vs plain 2l-p0"
+    ],
+    [
+     "e7-wm-state",
+     "2l-p1",
+     "E-B near-term carry vs dense 2l-p1"
+    ],
+    [
+     "e7-wm-state",
+     "e7-wm-state-wide",
+     "E-C near-term carry vs wide ungated control"
+    ],
+    [
+     "e7-wm-state",
+     "e7-wm-state-zero",
+     "E-D near-term carry vs zero-state control"
+    ]
+   ],
+   "cleared": "diff>0, both 95% CIs exclude 0, exact two-sided McNemar Holm p<.05, candidate >= 25% floor"
+  },
+  "far_family": {
+   "arm": "e7-wm-state",
+   "condition": "true",
+   "subset": "far",
+   "holm_m": 3,
+   "comparisons": [
+    [
+     "e7-wm-state",
+     "2l-p0",
+     "F-A long-gap vs plain 2l-p0"
+    ],
+    [
+     "e7-wm-state",
+     "2l-p1",
+     "F-B long-gap vs dense 2l-p1"
+    ],
+    [
+     "e7-wm-state",
+     "e7-wm-state-zero",
+     "F-C long-gap vs zero-state control"
+    ]
+   ]
+  },
+  "state_use_diagnostics": [
+   "true vs stateoff (near, far)",
+   "true vs gateoff (near, far)",
+   "true vs chunkreset (near, far)",
+   "true vs carry_prev (near, far)"
+  ],
+  "reading_rules": [
+   "WM_STATE_NEAR_TERM_ONLY_DISSOCIATION: E-A..E-D cleared AND far top-1 < 25% (or F-C not cleared) -- predicted dissociation, no generalisation claim",
+   "WM_STATE_NEAR_AND_LONG_GAP_SUPPORTED: E-A..E-D cleared AND far >= 25% AND F-C cleared",
+   "CAPACITY_NOT_STATE_MECHANISM: E-A and E-B cleared but E-C and/or E-D not cleared",
+   "NO_WM_STATE_GAIN_NEGATIVE: neither E-A nor E-B cleared",
+   "WM_STATE_HARM_NEAR_TERM: primary near below plain/zero with McNemar p<.05 + CI excl 0",
+   "retention guard: true near > shuffled_memory near (p<.05); no_write near <=25%; mask_key near <=25%; no harm vs plain/zero"
+  ],
+  "fast_gate": "learnable iff (i) any arm true_near >= 40% or tail train CE <= 1.60; (ii) best new state arm true_near > shuffled_memory_near (McNemar p<.05); (iii) that arm no_write_near <= 25%; finite loss, tied weights"
+ },
+ "audit": {
+  "train_dev_overlap": 0,
+  "probe_at_chance": true,
+  "frozen_v1_sha_prefix": "013f9f75d411f01f",
+  "parent_hashes": [
+   "base",
+   "e3",
+   "e3b",
+   "e3c",
+   "e3d",
+   "e4",
+   "e5",
+   "e6"
+  ]
+ }
+}
