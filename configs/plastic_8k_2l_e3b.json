@@ -1,0 +1,137 @@
+{
+ "schema": "plastic_8k_2l_e3b_config_v1",
+ "card": "t_ec1f5139",
+ "parent_e3_card": "t_ae000ebd",
+ "parent_e3_commit": "1fa89f1",
+ "parent_card_2l": "t_247094ac",
+ "protocol": "plastic_8k_2l_e3b_protocol.md",
+ "module": "plastic_8k_2l_e3b.py",
+ "question": "In the E3 engram two-system replay loop, which outer gradient path from the slow replay readout into the fast engram branch causes the -14.48 pp true-delivery harm vs the matched-extra-token control (85.52% vs 100.00%)? Can stop-gradient/freezing that path (e3b-replay-detach, e3b-replay-frozen-fast) or an explicit separation-preserving anchor (e3b-replay-signal) restore fast true delivery (vs parent 85.52%) while retaining slow_only consolidation (vs matched 12.60%, >=25% floor)?",
+ "taskbed": {
+  "identical_to_e3": true,
+  "source": "plastic_8k_2l_e3.py (read-only)",
+  "ep_len": 512, "ep_chunks": 2, "ctx": 256, "episodes_per_step": 8,
+  "tokens_per_step": 4096, "n_pairs": 8, "pair_len": 2, "q_per_ep": 8, "q_len": 3,
+  "key_symbols": 8, "value_symbols": 8,
+  "key_ids": [6000, 6007], "value_ids": [6100, 6107], "fill_id": 6200,
+  "write_mark": 6300, "cue_mark": 6301, "ask_mark": 6302, "mask_partial": 6303,
+  "sentinel": 6304,
+  "write_mark_pos": 0, "write_start": 1, "write_end": 16, "cue_start": 256, "cue_end": 279,
+  "filler_gap_tokens": 239, "gap_distance": 241,
+  "loss_global": [257, 260, 263, 266, 269, 272, 275, 278],
+  "loss_local": [1, 4, 7, 10, 13, 16, 19, 22],
+  "cue_train_probs": [0.7, 0.15, 0.15], "cue_modes": ["true", "noisy_key", "mask_key"],
+  "dev_conditions": ["true", "noisy_key", "mask_key", "shuffled_memory", "random_write", "no_write", "wrong_value"],
+  "plug_conditions": ["slow_only", "fast_only", "gateoff"],
+  "diag_conditions": ["slow_only_matched"],
+  "dev_episodes": 512, "train_seed": 20261224, "dev_seed": 20261225,
+  "split_tags": {"train": 101, "dev": 201},
+  "chance_top1": 0.125, "supervised_tokens_per_step": 64
+ },
+ "engram": {
+  "geometry": "E3/E2 winner sparse high-d: d_k 512, k-WTA 16 (support fraction 0.03125), d_v 64, N 32 slots",
+  "cleanup_k": 3, "topk_read": 2, "temp": 0.1, "gate_hidden": 8,
+  "slow_rank": 16, "replay_steps": 2, "replay_lr": 1.0, "slow_w1_std": 0.1,
+  "tau_alloc": 0.5, "tau_overwrite": 0.5, "slow_scale_init": 0.1,
+  "d_k": 512, "kwta": 16, "d_v": 64, "n_slots": 32,
+  "inner_replay_already_detached_in_e3": true,
+  "inner_replay_rule": "identical to E3 in all E3b arms: targets q_rep=keys.detach(), v_rep=vals.detach(), w_rep=util.detach()*occ.detach(); R=2 inner SGD steps lr=1.0 on w2 only; returns w2.detach(); fast bank keys/vals/occ/util bitwise unchanged across replay"
+ },
+ "variants": {
+  "e3b-replay-detach": {
+   "role": "PRIMARY confirmatory candidate",
+   "stop_gradient": ["q (query key code) in slow readout feature", "gate (content gate) in slow readout"],
+   "slow_readout": "r_slow = gate.detach() * slow_scale * ((q.detach() @ W1) @ w2); out = w_out(r_fast + r_slow) (shared decoder)",
+   "slow_term_gradient_reaches": ["slow_scale", "w_out.weight"],
+   "slow_term_gradient_zero": ["w_k", "ln_k", "ln_v", "w_v", "cleanup", "gate_mlp", "tok_emb/backbone", "bank keys", "bank values", "W1 buffer", "w2"],
+   "sep_lambda": 0.0, "sep_margin": 0.0
+  },
+  "e3b-replay-frozen-fast": {
+   "role": "SECONDARY mechanism candidate",
+   "stop_gradient": ["q (query key code) in slow readout feature", "gate (content gate) in slow readout", "w_out.weight in slow readout decode"],
+   "slow_readout": "r_slow = gate.detach() * slow_scale * ((q.detach() @ W1) @ w2); out = F.linear(r_fast, W_out) + F.linear(r_slow, W_out.detach())",
+   "slow_term_gradient_reaches": ["slow_scale"],
+   "slow_term_gradient_zero": ["w_k", "ln_k", "ln_v", "w_v", "cleanup", "gate_mlp", "w_out.weight", "tok_emb/backbone", "bank keys", "bank values", "W1 buffer", "w2"],
+   "sep_lambda": 0.0, "sep_margin": 0.0
+  },
+  "e3b-replay-signal": {
+   "role": "SECONDARY mechanism candidate",
+   "stop_gradient": [],
+   "slow_readout": "E3 joint coupling unchanged: r_slow = gate * slow_scale * ((q @ W1) @ w2); out = w_out(r_fast + r_slow)",
+   "separation_anchor": "L_sep = 1.0 * mean_{i<j} ReLU(cos(kd_i, kd_j) - 0.0) on dense pre-top-k normalized write-key projections kd = L2(softplus(w_k(LN(tok_emb(key_i))))) of the 8 write keys; training loss = CE + L_sep; eval CE only",
+   "sep_lambda": 1.0, "sep_margin": 0.0,
+   "slow_term_gradient_reaches": ["slow_scale", "w_out.weight", "gate_mlp", "w_k", "ln_k", "tok_emb/backbone (same as E3)", "plus L_sep gradient into w_k/ln_k/tok_emb"],
+   "sep_added_flops_per_token": 6256
+  }
+ },
+ "arms": {
+  "2l-p0": {"status": "REUSED_E3_REF_READ_ONLY", "layout": "plain", "kind": "none", "params": 6786816, "added": 0},
+  "2l-p1": {"status": "REUSED_E3_REF_READ_ONLY", "layout": "fill", "kind": "bio", "params": 7574800, "added": 787984},
+  "e3-engram-replay": {"status": "REUSED_E3_REF_READ_ONLY", "layout": "engram", "kind": "engram", "replay_mode": "engram", "params": 7066922, "added": 280106},
+  "e3-engram-matched": {"status": "REUSED_E3_REF_READ_ONLY", "layout": "engram", "kind": "engram", "replay_mode": "random", "params": 7066922, "added": 280106},
+  "e3b-replay-detach": {"status": "NEW_E3B_ARM", "layout": "engram", "kind": "engram", "variant": "detach", "replay_mode": "engram", "params": 7066922, "added": 280106, "added_params_vs_e3": 0},
+  "e3b-replay-frozen-fast": {"status": "NEW_E3B_ARM", "layout": "engram", "kind": "engram", "variant": "frozen_fast", "replay_mode": "engram", "params": 7066922, "added": 280106, "added_params_vs_e3": 0},
+  "e3b-replay-signal": {"status": "NEW_E3B_ARM", "layout": "engram", "kind": "engram", "variant": "signal", "replay_mode": "engram", "params": 7066922, "added": 280106, "added_params_vs_e3": 0}
+ },
+ "reference_evals": {
+  "fast_dir": "runs/plastic_8k_2l_e3/fast/evals/",
+  "mid_dir": "runs/plastic_8k_2l_e3/exploratory_mid_snapshot/evals/",
+  "read_only": true,
+  "expected_e3_mid": {"e3-engram-replay_true": 0.855225, "e3-engram-replay_slow_only": 0.300049, "e3-engram-matched_true": 1.0, "e3-engram-matched_slow_only": 0.1260}
+ },
+ "budgets": {
+  "fast": {"steps": 300, "tokens_per_step": 4096, "tokens_total": 1228800, "warmup": 30, "log_every": 25, "ckpt_every": 100, "pre_registered": true, "label": "FAST_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE", "arms": ["e3b-replay-detach", "e3b-replay-frozen-fast", "e3b-replay-signal"]},
+  "mid": {"steps": 4883, "tokens_per_step": 4096, "tokens_total": 20000768, "warmup": 300, "log_every": 50, "ckpt_every": 250, "pre_registered": false, "exploratory": true, "isolated_snapshot": true, "label": "EXPLORATORY_MID_NOT_PREREGISTERED", "arms": ["e3b-replay-detach", "e3b-replay-frozen-fast", "e3b-replay-signal"], "chunk_seconds": 150, "cool_seconds": "20-30"}
+ },
+ "primary_endpoint": {
+  "primary_arm": "e3b-replay-detach",
+  "metric": "held-out dev top-1 associative recall (4,096 queries / 512 episodes, chance 12.5%)",
+  "holm_m": 2,
+  "comparisons": [
+   ["e3b-replay-detach", "e3-engram-replay", "true"],
+   ["e3b-replay-detach", "e3-engram-matched", "slow_only"]
+  ],
+  "comparison_labels": {
+   "E-A": "fast true delivery restored vs parent e3-engram-replay (85.52%)",
+   "E-B": "slow_only consolidation retained vs matched-extra-token control (12.60%) with winner >= 25% informative floor"
+  },
+  "secondary_arm_families": ["e3b-replay-frozen-fast", "e3b-replay-signal"],
+  "secondary_note": "each secondary arm evaluated with the identical 2 comparisons (Holm m=2 within its own family), reported exploratory/not confirmatory",
+  "cleared": "diff>0 AND 512-episode cluster bootstrap 95% CI excludes 0 AND query-level paired bootstrap 95% CI excludes 0 AND exact two-sided McNemar Holm-adjusted p<.05 (Holm m=2); E-B also requires winner >= 25%",
+  "retention_guard": "no significant harm of slow path vs fast_only on true; no_write and mask_key <= 25%; true > shuffled_memory McNemar p<.05"
+ },
+ "fast_learnability_gate": {
+  "crit_i": "dev true top-1 >= 40% OR tail train answer CE (mean last two logged steps) <= 1.60 nats",
+  "crit_ii": "dev true top-1 exceeds shuffled_memory on the same arm by >0 with exact McNemar p<.05",
+  "crit_iii": "dev no_write top-1 <= 25%",
+  "crit_iv_sanity": "plain no-state E3 fast reference 2l-p0 true top-1 <= 20%",
+  "if_pass": "run exploratory mid for the 3 new arms in isolated snapshot (E3 refs read-only)",
+  "if_fail": "stop at fast, verdict TASK_NOT_LEARNED_AT_FAST"
+ },
+ "decision_rule": {
+  "DETACH_RESTORES_BOTH": "primary arm clears E-A and E-B (informative) and retention guard healthy -> candidate for E4/scaling follow-up only; no 6L/rental without approval",
+  "HARM_REMOVED_CONSOLIDATION_AT_FLOOR": "E-A cleared, E-B formally cleared but winner <25% floor",
+  "HARM_REMOVED_CONSOLIDATION_LOST": "E-A cleared, E-B not cleared -> trade-off recorded honestly",
+  "HARM_PERSISTS": "E-A not cleared -> report gradient-path audit + key separation diagnostics",
+  "SECONDARY_ARM_CLEARS_BOTH_NEEDS_REPLICATION": "a secondary arm clears both while primary does not",
+  "TASK_NOT_LEARNED_AT_FAST": "fast learnability gate failed -> no mid run",
+  "TASK_NOT_LEARNED_AT_MID": "no arm meets learnability thresholds at mid"
+ },
+ "audit": {
+  "train_dev_overlap_expected": 0,
+  "probe_at_chance": true,
+  "frozen_v1_sha_prefix": "013f9f75d411f01f",
+  "e3_module_sha256": "8b9b8994c8ca6fba909fe8cd2d4c4549541c83e16405795b2f679c3d103d0bea",
+  "e3_config_sha256": "1bf3184caa65c3bae901848d6d733f1ffcd8b5a3d7be14bea29c9eb4fd01571b",
+  "e3_protocol_sha256": "478a330446ecedf9d7b7439f1f89f6fbbe6b622eba03245b51b79204f725f562",
+  "text_data_used": false,
+  "frozen_ruler_used": false
+ },
+ "isolated_outputs": {
+  "artifacts": "runs/plastic_8k_2l_e3b/",
+  "mid_snapshot": "runs/plastic_8k_2l_e3b/exploratory_mid_snapshot/",
+  "results": ["plastic_8k_2l_e3b_results_fast.{json,md}", "plastic_8k_2l_e3b_results_mid.{json,md}"],
+  "parents_and_frozen_untouched": ["plastic_8k.py", "plastic_8k_2l.py", "plastic_8k_2l_e2.py", "plastic_8k_2l_e2c.py", "plastic_8k_2l_e3.py", "plastic_8k_2l_e4.py", "runs/plastic_8k_2l/**", "runs/plastic_8k_2l_e2/**", "runs/plastic_8k_2l_e2c/**", "runs/plastic_8k_2l_e3/**", "runs/plastic_8k_2l_e4/**", "general_semantics_8k_dev_tasks.jsonl"]
+ },
+ "constraints": {"local_only": true, "no_rent": true, "no_push": true, "no_subagents": true, "frozen_suites_untouched": true, "no_full_budget": true, "no_website_or_docs_edits": true, "chunk_seconds": 150, "cool_seconds": "20-30"}
+}
