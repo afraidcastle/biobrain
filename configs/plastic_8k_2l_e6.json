@@ -1,0 +1,866 @@
+{
+ "schema": "plastic_8k_2l_e6_config_v1",
+ "card": "t_b8deb988",
+ "parent_e3_card": "t_ae000ebd",
+ "parent_e3b_card": "t_ec1f5139",
+ "parent_e3c_card": "t_c4f1e540",
+ "parent_e3d_card": "t_383c9c26",
+ "parent_e4_card": "t_9ed5e777",
+ "protocol": "plastic_8k_2l_e6_protocol.md",
+ "module": "plastic_8k_2l_e6.py",
+ "status": "PRE_REGISTERED_BEFORE_ANY_RUN",
+ "question": "On the E4/E3c synthetic associative-recall family (2L/8k, seed 20261224, chance 12.5%, 0 new parameters), do the three mechanisms left open by the review's optional E4 improve consolidation/retrieval without breaking fast delivery: (1) detached slow->fast feedback bias (e6-bidir vs e6-bidir-off), (2) replay/reactivation-opened capture window (e6-capture-on-replay with replay_no_capture / capture_no_replay / matched controls), (3) prior tag/capture history -> adaptive induction threshold (e6-metaplastic vs fixed-threshold E3c and vs a matched-mean random threshold plug)? Optional e6-delayed is deferred.",
+ "taskbed": {
+  "ep_len": 512,
+  "ep_chunks": 2,
+  "ctx": 256,
+  "episodes_per_step": 8,
+  "tokens_per_step": 4096,
+  "n_pairs": 8,
+  "pair_len": 2,
+  "q_per_ep": 8,
+  "q_len": 3,
+  "key_symbols": 8,
+  "value_symbols": 8,
+  "write_mark_pos": 0,
+  "write_start": 1,
+  "write_end": 16,
+  "cue_start": 256,
+  "cue_end": 279,
+  "filler_gap_tokens": 239,
+  "gap_distance": 241,
+  "loss_global": [
+   257,
+   260,
+   263,
+   266,
+   269,
+   272,
+   275,
+   278
+  ],
+  "loss_local": [
+   1,
+   4,
+   7,
+   10,
+   13,
+   16,
+   19,
+   22
+  ],
+  "token_ids": {
+   "key_ids": [
+    6000,
+    6001,
+    6002,
+    6003,
+    6004,
+    6005,
+    6006,
+    6007
+   ],
+   "value_ids": [
+    6100,
+    6101,
+    6102,
+    6103,
+    6104,
+    6105,
+    6106,
+    6107
+   ],
+   "fill_id": 6200,
+   "write_mark": 6300,
+   "cue_mark": 6301,
+   "ask_mark": 6302,
+   "mask_partial": 6303,
+   "sentinel": 6304
+  },
+  "cue_train_probs": [
+   0.7,
+   0.15,
+   0.15
+  ],
+  "cue_modes": [
+   "true",
+   "noisy_key",
+   "mask_key"
+  ],
+  "dev_conditions": [
+   "true",
+   "noisy_key",
+   "mask_key",
+   "shuffled_memory",
+   "random_write",
+   "no_write",
+   "wrong_value"
+  ],
+  "plug_conditions": [
+   "slow_only",
+   "fast_only",
+   "gateoff"
+  ],
+  "dev_episodes": 512,
+  "train_seed": 20261224,
+  "dev_seed": 20261225,
+  "split_tags": {
+   "train": 101,
+   "dev": 201
+  },
+  "chance_top1": 0.125,
+  "supervised_tokens_per_step": 64,
+  "card_e6": "t_b8deb988",
+  "card_e3c": "t_c4f1e540",
+  "identical_to_e3": true,
+  "identical_to_e3c": true
+ },
+ "engram": {
+  "dk": 512,
+  "kwta": 16,
+  "dv": 64,
+  "n_slots": 32,
+  "topk_read": 2,
+  "temp": 0.1,
+  "cleanup_k": 3,
+  "gate_hidden": 8,
+  "slow_rank": 16,
+  "replay_steps": 2,
+  "replay_lr": 1.0,
+  "slow_w1_std": 0.1,
+  "tau_alloc": 0.5,
+  "tau_overwrite": 0.5,
+  "slow_scale_init": 0.1,
+  "slow_consolidation": "capture-gated (E6); E3 inner replay NOT used",
+  "slow_readout_amp": 1.0
+ },
+ "capture": {
+  "cascade": "E4 tag-and-capture rule in the E3 rank-16 slow basis (R=16, dv=64); exactly E3c's cascade; E6 arms change only the capture event (bidir: boundary + feedback; capture-on-replay: replay events; metaplastic: novelty + history-adaptive induction threshold)",
+  "tau_e": 4.0,
+  "window": 256.0,
+  "tau_slow": 4096.0,
+  "ind_kappa": 4.0,
+  "ind_theta": 0.25,
+  "eta_e": 1.0,
+  "eta_capture": 1.0,
+  "nov_threshold": 0.5,
+  "slow_read_amp": 1.0,
+  "boundary_pos": 256,
+  "write_positions": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16
+  ],
+  "write_to_boundary_lags": [
+   254,
+   252,
+   250,
+   248,
+   246,
+   244,
+   242,
+   240
+  ],
+  "boundary_tag_decay": [
+   0.3708,
+   0.3737,
+   0.3766,
+   0.3796,
+   0.3825,
+   0.3855,
+   0.3886,
+   0.3916
+  ],
+  "tag_rule": "write event: f = k @ W1 (rank-16); e <- e*exp(-dt/tau_e) + eta_e*(f outer v); g_ind = e*sigmoid(kappa*(|e|-theta)); tau <- tau*exp(-dt/W) + g_ind",
+  "capture_transfer": "w2 <- w2*exp(-dt/tau_slow) + eta_capture*S_t*tau_now; capture consumes the tag (tau <- 0); bank keys/vals/occ/util untouched",
+  "capture_signals": {
+   "boundary": "S_t = 1 at first token of chunk 1 (global pos 256)",
+   "novelty": "S_t = 1[write_novelty_t >= 0.5] at each write event",
+   "novelty_meta": "S_t = 1[write_novelty_t >= 0.5] with history-adaptive theta_k (metaplastic)",
+   "replay": "S_t = 1 at each recognized cue replay event (s_max >= 0.9, gate >= 0.25); replay_no_capture plug S=0; capture_no_replay plug = boundary-only",
+   "off": "S_t = 0 everywhere (transfer ablated; w2 stays zero)"
+  },
+  "slow_readout": "r_slow = gate.detach() * normalize((q.detach() @ W1) @ w2) * 1.0; out = F.linear(r_fast, W_out) + F.linear(r_slow, W_out.detach())",
+  "inner_replay_used": false,
+  "note": "E6 keeps E3c's local event/capture transfer (no inner SGD, no replay CE); the capture-on-replay arm re-drives the E4 cascade from the stored fast engram at a cue reactivation event (detached), not from a boundary marker; all mechanisms are detached and add 0 parameters.",
+  "mechanism": {
+   "bidir": {
+    "arm": "e6-bidir",
+    "control": "e6-bidir-off",
+    "beta_fb": 0.5,
+    "feedback_vector": "u_slow = F.normalize(((q.detach() @ W1) @ w2).detach()); b_fb = BETA_FB * u_slow (dv=64, detached)",
+    "path": "r_fast_fb = gate * (r + b_fb); r_slow = gate * u_slow * 1.0; out = F.linear(r_fast_fb, w_out) + F.linear(r_slow, w_out.detach())",
+    "plug_flags": {
+     "fb_off": "flags fb=off -> r_fast_fb = gate * r"
+    },
+    "stop_grad": "u_slow built from q.detach(), W1.detach(), w2.detach(); slow-term CE reaches zero parameters; fast=off zeroes r_fast_fb (incl. b_fb); slow=off zeroes r_slow and b_fb"
+   },
+   "capture_on_replay": {
+    "arm": "e6-capture-on-replay",
+    "recognition": "at each chunk-1 cue key read (global pos >= CTX): s_max >= 0.9 and gate >= 0.25 on the final cleanup read; recognized slot = final top-1 slot (occ-only, gate includes occ)",
+    "schedule": "one replay opportunity per cue key position in chunk 1, processed online in ascending token position per episode; <= REPLAY_K_MAX = 8 replay events per episode",
+    "priority": "w_rep = clamp(slot utility, 0.05, 1.0) multiplies the renewed eligibility deposit (E3 write-novelty util stored per slot)",
+    "renewal_capture": "e <- e*exp(-dt/tau_e) + eta_e*w_rep*(k_slot@W1 outer v_slot); g_ind = e*sigmoid(kappa*(|e|-theta)); tau <- tau*exp(-dt/W) + g_ind; capture S=1: w2 <- w2*exp(-dt/tau_slow) + eta_capture*tau_now; tau <- 0; slow readout at that query uses post-replay w2; chunk-0 tag residue decays over the 241-token gap (W) and is transferred at the first replay event",
+    "plugs": {
+     "replay_no_capture": "events + tag renewal logged, capture S=0 (w2 stays 0)",
+     "capture_no_replay": "replay events off, boundary capture at pos 256 (E3c capture-slow rule)"
+    },
+    "matched_control": "e3-engram-matched"
+   },
+   "metaplastic": {
+    "arm": "e6-metaplastic",
+    "fixed_comparator": "e3c-capture-learned",
+    "theta0": 0.25,
+    "alpha": 0.5,
+    "c_ref": 7,
+    "theta_range": [
+     0.25,
+     0.375
+    ],
+    "rule": "capture at each write event with write novelty n_t >= 0.5; c_k = number of prior capture events S_j=1 (j<k) in the episode; theta_k = theta0 * (1 + ALPHA_META * c_k / 7); g_ind = e*sigmoid(kappa*(|e| - theta_k)); monotone non-decreasing in prior capture history; no hand marker; 0 new parameters",
+    "control_plug": "meta_random: per-episode deterministic random permutation of the same 8-value threshold ladder (blake2b of chunk-0 token ids, SEED 20261224, tag 619) -> exact matched mean and multiset, history order destroyed"
+   },
+   "delayed": {
+    "arm": "e6-delayed",
+    "status": "DEFERRED",
+    "reason": "<=4-arm pre-registered budget used by the three named mechanisms + the bidir-off control; optional delayed-consolidation probe deferred to a follow-up card and not trained/evaluated here",
+    "design_sketch": "after the E3c boundary capture, defer the w2 transfer by a pre-registered offline delay step of 256 tokens (one chunk) so the slow write happens after the delay, not at capture; endpoint = slow_only retention after the delay vs matched control"
+   }
+  }
+ },
+ "mechanism": {
+  "no_new_parameters": true,
+  "all_mechanisms_forward_time_detached": true,
+  "bidir": {
+   "arm": "e6-bidir",
+   "control": "e6-bidir-off",
+   "beta_fb": 0.5,
+   "feedback_vector": "u_slow = F.normalize(((q.detach() @ W1) @ w2).detach()); b_fb = BETA_FB * u_slow (dv=64, detached)",
+   "path": "r_fast_fb = gate * (r + b_fb); r_slow = gate * u_slow * 1.0; out = F.linear(r_fast_fb, w_out) + F.linear(r_slow, w_out.detach())",
+   "plug_flags": {
+    "fb_off": "flags fb=off -> r_fast_fb = gate * r"
+   },
+   "stop_grad": "u_slow built from q.detach(), W1.detach(), w2.detach(); slow-term CE reaches zero parameters; fast=off zeroes r_fast_fb (incl. b_fb); slow=off zeroes r_slow and b_fb"
+  },
+  "capture_on_replay": {
+   "arm": "e6-capture-on-replay",
+   "recognition": "at each chunk-1 cue key read (global pos >= CTX): s_max >= 0.9 and gate >= 0.25 on the final cleanup read; recognized slot = final top-1 slot (occ-only, gate includes occ)",
+   "schedule": "one replay opportunity per cue key position in chunk 1, processed online in ascending token position per episode; <= REPLAY_K_MAX = 8 replay events per episode",
+   "priority": "w_rep = clamp(slot utility, 0.05, 1.0) multiplies the renewed eligibility deposit (E3 write-novelty util stored per slot)",
+   "renewal_capture": "e <- e*exp(-dt/tau_e) + eta_e*w_rep*(k_slot@W1 outer v_slot); g_ind = e*sigmoid(kappa*(|e|-theta)); tau <- tau*exp(-dt/W) + g_ind; capture S=1: w2 <- w2*exp(-dt/tau_slow) + eta_capture*tau_now; tau <- 0; slow readout at that query uses post-replay w2; chunk-0 tag residue decays over the 241-token gap (W) and is transferred at the first replay event",
+   "plugs": {
+    "replay_no_capture": "events + tag renewal logged, capture S=0 (w2 stays 0)",
+    "capture_no_replay": "replay events off, boundary capture at pos 256 (E3c capture-slow rule)"
+   },
+   "matched_control": "e3-engram-matched"
+  },
+  "metaplastic": {
+   "arm": "e6-metaplastic",
+   "fixed_comparator": "e3c-capture-learned",
+   "theta0": 0.25,
+   "alpha": 0.5,
+   "c_ref": 7,
+   "theta_range": [
+    0.25,
+    0.375
+   ],
+   "rule": "capture at each write event with write novelty n_t >= 0.5; c_k = number of prior capture events S_j=1 (j<k) in the episode; theta_k = theta0 * (1 + ALPHA_META * c_k / 7); g_ind = e*sigmoid(kappa*(|e| - theta_k)); monotone non-decreasing in prior capture history; no hand marker; 0 new parameters",
+   "control_plug": "meta_random: per-episode deterministic random permutation of the same 8-value threshold ladder (blake2b of chunk-0 token ids, SEED 20261224, tag 619) -> exact matched mean and multiset, history order destroyed"
+  },
+  "delayed": {
+   "arm": "e6-delayed",
+   "status": "DEFERRED",
+   "reason": "<=4-arm pre-registered budget used by the three named mechanisms + the bidir-off control; optional delayed-consolidation probe deferred to a follow-up card and not trained/evaluated here",
+   "design_sketch": "after the E3c boundary capture, defer the w2 transfer by a pre-registered offline delay step of 256 tokens (one chunk) so the slow write happens after the delay, not at capture; endpoint = slow_only retention after the delay vs matched control"
+  }
+ },
+ "mechanism_constants": {
+  "beta_fb": 0.5,
+  "rho_replay": 0.9,
+  "gate_replay": 0.25,
+  "replay_k_max": 8,
+  "replay_util_floor": 0.05,
+  "theta0": 0.25,
+  "alpha_meta": 0.5,
+  "meta_c_ref": 7,
+  "meta_random_tag": 619,
+  "theta_range": [
+   0.25,
+   0.375
+  ],
+  "write_key_positions": [
+   1,
+   3,
+   5,
+   7,
+   9,
+   11,
+   13,
+   15
+  ],
+  "write_positions": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16
+  ],
+  "boundary_pos": 256
+ },
+ "arms": {
+  "2l-p0": {
+   "status": "REUSED_E3_REF_READ_ONLY",
+   "layout": "plain",
+   "kind": "none",
+   "params": 6786816,
+   "added": 0,
+   "flops_per_token": 13764096,
+   "variant": null,
+   "capture_mode": null,
+   "replay_mode": null
+  },
+  "2l-p1": {
+   "status": "REUSED_E3_REF_READ_ONLY",
+   "layout": "fill",
+   "kind": "bio",
+   "params": 7574800,
+   "added": 0,
+   "flops_per_token": 16254464,
+   "variant": null,
+   "capture_mode": null,
+   "replay_mode": null
+  },
+  "e3-engram-replay": {
+   "status": "REUSED_E3_REF_READ_ONLY",
+   "layout": "engram",
+   "kind": "engram",
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796808,
+   "variant": "e3",
+   "capture_mode": null,
+   "replay_mode": "engram"
+  },
+  "e3-engram-matched": {
+   "status": "REUSED_E3_REF_READ_ONLY",
+   "layout": "engram",
+   "kind": "engram",
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796808,
+   "variant": "e3",
+   "capture_mode": null,
+   "replay_mode": "random"
+  },
+  "e3b-replay-detach": {
+   "status": "REUSED_E3B_REF_READ_ONLY",
+   "layout": "engram",
+   "kind": "engram",
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796808,
+   "variant": "detach",
+   "capture_mode": null,
+   "replay_mode": "engram"
+  },
+  "e3b-replay-frozen-fast": {
+   "status": "REUSED_E3B_REF_READ_ONLY",
+   "layout": "engram",
+   "kind": "engram",
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796808,
+   "variant": "frozen_fast",
+   "capture_mode": null,
+   "replay_mode": "engram"
+  },
+  "e3b-replay-signal": {
+   "status": "REUSED_E3B_REF_READ_ONLY",
+   "layout": "engram",
+   "kind": "engram",
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796808,
+   "variant": "signal",
+   "capture_mode": null,
+   "replay_mode": "engram"
+  },
+  "e3c-capture-slow": {
+   "status": "REUSED_E3C_REF_READ_ONLY",
+   "layout": "engram",
+   "kind": "engram",
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796078,
+   "variant": "capture_slow",
+   "capture_mode": "boundary",
+   "replay_mode": "capture"
+  },
+  "e3c-capture-learned": {
+   "status": "REUSED_E3C_REF_READ_ONLY",
+   "layout": "engram",
+   "kind": "engram",
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796078,
+   "variant": "capture_learned",
+   "capture_mode": "novelty",
+   "replay_mode": "capture"
+  },
+  "e3c-capture-off": {
+   "status": "REUSED_E3C_REF_READ_ONLY",
+   "layout": "engram",
+   "kind": "engram",
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796078,
+   "variant": "capture_off",
+   "capture_mode": "off",
+   "replay_mode": "capture"
+  },
+  "e6-bidir": {
+   "status": "NEW_E6_ARM",
+   "layout": "engram",
+   "kind": "engram",
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796080,
+   "variant": "bidir",
+   "capture_mode": "boundary",
+   "replay_mode": "capture",
+   "added_params_vs_e3": 0,
+   "added_params_vs_e3c": 0,
+   "added_params_vs_e3d": 0
+  },
+  "e6-bidir-off": {
+   "status": "NEW_E6_ARM",
+   "layout": "engram",
+   "kind": "engram",
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796078,
+   "variant": "bidir_off",
+   "capture_mode": "boundary",
+   "replay_mode": "capture",
+   "added_params_vs_e3": 0,
+   "added_params_vs_e3c": 0,
+   "added_params_vs_e3d": 0
+  },
+  "e6-capture-on-replay": {
+   "status": "NEW_E6_ARM",
+   "layout": "engram",
+   "kind": "engram",
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796584,
+   "variant": "capture_on_replay",
+   "capture_mode": "replay",
+   "replay_mode": "replay",
+   "added_params_vs_e3": 0,
+   "added_params_vs_e3c": 0,
+   "added_params_vs_e3d": 0
+  },
+  "e6-metaplastic": {
+   "status": "NEW_E6_ARM",
+   "layout": "engram",
+   "kind": "engram",
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796152,
+   "variant": "metaplastic",
+   "capture_mode": "novelty_meta",
+   "replay_mode": "capture",
+   "added_params_vs_e3": 0,
+   "added_params_vs_e3c": 0,
+   "added_params_vs_e3d": 0
+  }
+ },
+ "variants": {
+  "e6-bidir": {
+   "variant": "bidir",
+   "capture_mode": "boundary",
+   "role": "PRIMARY confirmatory candidate (MECH1 slow->fast feedback)",
+   "replay_used": false,
+   "slow_term_gradient_reaches": [],
+   "capture_event": "identical E3c boundary capture at first token of chunk 1 (global pos 256); slow->fast feedback bias applied at every read",
+   "capture_signal": "S_t = 1 at the boundary event (unchanged E3c capture-slow)",
+   "slow_consolidation": "E4 cascade identical to e3c-capture-slow; after capture the detached slow direction u_slow = normalize((q.detach() @ W1) @ w2.detach()) feeds back into the fast read: r_fast_fb = gate * (r + BETA_FB * u_slow), BETA_FB = 0.5",
+   "slow_readout": "r_slow = gate.detach() * normalize((q.detach() @ W1) @ w2) * 1.0; out = F.linear(gate * (r + b_fb), w_out) + F.linear(r_slow, w_out.detach())",
+   "stop_gradient": [
+    "q (query key code) in slow feedback + slow readout feature",
+    "gate (content gate) in slow readout amplitude",
+    "w_out.weight in slow readout decode",
+    "w2 / W1 in the feedback vector b_fb (u_slow fully detached)",
+    "k_all/v_all in the tag/capture trace (bank keys/vals/occ/util untouched)"
+   ],
+   "feedback": "b_fb = BETA_FB * u_slow (detached vector, dv=64); r_fast_fb = gate * (r + b_fb); r_slow = gate * u_slow * 1.0; out = F.linear(r_fast_fb, w_out) + F.linear(r_slow, w_out.detach()); disabled by flags fb=off / slow=off / fast=off; no slow-term CE gradient into fast keys"
+  },
+  "e6-bidir-off": {
+   "variant": "bidir_off",
+   "capture_mode": "boundary",
+   "role": "CONTROL (slow->fast feedback ablated; one-way E3c)",
+   "replay_used": false,
+   "slow_term_gradient_reaches": [],
+   "capture_event": "identical E3c boundary capture; feedback gain forced to 0",
+   "capture_signal": "S_t = 1 at the boundary event (unchanged E3c capture-slow)",
+   "slow_consolidation": "E4 cascade identical to e3c-capture-slow; feedback ablated (r_fast_fb = gate * r) -> reproduces E3c capture-slow bitwise at identical init (audit)",
+   "slow_readout": "r_slow = gate.detach() * normalize((q.detach() @ W1) @ w2) * 1.0; out = F.linear(r_fast, w_out) + F.linear(r_slow, w_out.detach())",
+   "stop_gradient": [
+    "q (query key code) in slow readout feature",
+    "gate (content gate) in slow readout amplitude",
+    "w_out.weight in slow readout decode",
+    "k_all/v_all in the tag/capture trace (bank keys/vals/occ/util untouched)"
+   ],
+   "feedback": "none (r_fast_fb = gate * r); same module as e6-bidir with feedback zero"
+  },
+  "e6-capture-on-replay": {
+   "variant": "capture_on_replay",
+   "capture_mode": "replay",
+   "role": "MECH2 candidate (replay/reactivation-opened capture window)",
+   "replay_used": "yes: reactivation of the stored fast engram at the fast read; no gradient replay, no inner SGD, all detached",
+   "slow_term_gradient_reaches": [],
+   "capture_event": "replay/reactivation event at each chunk-1 cue key read whose fast bank read recognizes a stored engram (s_max >= 0.9, gate >= 0.25); the recognized slot's stored (key,value,utility) is replayed into the cascade and the capture fires AT that event; no boundary marker; replay schedule = every cue key position in cue order (<= 8/episode), priority weight w_rep = clamp(slot utility, 0.05, 1.0)",
+   "capture_signal": "S_t = 1 at each replay event; phase-0 tag residue decays over the 241-token gap (window W) and is transferred at the first replay; plugs: replay_no_capture (S=0, w2 stays zero), capture_no_replay (replay events off, boundary capture only == E3c capture-slow)",
+   "slow_consolidation": "renewed eligibility e (tau_e, eta_e*w_rep*outer_rep) -> induction g_ind -> renewed tag tau (window W) -> capture w2 <- w2*exp(-dt/tau_slow) + eta_capture*tau_now, tag consumed, at each replay event; slow readout at a query uses the post-replay w2",
+   "slow_readout": "r_slow = gate.detach() * normalize((q.detach() @ W1) @ w2_after_replay) * 1.0; out = F.linear(r_fast, w_out) + F.linear(r_slow, w_out.detach())",
+   "stop_gradient": [
+    "q (query key code) in slow readout feature",
+    "gate (content gate) in slow readout amplitude",
+    "w_out.weight in slow readout decode",
+    "replayed key/value/utility from the fast bank (detached)",
+    "k_all/v_all in the tag/capture trace (bank keys/vals/occ/util untouched)"
+   ],
+   "feedback": null
+  },
+  "e6-metaplastic": {
+   "variant": "metaplastic",
+   "capture_mode": "novelty_meta",
+   "role": "MECH3 candidate (prior tag/capture history -> adaptive plasticity threshold)",
+   "replay_used": false,
+   "slow_term_gradient_reaches": [],
+   "capture_event": "endogenous novelty capture at each engram write event with write novelty n_t = clamp(1 - max_sim_before_write, 0.05, 1) >= 0.5 (identical E3c capture-learned); the soft-threshold induction threshold adapts with prior capture history c_k (number of prior captures in the episode): theta_k = theta0 * (1 + ALPHA_META * c_k / 7), theta0 = 0.25, ALPHA_META = 0.5 (range [0.25, 0.375]); no hand marker; 0 new params; control plug meta_random = per-episode random permutation of the same threshold ladder (exact matched mean/multiset)",
+   "capture_signal": "S_t = 1[n_t >= 0.5] per write event (unchanged E3c)",
+   "slow_consolidation": "E4 cascade identical to e3c-capture-learned except g_ind uses the history-adaptive threshold theta_k; capture transfers w2 <- w2*exp(-dt/tau_slow) + 1.0*tau_now and consumes the tag",
+   "slow_readout": "r_slow = gate.detach() * normalize((q.detach() @ W1) @ w2) * 1.0; out = F.linear(r_fast, w_out) + F.linear(r_slow, w_out.detach())",
+   "stop_gradient": [
+    "q (query key code) in slow readout feature",
+    "gate (content gate) in slow readout amplitude",
+    "w_out.weight in slow readout decode",
+    "k_all/v_all in the tag/capture trace (bank keys/vals/occ/util untouched)"
+   ],
+   "feedback": null
+  }
+ },
+ "extra_conditions": {
+  "e6-bidir": [
+   [
+    "fb_off_true",
+    "fb_off"
+   ],
+   [
+    "fb_off_slow_only",
+    "fb_off_slow_only"
+   ]
+  ],
+  "e6-bidir-off": [],
+  "e6-capture-on-replay": [
+   [
+    "replay_no_capture_true",
+    "replay_no_capture"
+   ],
+   [
+    "replay_no_capture_slow_only",
+    "replay_no_capture_slow_only"
+   ],
+   [
+    "capture_no_replay_true",
+    "capture_no_replay"
+   ],
+   [
+    "capture_no_replay_slow_only",
+    "capture_no_replay_slow_only"
+   ]
+  ],
+  "e6-metaplastic": [
+   [
+    "meta_random_true",
+    "meta_random"
+   ],
+   [
+    "meta_random_slow_only",
+    "meta_random_slow_only"
+   ]
+  ]
+ },
+ "extra_plug_flags": {
+  "fb_off": {
+   "fb": "off"
+  },
+  "fb_off_slow_only": {
+   "fast": "off",
+   "fb": "off"
+  },
+  "replay_no_capture": {
+   "replay_capture": "off"
+  },
+  "replay_no_capture_slow_only": {
+   "fast": "off",
+   "replay_capture": "off"
+  },
+  "capture_no_replay": {
+   "replay": "off"
+  },
+  "capture_no_replay_slow_only": {
+   "fast": "off",
+   "replay": "off"
+  },
+  "meta_random": {
+   "meta": "random"
+  },
+  "meta_random_slow_only": {
+   "fast": "off",
+   "meta": "random"
+  }
+ },
+ "budgets": {
+  "fast": {
+   "steps": 300,
+   "warmup": 30,
+   "ckpt_every": 100,
+   "log_every": 25,
+   "tokens_total": 1228800,
+   "evidence_label": "FAST_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE \u2014 300 steps x 4,096 = 1,228,800 tokens (0.17 tok/param, far below any capability budget); plumbing/learnability smoke only, NOT semantic evidence about bidirectional consolidation / capture-on-replay / metaplasticity.",
+   "pre_registered": true
+  },
+  "mid": {
+   "steps": 4883,
+   "warmup": 300,
+   "ckpt_every": 250,
+   "log_every": 50,
+   "tokens_total": 20000768,
+   "evidence_label": "EXPLORATORY_MID_NOT_PREREGISTERED \u2014 4,883 steps x 4,096 = 20,000,768 tokens, isolated snapshot, single seed 20261224; directional probe only, NOT pre-registered evidence.",
+   "pre_registered": false
+  }
+ },
+ "primary_endpoint": {
+  "holm_m": 2,
+  "primary_arm": "e6-bidir",
+  "non_inferiority_margin_pp": -2.0,
+  "informative_floor_2x_chance": 0.25,
+  "comparisons": [
+   [
+    "e6-bidir",
+    "e3c-capture-slow",
+    "true"
+   ],
+   [
+    "e6-bidir",
+    "e3-engram-matched",
+    "slow_only"
+   ]
+  ],
+  "E_A": "true non-inferior to read-only E3c boundary e3c-capture-slow (99.93% mid); diff >= -2 pp, both 95% CIs lower > -2 pp, one-sided paired cluster-bootstrap NI p < .05 after Holm m=2",
+  "E_B": "slow_only > read-only E3 matched-extra-token control e3-engram-matched (12.60% mid); diff > 0, both 95% CIs exclude 0, exact two-sided McNemar Holm p < .05, winner >= 25% floor"
+ },
+ "mechanism_endpoint": {
+  "holm_m": 3,
+  "comparisons": [
+   [
+    "e6-bidir",
+    "e6-bidir-off",
+    "true"
+   ],
+   [
+    "e6-capture-on-replay",
+    "e3c-capture-slow",
+    "slow_only"
+   ],
+   [
+    "e6-metaplastic",
+    "e6-metaplastic@meta_random",
+    "slow_only"
+   ]
+  ],
+  "M1": "e6-bidir vs e6-bidir-off on true (paired; gain + NI -2pp reported)",
+  "M2": "e6-capture-on-replay vs read-only e3c-capture-slow on slow_only",
+  "M3": "e6-metaplastic vs e6-metaplastic@meta_random plug on slow_only (same checkpoint)"
+ },
+ "retention_guard": "no significant harm of slow path over fast_only on true (diff<0 and McNemar p<.05 is harm); no_write and mask_key <= 25%; true > shuffled_memory (McNemar p<.05); healthy required for the top supported reading",
+ "learnability_gate": "at least one new arm: (i) dev true >= 40% OR tail train answer CE <= 1.60 nats; (ii) true > shuffled_memory (McNemar p<.05); (iii) no_write <= 25%; plus finite loss/tied weights and read-only E3 fast reference 2l-p0 true <= 20%",
+ "falsification_and_readings": {
+  "BIDIRECTIONAL_CONSOLIDATION_SUPPORTED": "primary clears E-A + E-B informative, guard healthy, M1 cleared gain",
+  "BIDIRECTIONAL_NONINFERIOR_NO_GAIN": "primary clears E-A + E-B informative + guard healthy, M1 not cleared gain",
+  "BIDIRECTIONAL_INTERFERENCE_FAST_DELIVERY_LOST": "primary E-A not cleared",
+  "REPLAY_/META_ readings": "secondary arm must clear both co-primary endpoints + healthy AND M2/M3 cleared; otherwise negative recorded honestly",
+  "SECONDARY_MECHANISM_CLEARS_NEEDS_REPLICATION": "a secondary mechanism clears while primary does not -> record mechanism, no 6L port",
+  "TASK_NOT_LEARNED_AT_FAST / _AT_MID": "learnability gate failure"
+ },
+ "delayed": {
+  "arm": "e6-delayed",
+  "status": "DEFERRED",
+  "reason": "<=4-arm pre-registered budget used by the three named mechanisms + the bidir-off control; optional delayed-consolidation probe deferred to a follow-up card and not trained/evaluated here",
+  "design_sketch": "after the E3c boundary capture, defer the w2 transfer by a pre-registered offline delay step of 256 tokens (one chunk) so the slow write happens after the delay, not at capture; endpoint = slow_only retention after the delay vs matched control"
+ },
+ "efficiency": {
+  "engram_added_params": 280106,
+  "engram_total_params": 7066922,
+  "new_params_vs_e3": 0,
+  "new_params_vs_e3c": 0,
+  "new_params_vs_e3d": 0,
+  "all_variants_same_params": true,
+  "dense_parent_added_params": 787984,
+  "engram_base_flops_per_token_by_arm": {
+   "e6-bidir": 31982,
+   "e6-bidir-off": 31982,
+   "e6-capture-on-replay": 32024,
+   "e6-metaplastic": 32024
+  },
+  "mechanism_flops_per_token": {
+   "e6-bidir": 2,
+   "e6-bidir-off": 0,
+   "e6-capture-on-replay": 464,
+   "e6-metaplastic": 32
+  },
+  "engram_flops_per_token_amortized_by_arm": {
+   "e6-bidir": 31984,
+   "e6-bidir-off": 31982,
+   "e6-capture-on-replay": 32488,
+   "e6-metaplastic": 32056
+  },
+  "engram_flops_breakdown_per_token": {
+   "encode": 19200.0,
+   "read_cleanup": 12360.0,
+   "write_cascade_fixed": 416.0,
+   "capture_breakdown": {
+    "write_feature": 256.0,
+    "outer": 32.0,
+    "soft_threshold_induction": 80.0,
+    "eligibility_tag_update": 48.0
+   }
+  },
+  "capture_transfer_events_by_arm": {
+   "e6-bidir": 1,
+   "e6-bidir-off": 1,
+   "e6-capture-on-replay": 8,
+   "e6-metaplastic": 8
+  },
+  "e3c_engram_added_flops_per_token": 31982,
+  "e3_engram_added_flops_per_token": 32712,
+  "base_plain_flops_per_token": 13764096,
+  "engram_total_flops_per_token_by_arm": {
+   "e6-bidir": 13796080,
+   "e6-bidir-off": 13796078,
+   "e6-capture-on-replay": 13796584,
+   "e6-metaplastic": 13796152
+  },
+  "dense_parent_total_flops_per_token": 16254464,
+  "dense_parent_plastic_flops_per_token": 2490368,
+  "engram_added_flops_ratio_vs_dense_plastic": {
+   "e6-bidir": 0.01284,
+   "e6-bidir-off": 0.01284,
+   "e6-capture-on-replay": 0.01305,
+   "e6-metaplastic": 0.01287
+  },
+  "engram_fast_bank_state_floats_capacity": 2560,
+  "engram_fast_bank_state_floats_active_8slots": 640,
+  "engram_slow_state_floats_per_episode": 1024,
+  "engram_cascade_state_floats_per_episode": 2048,
+  "engram_total_slow_state_floats_per_episode": 3072,
+  "engram_new_persistent_state_floats": 0,
+  "engram_fixed_basis_floats": 8192,
+  "dense_parent_fast_state_floats": 32768,
+  "note": "analytic matmul counts (2 x MACs) amortized over the 512-token episode; E6 adds 0 parameters and 0 persistent state floats; mechanism FLOPs: bidir 2 (vector add on 8 cue reads), replay 464 (8 replay events x full cascade event), metaplastic 32 (threshold update on 8 writes); repair of the E3c cascade capture-transfer term per arm; Python loop / host hash overhead is not in FLOPs (measured wall-clock reported)."
+ },
+ "audit": {
+  "e3_parent_sha256": {
+   "plastic_8k_2l_e3.py": "8b9b8994c8ca6fba909fe8cd2d4c4549541c83e16405795b2f679c3d103d0bea",
+   "configs/plastic_8k_2l_e3.json": "1bf3184caa65c3bae901848d6d733f1ffcd8b5a3d7be14bea29c9eb4fd01571b",
+   "engram_replay_consolidation_protocol.md": "478a330446ecedf9d7b7439f1f89f6fbbe6b622eba03245b51b79204f725f562"
+  },
+  "e3b_parent_sha256": {
+   "plastic_8k_2l_e3b.py": "a8b5cec06436fd070ac43174d3b32dd2d3a75a55ff4cba7a71d36c2890156774",
+   "configs/plastic_8k_2l_e3b.json": "dc15e2f9188cf46151a4ef78b97d32cb639390e13b88cc1e379fdc12cd5f6c51",
+   "plastic_8k_2l_e3b_protocol.md": "2eece52cf3f48bf574816dbaf6154bb686ebc467654cd2461b0f069158ac9884"
+  },
+  "e3c_parent_sha256": {
+   "plastic_8k_2l_e3c.py": "145decf0443e76c4e303adcdb1d0d362f6b1218fed643ea0bb1247adcf06a5cb",
+   "configs/plastic_8k_2l_e3c.json": "f93bc27b832cde7d7f352bb6e6583cd1bf29dec1f154cfefbf1c94ee64a9b806",
+   "plastic_8k_2l_e3c_protocol.md": "b515f01ff7986225d52f7c19f623836a9878d7b8105e687c6017dbe8fd4acbe6"
+  },
+  "e3d_parent_sha256": {
+   "plastic_8k_2l_e3d.py": "1c393d9188b4820e7a8ebbacb61275d096af8788a01375767dcfa1842ac052ee",
+   "configs/plastic_8k_2l_e3d.json": "4a46499e41816ac749994d08da4f801d6e28ea32e5168dfd214a502113e0c4ba",
+   "plastic_8k_2l_e3d_protocol.md": "cfe42fa83408779ff26bd83bb0fef3e19c403709ea076c4c276480428d7c523b"
+  },
+  "e4_parent_sha256": {
+   "plastic_8k_2l_e4.py": "2081558649cf78879e2cc3262b802da80353c8e381831f3d304ccd81c50f32e5",
+   "configs/plastic_8k_2l_e4.json": "6b97c0f3ea93d1f085f79dc5d90c6a65829287f30111436dd7a7f10970d72bbe"
+  },
+  "e3_ref_eval_sha256": {
+   "fast/2l-p0": "09733966ed55fefe74843bb8843b94e42697529642d4cc0a8da8eddbb2e5d547",
+   "fast/2l-p1": "275b752a48829e80a1fb116bbd8664ae60360314a7125e48223e293b1ee46553",
+   "fast/e3-engram-matched": "e7f0dba29005f593e7b299bbd516ef82349bef847371dba083d7cccd6e8c3a10",
+   "fast/e3-engram-replay": "6214954f326396e5ebf592906741f3b73fe794277986321f3934a2f701c90fa6",
+   "mid/2l-p0": "fd7e03361e7e78a13e79c251026d952e65359ae9ea26091ba02647a3da8eacfa",
+   "mid/2l-p1": "c0d5989ddea7c23ef9ecdc2996186fbe5b2ce33566419a4865d8349c3fdad106",
+   "mid/e3-engram-matched": "42bac7e34d67ec7b2ed59073c139bbdacf126b6acd30928ed2cdca9cd4bb45d7",
+   "mid/e3-engram-replay": "4ae0ee8bb3d5d78ce09fc8391bd0fb23d0eceed454b8f7be08a690c3419f9882"
+  },
+  "e3b_ref_eval_sha256": {
+   "fast/e3b-replay-detach": "ebabd24002fed9d22c7ba66c1f1cad53d7068fb7ad53486e2a057c968d2d1554",
+   "fast/e3b-replay-frozen-fast": "07ed2f781e31dddde623faf1137349182c4de0e0e521535746b12f284f98eac4",
+   "fast/e3b-replay-signal": "6e923d029bbae526151754233b0fa66c00423d6554933531fd8988540b023d02",
+   "mid/e3b-replay-detach": "6a42ee4a3c96b10992a651c2bf9942b2afac13126e0f32a4d939aeb2499e10a0",
+   "mid/e3b-replay-frozen-fast": "bce817f8daa1865ed4cadf912558856776c04e551577e714516b643649a9be7d",
+   "mid/e3b-replay-signal": "06279e4c1407cb6bf97be830a3b36bd57c0193e41f6c500048a80900bee5882d"
+  },
+  "e3c_ref_eval_sha256": {
+   "fast/e3c-capture-slow": "12bc5cffce17140792649470a1afa9a2a2be54cc741a6a38d0555b7f946790b1",
+   "fast/e3c-capture-learned": "8132047ad90a7e18f601aeecc4fb21304578c1e58f8228c944638e50cd474274",
+   "fast/e3c-capture-off": "dfe2cc504a34570925b9cbb2688485366d6a8a7c2106ef16f90e9c9b80d3b209",
+   "mid/e3c-capture-slow": "136ef26b56c8f17df776e713a4a7205e987e8ffc04e8fbf46b14be91c457160b",
+   "mid/e3c-capture-learned": "22740bf70d75ce1b1a4c240a9f465583cef1129087a5f741a8defeb5dfee1985",
+   "mid/e3c-capture-off": "b34093773d7d31086663c2fe30ffc4fe41bc536602958adf9e26bb2fadfdfe7c"
+  },
+  "checks": [
+   "layout unchanged",
+   "train/dev overlap 0 over full mid prefix",
+   "probe at chance",
+   "frozen v1 meta sha 013f9f75d411f01f unchanged",
+   "parent hashes E3/E3b/E3c/E3d/E4 unchanged",
+   "20 read-only ref evals sha + acc",
+   "gradient-path audit per arm (slow-term CE -> zero engram grads)",
+   "capture bank invariance (keys/vals/occ/util bitwise unchanged; == E3c capture-off)",
+   "slow readout detach",
+   "init bitwise equal to E3 engram arm",
+   "C-BIDIR-OFF bitwise == e3c-capture-slow",
+   "C-BIDIR-FB feedback active/ablatable/off in fast_only+slow_only",
+   "C-REPLAY replay events 1..8, no_capture -> w2=0, boundary plug == e3c-capture-slow, no_write -> 0 events",
+   "C-META meta fixed == e3c-capture-learned bitwise, adaptive vs random differs, matched multiset permutation deterministic",
+   "training trajectory: e6-bidir-off bitwise == e3c-capture-slow after 2 steps; others recorded"
+  ]
+ },
+ "deliverables": [
+  "plastic_8k_2l_e6_protocol.md",
+  "plastic_8k_2l_e6.py",
+  "configs/plastic_8k_2l_e6.json",
+  "tests/test_plastic_8k_2l_e6.py",
+  "local_plastic_8k_2l_e6_run.sh",
+  "rental_e6_run.sh",
+  "build_e6_rental_bundle.sh",
+  "dist/e6_rental_bundle.tgz",
+  "plastic_8k_2l_e6_results_fast.json",
+  "plastic_8k_2l_e6_results_fast.md",
+  "README.md sync",
+  "readme_copy.md sync",
+  "PROJECT_INDEX.md sync"
+ ]
+}
