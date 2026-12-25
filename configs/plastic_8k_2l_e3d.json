@@ -1,0 +1,704 @@
+{
+ "schema": "plastic_8k_2l_e3d_config_v1",
+ "card": "t_383c9c26",
+ "parent_e3_card": "t_ae000ebd",
+ "parent_e3b_card": "t_ec1f5139",
+ "parent_e3c_card": "t_c4f1e540",
+ "protocol": "plastic_8k_2l_e3d_protocol.md",
+ "module": "plastic_8k_2l_e3d.py",
+ "question": "On the identical E3c synthetic associative-recall taskbed, which capture signal drives slow consolidation into the rank-16 slow adapter: a hand boundary event (E3c read-only), saturated write novelty (E3c read-only), the model's own relative write-value prediction error (e3d-capture-pe), a relative slow-basis slot utility (e3d-capture-utility), or matched-density random capture (e3d-capture-random)? Does an endogenous surprise/utility signal clear fast delivery non-inferiority and slow_only consolidation endpoints AND beat matched-density random capture (signal-specific) or does density/timing alone explain the E3c result?",
+ "taskbed": {
+  "ep_len": 512,
+  "ep_chunks": 2,
+  "ctx": 256,
+  "episodes_per_step": 8,
+  "tokens_per_step": 4096,
+  "n_pairs": 8,
+  "pair_len": 2,
+  "q_per_ep": 8,
+  "q_len": 3,
+  "key_symbols": 8,
+  "value_symbols": 8,
+  "write_mark_pos": 0,
+  "write_start": 1,
+  "write_end": 16,
+  "cue_start": 256,
+  "cue_end": 279,
+  "filler_gap_tokens": 239,
+  "gap_distance": 241,
+  "loss_global": [
+   257,
+   260,
+   263,
+   266,
+   269,
+   272,
+   275,
+   278
+  ],
+  "loss_local": [
+   1,
+   4,
+   7,
+   10,
+   13,
+   16,
+   19,
+   22
+  ],
+  "token_ids": {
+   "key_ids": [
+    6000,
+    6001,
+    6002,
+    6003,
+    6004,
+    6005,
+    6006,
+    6007
+   ],
+   "value_ids": [
+    6100,
+    6101,
+    6102,
+    6103,
+    6104,
+    6105,
+    6106,
+    6107
+   ],
+   "fill_id": 6200,
+   "write_mark": 6300,
+   "cue_mark": 6301,
+   "ask_mark": 6302,
+   "mask_partial": 6303,
+   "sentinel": 6304
+  },
+  "cue_train_probs": [
+   0.7,
+   0.15,
+   0.15
+  ],
+  "cue_modes": [
+   "true",
+   "noisy_key",
+   "mask_key"
+  ],
+  "dev_conditions": [
+   "true",
+   "noisy_key",
+   "mask_key",
+   "shuffled_memory",
+   "random_write",
+   "no_write",
+   "wrong_value"
+  ],
+  "plug_conditions": [
+   "slow_only",
+   "fast_only",
+   "gateoff"
+  ],
+  "dev_episodes": 512,
+  "train_seed": 20261224,
+  "dev_seed": 20261225,
+  "split_tags": {
+   "train": 101,
+   "dev": 201
+  },
+  "chance_top1": 0.125,
+  "supervised_tokens_per_step": 64,
+  "card_e3d": "t_383c9c26",
+  "card_e3c": "t_c4f1e540",
+  "identical_to_e3": true,
+  "identical_to_e3c": true
+ },
+ "engram": {
+  "dk": 512,
+  "kwta": 16,
+  "dv": 64,
+  "n_slots": 32,
+  "topk_read": 2,
+  "temp": 0.1,
+  "cleanup_k": 3,
+  "gate_hidden": 8,
+  "slow_rank": 16,
+  "replay_steps": 2,
+  "replay_lr": 1.0,
+  "slow_w1_std": 0.1,
+  "tau_alloc": 0.5,
+  "tau_overwrite": 0.5,
+  "slow_scale_init": 0.1,
+  "slow_consolidation": "capture-gated (E3d); E3 inner replay NOT used",
+  "slow_readout_amp": 1.0,
+  "capture": {
+   "cascade": "E4 tag-and-capture rule in the E3 rank-16 slow basis (R=16, dv=64); exactly E3c's cascade, replayed in write order once the per-write capture mask S is known",
+   "tau_e": 4.0,
+   "window": 256.0,
+   "tau_slow": 4096.0,
+   "ind_kappa": 4.0,
+   "ind_theta": 0.25,
+   "eta_e": 1.0,
+   "eta_capture": 1.0,
+   "slow_read_amp": 1.0,
+   "write_key_positions": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15
+   ],
+   "write_positions": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16
+   ],
+   "tag_rule": "write event: f = k @ W1 (rank-16); e <- e*exp(-dt/tau_e) + eta_e*(f outer v); g_ind = e*sigmoid(kappa*(|e|-theta)); tau <- tau*exp(-dt/W) + g_ind",
+   "capture_transfer": "w2 <- w2*exp(-dt/tau_slow) + eta_capture*S_t*tau_now; capture consumes the tag (tau <- 0); bank keys/vals/occ/util untouched; exact deferred replay over the 8 write events",
+   "capture_signals": {
+    "pe": "S_t = 1[pe_rel_t >= -0.0212645531] (relative write-value prediction error)",
+    "utility": "S_t = 1[u_rel_t >= -0.0026026107] (relative slow-basis slot utility)",
+    "random": "uniform subset of k=4 of 8 write events per episode (density 0.500; deterministic blake2b mask)",
+    "e3c_boundary_ref": "read-only E3c reference: S_t = 1 at the write->read boundary",
+    "e3c_novelty_ref": "read-only E3c reference: S_t = 1[write_novelty_t >= 0.5]",
+    "e3c_off_ref": "read-only E3c reference: S_t = 0 everywhere"
+   },
+   "signal_calibration": {
+    "stream": "first 64 train episodes (episodes 0..63, train_mix, seed 20261224), init weights seed 20261224; 8 batches x 8 episodes = 512 write events; no gradient step; no dev/eval data",
+    "tau_pe": -0.02126455307006836,
+    "tau_utility": -0.0026026107370853424,
+    "pe_cal_fraction": 0.5,
+    "utility_cal_fraction": 0.5,
+    "random_k_per_episode": 4,
+    "random_density": 0.5,
+    "random_seed_tag": 917,
+    "pe_definition": "pre-write LM prediction at write-key position t: logits_pre[t] = head(ln_f(x_pre[t])) fp32 with x_pre = post-block residual before the engram side-path output; pe_raw_t = -log softmax(logits_pre[t])[value_{t+1}]; pe_rel_t = pe_raw_t - mean_{v in 8 value symbols}(-log softmax(logits_pre[t])[v])",
+    "utility_definition": "u_t = ||k_t @ W1||_2 (rank-16 slow-basis write energy, detached key code k_t, fixed buffer W1); u_rel_t = u_t - mean over the episode's 8 write events",
+    "threshold_rule": "median of the signal over the 512 calibration write events; capture iff signal >= threshold; threshold frozen in module + config before any training/eval run",
+    "audit_tolerance": 0.005
+   },
+   "inner_replay_used": false,
+   "note": "E3d keeps E3c's isolated readout and E4 cascade and swaps ONLY the capture signal; PE is the model's own pre-write write-value prediction error and utility is the slow-basis write energy; neither uses a boundary marker."
+  }
+ },
+ "capture": {
+  "cascade": "E4 tag-and-capture rule in the E3 rank-16 slow basis (R=16, dv=64); exactly E3c's cascade, replayed in write order once the per-write capture mask S is known",
+  "tau_e": 4.0,
+  "window": 256.0,
+  "tau_slow": 4096.0,
+  "ind_kappa": 4.0,
+  "ind_theta": 0.25,
+  "eta_e": 1.0,
+  "eta_capture": 1.0,
+  "slow_read_amp": 1.0,
+  "write_key_positions": [
+   1,
+   3,
+   5,
+   7,
+   9,
+   11,
+   13,
+   15
+  ],
+  "write_positions": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16
+  ],
+  "tag_rule": "write event: f = k @ W1 (rank-16); e <- e*exp(-dt/tau_e) + eta_e*(f outer v); g_ind = e*sigmoid(kappa*(|e|-theta)); tau <- tau*exp(-dt/W) + g_ind",
+  "capture_transfer": "w2 <- w2*exp(-dt/tau_slow) + eta_capture*S_t*tau_now; capture consumes the tag (tau <- 0); bank keys/vals/occ/util untouched; exact deferred replay over the 8 write events",
+  "capture_signals": {
+   "pe": "S_t = 1[pe_rel_t >= -0.0212645531] (relative write-value prediction error)",
+   "utility": "S_t = 1[u_rel_t >= -0.0026026107] (relative slow-basis slot utility)",
+   "random": "uniform subset of k=4 of 8 write events per episode (density 0.500; deterministic blake2b mask)",
+   "e3c_boundary_ref": "read-only E3c reference: S_t = 1 at the write->read boundary",
+   "e3c_novelty_ref": "read-only E3c reference: S_t = 1[write_novelty_t >= 0.5]",
+   "e3c_off_ref": "read-only E3c reference: S_t = 0 everywhere"
+  },
+  "signal_calibration": {
+   "stream": "first 64 train episodes (episodes 0..63, train_mix, seed 20261224), init weights seed 20261224; 8 batches x 8 episodes = 512 write events; no gradient step; no dev/eval data",
+   "tau_pe": -0.02126455307006836,
+   "tau_utility": -0.0026026107370853424,
+   "pe_cal_fraction": 0.5,
+   "utility_cal_fraction": 0.5,
+   "random_k_per_episode": 4,
+   "random_density": 0.5,
+   "random_seed_tag": 917,
+   "pe_definition": "pre-write LM prediction at write-key position t: logits_pre[t] = head(ln_f(x_pre[t])) fp32 with x_pre = post-block residual before the engram side-path output; pe_raw_t = -log softmax(logits_pre[t])[value_{t+1}]; pe_rel_t = pe_raw_t - mean_{v in 8 value symbols}(-log softmax(logits_pre[t])[v])",
+   "utility_definition": "u_t = ||k_t @ W1||_2 (rank-16 slow-basis write energy, detached key code k_t, fixed buffer W1); u_rel_t = u_t - mean over the episode's 8 write events",
+   "threshold_rule": "median of the signal over the 512 calibration write events; capture iff signal >= threshold; threshold frozen in module + config before any training/eval run",
+   "audit_tolerance": 0.005
+  },
+  "slow_readout": "r_slow = gate.detach() * normalize((q.detach() @ W1) @ w2) * 1.0; out = F.linear(r_fast, W_out) + F.linear(r_slow, W_out.detach())",
+  "inner_replay_used": false,
+  "note": "E3d keeps E3c's isolated readout and E4 cascade and swaps ONLY the capture signal; PE is the model's own pre-write write-value prediction error and utility is the slow-basis write energy; neither uses a boundary marker."
+ },
+ "calibration": {
+  "stream": "first 64 train episodes (episodes 0..63, train_mix, seed 20261224), init weights seed 20261224; 8 batches x 8 episodes = 512 write events; no gradient step; no dev/eval data",
+  "tau_pe": -0.02126455307006836,
+  "tau_utility": -0.0026026107370853424,
+  "pe_cal_fraction": 0.5,
+  "utility_cal_fraction": 0.5,
+  "random_k_per_episode": 4,
+  "random_density": 0.5,
+  "random_seed_tag": 917,
+  "pe_definition": "pre-write LM prediction at write-key position t: logits_pre[t] = head(ln_f(x_pre[t])) fp32 with x_pre = post-block residual before the engram side-path output; pe_raw_t = -log softmax(logits_pre[t])[value_{t+1}]; pe_rel_t = pe_raw_t - mean_{v in 8 value symbols}(-log softmax(logits_pre[t])[v])",
+  "utility_definition": "u_t = ||k_t @ W1||_2 (rank-16 slow-basis write energy, detached key code k_t, fixed buffer W1); u_rel_t = u_t - mean over the episode's 8 write events",
+  "threshold_rule": "median of the signal over the 512 calibration write events; capture iff signal >= threshold; threshold frozen in module + config before any training/eval run",
+  "audit_tolerance": 0.005
+ },
+ "signal_definitions": {
+  "pe": {
+   "arm": "e3d-capture-pe",
+   "scalar": "pe_rel_t = pe_raw_t - mean_{v in 8 value symbols}(-log softmax(logits_pre[t])[v])",
+   "pe_raw_t": "-log softmax(logits_pre[t])[value_{t+1}] (nats, full 8192 vocab)",
+   "logits_pre": "head(ln_f(x_pre[t])) fp32 at write-key position t; x_pre = post-block residual BEFORE engram side-path output",
+   "threshold": -0.02126455307006836,
+   "threshold_rule": "median over 512 train-stream write events at init (64 episodes, seed 20261224), frozen",
+   "calibrated_capture_fraction": 0.5,
+   "boundary_marker": false
+  },
+  "utility": {
+   "arm": "e3d-capture-utility",
+   "scalar": "u_rel_t = ||k_t @ W1|| - mean over the episode's 8 write events ||k_j @ W1||",
+   "definition": "rank-16 slow-basis write energy of the key code (the feature the capture deposits into w2); distinct from raw write novelty",
+   "threshold": -0.0026026107370853424,
+   "threshold_rule": "median over 512 train-stream write events at init, frozen",
+   "calibrated_capture_fraction": 0.5,
+   "boundary_marker": false
+  },
+  "random": {
+   "arm": "e3d-capture-random",
+   "rule": "uniform random subset of exactly k=4 of the 8 write events per episode (density 0.500)",
+   "match": "primary arm calibrated capture fraction 0.500 -> k = round(0.500 * 8) = 4",
+   "seed": "blake2b(episode 512 token ids) + SEED 20261224 + tag 917",
+   "k_per_episode": 4,
+   "density": 0.5
+  }
+ },
+ "variants": {
+  "e3d-capture-pe": {
+   "arm": "e3d-capture-pe",
+   "variant": "capture_pe",
+   "role": "PRIMARY confirmatory candidate",
+   "capture_mode": "pe",
+   "capture_event": "endogenous: each engram write event (key at pos t in [1, 3, 5, 7, 9, 11, 13, 15], value at t+1) whose relative write-value prediction error pe_rel_t = NLL_pre(value_t) - mean_{8 value symbols} NLL_pre >= TAU_PE (-0.021265 nats; train-stream median at init); logits_pre = head(ln_f(x_pre[t])) BEFORE the engram side-path output; no boundary marker",
+   "capture_signal": "S_t = 1[pe_rel_t >= TAU_PE] per write event",
+   "slow_consolidation": "same E4 cascade as E3c; deferred exact replay over the 8 write events once S is known; capture transfers w2 <- w2*exp(-dt/4096) + 1.0*tau_now and consumes the tag",
+   "replay_used": false,
+   "stop_gradient": [
+    "q (query key code) in slow readout feature",
+    "gate (content gate) in slow readout amplitude",
+    "w_out.weight in slow readout decode",
+    "k_all/v_all in the tag/capture trace (bank keys/vals/occ/util untouched)",
+    "logits_pre / pe_rel (computed under no_grad from detached x_pre)"
+   ],
+   "slow_readout": "r_slow = gate.detach() * normalize((q.detach() @ W1) @ w2) * 1.0; out = F.linear(r_fast, W_out) + F.linear(r_slow, W_out.detach())",
+   "slow_term_gradient_reaches": [],
+   "slow_term_gradient_zero": [
+    "ALL parameters (w_k, ln_k, ln_v, w_v, cleanup, gate_mlp, w_out, slow_scale, tok_emb/backbone, bank keys/values, W1 buffer, w2 state, tag state)"
+   ]
+  },
+  "e3d-capture-utility": {
+   "arm": "e3d-capture-utility",
+   "variant": "capture_utility",
+   "role": "SECONDARY mechanism candidate",
+   "capture_mode": "utility",
+   "capture_event": "endogenous: each engram write event whose relative slow-basis slot utility u_rel_t = ||k_t @ W1|| - mean_{episode 8 writes} ||k_j @ W1|| >= TAU_UTIL (-0.0026026107; train-stream median at init); distinct from raw write novelty; no boundary marker",
+   "capture_signal": "S_t = 1[u_rel_t >= TAU_UTIL] per write event",
+   "slow_consolidation": "same E4 cascade as e3c-capture-slow, captured per high-utility write event; tag consumed at each capture",
+   "replay_used": false,
+   "stop_gradient": [
+    "q (query key code) in slow readout feature",
+    "gate (content gate) in slow readout amplitude",
+    "w_out.weight in slow readout decode",
+    "k_all/v_all in the tag/capture trace (bank keys/vals/occ/util untouched)"
+   ],
+   "slow_readout": "r_slow = gate.detach() * normalize((q.detach() @ W1) @ w2) * 1.0; out = F.linear(r_fast, W_out) + F.linear(r_slow, W_out.detach())",
+   "slow_term_gradient_reaches": [],
+   "slow_term_gradient_zero": [
+    "ALL parameters (same isolation as e3d-capture-pe)"
+   ]
+  },
+  "e3d-capture-random": {
+   "arm": "e3d-capture-random",
+   "variant": "capture_random",
+   "role": "CONTROL (matched-density random capture)",
+   "capture_mode": "random",
+   "capture_event": "uniform random subset of exactly k = 4 of the episode's 8 write events (density 0.500), matched to the primary arm's calibrated density p_cal_pe = 0.500; per-episode deterministic mask seeded by blake2b of the 512 episode token ids with SEED=20261224, tag 917; independent of model state, signals, values and write position",
+   "capture_signal": "S_t = 1[write event in random subset of size 4] per episode",
+   "slow_consolidation": "same E4 cascade as e3c-capture-slow; capture positions randomised at matched density",
+   "replay_used": false,
+   "stop_gradient": [
+    "q (query key code) in slow readout feature",
+    "gate (content gate) in slow readout amplitude",
+    "w_out.weight in slow readout decode",
+    "k_all/v_all in the tag/capture trace (bank keys/vals/occ/util untouched)"
+   ],
+   "slow_readout": "r_slow = gate.detach() * normalize((q.detach() @ W1) @ w2) * 1.0; out = F.linear(r_fast, W_out) + F.linear(r_slow, W_out.detach())",
+   "slow_term_gradient_reaches": [],
+   "slow_term_gradient_zero": [
+    "ALL parameters (same isolation as e3d-capture-pe)"
+   ]
+  }
+ },
+ "arms": {
+  "2l-p0": {
+   "status": "REUSED_E3_REF_READ_ONLY",
+   "layout": "plain",
+   "kind": null,
+   "params": 6786816,
+   "added": 0,
+   "flops_per_token": 13764096
+  },
+  "2l-p1": {
+   "status": "REUSED_E3_REF_READ_ONLY",
+   "layout": "fill",
+   "kind": null,
+   "params": 7574800,
+   "added": 0,
+   "flops_per_token": 16254464
+  },
+  "e3-engram-replay": {
+   "status": "REUSED_E3_REF_READ_ONLY",
+   "layout": "engram",
+   "kind": null,
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796808
+  },
+  "e3-engram-matched": {
+   "status": "REUSED_E3_REF_READ_ONLY",
+   "layout": "engram",
+   "kind": null,
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796808
+  },
+  "e3b-replay-detach": {
+   "status": "REUSED_E3B_REF_READ_ONLY",
+   "layout": "engram",
+   "kind": null,
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796808
+  },
+  "e3b-replay-frozen-fast": {
+   "status": "REUSED_E3B_REF_READ_ONLY",
+   "layout": "engram",
+   "kind": null,
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796808
+  },
+  "e3b-replay-signal": {
+   "status": "REUSED_E3B_REF_READ_ONLY",
+   "layout": "engram",
+   "kind": null,
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796808
+  },
+  "e3c-capture-slow": {
+   "status": "REUSED_E3C_REF_READ_ONLY",
+   "layout": "engram",
+   "kind": null,
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796078
+  },
+  "e3c-capture-learned": {
+   "status": "REUSED_E3C_REF_READ_ONLY",
+   "layout": "engram",
+   "kind": null,
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796078
+  },
+  "e3c-capture-off": {
+   "status": "REUSED_E3C_REF_READ_ONLY",
+   "layout": "engram",
+   "kind": null,
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796078
+  },
+  "e3d-capture-pe": {
+   "status": "NEW_E3D_ARM",
+   "layout": "engram",
+   "kind": null,
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13894424,
+   "variant": "capture_pe",
+   "capture_mode": "pe",
+   "replay_mode": "capture",
+   "added_params_vs_e3": 0,
+   "added_params_vs_e3c": 0
+  },
+  "e3d-capture-utility": {
+   "status": "NEW_E3D_ARM",
+   "layout": "engram",
+   "kind": null,
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796144,
+   "variant": "capture_utility",
+   "capture_mode": "utility",
+   "replay_mode": "capture",
+   "added_params_vs_e3": 0,
+   "added_params_vs_e3c": 0
+  },
+  "e3d-capture-random": {
+   "status": "NEW_E3D_ARM",
+   "layout": "engram",
+   "kind": null,
+   "params": 7066922,
+   "added": 280106,
+   "flops_per_token": 13796096,
+   "variant": "capture_random",
+   "capture_mode": "random",
+   "replay_mode": "capture",
+   "added_params_vs_e3": 0,
+   "added_params_vs_e3c": 0
+  }
+ },
+ "reference_evals": {
+  "e3_fast_dir": "runs/plastic_8k_2l_e3/fast/evals/",
+  "e3_mid_dir": "runs/plastic_8k_2l_e3/exploratory_mid_snapshot/evals/",
+  "e3b_fast_dir": "runs/plastic_8k_2l_e3b/fast/evals/",
+  "e3b_mid_dir": "runs/plastic_8k_2l_e3b/exploratory_mid_snapshot/evals/",
+  "e3c_fast_dir": "runs/plastic_8k_2l_e3c/fast/evals/",
+  "e3c_mid_dir": "_archive/remote_e3c_20261225/runs/plastic_8k_2l_e3c/exploratory_mid_snapshot/evals/",
+  "read_only": true,
+  "expected_mid": {
+   "e3c-capture-slow_true": 0.999268,
+   "e3c-capture-slow_slow_only": 0.912109,
+   "e3c-capture-learned_true": 0.996826,
+   "e3c-capture-learned_slow_only": 0.932617,
+   "e3c-capture-off_true": 1.0,
+   "e3c-capture-off_slow_only": 0.124268,
+   "e3-engram-replay_true": 0.855225,
+   "e3-engram-replay_slow_only": 0.300049,
+   "e3-engram-matched_true": 1.0,
+   "e3-engram-matched_slow_only": 0.125977,
+   "e3b-replay-detach_true": 1.0,
+   "e3b-replay-detach_slow_only": 0.125244,
+   "e3b-replay-frozen-fast_true": 1.0,
+   "e3b-replay-signal_true": 1.0
+  }
+ },
+ "budgets": {
+  "fast": {
+   "steps": 300,
+   "warmup": 30,
+   "ckpt_every": 100,
+   "log_every": 25,
+   "tokens_total": 1228800,
+   "tokens_per_step": 4096,
+   "pre_registered": true,
+   "label": "FAST_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE \u2014 300 steps x 4,096 = 1,228,800 tokens (0.17 tok/param, far below any capability budget); plumbing/learnability smoke only, NOT semantic evidence about capture signals for slow consolidation.",
+   "arms": [
+    "e3d-capture-pe",
+    "e3d-capture-utility",
+    "e3d-capture-random"
+   ]
+  },
+  "mid": {
+   "steps": 4883,
+   "warmup": 300,
+   "ckpt_every": 250,
+   "log_every": 50,
+   "tokens_total": 20000768,
+   "tokens_per_step": 4096,
+   "pre_registered": false,
+   "exploratory": true,
+   "isolated_snapshot": true,
+   "label": "EXPLORATORY_MID_NOT_PREREGISTERED \u2014 4,883 steps x 4,096 = 20,000,768 tokens, isolated snapshot, single seed 20261224; directional probe only, NOT pre-registered evidence.",
+   "arms": [
+    "e3d-capture-pe",
+    "e3d-capture-utility",
+    "e3d-capture-random"
+   ],
+   "chunk_seconds": 150,
+   "cool_seconds": "20-30"
+  }
+ },
+ "primary_endpoint": {
+  "primary_arm": "e3d-capture-pe",
+  "metric": "held-out dev top-1 associative recall (4,096 queries / 512 episodes, chance 12.5%)",
+  "holm_m": 2,
+  "comparisons": [
+   [
+    "e3d-capture-pe",
+    "e3c-capture-slow",
+    "true"
+   ],
+   [
+    "e3d-capture-pe",
+    "e3-engram-matched",
+    "slow_only"
+   ]
+  ],
+  "comparison_labels": {
+   "E-A": "E-A fast true delivery non-inferior to E3c boundary e3c-capture-slow (margin -2.0 pp)",
+   "E-B": "E-B slow_only consolidation vs matched-extra-token control e3-engram-matched (>=25% floor)"
+  },
+  "non_inferiority_margin_pp": -2.0,
+  "e_a_comparator": "e3c-capture-slow",
+  "e_a_cleared": "diff_pp >= -2.0 AND 95% cluster pooled bootstrap CI lower > -2.0 pp AND 95% query paired bootstrap CI lower > -2.0 pp AND one-sided paired episode-cluster bootstrap non-inferiority p < .05 after Holm (m=2)",
+  "e_b_cleared": "diff>0 AND 512-episode cluster bootstrap 95% CI excludes 0 AND query-level paired bootstrap 95% CI excludes 0 AND exact two-sided McNemar Holm-adjusted p<.05 (Holm m=2) AND winner >= 25%",
+  "secondary_arm_families": [
+   "e3d-capture-utility"
+  ],
+  "control_arm_families": [
+   "e3d-capture-random"
+  ],
+  "retention_guard": "no significant harm of slow path vs fast_only on true; no_write and mask_key <= 25%; true > shuffled_memory McNemar p<.05",
+  "reference_ablation": "read-only e3c-capture-off slow_only <= 25% and true ~ fast_only within 2 pp (descriptive; E3c control reused read-only)"
+ },
+ "signal_specificity_endpoint": {
+  "holm_m": 2,
+  "comparisons": [
+   [
+    "e3d-capture-pe",
+    "e3d-capture-random",
+    "slow_only"
+   ],
+   [
+    "e3d-capture-utility",
+    "e3d-capture-random",
+    "slow_only"
+   ]
+  ],
+  "labels": {
+   "S-A": "S-A prediction-error capture vs matched-density random capture (slow_only)",
+   "S-B": "S-B utility capture vs matched-density random capture (slow_only)"
+  },
+  "cleared": "diff>0, both 95% CIs exclude 0, exact two-sided McNemar Holm p<.05 (m=2), candidate slow_only >= 25% floor"
+ },
+ "falsification_rule": {
+  "ENDOGENOUS_SIGNAL_SPECIFIC": "PE and/or utility clears both co-primary endpoints (informative, retention healthy) AND its S-A/S-B specificity comparison is cleared",
+  "ENDOGENOUS_CLEARS_BUT_RANDOM_MATCHES": "PE and/or utility clears both co-primary endpoints but neither S-A nor S-B is cleared (timing/gating/density, not signal)",
+  "ENDOGENOUS_FAILS_VS_BOUNDARY": "neither PE nor utility clears both endpoints AND read-only E3c boundary slow_only exceeds both with exact McNemar p<.05",
+  "INCONCLUSIVE": "otherwise"
+ },
+ "fast_learnability_gate": {
+  "crit_i": "dev true top-1 >= 40% OR tail train answer CE (mean last two logged steps) <= 1.60 nats",
+  "crit_ii": "dev true top-1 exceeds shuffled_memory on the same arm by >0 with exact McNemar p<.05",
+  "crit_iii": "dev no_write top-1 <= 25%",
+  "crit_iv_sanity": "plain no-state E3 fast reference 2l-p0 true top-1 <= 20%",
+  "if_pass": "run exploratory mid for the 3 new arms in isolated snapshot on a rental GPU (10 refs read-only)",
+  "if_fail": "stop at fast, verdict TASK_NOT_LEARNED_AT_FAST"
+ },
+ "decision_rule": {
+  "PE_CAPTURE_SEPARATION_SUPPORTED": "primary arm clears E-A (non-inferior) and E-B (informative, >=25% floor) and retention guard healthy",
+  "PE_CAPTURE_CONSOLIDATION_AT_FLOOR": "E-A cleared, E-B formally cleared but winner <25% floor",
+  "PE_CAPTURE_CONSOLIDATION_LOST": "E-A cleared, E-B not cleared",
+  "FAST_DELIVERY_LOST": "E-A not cleared (delivery lost > 2 pp vs E3c boundary)",
+  "BOTH_CLEARED_RETENTION_GUARD_UNHEALTHY": "both endpoints cleared but retention guard unhealthy",
+  "SECONDARY_ARM_CLEARS_BOTH_NEEDS_REPLICATION": "a secondary arm clears both while primary does not",
+  "TASK_NOT_LEARNED_AT_FAST": "fast learnability gate failed -> no mid run",
+  "TASK_NOT_LEARNED_AT_MID": "no arm meets learnability thresholds at mid"
+ },
+ "audit": {
+  "train_dev_overlap_expected": 0,
+  "probe_at_chance": true,
+  "frozen_v1_sha_prefix": "013f9f75d411f01f",
+  "e3_parent_sha256": {
+   "plastic_8k_2l_e3.py": "8b9b8994c8ca6fba909fe8cd2d4c4549541c83e16405795b2f679c3d103d0bea",
+   "configs/plastic_8k_2l_e3.json": "1bf3184caa65c3bae901848d6d733f1ffcd8b5a3d7be14bea29c9eb4fd01571b",
+   "engram_replay_consolidation_protocol.md": "478a330446ecedf9d7b7439f1f89f6fbbe6b622eba03245b51b79204f725f562"
+  },
+  "e3b_parent_sha256": {
+   "plastic_8k_2l_e3b.py": "a8b5cec06436fd070ac43174d3b32dd2d3a75a55ff4cba7a71d36c2890156774",
+   "configs/plastic_8k_2l_e3b.json": "dc15e2f9188cf46151a4ef78b97d32cb639390e13b88cc1e379fdc12cd5f6c51",
+   "plastic_8k_2l_e3b_protocol.md": "2eece52cf3f48bf574816dbaf6154bb686ebc467654cd2461b0f069158ac9884"
+  },
+  "e3c_parent_sha256": {
+   "plastic_8k_2l_e3c.py": "145decf0443e76c4e303adcdb1d0d362f6b1218fed643ea0bb1247adcf06a5cb",
+   "configs/plastic_8k_2l_e3c.json": "f93bc27b832cde7d7f352bb6e6583cd1bf29dec1f154cfefbf1c94ee64a9b806",
+   "plastic_8k_2l_e3c_protocol.md": "b515f01ff7986225d52f7c19f623836a9878d7b8105e687c6017dbe8fd4acbe6"
+  },
+  "e3_ref_eval_sha256": {
+   "fast/2l-p0": "09733966ed55fefe74843bb8843b94e42697529642d4cc0a8da8eddbb2e5d547",
+   "fast/2l-p1": "275b752a48829e80a1fb116bbd8664ae60360314a7125e48223e293b1ee46553",
+   "fast/e3-engram-matched": "e7f0dba29005f593e7b299bbd516ef82349bef847371dba083d7cccd6e8c3a10",
+   "fast/e3-engram-replay": "6214954f326396e5ebf592906741f3b73fe794277986321f3934a2f701c90fa6",
+   "mid/2l-p0": "fd7e03361e7e78a13e79c251026d952e65359ae9ea26091ba02647a3da8eacfa",
+   "mid/2l-p1": "c0d5989ddea7c23ef9ecdc2996186fbe5b2ce33566419a4865d8349c3fdad106",
+   "mid/e3-engram-matched": "42bac7e34d67ec7b2ed59073c139bbdacf126b6acd30928ed2cdca9cd4bb45d7",
+   "mid/e3-engram-replay": "4ae0ee8bb3d5d78ce09fc8391bd0fb23d0eceed454b8f7be08a690c3419f9882"
+  },
+  "e3b_ref_eval_sha256": {
+   "fast/e3b-replay-detach": "ebabd24002fed9d22c7ba66c1f1cad53d7068fb7ad53486e2a057c968d2d1554",
+   "fast/e3b-replay-frozen-fast": "07ed2f781e31dddde623faf1137349182c4de0e0e521535746b12f284f98eac4",
+   "fast/e3b-replay-signal": "6e923d029bbae526151754233b0fa66c00423d6554933531fd8988540b023d02",
+   "mid/e3b-replay-detach": "6a42ee4a3c96b10992a651c2bf9942b2afac13126e0f32a4d939aeb2499e10a0",
+   "mid/e3b-replay-frozen-fast": "bce817f8daa1865ed4cadf912558856776c04e551577e714516b643649a9be7d",
+   "mid/e3b-replay-signal": "06279e4c1407cb6bf97be830a3b36bd57c0193e41f6c500048a80900bee5882d"
+  },
+  "e3c_ref_eval_sha256": {
+   "fast/e3c-capture-slow": "12bc5cffce17140792649470a1afa9a2a2be54cc741a6a38d0555b7f946790b1",
+   "fast/e3c-capture-learned": "8132047ad90a7e18f601aeecc4fb21304578c1e58f8228c944638e50cd474274",
+   "fast/e3c-capture-off": "dfe2cc504a34570925b9cbb2688485366d6a8a7c2106ef16f90e9c9b80d3b209",
+   "mid/e3c-capture-slow": "136ef26b56c8f17df776e713a4a7205e987e8ffc04e8fbf46b14be91c457160b",
+   "mid/e3c-capture-learned": "22740bf70d75ce1b1a4c240a9f465583cef1129087a5f741a8defeb5dfee1985",
+   "mid/e3c-capture-off": "b34093773d7d31086663c2fe30ffc4fe41bc536602958adf9e26bb2fadfdfe7c"
+  },
+  "text_data_used": false,
+  "frozen_ruler_used": false,
+  "gradient_path": "slow-term-only CE reaches ZERO engram parameters (all engram grads exactly 0); slow-only vs out_detach grads identical on every tensor; fast-term-only engram grads nonzero as E3; slow readout tensor requires_grad False; signal capture under no_grad",
+  "capture_invariance": "capture leaves bank keys/vals/occ/util bitwise unchanged (== e3c-capture-off control at identical init); w2 built without autograd",
+  "replay_equivalence": "test-only novelty_replay mode reproduces e3c-capture-learned w2/bank exactly",
+  "signal_audits": "PE logits_pre deterministic/finite/isolated from capture mask; random mask deterministic, row-independent, exactly k=4 per episode; per-arm capture counts >= 1",
+  "calibration_reproduced_tolerance": 0.005
+ },
+ "isolated_outputs": {
+  "artifacts": "runs/plastic_8k_2l_e3d/",
+  "mid_snapshot": "runs/plastic_8k_2l_e3d/exploratory_mid_snapshot/",
+  "results": [
+   "plastic_8k_2l_e3d_results_fast.{json,md}",
+   "plastic_8k_2l_e3d_results_mid.{json,md}"
+  ],
+  "parents_and_frozen_untouched": [
+   "plastic_8k.py",
+   "plastic_8k_2l.py",
+   "plastic_8k_2l_e2.py",
+   "plastic_8k_2l_e2c.py",
+   "plastic_8k_2l_e3.py",
+   "plastic_8k_2l_e3b.py",
+   "plastic_8k_2l_e3c.py",
+   "plastic_8k_2l_e4.py",
+   "runs/plastic_8k_2l_e3/**",
+   "runs/plastic_8k_2l_e3b/**",
+   "runs/plastic_8k_2l_e3c/**",
+   "_archive/remote_e3c_20261225/**",
+   "general_semantics_8k_dev_tasks.jsonl"
+  ]
+ },
+ "constraints": {
+  "local_only_fast": true,
+  "no_rent_by_worker": true,
+  "no_push": true,
+  "no_subagents": true,
+  "frozen_suites_untouched": true,
+  "no_local_mid": true,
+  "no_website_or_docs_edits": true,
+  "chunk_seconds": 150,
+  "cool_seconds": "20-30"
+ }
+}
