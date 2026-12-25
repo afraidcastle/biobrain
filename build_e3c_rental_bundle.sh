@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# build_e3c_rental_bundle.sh — pack dist/e3c_rental_bundle.tgz for rental_e3c_run.sh
+# (card t_c4f1e540). Bundle is self-contained: E3c module + read-only parents (incl. E3b) +
+# the 8 E3 and 6 E3b reference eval JSONs + their train.jsons + frozen meta (for the audit
+# sha check) + configs/protocols/tests for the parent hash checks.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT"
+OUT="dist/e3c_rental_bundle.tgz"
+mkdir -p dist
+tar czf "$OUT" \
+  plastic_8k.py plastic_8k_2l.py plastic_8k_2l_e2.py plastic_8k_2l_e2c.py \
+  plastic_8k_2l_e3.py plastic_8k_2l_e3b.py plastic_8k_2l_e3c.py \
+  general_semantics.py train_cortex.py pattern_separation_completion.py stats_conventions.py \
+  configs/plastic_8k_2l_e3c.json plastic_8k_2l_e3c_protocol.md \
+  configs/plastic_8k_2l_e3.json engram_replay_consolidation_protocol.md \
+  configs/plastic_8k_2l_e3b.json plastic_8k_2l_e3b_protocol.md \
+  tests/test_plastic_8k_2l_e3c.py tests/test_plastic_8k_2l_e3b.py \
+  rental_e3c_run.sh requirements-rental.txt \
+  general_semantics_8k_dev_tasks.meta.json \
+  runs/plastic_8k_2l_e3c/audit_2l_e3c.json runs/plastic_8k_2l_e3c/probe_e3c.json \
+  runs/plastic_8k_2l_e3c/gradprobe.json runs/plastic_8k_2l_e3c/refs_check.json \
+  runs/plastic_8k_2l_e3c/sanity.json \
+  runs/plastic_8k_2l_e3/fast/evals \
+  runs/plastic_8k_2l_e3/fast/2l-p0/train.json \
+  runs/plastic_8k_2l_e3/fast/2l-p1/train.json \
+  runs/plastic_8k_2l_e3/fast/e3-engram-replay/train.json \
+  runs/plastic_8k_2l_e3/fast/e3-engram-matched/train.json \
+  runs/plastic_8k_2l_e3/exploratory_mid_snapshot/evals \
+  runs/plastic_8k_2l_e3/exploratory_mid_snapshot/2l-p0/train.json \
+  runs/plastic_8k_2l_e3/exploratory_mid_snapshot/2l-p1/train.json \
+  runs/plastic_8k_2l_e3/exploratory_mid_snapshot/e3-engram-replay/train.json \
+  runs/plastic_8k_2l_e3/exploratory_mid_snapshot/e3-engram-matched/train.json \
+  runs/plastic_8k_2l_e3b/fast/evals \
+  runs/plastic_8k_2l_e3b/fast/e3b-replay-detach/train.json \
+  runs/plastic_8k_2l_e3b/fast/e3b-replay-frozen-fast/train.json \
+  runs/plastic_8k_2l_e3b/fast/e3b-replay-signal/train.json \
+  runs/plastic_8k_2l_e3b/exploratory_mid_snapshot/evals \
+  runs/plastic_8k_2l_e3b/exploratory_mid_snapshot/e3b-replay-detach/train.json \
+  runs/plastic_8k_2l_e3b/exploratory_mid_snapshot/e3b-replay-frozen-fast/train.json \
+  runs/plastic_8k_2l_e3b/exploratory_mid_snapshot/e3b-replay-signal/train.json
+ls -la "$OUT"
+sha256sum "$OUT" | tee dist/e3c_rental_bundle.sha256
