@@ -1,0 +1,251 @@
+{
+ "schema": "plastic_8k_obj_config_v1",
+ "note": "documentation mirror of the module constants in plastic_8k_obj.py; code constants are authoritative",
+ "card": "t_14581379",
+ "protocol": "plastic_8k_obj_protocol.md",
+ "architecture": {
+  "arch": "CortexLM 8k plain 6L cortex (parent p0): d384/6 layers/6 heads/d_ff 1536/ctx 256/vocab 8192/learned pos/LayerNorm/GELU/tied emb",
+  "arch_arm": "p0",
+  "params": 13870848,
+  "from_scratch": true,
+  "no_existing_checkpoint_init": true,
+  "seed": 20261224,
+  "data_seed": 20261224
+ },
+ "parent": {
+  "module": "plastic_8k.py",
+  "protocol": "plastic_8k_protocol.md",
+  "parent_arm": "p0",
+  "parent_lam_ep": 1.0,
+  "parent_eval": "_archive/remote_plastic_8k_20261225/runs/plastic_8k/evals/eval_p0.json",
+  "parent_val": "_archive/remote_plastic_8k_20261225/runs/plastic_8k/val/val_p0.json",
+  "parent_results": "_archive/remote_plastic_8k_20261225/plastic_8k_results.json",
+  "parent_eval_sha256": "7e9ff46247df6beb7682950a3e5ebd6d9727c326f3c5109bf717315328c44e35",
+  "parent_val_sha256": "31d1612223beb85e78df8ef6311222ce2eb8d3215248a958d7f4a3d814861e25",
+  "parent_results_sha256": "f713a696b2766b458c44d0a346be2a4bdbc0eb164205f7f492ef0533bbf9d76c",
+  "parent_md_sha256": "0f4cf0cf843f662464cbb8c2d8516245215258deea9374655517c003bab22bb1",
+  "expected": {
+   "params": 13870848,
+   "train_step": 68359,
+   "checkpoint_sha256": "c07b77059ee8370d8fb86ec0b84d89cec0027f4e8320ccc8cc7edf8a047e48a9",
+   "val_nll": 5.288773,
+   "val_bpb": 2.0594,
+   "val_top1": 0.15068,
+   "val_n_tokens": 245760,
+   "cloze_open": {
+    "n": 174,
+    "correct": 1,
+    "first_token_top1": 1,
+    "mean_nll_per_token": 7.93507
+   },
+   "cloze_mc": {
+    "n": 174,
+    "correct": 79,
+    "mean_gold_nll_per_token": 7.93507
+   },
+   "recall_far": {
+    "n": 232,
+    "correct": 11,
+    "first_token_top1": 11,
+    "mean_nll_per_token": 7.00827
+   },
+   "recall_near": {
+    "n": 87,
+    "correct": 3,
+    "first_token_top1": 3,
+    "mean_nll_per_token": 7.41481
+   },
+   "lm_block": {
+    "n_blocks": 29,
+    "n_tokens": 237568,
+    "bpb": 2.09935,
+    "mean_nll_per_token": 5.39137,
+    "top1": 0.14366
+   }
+  }
+ },
+ "frozen_assets": {
+  "dev_tasks_sha256": "013f9f75d411f01fb5218759ef5675bc351937d7bbd8359751aa841fc98c408c",
+  "windows_sha256": "52f47a5723260feac67c383f82c1d1f021517107d0f2e714784d3358c4ac24b5",
+  "episodes_sha256": "13b1574cd976305830d6717c714b767195ca15608c83ea669c4ef224350927b3",
+  "train_bin_sha256": "e53f54f0a191d613ac806053e10dc1f43237997fab4c77cbceeb2af608ccf8b6",
+  "val_bin_sha256": "10b27dbcebdc475838ba850a5b61c97d08a443c8b64cc3a961c3cce0680a58c3",
+  "boundaries_sha256": "f833913a3a8d68d00ad4799be2de1ba499a9eef594ee900c3a75c87187c04811",
+  "leakage_sha256": "dbf15cb8687a29484ca5a10daf30d6a371c32df406c99167ffd1faa7f25a1505",
+  "heldout_books_sha256": "2d8b89703cfa3c175675af2b5a9168f9c9be3b681aeb276427d9228906e09d69",
+  "dev_meta_sha256": "d83f9afd71c7b9fe05d1b94cbe8bd61a8bd5c759f06761ae1fcb8b03327de507"
+ },
+ "frozen_dev_meta": {
+  "schema": "general_semantics_8k_dev_v1",
+  "n_tasks": 696,
+  "families": {
+   "cloze_open": 174,
+   "cloze_mc": 174,
+   "recall_far": 232,
+   "recall_near": 87,
+   "lm_block": 29
+  },
+  "primary_family": "recall_far",
+  "bytes_per_token": 3.705
+ },
+ "parent_leakage_counts": {
+  "n_windows_checked": 546872,
+  "n_windows_with_heldout_shingle": 0,
+  "n_episode_streams_checked": 136718,
+  "n_episode_streams_with_heldout_shingle": 0,
+  "n_anchor_boundary_violations": 0
+ },
+ "budget": {
+  "steps": 68359,
+  "tokens_per_step": 4096,
+  "tokens_total": 279998464,
+  "ntp_slots": 8,
+  "ep_slots": 2,
+  "ep_len": 1024,
+  "ep_chunks": 4,
+  "ntp_tokens_parent": 2048,
+  "episode_stream_tokens": 2048,
+  "ctx": 256
+ },
+ "arms": [
+  "obj-ntp-only",
+  "obj-ep-0.0",
+  "obj-ep-0.01",
+  "obj-ep-0.1"
+ ],
+ "objectives": {
+  "obj-ntp-only": {
+   "arm": "obj-ntp-only",
+   "mix": "ntp16",
+   "lam_ep": 0.0,
+   "ntp_windows_per_step": 16,
+   "ntp_targets_per_step": 4096,
+   "episode_stream_tokens_per_step": 0,
+   "tokens_per_step": 4096,
+   "steps": 68359,
+   "tokens_total": 279998464,
+   "loss_formula": "CE_ntp(16 windows x 256 targets = 4,096 targets)",
+   "episode_grad": false,
+   "desc": "pure NTP: 8 frozen NTP windows + 8 contiguous 256-token NTP windows derived from the 2 frozen 1,024-token episode anchors (raw unmasked train.bin tokens); 4,096 NTP targets/step"
+  },
+  "obj-ep-0.0": {
+   "arm": "obj-ep-0.0",
+   "mix": "parent_50_50",
+   "lam_ep": 0.0,
+   "ntp_windows_per_step": 8,
+   "ntp_targets_per_step": 2048,
+   "episode_stream_tokens_per_step": 2048,
+   "tokens_per_step": 4096,
+   "steps": 68359,
+   "tokens_total": 279998464,
+   "loss_formula": "CE_ntp(8 windows = 2,048 targets) + 0.0 * CE_episodes(<=6 gold tokens)",
+   "episode_grad": false,
+   "desc": "parent 50/50 token mix; episode CE weighted 0.0 (episode forward kept for identical token mix + diagnostics; zero episode gradient)"
+  },
+  "obj-ep-0.01": {
+   "arm": "obj-ep-0.01",
+   "mix": "parent_50_50",
+   "lam_ep": 0.01,
+   "ntp_windows_per_step": 8,
+   "ntp_targets_per_step": 2048,
+   "episode_stream_tokens_per_step": 2048,
+   "tokens_per_step": 4096,
+   "steps": 68359,
+   "tokens_total": 279998464,
+   "loss_formula": "CE_ntp(8 windows = 2,048 targets) + 0.01 * CE_episodes(<=6 gold tokens)",
+   "episode_grad": true,
+   "desc": "parent 50/50 token mix; episode CE scaled by lambda_ep 0.01"
+  },
+  "obj-ep-0.1": {
+   "arm": "obj-ep-0.1",
+   "mix": "parent_50_50",
+   "lam_ep": 0.1,
+   "ntp_windows_per_step": 8,
+   "ntp_targets_per_step": 2048,
+   "episode_stream_tokens_per_step": 2048,
+   "tokens_per_step": 4096,
+   "steps": 68359,
+   "tokens_total": 279998464,
+   "loss_formula": "CE_ntp(8 windows = 2,048 targets) + 0.1 * CE_episodes(<=6 gold tokens)",
+   "episode_grad": true,
+   "desc": "parent 50/50 token mix; episode CE scaled by lambda_ep 0.1"
+  }
+ },
+ "optim": {
+  "lr": 0.0005,
+  "lr_min": 5e-05,
+  "warmup": 500,
+  "lr_schedule": "warmup 500 steps linear; cosine to 5e-5 over the remaining 68,359 steps (parent lr_at_step; identical for all arms)",
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "weight_decay": 0.1,
+  "grad_clip": 1.0,
+  "precision": "bf16 autocast on CUDA",
+  "ckpt_every": 1000,
+  "val_every": 2000,
+  "log_every": 25
+ },
+ "episodes": {
+  "definitions": "unchanged parent episodes.npz (masked-recall episodes, sentinel id 93; slot 0 long-range 300-1000 tokens, slot 1 short-range 8-186 tokens in the final chunk)",
+  "sentinel_id": 93,
+  "long_dist": [
+   300,
+   1000
+  ],
+  "short_dist": [
+   8,
+   186
+  ],
+  "q_min": 770,
+  "n_episodes": 136718,
+  "fallbacks": 859
+ },
+ "episode_probe": {
+  "schema": "plastic_8k_obj_episode_probe_v1",
+  "path": "runs/plastic_8k_obj/episode_probe.npz",
+  "n_long": 64,
+  "n_short": 64,
+  "n_episodes": 128,
+  "seed": 20261224,
+  "stream_tag": 7001,
+  "max_draws": 128,
+  "construction": "same rules as parent episodes.npz (L in {1,2,3} p .5/.3/.2, q in [770, 1024-L], sentinel id 93, long-range 300-1000 / short-range 8-186 with p>=768) sampled from train.bin only; offsets and raw 1,024-token streams disjoint from all 136,718 training episode anchors; eval-only, never trained on"
+ },
+ "language_health_bands": {
+  "target_range_bpb": [
+   1.39,
+   1.45
+  ],
+  "full_recovery_max_bpb": 1.55,
+  "partial_recovery_max_bpb": 1.85,
+  "metrics": [
+   "frozen 8k ruler lm_block BPB (29 blocks x 8,192 tokens, bytes/token 3.705)",
+   "trainer-val NLL/BPB on v2_8k/val.bin (960-window grid)"
+  ],
+  "note": "target range 1.39-1.45 comes from rental_8k's val-grid BPB 1.388 (different eval set/spacing); report the gap honestly; bands apply to lm_block BPB and are reported for val BPB as secondary"
+ },
+ "episode_learning_bands": {
+  "metric": "episode probe short-range span-exact accuracy (attention-reachable by plain p0; long-range needs recurrent state and is reported separately)",
+  "learned_min": 0.25,
+  "partial_min": 0.05,
+  "long_range_loose_ce": 3.0
+ },
+ "reference_rental_8k": {
+  "checkpoint": "runs/rental_8k/best.pt",
+  "params": 13870848,
+  "steps": 9000,
+  "tokens_per_step": 16384,
+  "tokens_total": 147456000,
+  "lr": 0.0006,
+  "lr_min": 6e-05,
+  "warmup_frac": 0.03,
+  "seed": 1337,
+  "val_bpb": 1.3879784283111567,
+  "val_nll": 3.5644817034403484,
+  "lm_block_bpb": null,
+  "note": "earlier 8k 13.87M NTP-only model (147.5M tokens, batch 16,384 tok/step); its 1.388 is the val-grid BPB on a different 122,880-token eval grid, lm_block BPB not measured; target range 1.39-1.45 is a rough ceiling reference, not an exact match"
+ },
+ "decision_rule": "Pre-registered decision rule: (1) if a weighted-episode arm or obj-ntp-only recovers language health (lm_block BPB in FULL_RECOVERY <= 1.55 or PARTIAL_RECOVERY <= 1.85 with paired block-bootstrap CI upper bound < 0 vs parent p0 and val BPB likewise reported) while preserving episode learning (episode probe short-range span-exact >= 25%), adopt that objective for future 6L mechanism heads; (2) if obj-ntp-only also fails to recover (NO_RECOVERY > 1.85, i.e. ~2.09 like parent), investigate implementation / lr / batch before blaming episodes; (3) if downweighting kills episode learning, record the trade-off and propose a better normalization (e.g. sum-CE/token-count rather than a per-episode mean)."
+}
