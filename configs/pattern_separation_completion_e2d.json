@@ -1,0 +1,98 @@
+{
+ "schema": "pattern_separation_completion_e2d_config_v1",
+ "card": "t_9d002c05",
+ "protocol": "pattern_separation_completion_e2d_protocol.md",
+ "module": "pattern_separation_completion_e2d.py",
+ "question": "E2d: does a CA3-style attractor (recurrent autoassociator with winner-take-all lateral inhibition) pattern-completion readout beat the read-only E2 sparse one-shot readout and E2 K=3 cleanup under high interference (rho=0.4), cue mask/noise and load, on the same synthetic pattern set?",
+ "read_only_parent": {
+  "module": "pattern_separation_completion.py",
+  "config": "configs/pattern_separation_completion.json",
+  "results": "pattern_separation_completion_results.json",
+  "note": "E2 files/results are read-only and not mutated; E2d imports psc generator/geometry primitives and reuses its one-shot and K=3 cleanup readouts exactly"
+ },
+ "synthetic_only": true,
+ "reads_no_text_or_frozen_suite_files": true,
+ "seed": 20261224,
+ "worlds": 5,
+ "world_seed_rule": "E2 SeedSequence streams: store tag 1, cue tag 2, shuffled tag 3, encoder tag 4; noise stream SeedSequence([20261224, 11, world, rho_idx, mask_idx, noise_idx]) (tag 11 unused by E2)",
+ "noise_stream_tag": 11,
+ "raw_pattern": {
+  "dim": 1024,
+  "active": 32,
+  "active_fraction": 0.03125,
+  "kind": "binary 0/1 sparse (E2 make_store, read-only)"
+ },
+ "overlap_rhos": [0.0, 0.1, 0.2, 0.4],
+ "cue_masks": [0.0, 0.25, 0.5],
+ "cue_noises": [0.0, 0.25],
+ "cue_noise_rule": "after E2 masking, set to 1 round(n*32) (0 or 8) random dims sampled from the complement of the item's stored support (additive false positives, never re-adding masked true dims); n=0 cue is bitwise E2 make_cues",
+ "cue_levels": ["m0_n0", "m0_n0.25", "m0.25_n0", "m0.25_n0.25", "m0.5_n0", "m0.5_n0.25"],
+ "capacities": [8, 16, 32, 64, 128, 256],
+ "separation_store_n": 32,
+ "nll_tau": 10.0,
+ "k3_iters": 3,
+ "geometries": {
+  "current_kwta64": {"role": "secondary", "kind": "bio_kwta", "d": 64, "k": 32, "k_over_d": 0.5, "proj": "gaussian", "read": "norm"},
+  "sparse_highd_256_16": {"role": "secondary", "kind": "bio_kwta", "d": 256, "k": 16, "k_over_d": 0.0625, "proj": "gaussian", "read": "norm"},
+  "sparse_highd_512_16": {"role": "primary", "kind": "bio_kwta", "d": 512, "k": 16, "k_over_d": 0.03125, "proj": "gaussian", "read": "norm"}
+ },
+ "geometry_order": ["current_kwta64", "sparse_highd_256_16", "sparse_highd_512_16"],
+ "primary_geometry": "sparse_highd_512_16",
+ "readouts": {
+  "oneshot": {"label": "e2d-oneshot", "kind": "e2_read_only_ref", "definition": "r = psc.read_state(state, c0); E2 raw linear normalized coincidence read"},
+  "k3": {"label": "e2d-k3-cleanup", "kind": "e2_read_only_ref", "definition": "psc.completion_readout(geom, R, state, c0, iters=3): 3x (top-a binarize -> re-encode -> re-read)"},
+  "attractor": {"label": "e2d-attractor-iter", "kind": "new_primary", "iters": 8, "conv_tol": 1e-06, "inhibit": "wta_topk_k_per_geometry", "definition": "s=c K^T; u=s K; c <- top-k(u)/||top-k(u)||_2; T=8 or early stop on sup-norm change <= 1e-6; r = read_state(state, c_T)"},
+  "attractor_no_inhib": {"label": "e2d-attractor-iter-no-inhib", "kind": "new_ablation", "iters": 8, "conv_tol": 1e-06, "inhibit": "none", "definition": "same recurrence without WTA: c <- u/||u||_2; T=8 or early stop on sup-norm change <= 1e-6; r = read_state(state, c_T)"},
+  "hopping": {"label": "e2d-hopping", "kind": "generic_associative_control", "iters": 8, "geometry_independent": true, "definition": "classic +/-1 Hopfield over stored raw patterns: xi=2x-1, W=xi^T xi (implicit), s0=2 cue_raw-1, h=W s, s <- sign(h) with sign(0)=+1, T=8 synchronous or early stop on exact stability; r=(s_T+1)/2 -> decode"}
+ },
+ "readout_order": ["oneshot", "k3", "attractor", "attractor_no_inhib"],
+ "post_hoc_hopping_centered": {
+  "status": "POST_HOC_NOT_PREREGISTERED_EXPLORATORY",
+  "added_after_first_preregistered_run": true,
+  "reason": "pre-registered e2d-hopping (naive +/-1 Hopfield) collapsed to the all-(-1) state in 2 synchronous steps at every cell because sparse 32-of-1024 +/-1 patterns have pairwise overlap ~896 > 0 (field dominated by the negative mean); centered covariance sparse Hopfield added as a meaningful exploratory generic associative control; NOT in the primary verdict/F1/F2 contrasts/win rule",
+  "definition": "xc = x - p with p = A_RAW/D_RAW = 0.03125; binary 0/1 state; h = ((s - p) @ xc^T) @ xc; s <- 1[h > 0]; T=8 synchronous; converged on exact stability; r = s_T; geometry-independent",
+  "in_primary_verdict": false
+ },
+ "score_margin": "mean over probes of cos(r, v_true) - max_{i != true} cos(r, v_i); 0 for single-item batches",
+ "convergence": {
+  "tol": 1e-06,
+  "code_rule": "max_d |c_t - c_{t-1}| <= 1e-6 (converged probes frozen; iters_used = first t, else T)",
+  "hopping_rule": "exact stability s_t == s_{t-1} (converged probes frozen; iters_used = first t, else T)"
+ },
+ "accounting": {
+  "note": "no trainable params in any readout; attractor adds 0 params/0 stored floats beyond E2 K,V,S; hopping stores xi (N*D floats) factored or dense W (D^2=1,048,576 floats) and is NOT parameter/compute matched to the attractor",
+  "leading_order_flops_only": "top-k/normalization/decode-top-a overheads omitted; data-dependent early stopping not counted (T upper bound)"
+ },
+ "operating_point": {"rho": 0.4, "cue_mask": 0.25, "cue_noise": 0.0, "capacity": 32},
+ "high_interference_conditions": [
+  {"id": "H0_OP_mask25_N32", "rho": 0.4, "mask": 0.25, "noise": 0.0, "N": 32, "role": "operating_point"},
+  {"id": "H1_mask50_N32", "rho": 0.4, "mask": 0.5, "noise": 0.0, "N": 32, "role": "severe_masking"},
+  {"id": "H2_mask25_noise25_N32", "rho": 0.4, "mask": 0.25, "noise": 0.25, "N": 32, "role": "mask_plus_noise"},
+  {"id": "H3_mask50_noise25_N32", "rho": 0.4, "mask": 0.5, "noise": 0.25, "N": 32, "role": "severe_mask_plus_noise"},
+  {"id": "H4_noise25_N32", "rho": 0.4, "mask": 0.0, "noise": 0.25, "N": 32, "role": "noise_only"},
+  {"id": "H5_mask25_N64", "rho": 0.4, "mask": 0.25, "noise": 0.0, "N": 64, "role": "high_load"}
+ ],
+ "statistics": {
+  "primary_test": "stats_conventions.paired_primary_test on paired probes (exact two-sided McNemar + task/probe bootstrap 95% CI + world-cluster bootstrap 95% CI, seed 1234, n_boot 4000)",
+  "cleared_rule": "diff > 0 AND task CI excludes 0 AND world-cluster CI excludes 0 AND Holm-adjusted McNemar p < 0.05",
+  "family_F1": "per (geometry, high_interference_condition): attr - {oneshot, k3, attractor_no_inhib}, Holm m=3",
+  "family_F2": "at H0, primary geometry only: k3 - oneshot and attractor_no_inhib - oneshot, Holm m=2",
+  "control_contrast": "attr - hopping, per (geometry, high_interference_condition), Holm m=1, same cleared rule",
+  "nll_contrasts": "paired mean difference (attr - ref) with psc.paired_mean_diff_ci (item + world-cluster bootstrap 95% CI, seed 2026), all high conditions, all geometries",
+  "primary_endpoint": "E2d-A: full-pattern exact of the 4 primary readouts at H0 (rho 0.4, mask 0.25, noise 0.0, N 32, primary geometry sparse_highd_512_16, 160 paired probes); attr contrasts vs oneshot, k3, attractor_no_inhib (Holm m=3)"
+ },
+ "verdict_rules": {
+  "win_rule": "ATTRACTOR_WINS iff at the primary geometry sparse_highd_512_16, in at least one pre-registered high-interference condition (H0..H5), attr - oneshot is cleared AND attr - k3 is cleared under the F1 cleared rule",
+  "negative": "ATTRACTOR_NO_WIN_NEGATIVE otherwise: record honest negative and stop; no port, no 2L proposal",
+  "inhibition_contributes": "true iff attr - attractor_no_inhib is cleared in the winning condition(s)",
+  "secondary_geometry_wins": "same win rule evaluated on current_kwta64 / sparse_highd_256_16 (diagnostic only, does not change the primary verdict)",
+  "port_rule": "ATTRACTOR_WINS -> record regime + propose a later 2L/8k test (new card, not run here); no 6L port, no language port, no rent; ATTRACTOR_NO_WIN_NEGATIVE -> NO_PORT_NEGATIVE",
+  "capacity_50": "largest N in capacities with mean full-pattern exact >= 0.5 at rho=0.4 per (geometry, cue level, readout); 0 if none"
+ },
+ "local_only": true,
+ "no_rent": true,
+ "no_push": true,
+ "no_subagents": true,
+ "no_6l_or_language_port": true,
+ "frozen_suites_untouched": true
+}
