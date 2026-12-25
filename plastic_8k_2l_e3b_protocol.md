@@ -266,5 +266,50 @@ subagents, no website/docs edits; parents/E3/E4/frozen suites/checkpoints untouc
   with `MAX_SECONDS=150 COOL_SECONDS=25`; `snapshot-mid` is run on the host before any mid
   training; checkpoints every 250 steps; fully resumable). All pre-registered constants,
   endpoints, Holm m=2 families, floors and reading rules are unchanged; mid remains
-  `EXPLORATORY_MID_NOT_PREREGISTERED`. Mid results are not yet available at the time of this
-  note.
+  `EXPLORATORY_MID_NOT_PREREGISTERED`. Mid results were read after this note (see next bullet).
+- **Exploratory mid run (rented RTX 4090, 2026-12-25; 4,883 steps × 4,096 = 20,000,768 tokens
+  per arm × 3 new arms in the isolated snapshot; `EXPLORATORY_MID_NOT_PREREGISTERED`, single
+  seed 20261224; copied back to `runs/plastic_8k_2l_e3b/exploratory_mid_snapshot/`, local
+  `summarize --budget mid` reproduces the JSON reading with identical numbers; the rental
+  instance was destroyed after copy-back):** pre-registered co-primary reading for the primary
+  arm `e3b-replay-detach` = **`HARM_REMOVED_CONSOLIDATION_LOST`** — detach/freeze removes the
+  E3 harm on fast delivery but removes the `slow_only` consolidation gain with it.
+  - **Co-primary family (Holm m=2), `e3b-replay-detach`:** E-A `true` **100.00%** vs E3
+    `e3-engram-replay` 85.52% = **+14.48 pp** (cluster CI [+13.89, +15.06], task CI
+    [+13.40, +15.55], McNemar p≈0, Holm p≈0, above floor) → **cleared / informative**, fast
+    delivery restored; E-B `slow_only` **12.52%** vs E3 `e3-engram-matched` 12.60% =
+    **−0.07 pp** (cluster CI [−0.59, +0.44], McNemar p=0.8624, Holm p=0.8624) → **not
+    cleared**, consolidation lost (below the 25% floor).
+  - **Secondary arms (each in its own Holm m=2 family):** `e3b-replay-frozen-fast` `true`
+    100.00% vs E3 replay +14.48 pp (Holm p≈0, cleared / informative); `slow_only` 12.89% vs
+    matched 12.60% = +0.29 pp (CI [−0.39, +1.00], p=0.4778, not cleared) →
+    `SECONDARY_e3b-replay-frozen-fast_HARM_REMOVED_CONSOLIDATION_LOST`.
+    `e3b-replay-signal` `true` 100.00% (+14.48 pp, cleared / informative); `slow_only` 14.89%
+    vs matched 12.60% = +2.29 pp (CI [+1.64, +2.98], Holm p≈0, formally cleared but **below
+    the 25% informative floor**) → `SECONDARY_e3b-replay-signal_HARM_REMOVED_CONSOLIDATION_AT_FLOOR`.
+  - **All conditions / controls (new arms):** `wrong_value` 12.08%, `noisy_key` 12.89%,
+    `mask_key` 12.52%, `shuffled_memory` 13.16%, `random_write` 13.06%, `no_write` 12.43 /
+    12.55 / 12.55%, `gateoff` same as `no_write`; `fast_only` 100.00%; `slow_only_matched`
+    98.66 / 97.97 / 47.31%; retention guards **healthy** for all three (true>shuffled p≈0, no
+    harm vs fast_only, gate selectivity true, true>no_write p≈0). E3 references unchanged
+    read-only: `2l-p0` 12.33%, `2l-p1` 12.08%, E3 replay true 85.52% / slow_only 30.00% /
+    slow_only_matched 35.25%, E3 matched true 100.00% / slow_only 12.60%.
+  - **Mechanism / localization:** the coupled outer readout path — slow-term CE through `q`
+    and `gate` (plus `w_out` in `frozen-fast`) — is the **shared cause of both effects**.
+    Severing it restores fast key separation (`write_key_pair_cos` 0.120 / 0.143 / 3e-6,
+    `bank_key_pair_cos` 0.0075 / 0.0094 / 0.0000, `write_novelty` 0.981 / 0.975 / 1.000,
+    `write_max_sim_pre` 0.019 / 0.025 / 0.000, read `s_max` 0.988 / 0.983 / 0.986 vs E3
+    replay: novelty 0.576, max_sim_pre 0.424, s_max 0.906, 16.6% of writes overwriting), but
+    `slow_scale` falls to 0.234 / 0.289 (signal 1.191; E3 replay 1.155) and `slow_only`
+    collapses to chance. The separation anchor (`signal`, E3 coupling + training-only `L_sep`)
+    keeps `true` at 100% with near-orthogonal write keys yet reaches only 14.89% `slow_only`
+    (below floor). Per the pre-registered falsification clause the trade-off is recorded
+    honestly: **no arm both removes the harm and retains ≥25% slow-only consolidation.**
+  - **Efficiency (mid):** all three arms 7,066,922 params (+280,106; dense parent +787,984),
+    added FLOPs/token 32,712 (signal +6,256 training-only), train 190.7 / 180.0 / 167.6 s
+    (dense 275.5 s), peak VRAM 315.9 / 315.9 / 317.8 MiB (dense 631.8 MiB), ~105–119k tok/s.
+    Caveats: single seed, synthetic symbolic task (no text data), 2L/8k skeleton, mid
+    exploratory (NOT pre-registered evidence). Results
+    `plastic_8k_2l_e3b_results_mid.{json,md}`. No 6L/rental growth; a follow-up that tries to
+    decouple consolidation from fast-key updates (e.g. a two-path objective) needs its own
+    card and pre-registration.
