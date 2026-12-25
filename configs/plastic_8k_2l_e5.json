@@ -1,0 +1,543 @@
+{
+ "schema": "plastic_8k_2l_e5_config_v1",
+ "card": "t_16687479",
+ "protocol": "plastic_8k_2l_e5_protocol.md",
+ "module": "plastic_8k_2l_e5.py",
+ "parents": {
+  "e3": "t_ae000ebd",
+  "e3b": "t_ec1f5139",
+  "e3c": "t_c4f1e540",
+  "e3d": "t_383c9c26"
+ },
+ "arms": {
+  "2l-p0": {
+   "status": "REUSED_E3_REF_READ_ONLY",
+   "params": 6786816,
+   "layout": "plain"
+  },
+  "2l-p1": {
+   "status": "REUSED_E3_REF_READ_ONLY",
+   "params": 7574800,
+   "layout": "fill"
+  },
+  "e3-engram-replay": {
+   "status": "REUSED_E3_REF_READ_ONLY",
+   "params": 7066922,
+   "layout": "engram"
+  },
+  "e3-engram-matched": {
+   "status": "REUSED_E3_REF_READ_ONLY",
+   "params": 7066922,
+   "layout": "engram"
+  },
+  "e3b-replay-detach": {
+   "status": "REUSED_E3B_REF_READ_ONLY",
+   "params": 7066922,
+   "layout": "engram"
+  },
+  "e3b-replay-frozen-fast": {
+   "status": "REUSED_E3B_REF_READ_ONLY",
+   "params": 7066922,
+   "layout": "engram"
+  },
+  "e3b-replay-signal": {
+   "status": "REUSED_E3B_REF_READ_ONLY",
+   "params": 7066922,
+   "layout": "engram"
+  },
+  "e3c-capture-slow": {
+   "status": "REUSED_E3C_REF_READ_ONLY",
+   "params": 7066922,
+   "layout": "engram"
+  },
+  "e3c-capture-learned": {
+   "status": "REUSED_E3C_REF_READ_ONLY",
+   "params": 7066922,
+   "layout": "engram"
+  },
+  "e3c-capture-off": {
+   "status": "REUSED_E3C_REF_READ_ONLY",
+   "params": 7066922,
+   "layout": "engram"
+  },
+  "e5-cross-consistent": {
+   "status": "NEW_E5_ARM",
+   "params": 7066922,
+   "layout": "engram",
+   "added": 280106,
+   "added_params_vs_e3": 0,
+   "added_params_vs_e3c": 0,
+   "added_params_vs_e3d": 0
+  },
+  "e5-replay-uniform": {
+   "status": "NEW_E5_ARM",
+   "params": 7066922,
+   "layout": "engram",
+   "added": 280106,
+   "added_params_vs_e3": 0,
+   "added_params_vs_e3c": 0,
+   "added_params_vs_e3d": 0
+  },
+  "e5-replay-off": {
+   "status": "NEW_E5_ARM",
+   "params": 7066922,
+   "layout": "engram",
+   "added": 280106,
+   "added_params_vs_e3": 0,
+   "added_params_vs_e3c": 0,
+   "added_params_vs_e3d": 0
+  },
+  "e5-cross-inconsistent": {
+   "status": "NEW_E5_ARM",
+   "params": 7066922,
+   "layout": "engram",
+   "added": 280106,
+   "added_params_vs_e3": 0,
+   "added_params_vs_e3c": 0,
+   "added_params_vs_e3d": 0
+  }
+ },
+ "variants": {
+  "e5-cross-consistent": {
+   "variant": "e5_cross",
+   "policy": "consistency",
+   "stream": "consistent",
+   "role": "persistent slow store + cross-episode stream + sleep replay/homeostasis",
+   "replay_used": true,
+   "sleep_replay": true,
+   "sleep_downscale": true,
+   "slow_term_gradient_reaches": []
+  },
+  "e5-replay-uniform": {
+   "variant": "e5_cross",
+   "policy": "uniform",
+   "stream": "consistent",
+   "role": "persistent slow store + cross-episode stream + sleep replay/homeostasis",
+   "replay_used": true,
+   "sleep_replay": true,
+   "sleep_downscale": true,
+   "slow_term_gradient_reaches": []
+  },
+  "e5-replay-off": {
+   "variant": "e5_cross",
+   "policy": "off",
+   "stream": "consistent",
+   "role": "persistent slow store + cross-episode stream + sleep replay/homeostasis",
+   "replay_used": true,
+   "sleep_replay": false,
+   "sleep_downscale": false,
+   "slow_term_gradient_reaches": []
+  },
+  "e5-cross-inconsistent": {
+   "variant": "e5_cross",
+   "policy": "consistency",
+   "stream": "inconsistent",
+   "role": "persistent slow store + cross-episode stream + sleep replay/homeostasis",
+   "replay_used": true,
+   "sleep_replay": true,
+   "sleep_downscale": true,
+   "slow_term_gradient_reaches": []
+  }
+ },
+ "budgets": {
+  "fast": {
+   "steps": 300,
+   "warmup": 30,
+   "ckpt_every": 100,
+   "log_every": 25,
+   "tokens_total": 1228800,
+   "curve_steps": [
+    25,
+    50,
+    100,
+    150,
+    200,
+    250,
+    300
+   ],
+   "early_step": 100,
+   "label": "FAST_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE \u2014 300 steps x 4,096 = 1,228,800 tokens (0.17 tok/param, far below any capability budget); plumbing/learnability smoke only, NOT semantic evidence about cross-episode consolidation, replay or schema."
+  },
+  "mid": {
+   "steps": 4883,
+   "warmup": 300,
+   "ckpt_every": 250,
+   "log_every": 50,
+   "tokens_total": 20000768,
+   "curve_steps": [
+    25,
+    50,
+    100,
+    250,
+    500,
+    1000,
+    2000,
+    3000,
+    4000,
+    4883
+   ],
+   "early_step": 1000,
+   "label": "EXPLORATORY_MID_NOT_PREREGISTERED \u2014 4,883 steps x 4,096 = 20,000,768 tokens, isolated snapshot, single seed 20261224; directional probe only, NOT pre-registered evidence."
+  }
+ },
+ "primary_endpoint": {
+  "primary_arm": "e5-cross-consistent",
+  "holm_m": 2,
+  "comparisons": [
+   [
+    "e5-cross-consistent",
+    "e5-cross-inconsistent",
+    "slow_only_prior"
+   ],
+   [
+    "e5-cross-consistent",
+    "e5-cross-inconsistent",
+    "slow_only_prior_early"
+   ]
+  ],
+  "schema_control": "e5-cross-inconsistent",
+  "floors": {
+   "informative_floor_pp": 25.0,
+   "chance_pp": 12.5
+  }
+ },
+ "retention_family": {
+  "holm_m": 2,
+  "primary_arm": "e5-cross-consistent",
+  "comparisons": [
+   [
+    "e5-cross-consistent",
+    "e5-replay-off",
+    "shortlag_retention"
+   ],
+   [
+    "e5-cross-consistent",
+    "e5-replay-off",
+    "slow_only_prior"
+   ]
+  ],
+  "non_inferiority_margin_pp": -2.0,
+  "shortlag_blocks": {
+   "fast": [
+    23,
+    48,
+    98,
+    148,
+    198,
+    248,
+    298
+   ],
+   "mid": [
+    23,
+    48,
+    98,
+    248,
+    498,
+    998,
+    1998,
+    2998,
+    3998,
+    4881
+   ]
+  }
+ },
+ "retention_blocks": [
+  0,
+  4,
+  9,
+  19,
+  23,
+  48,
+  49,
+  98,
+  99,
+  148,
+  149,
+  198,
+  199,
+  248,
+  249,
+  298,
+  299,
+  399,
+  498,
+  499,
+  998,
+  999,
+  1998,
+  1999,
+  2998,
+  2999,
+  3998,
+  3999,
+  4881,
+  4882
+ ],
+ "priorities": {
+  "uniform": "weights all 1",
+  "consistency": "w_i = 0.05 + max(0, cos(f_i @ S, v_i)) with S the policy's post-downscale store (prior to replay)",
+  "surprise": "w_i = 0.05 + write_novelty_i",
+  "utility": "w_i = 0.05 + ||f_i||_2 / max_j ||f_j||_2 over buffer",
+  "recency": "w_i = 0.05 + (rank_i / max(1, n-1)) where rank_i is the serial rank in the buffer (oldest 0 .. newest 1)",
+  "oldnew": "two disjoint pools: R/2 uniform entries from blocks >= current-1 (current + previous block), R/2 uniform entries from older blocks (block <= current-2); separate Gumbel streams",
+  "matched_deranged": "same selected entries as uniform; value codes cyclically deranged among the selected set (equal budget, wrong content)"
+ },
+ "constants": {
+  "schema_perm": [
+   2,
+   0,
+   1,
+   5,
+   3,
+   6,
+   4,
+   7
+  ],
+  "ep_decay": 0.8824969025845955,
+  "sleep_decay": 0.9,
+  "r_replay": 16,
+  "replay_eta": 0.0625,
+  "buf_cap": 256,
+  "block_episodes": 8,
+  "assim_episodes": 128,
+  "early_step": {
+   "fast": 100,
+   "mid": 1000
+  }
+ },
+ "policies": [
+  "off",
+  "consistency",
+  "uniform",
+  "surprise",
+  "utility",
+  "recency",
+  "oldnew",
+  "consistency_nodecay",
+  "uniform_nodecay",
+  "matched_deranged"
+ ],
+ "schema_spec": {
+  "schema_block_tag": 777,
+  "schema_rule": "block-scoped schema: all 8 episodes of training block b (block = 8 consecutive episodes = one training step) share the bijection block_mapping(b) = default_rng([TRAIN_SEED, 777, b]).permutation(8) (key-symbol index -> value-symbol index); fresh per block (8! = 40,320 bijections; ~3 birthday collisions per 512 blocks); every episode contains all 8 keys exactly once (keys permuted per episode) and every value symbol exactly once",
+  "example_block_maps": [
+   [
+    2,
+    0,
+    1,
+    5,
+    3,
+    6,
+    4,
+    7
+   ],
+   [
+    3,
+    6,
+    7,
+    2,
+    0,
+    4,
+    1,
+    5
+   ],
+   [
+    2,
+    5,
+    7,
+    6,
+    1,
+    4,
+    0,
+    3
+   ],
+   [
+    4,
+    3,
+    5,
+    7,
+    2,
+    0,
+    6,
+    1
+   ]
+  ],
+  "inconsistent_rule": "fresh uniform random bijection per episode (rng permutation of the 8 value symbols); identical rng draw order as consistent so keys, write order, query order, cue types and noise symbols are matched per episode index",
+  "episode_layout": "identical E3/E3c 512-token associative recall (chunk 0 writes, chunk 1 cues, 241-token gap)",
+  "probe_rule": "schema_probe at checkpoint/eval uses the mapping of the most recent completed training block (block = step - 1; same mapping for every arm at a given step -> paired rows); violation_probe = inconsistent dev generator",
+  "matched_pair": true,
+  "revision": "protocol v2 (pre-registered before any v2 run): v1 fast pilot used one fixed schema across the whole stream and the backbone memorized it (schema_probe fast_only 100%, violation_probe true 12.5%); v2 scopes the schema to blocks"
+ },
+ "sleep_spec": {
+  "block_episodes": 8,
+  "block_tokens": 4096,
+  "sleep_every_blocks": 1,
+  "ep_decay": 0.8824969026,
+  "ep_decay_rule": "exp(-512/4096.0) per episode capture (E3c tau_slow, continuous time)",
+  "sleep_decay": 0.9,
+  "replay_entries_per_sleep": 16,
+  "replay_eta": 0.0625,
+  "buffer_capacity": 256,
+  "policies": [
+   "off",
+   "consistency",
+   "uniform",
+   "surprise",
+   "utility",
+   "recency",
+   "oldnew",
+   "consistency_nodecay",
+   "uniform_nodecay",
+   "matched_deranged"
+  ],
+  "policy_downscale": {
+   "off": false,
+   "consistency": true,
+   "uniform": true,
+   "surprise": true,
+   "utility": true,
+   "recency": true,
+   "oldnew": true,
+   "consistency_nodecay": false,
+   "uniform_nodecay": false,
+   "matched_deranged": true
+  },
+  "policy_replay": {
+   "off": false,
+   "consistency": true,
+   "uniform": true,
+   "surprise": true,
+   "utility": true,
+   "recency": true,
+   "oldnew": true,
+   "consistency_nodecay": true,
+   "uniform_nodecay": true,
+   "matched_deranged": true
+  },
+  "priority_formulas": {
+   "uniform": "weights all 1",
+   "consistency": "w_i = 0.05 + max(0, cos(f_i @ S, v_i)) with S the policy's post-downscale store (prior to replay)",
+   "surprise": "w_i = 0.05 + write_novelty_i",
+   "utility": "w_i = 0.05 + ||f_i||_2 / max_j ||f_j||_2 over buffer",
+   "recency": "w_i = 0.05 + (rank_i / max(1, n-1)) where rank_i is the serial rank in the buffer (oldest 0 .. newest 1)",
+   "oldnew": "two disjoint pools: R/2 uniform entries from blocks >= current-1 (current + previous block), R/2 uniform entries from older blocks (block <= current-2); separate Gumbel streams",
+   "matched_deranged": "same selected entries as uniform; value codes cyclically deranged among the selected set (equal budget, wrong content)"
+  },
+  "selection_rule": "deterministic Gumbel-top-k: score_i = log(w_i) + Gumbel(0,1) from numpy default_rng([SEED, 700+policy_offset, step]); pick top min(R,n) by descending score; ties broken by ascending serial",
+  "sleep_order": "commit episode captures -> homeostatic downscale -> priority scores -> replay add",
+  "matched_deranged": "uniform selection with cyclically shifted value codes (equal budget)",
+  "no_grad_into_fast": true
+ },
+ "capture_spec": {
+  "cascade": "identical E3c E4 tag/capture cascade in the rank-16 slow basis (R=16, dv=64)",
+  "tau_e": 4.0,
+  "window": 256.0,
+  "tau_slow": 4096.0,
+  "ind_kappa": 4.0,
+  "ind_theta": 0.25,
+  "eta_e": 1.0,
+  "eta_capture": 1.0,
+  "slow_read_amp": 1.0,
+  "boundary_pos": 256,
+  "capture_signal": "S_t = 1 at the write->read boundary of every episode (all 8 writes in-window)",
+  "tag_rule": "write event: f = k @ W1 (rank-16); e <- e*exp(-dt/tau_e) + eta_e*(f outer v); g_ind = e*sigmoid(kappa*(|e|-theta)); tau <- tau*exp(-dt/W) + g_ind",
+  "capture_transfer": "tau_now = tau * exp(-(boundary - t_t)/W); persistent store S <- 0.882497 * S + eta_capture * tau_now per episode in sequential stream order within the batch; NOT reset per episode",
+  "slow_readout": "r_slow = gate.detach() * normalize((q.detach() @ W1) @ w2) * 1.0; out = F.linear(r_fast, W_out) + F.linear(r_slow, W_out.detach())",
+  "inner_replay_used": false,
+  "note": "E5 keeps E3c's isolated readout and E4 capture cascade and changes ONLY the slow store lifespan (persistent), the episode stream (schema-consistent vs inconsistent bijective mappings) and adds sleep replay/homeostasis at block boundaries (plus a within-simulator 10-policy sweep)."
+ },
+ "efficiency": {
+  "engram_added_params": 280106,
+  "engram_total_params": 7066922,
+  "new_params_vs_e3": 0,
+  "new_params_vs_e3c": 0,
+  "new_params_vs_e3d": 0,
+  "all_variants_same_params": true,
+  "dense_parent_added_params": 787984,
+  "e3c_engram_added_flops_per_token": 31982,
+  "replay_flops_per_token_by_arm": {
+   "e5-cross-consistent": 148,
+   "e5-replay-uniform": 8,
+   "e5-replay-off": 8,
+   "e5-cross-inconsistent": 148
+  },
+  "engram_flops_per_token_amortized_by_arm": {
+   "e5-cross-consistent": 32130,
+   "e5-replay-uniform": 31990,
+   "e5-replay-off": 31990,
+   "e5-cross-inconsistent": 32130
+  },
+  "base_plain_flops_per_token": 13764096,
+  "engram_total_flops_per_token_by_arm": {
+   "e5-cross-consistent": 13796226,
+   "e5-replay-uniform": 13796086,
+   "e5-replay-off": 13796086,
+   "e5-cross-inconsistent": 13796226
+  },
+  "dense_parent_total_flops_per_token": 16254464,
+  "dense_parent_plastic_flops_per_token": 2490368,
+  "engram_added_flops_ratio_vs_dense_plastic": {
+   "e5-cross-consistent": 0.0129,
+   "e5-replay-uniform": 0.0128,
+   "e5-replay-off": 0.0128,
+   "e5-cross-inconsistent": 0.0129
+  },
+  "engram_fast_bank_state_floats_capacity": 2560,
+  "engram_fast_bank_state_floats_active_8slots": 640,
+  "engram_slow_store_floats": 1024,
+  "engram_sweep_simulator_stores_floats": 10240,
+  "engram_replay_buffer_floats": 22272,
+  "engram_total_persistent_state_floats_arm": 23296,
+  "engram_fixed_basis_floats": 8192,
+  "dense_parent_fast_state_floats": 32768,
+  "note": "analytic matmul counts (2 x MACs) amortized over the 512-token episode; E5 = E3c engram FLOPs/token (32,000) + sleep replay adds (R=16 outers / 4,096 tok = 8 FLOPs/token) + consistency-policy scoring over the 256-entry buffer (140 FLOPs/token for the consistency policy only); the 9 non-active sweep simulator stores are diagnostics (10,240 floats) and are not needed by a single arm; Python loop / sampling overhead is not in FLOPs (measured wall-clock reported)."
+ },
+ "audit": {
+  "e3_parent_sha256": {
+   "plastic_8k_2l_e3.py": "8b9b8994c8ca6fba909fe8cd2d4c4549541c83e16405795b2f679c3d103d0bea",
+   "configs/plastic_8k_2l_e3.json": "1bf3184caa65c3bae901848d6d733f1ffcd8b5a3d7be14bea29c9eb4fd01571b",
+   "engram_replay_consolidation_protocol.md": "478a330446ecedf9d7b7439f1f89f6fbbe6b622eba03245b51b79204f725f562"
+  },
+  "e3b_parent_sha256": {
+   "plastic_8k_2l_e3b.py": "a8b5cec06436fd070ac43174d3b32dd2d3a75a55ff4cba7a71d36c2890156774",
+   "configs/plastic_8k_2l_e3b.json": "dc15e2f9188cf46151a4ef78b97d32cb639390e13b88cc1e379fdc12cd5f6c51",
+   "plastic_8k_2l_e3b_protocol.md": "2eece52cf3f48bf574816dbaf6154bb686ebc467654cd2461b0f069158ac9884"
+  },
+  "e3c_parent_sha256": {
+   "plastic_8k_2l_e3c.py": "145decf0443e76c4e303adcdb1d0d362f6b1218fed643ea0bb1247adcf06a5cb",
+   "configs/plastic_8k_2l_e3c.json": "f93bc27b832cde7d7f352bb6e6583cd1bf29dec1f154cfefbf1c94ee64a9b806",
+   "plastic_8k_2l_e3c_protocol.md": "b515f01ff7986225d52f7c19f623836a9878d7b8105e687c6017dbe8fd4acbe6"
+  },
+  "e3d_parent_sha256": {
+   "plastic_8k_2l_e3d.py": "1c393d9188b4820e7a8ebbacb61275d096af8788a01375767dcfa1842ac052ee",
+   "configs/plastic_8k_2l_e3d.json": "4a46499e41816ac749994d08da4f801d6e28ea32e5168dfd214a502113e0c4ba",
+   "plastic_8k_2l_e3d_protocol.md": "cfe42fa83408779ff26bd83bb0fef3e19c403709ea076c4c276480428d7c523b"
+  },
+  "e3_ref_eval_sha256": {
+   "fast/2l-p0": "09733966ed55fefe74843bb8843b94e42697529642d4cc0a8da8eddbb2e5d547",
+   "fast/2l-p1": "275b752a48829e80a1fb116bbd8664ae60360314a7125e48223e293b1ee46553",
+   "fast/e3-engram-matched": "e7f0dba29005f593e7b299bbd516ef82349bef847371dba083d7cccd6e8c3a10",
+   "fast/e3-engram-replay": "6214954f326396e5ebf592906741f3b73fe794277986321f3934a2f701c90fa6",
+   "mid/2l-p0": "fd7e03361e7e78a13e79c251026d952e65359ae9ea26091ba02647a3da8eacfa",
+   "mid/2l-p1": "c0d5989ddea7c23ef9ecdc2996186fbe5b2ce33566419a4865d8349c3fdad106",
+   "mid/e3-engram-matched": "42bac7e34d67ec7b2ed59073c139bbdacf126b6acd30928ed2cdca9cd4bb45d7",
+   "mid/e3-engram-replay": "4ae0ee8bb3d5d78ce09fc8391bd0fb23d0eceed454b8f7be08a690c3419f9882"
+  },
+  "e3b_ref_eval_sha256": {
+   "fast/e3b-replay-detach": "ebabd24002fed9d22c7ba66c1f1cad53d7068fb7ad53486e2a057c968d2d1554",
+   "fast/e3b-replay-frozen-fast": "07ed2f781e31dddde623faf1137349182c4de0e0e521535746b12f284f98eac4",
+   "fast/e3b-replay-signal": "6e923d029bbae526151754233b0fa66c00423d6554933531fd8988540b023d02",
+   "mid/e3b-replay-detach": "6a42ee4a3c96b10992a651c2bf9942b2afac13126e0f32a4d939aeb2499e10a0",
+   "mid/e3b-replay-frozen-fast": "bce817f8daa1865ed4cadf912558856776c04e551577e714516b643649a9be7d",
+   "mid/e3b-replay-signal": "06279e4c1407cb6bf97be830a3b36bd57c0193e41f6c500048a80900bee5882d"
+  },
+  "e3c_ref_eval_sha256": {
+   "fast/e3c-capture-slow": "12bc5cffce17140792649470a1afa9a2a2be54cc741a6a38d0555b7f946790b1",
+   "fast/e3c-capture-learned": "8132047ad90a7e18f601aeecc4fb21304578c1e58f8228c944638e50cd474274",
+   "fast/e3c-capture-off": "dfe2cc504a34570925b9cbb2688485366d6a8a7c2106ef16f90e9c9b80d3b209",
+   "mid/e3c-capture-slow": "136ef26b56c8f17df776e713a4a7205e987e8ffc04e8fbf46b14be91c457160b",
+   "mid/e3c-capture-learned": "22740bf70d75ce1b1a4c240a9f465583cef1129087a5f741a8defeb5dfee1985",
+   "mid/e3c-capture-off": "b34093773d7d31086663c2fe30ffc4fe41bc536602958adf9e26bb2fadfdfe7c"
+  }
+ }
+}
