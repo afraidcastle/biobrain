@@ -1,0 +1,79 @@
+{
+ "schema": "plastic_8k_2l_e2c_config_v1",
+ "card": "t_7da4e6d9",
+ "parent_card_2l": "t_247094ac",
+ "e2_card": "t_dfc29030",
+ "e2b_card": "t_f70a94e0",
+ "protocol": "plastic_8k_2l_e2c_protocol.md",
+ "module": "plastic_8k_2l_e2c.py",
+ "question": "Does the E2 synthetic winner bio key geometry (sparse high-d d_k=512/256, k-WTA=16) beat the matched parent 2L/8k bio arm (d_k=64, k-WTA=32) and a parameter-matched plain control INSIDE the 2L/8k plastic network on a learnable memory-required associative recall/completion taskbed (write chunk + >256-token filler gap + cue chunk)?",
+ "taskbed": {
+  "ep_len": 512, "ep_chunks": 2, "ctx": 256, "episodes_per_step": 8,
+  "tokens_per_step": 4096, "n_pairs": 8, "lk": 2, "lv": 2, "q_per_ep": 8,
+  "key_symbols": 8, "value_symbols": 16,
+  "key_ids": [6000, 6007], "value_ids": [6100, 6115], "fill_id": 6200,
+  "write_mark": 6300, "cue_mark": 6301, "ask_mark": 6302, "mask_partial": 6303,
+  "sentinel": 6304,
+  "write_mark_pos": 0, "write_start": 1, "write_end": 32, "cue_start": 344, "cue_end": 391,
+  "q_len": 6, "filler_gap_tokens": 311, "gap_distance": 313,
+  "loss_local": [91, 92, 97, 98, 103, 104, 109, 110, 115, 116, 121, 122, 127, 128, 133, 134],
+  "cue_train_probs": [0.7, 0.15, 0.15], "cue_modes": ["true", "partial", "noisy"],
+  "dev_conditions": ["true", "partial", "noisy", "shuffled_memory", "wrong_value"],
+  "dev_episodes": 512, "train_seed": 20261224, "dev_seed": 20261225,
+  "chance_top1": 0.0625, "chance_full_pattern_exact": 0.00390625,
+  "supervised_tokens_per_step": 128
+ },
+ "arms": {
+  "2l-p0": {"status": "REUSED_PARENT_DEF", "layout": "plain", "kind": "none", "d_ff": 1536, "params": 6786816, "added": 0},
+  "2l-p0-wide": {"status": "REUSED_PARENT_DEF", "layout": "plain", "kind": "none", "d_ff": 3841, "params": 10327296, "added": 0, "param_matched_to": "2l-p1-e2-d512k16 (-16 params, 0.0002%)"},
+  "2l-p1": {"status": "REUSED_PARENT_DEF", "layout": "fill", "kind": "bio", "d_ff": 1536, "dk": 64, "kwta": 32, "k_over_d": 0.5, "params": 7574800, "added": 787984},
+  "2l-p1-e2-d256k16": {"status": "NEW_E2C_ARM", "layout": "fill", "kind": "bio", "d_ff": 1536, "dk": 256, "kwta": 16, "k_over_d": 0.0625, "params": 8754448, "added": 1967632},
+  "2l-p1-e2-d512k16": {"status": "NEW_E2C_ARM", "layout": "fill", "kind": "bio", "d_ff": 1536, "dk": 512, "kwta": 16, "k_over_d": 0.03125, "params": 10327312, "added": 3540496}
+ },
+ "codes_learned_end_to_end": true,
+ "budgets": {
+  "fast": {"steps": 300, "tokens_per_step": 4096, "tokens_total": 1228800, "warmup": 30, "log_every": 25, "ckpt_every": 100, "pre_registered": true, "label": "FAST_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE", "arms": ["2l-p0", "2l-p0-wide", "2l-p1", "2l-p1-e2-d256k16", "2l-p1-e2-d512k16"]},
+  "mid": {"steps": 4883, "tokens_per_step": 4096, "tokens_total": 20000768, "warmup": 300, "log_every": 50, "ckpt_every": 250, "pre_registered": false, "exploratory": true, "isolated_snapshot": true, "label": "EXPLORATORY_MID_NOT_PREREGISTERED", "arms": ["2l-p1", "2l-p0-wide", "2l-p1-e2-d512k16"], "optional_arms": ["2l-p1-e2-d256k16"], "chunk_seconds": 150}
+ },
+ "training": {
+  "loss": "mean CE over 128 supervised answer tokens per step (8 episodes x 8 queries x 2 value tokens); no text NTP",
+  "optimizer": "AdamW lr 5e-4 -> 5e-5 cosine, warmup, betas (0.9, 0.95), wd 0.1, grad clip 1.0, bf16 autocast CUDA, fp32 plastic math",
+  "seed": 20261224, "from_scratch": true, "same_data_order_all_arms": true,
+  "text_data_used": false, "frozen_ruler_used": false
+ },
+ "primary_endpoint": {
+  "family": "dev true-cue associative recall (4096 queries / 512 episodes)",
+  "metrics": ["full_pattern_exact (primary)", "top1_first_token (co-primary)"],
+  "holm_m": 2,
+  "comparisons": [["2l-p1-e2-d512k16", "2l-p1"], ["2l-p1-e2-d512k16", "2l-p0-wide"]],
+  "cleared": "diff>0 AND 512-episode cluster bootstrap 95% CI excludes 0 AND query paired bootstrap 95% CI excludes 0 AND exact two-sided McNemar Holm p<.05, for BOTH full-pattern exact and top-1",
+  "no_harm_note": "no text NTP in the mix -> frozen-ruler no-harm not applicable (frozen suites untouched, not opened)"
+ },
+ "fast_learnability_gate": {
+  "crit_i": "dev true full-pattern exact >= 2.0% OR top-1 >= 15.0% OR final logged train answer CE (mean last two logged steps) <= 2.20 nats",
+  "crit_ii": "dev true top-1 or full-pattern exceeds shuffled_memory on the same arm by >0 with exact McNemar p<.05",
+  "if_pass": "run exploratory mid for primary arms",
+  "if_fail": "stop at fast, verdict TASK_NOT_LEARNED_AT_FAST"
+ },
+ "controls": {
+  "shuffled_memory": "same dev true episodes; write-phase values cyclically deranged among 8 pairs (pair i stores value of pair (i+1) mod 8); cues/gold unchanged",
+  "wrong_value": "same true forward pass; predictions scored against cyclically permuted query gold",
+  "plugs_bio_arms": ["stateoff", "gateoff", "gate1", "randomwrite"],
+  "attention_only_probe": "chunk 1 has zero value tokens; cue-key lookup and chunk-1 order-2 Markov at chance; mapping fresh random per episode",
+  "learned_key_geometry": "post-top-k L2 key codes at write value-token positions (primary) and key-token positions; pairwise cosine / support cosine vs random-feature floor and pigeonhole support floor N=8"
+ },
+ "decision_rule": {
+  "SPARSE_KEY_GEOMETRY_SUPPORTED_IN_MODEL_CANDIDATE_FOR_E3": "both primary comparisons cleared (both metrics), controls healthy, no regression",
+  "HARM_REGRESSION": "d512/d256 significantly below 2l-p1 on primary endpoint",
+  "CODE_GEOMETRY_NO_GAIN_IN_MODEL": "task learned and no primary gain cleared (attribute params/geometry/delivery)",
+  "TASK_NOT_LEARNED_AT_MID": "no arm meets learnability thresholds (optimization/taskbed issue, not evidence against E2)",
+  "TASK_NOT_LEARNED_AT_FAST": "fast learnability gate failed -> no mid run"
+ },
+ "isolated_outputs": {
+  "artifacts": "runs/plastic_8k_2l_e2c/",
+  "mid_snapshot": "runs/plastic_8k_2l_e2c/exploratory_mid_snapshot/",
+  "results": ["plastic_8k_2l_e2c_results_fast.{json,md}", "plastic_8k_2l_e2c_results_mid.{json,md}"],
+  "parents_and_frozen_untouched": ["plastic_8k.py", "plastic_8k_2l.py", "plastic_8k_2l_e2.py", "pattern_separation_completion.py", "runs/plastic_8k_2l/**", "runs/plastic_8k_2l_e2/**", "general_semantics_8k_dev_tasks.jsonl"]
+ },
+ "constraints": {"local_only": true, "no_rent": true, "no_push": true, "no_subagents": true, "frozen_suites_untouched": true, "no_full_budget": true, "no_website_or_docs_edits": true, "chunk_seconds": 150, "cool_seconds": "20-30"}
+}
