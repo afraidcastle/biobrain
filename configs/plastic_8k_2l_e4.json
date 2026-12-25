@@ -1,0 +1,158 @@
+{
+ "schema": "plastic_8k_2l_e4_config_v1",
+ "card": "t_9ed5e777",
+ "parent_card_e3": "t_ae000ebd",
+ "parent_card_2l": "t_247094ac",
+ "protocol": "tag_capture_cascade_protocol.md",
+ "module": "plastic_8k_2l_e4.py",
+ "question": "Does a genuine three-variable synaptic cascade — fast eligibility trace e -> intermediate synaptic tag tau (decays over a capture window W) -> capture-gated slow weight W_slow (written ONLY when a utility/novelty capture event arrives inside the tag window) — improve long-gap retention/recall beyond a no-capture tag-only control and a matched-capacity single-timescale control?",
+ "taskbed": {
+  "ep_len": 768, "ep_chunks": 3, "ctx": 256, "episodes_per_step": 8,
+  "tokens_per_step": 6144, "n_pairs": 8, "pair_len": 2, "q_per_ep": 8, "q_len": 3,
+  "key_symbols": 8, "value_symbols": 8,
+  "key_ids": [6400, 6407], "value_ids": [6500, 6507], "fill_id": 6600,
+  "study_mark": 6700, "cue_mark": 6701, "cap_mark": 6702, "mask_partial": 6703,
+  "sent": 6704,
+  "study_mark_pos": 0,
+  "block_a_start": 1, "block_a_end": 16, "cap_a_pos": 25,
+  "block_b_start": 65, "block_b_end": 80, "cap_b_pos": 89,
+  "probe_start": 512, "probe_end": 535,
+  "short_gap_probe_start": 256, "short_gap_probe_end": 279,
+  "gap_study_a_to_probe": 497, "gap_study_b_to_probe": 433,
+  "gap_cap_a_to_probe": 488, "gap_cap_b_to_probe": 424,
+  "loss_global": [513, 516, 519, 522, 525, 528, 531, 534],
+  "loss_local": [1, 4, 7, 10, 13, 16, 19, 22],
+  "cue_train_probs": [0.7, 0.15, 0.15], "cue_modes": ["true", "noisy_key", "mask_key"],
+  "dev_conditions": ["true", "no_capture", "shuffled_memory", "random_write", "no_write", "noisy_key", "mask_key", "short_gap", "wrong_value", "cap_A", "cap_B"],
+  "plug_conditions": ["tag_off", "slow_off", "gateoff"],
+  "dev_episodes": 512, "train_seed": 20261224, "dev_seed": 20261225,
+  "split_tags": {"train": 101, "dev": 201},
+  "chance_top1": 0.125, "supervised_tokens_per_step": 64,
+  "structure": "chunk 0 study: block A pos 1..16 (8 key->value pairs, 8 key symbols, 8 value symbols, fresh random mapping), CAP_A slot pos 25, conflicting block B pos 65..80 (SAME 8 keys in SAME order, values vB_i != vA_i), CAP_B slot pos 89; chunk 1 pos 256..511 filler; chunk 2 probe pos 512..535: 8 queries [CUE_MARK, key, SENT], gold = captured block value at key position (supervised next-token); 0 value tokens in chunks 1-2; chunk-local attention (ctx 256, positions restart per chunk) cannot reach chunk 0 from chunks 1-2",
+  "capture_timing": "capture='A' -> CAP_MARK at pos 25 (block A tag lags 9..23 tokens at capture, within window W=24; block B written after capture, its tags never captured); capture='B' -> CAP_MARK at pos 89 (block B lags 9..23 in window; block A lags 73..87 => <=5% tag amplitude at capture); capture=None (control) -> no CAP_MARK, gold = would-be captured block (A if idx even else B); dev true alternates by idx parity (256 cap_A + 256 cap_B)",
+  "lag_curve": [2, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192],
+  "lag_episodes": 256
+ },
+ "cascade": {
+  "geometry": "E2/E3 sparse high-d codes: d_k 512, k-WTA 16 (support fraction 0.03125), d_v 64; key code = LN(384) -> Linear(384->512) -> softplus -> top-k(16) -> L2; value code = LN(384) -> Linear(384->64) -> L2",
+  "variables": {
+   "e": "fast eligibility trace (d_k x d_v): at a write position (value token preceded by key token) e <- exp(-dt/tau_e) e + eta_e * q_{t-1} (x) v_t; tau_e 4 tokens; NEVER read out; drives tag induction only",
+   "tau": "intermediate synaptic tag (d_k x d_v): induced from eligibility via saturating soft-threshold g_ind(e) = e * sigmoid(kappa (|e| - theta)), kappa 4.0 theta 0.25; decays exp(-dt/W) with capture window W=24 tokens; READ OUT; can never write W_slow",
+   "W_slow": "slow consolidated weight (d_k x d_v): updated ONLY at a capture event; W <- exp(-dt/tau_slow) W + eta_capture * S_t * tau(t); S_t = 1[ids_t == CAP_MARK] utility/reward burst (1.0); capture consumes the tag (tau <- 0); tau_slow 4096 tokens; READ OUT"
+  },
+  "capture_window_tokens": 24.0,
+  "window": 24.0,
+  "tau_e": 4.0, "tau_slow": 4096.0,
+  "ind_kappa": 4.0, "ind_theta": 0.25,
+  "eta_e": 1.0, "eta_capture": 1.0,
+  "capture_signal": "S_t = 1[ids_t == CAP_MARK] (task-level utility/reward burst, 1.0)",
+  "tag_consume": "capture consumes the tag: tau <- 0 after transfer at a capture event",
+  "readout": "at key-token positions: r_tag = q^T tau(t), r_slow = q^T W_slow(t), gate = sigmoid(MLP([log1p|r_tag|, log1p|r_slow|, cos(r_tag, r_slow)])) (3->8->1), r = gate * read_scale * (r_tag + r_slow), injected through w_out (64->384) before ln_f; fp32 side-path math; differentiable state carried across chunks (BPTT)",
+  "single_timescale_control": "ONE state matrix W1 (3*d_k x d_v = 98,304 floats, matched to e+tau+W total): W1 <- exp(-dt/tau_1) W1 + q_s (x) v_t at every write with q_s = [q, q P1^T, q P2^T] (two fixed random orthogonal projections, buffers 2*512*512 floats, 0 trainable params); single decay tau_1 = 512 tokens (amended from 128 after the fast training pass and before any eval/mid: at tau_1=128 the long-gap readout decays to ~2% and the arm cannot train, CE stuck at ln 8; tau_1=512 keeps memory across the 497-token gap while remaining one timescale); no tag, no capture event; same encoders/gate/readout/read_scale; readout q_s^T W1",
+  "tag_only_control": "identical layer/params/state tensors; capture transfer ablated (no W update, no tag reset) -> W stays exactly zero",
+  "gate_hidden": 8, "read_scale_init": 1.0,
+  "single_tau": 512.0, "single_mult": 3,
+  "dk": 512, "kwta": 16, "dv": 64,
+  "ablation_plugs": ["tag_off (zero r_tag in readout)", "slow_off (zero r_slow in readout)", "gateoff (zero gate; side-path contributes exactly 0)", "W_<n> capture-window override at eval", "tau_<n> single-timescale override at eval"],
+  "window_sweep_plugs": [8, 12, 16, 32, 48, 96],
+  "tau1_sweep_plugs": [16, 32, 64, 256, 512, 4096]
+ },
+ "arms": {
+  "2l-p0": {"status": "REUSED_PARENT_DEF", "layout": "plain", "kind": "none", "d_ff": 1536, "params": 6786816, "added": 0, "mode": null},
+  "2l-p1": {"status": "REUSED_PARENT_DEF", "layout": "fill", "kind": "bio", "d_ff": 1536, "dk": 64, "kwta": 32, "params": 7574800, "added": 787984, "mode": null},
+  "e4-cascade": {"status": "NEW_E4_ARM", "layout": "cascade", "kind": "cascade", "d_ff": 1536, "dk": 512, "kwta": 16, "dv": 64, "mode": "cascade", "params": 7034154, "added": 247338},
+  "e4-tag-only": {"status": "NEW_E4_ARM", "layout": "cascade", "kind": "cascade", "d_ff": 1536, "dk": 512, "kwta": 16, "dv": 64, "mode": "tag_only", "params": 7034154, "added": 247338},
+  "e4-single": {"status": "NEW_E4_ARM", "layout": "cascade", "kind": "cascade", "d_ff": 1536, "dk": 512, "kwta": 16, "dv": 64, "mode": "single", "params": 7034154, "added": 247338}
+ },
+ "what_differs_between_arms": {
+  "params": "identical trainable params across e4-cascade / e4-tag-only / e4-single (added 247,338 each; fixed orthogonal single projections are buffers); reused 2l-p0/2l-p1 unchanged parent definitions",
+  "state_floats_per_episode": {"e4-cascade": 98304, "e4-tag-only": 98304, "e4-single": 98304},
+  "state_variables": {"e4-cascade": "e (32,768) + tau (32,768) + W_slow (32,768) floats", "e4-tag-only": "e + tau + W allocated, W stays exactly zero (65,536 active floats)", "e4-single": "W1 (98,304 floats) only; no e, no tau", "2l-p0": "none", "2l-p1": "dense parent fast weights 32,768 floats"},
+  "state_budget_matching": "e4-single matched to total state floats of e4-cascade (3*dk*dv = 98,304) via 3x key width (fixed orthogonal random projections); e4-tag-only identical allocation with capture ablated"
+ },
+ "efficiency_claim_pre_registered": {
+  "claim": "the cascade side-path is cheaper than the dense parent fast-weight layer on added parameters (247,338 vs 787,984) and added FLOPs/token (31,189 vs 2,490,368) and comparable to E3 engram added FLOPs/token (32,712); the honest state cost is 3x dense parent (98,304 vs 32,768 floats = 393,216 vs 131,072 bytes fp32; E3 engram active state is 1,664 floats = 6,656 bytes) because three variables exist by construction; measured wall-clock / step time / VRAM and whether tag bookkeeping cancels gains are reported explicitly",
+  "cascade_added_params": 247338,
+  "cascade_added_flops_per_token_amortized": 31189,
+  "single_added_flops_per_token_amortized": 84949,
+  "cascade_state_floats_per_episode": 98304,
+  "single_state_floats_per_episode": 98304,
+  "cascade_state_bytes_fp32_per_episode": 393216,
+  "single_fixed_projection_buffers_floats": 524288,
+  "e3_engram_added_params": 280106,
+  "e3_engram_added_flops_per_token": 32712,
+  "e3_engram_state_floats_active": 1664,
+  "e3_engram_state_bytes_fp32_active": 6656,
+  "dense_parent_added_params": 787984,
+  "dense_parent_plastic_flops_per_token": 2490368,
+  "dense_parent_fast_state_floats": 32768,
+  "dense_parent_state_bytes_fp32": 131072,
+  "active_event_positions_per_episode": 41,
+  "active_position_fraction": 0.05339,
+  "key_support_fraction": 0.03125
+ },
+ "codes_learned_end_to_end": true,
+ "budgets": {
+  "fast": {"steps": 300, "tokens_per_step": 6144, "tokens_total": 1843200, "warmup": 30, "log_every": 25, "ckpt_every": 100, "pre_registered": true, "label": "FAST_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE", "arms": ["2l-p0", "2l-p1", "e4-cascade", "e4-tag-only", "e4-single"]},
+  "mid": {"steps": 3255, "tokens_per_step": 6144, "tokens_total": 19998720, "warmup": 300, "log_every": 50, "ckpt_every": 250, "pre_registered": false, "exploratory": true, "isolated_snapshot": true, "label": "EXPLORATORY_MID_NOT_PREREGISTERED", "arms": ["2l-p0", "2l-p1", "e4-cascade", "e4-tag-only", "e4-single"], "chunk_seconds": 150}
+ },
+ "training": {
+  "loss": "mean CE over 64 supervised answer tokens per step (8 episodes x 8 queries x 1 value token); no text NTP",
+  "optimizer": "AdamW lr 5e-4 -> 5e-5 cosine after linear warmup, betas (0.9, 0.95), weight_decay 0.1, grad clip 1.0, bf16 autocast on CUDA, fp32 cascade math",
+  "seed": 20261224, "from_scratch": true, "same_data_order_all_arms": true,
+  "text_data_used": false, "frozen_ruler_used": false
+ },
+ "primary_endpoint": {
+  "metric": "held-out dev capture-gated long-gap top-1 recall (4,096 queries / 512 episodes on true; cap_A / cap_B derived subsets 2,048 queries / 256 episodes each; single value token, chance 12.5%)",
+  "holm_m": 4,
+  "comparisons": [
+   ["e4-cascade", "e4-tag-only", "true"],
+   ["e4-cascade", "e4-single", "true"],
+   ["e4-cascade", "e4-single", "cap_A"],
+   ["e4-cascade", "2l-p0", "true"]
+  ],
+  "cleared": "diff>0 AND paired episode-cluster bootstrap 95% CI excludes 0 AND query paired bootstrap 95% CI excludes 0 AND exact two-sided McNemar Holm-adjusted p<.05 (Holm m=4); informative gain additionally requires the winner's accuracy >= 2x chance (25%)",
+  "retention_guard": "cascade true > shuffled_memory (McNemar p<.05); no_write <= 25%; mask_key <= 25%; no_capture <= 25%; cap_A >= 25% AND cap_B >= 25% (capture-gated both timings, not recency-only); noisy_key reported",
+  "no_harm_note": "no text NTP in the mix -> frozen-ruler no-harm not applicable (frozen suites untouched, not opened)"
+ },
+ "fast_learnability_gate": {
+  "crit_i": "dev true top-1 >= 40% OR final logged train answer CE (mean last two logged steps) <= 1.60 nats (ln 8 = 2.079 baseline)",
+  "crit_ii": "dev true top-1 exceeds shuffled_memory on the same arm by >0 with exact McNemar p<.05",
+  "crit_iii": "dev no_write top-1 <= 25% (selectivity; no hallucinated memory)",
+  "crit_iv_sanity": "plain no-state reference 2l-p0 true top-1 <= 20% (task requires memory)",
+  "extra_report": "cap_A and cap_B top-1 per side-path arm; min(cap_A, cap_B) >= 25% flags capture-gated both-block recall (mechanism check, reported separately)",
+  "if_pass": "run exploratory mid for all 5 arms in isolated snapshot",
+  "if_fail": "stop at fast, verdict TASK_NOT_LEARNED_AT_FAST; do not call it evidence against tag-and-capture"
+ },
+ "controls": {
+  "tag_only": "e4-tag-only: same tag and slow-weight capacity, capture transfer ablated -> verifies tag alone does not create persistent memory at long gap",
+  "single_timescale_matched": "e4-single: single state variable with matched total state floats (98,304) and identical params, one decay tau_1=512 (amended from 128 pre-eval); tau sweep 16..4096 at eval",
+  "no_capture": "dev condition: CAP_MARK removed, gold unchanged -> cascade should fall to chance (capture event required)",
+  "shuffled_memory": "captured block's written values cyclically deranged among the 8 pairs; cues/gold unchanged",
+  "random_write": "captured block's written values re-drawn uniformly; cues/gold unchanged",
+  "no_write": "both study blocks removed (no writes/tags); capture marker stays",
+  "wrong_value": "same true forward pass scored against cyclically permuted query gold",
+  "noisy_key": "cue key replaced by another key symbol (retrieves another pair's value)",
+  "mask_key": "cue key replaced by MASK_PARTIAL (not a key token -> no query code)",
+  "short_gap": "probe moved to chunk 1 (pos 256..279, still cross-chunk) -> retention short-gap vs long-gap contrast",
+  "capture_window_sensitivity": "eval-time W override sweep {8,12,16,32,48,96} on cascade true/cap_A/cap_B (default train W=24) + in-task capture-lag retention curve lag=2..192 (diag)",
+  "single_timescale_sensitivity": "eval-time tau_1 override sweep {16,32,64,256,512,4096} on single true/cap_A/cap_B",
+  "plugs": ["tag_off (zero r_tag)", "slow_off (zero r_slow)", "gateoff (zero gate)"],
+  "no_state_probe": "chunk 1 all filler; chunk 2 has zero value tokens; mapping/captured block fresh random per episode; cue lookup, chunk-2 order-2 Markov and marginal predictors at chance"
+ },
+ "decision_rule": {
+  "TAG_CAPTURE_CASCADE_SUPPORTED": "all 4 primary comparisons cleared as informative gains + retention guard healthy",
+  "TAG_CAPTURE_CASCADE_PARTIAL": "at least one primary comparison cleared as informative gain, no significant loss, retention guard healthy",
+  "NO_CASCADE_GAIN_CLEARED": "task learned at mid, no primary comparison cleared as informative gain, no significant loss",
+  "HARM_REGRESSION": "significant loss on a primary comparison (loss direction, CI excludes 0, Holm p<.05, above floor)",
+  "TASK_NOT_LEARNED_AT_FAST": "fast learnability gate failed -> no mid run",
+  "TASK_NOT_LEARNED_AT_MID": "no side-path arm meets learnability thresholds at mid (optimization/taskbed issue, not evidence against tag-and-capture)"
+ },
+ "isolated_outputs": {
+  "artifacts": "runs/plastic_8k_2l_e4/",
+  "mid_snapshot": "runs/plastic_8k_2l_e4/exploratory_mid_snapshot/",
+  "results": ["plastic_8k_2l_e4_results_fast.{json,md}", "plastic_8k_2l_e4_results_mid.{json,md}"],
+  "parents_and_frozen_untouched": ["plastic_8k.py", "plastic_8k_2l.py", "plastic_8k_2l_e2.py", "plastic_8k_2l_e2c.py", "plastic_8k_2l_e3.py", "runs/plastic_8k_2l_e3/**", "runs/plastic_8k_2l_e2/**", "runs/plastic_8k_2l_e2c/**", "general_semantics_8k_dev_tasks.jsonl"]
+ },
+ "constraints": {"local_only": true, "no_rent": true, "no_push": true, "no_subagents": true, "frozen_suites_untouched": true, "no_full_budget": true, "no_website_or_docs_edits": true, "chunk_seconds": 150, "cool_seconds": "20-30"}
+}
