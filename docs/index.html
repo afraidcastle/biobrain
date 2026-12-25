@@ -38,7 +38,7 @@
 
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
-      <p class="meta-line">last updated 2026-12-24 · independent research · windows laptop · 4 GB gpu</p>
+      <p class="meta-line">last updated 2026-12-25 · independent research · windows laptop · 4 GB gpu</p>
       <div class="hero-grid">
         <div>
           <h1 id="hero-title">A small cortex<br><span>with a long memory.</span></h1>
@@ -58,9 +58,10 @@
             <div><dt>10× memory</dt><dd>318,680 raw eps · 160,864 surprise-50 · 34.5 MB</dd></div>
             <div><dt>verbatim</dt><dd>SpanStore 598/600 midblock · 320/320 long</dd></div>
             <div><dt>reading</dt><dd>LoRA + note .742 in-dist / .783 unseen paraphrase</dd></div>
-            <div><dt>honest null</dt><dd>corrected 10× cloze = base 158/280, p=1.0</dd></div>
+            <div><dt>honest null</dt><dd>full 6L/8k 280M p1−p0 +0.43 pp, CI [−0.86, +1.72]; all arms 11–12/232; BPB 2.09 vs 1.39 objective confound</dd></div>
             <div><dt>working memory</dt><dd>buffer + reward/neuromod wired: .717/.750 top-1 vs .217/.25 truncated (60 tasks); learned state still missing</dd></div>
             <div><dt>oracle test</dt><dd><b>94.5–95.7%</b> <span>supplied-span copy, 0% wrong-book / none; delivery &amp; selectivity are the bottleneck (E1, exploratory 20M)</span></dd></div>
+            <div><dt>E4 capture</dt><dd><b>99.98%</b> <span>tag-and-capture true vs 12.16% tag-only / 49.66% matched single-timescale (synthetic mid)</span></dd></div>
             <div><dt>gate probe</dt><dd>Δ(true−wrong_book) ≤0.0013; learned gates stay a near-constant bias</dd></div>
           </dl>
           <p class="stamp">hand-written html · no trackers · no build step</p>
@@ -229,6 +230,11 @@
 
       <div class="log-list">
         <article class="log-entry">
+          <div class="log-meta"><span class="date">2026-12-25</span><span class="tag">blog · engram · capture · full 6L null</span></div>
+          <h3>New blog post: engrams, capture windows, and a 280M-token null</h3>
+          <p>Four mechanism studies and the full 6-layer 8k pilot. E2 synthetic: current k-WTA64 sits on the overlap floor (cos 0.496) and completes 0% full patterns vs sparse <code>d=512,k=16</code> at 0.039 / 41.2%; in-model ports stayed floor/not-learnable (E2 parked). E3 sparse engram bank delivers <b>85.5%</b> vs ~12% parents for 2.8× fewer added params and 76× fewer added FLOPs/token, with real slow consolidation (30.0% vs matched 12.6%) — but replay gradients damage fast keys (true 85.5% vs matched 100%, HARM_REGRESSION); E3b detach restores 100% delivery and loses consolidation (12.5%). E4 tag-and-capture cascade: <b>99.98%</b> true (cap_A 100%, cap_B 99.95%) vs tag-only 12.16% and matched single-timescale 49.66%, all Holm p≈0. And the full 280M 6L/8k plastic pilot is <b>NULL</b>: recall_far 11–12/232 for p0/p0b/p1/p2 (p1−p0 +0.43 pp, CI [−0.86, +1.72]), with a BPB 2.09 vs 1.39 episode-loss confound now queued for repair. <a href="./blog-2026-12-25-engrams-capture-and-a-280m-null.html">Read the blog post →</a></p>
+        </article>
+        <article class="log-entry">
           <div class="log-meta"><span class="date">2026-12-24</span><span class="tag">blog · oracle ceiling · neuroscience</span></div>
           <h3>New blog post: the oracle test — the backbone can use memory; delivery is the problem</h3>
           <p>Three new bundles, a 2-layer minimal-cortex harness, and an uncomfortable gate diagnosis: the learned gates stayed at η≈0.16–0.37 with Δ(true−wrong_book) ≤0.0013 per head (29-book CIs include 0), and a 5×/10× gate-LR rerun with explicit cos/L2 features plus wrong-book/shuffled negatives stayed at chance (gate BCE 0.62–0.67 vs ln 2 0.693). A 17-source neuroscience review pointed away from single-pass fast weights toward complementary systems, pattern separation/completion, synaptic tag-and-capture, and replay. Then E1 supplied the target span directly: at the exploratory 20M-token mid budget, all three 2L arms copy it at <b>94.5–95.7%</b> (p0 330/348, p1 333/348, p1-replace 329/348), with <b>0/348</b> on wrong-book and no-oracle and only single-token shuffled copy. The backbone can use memory; <b>delivery and selectivity are the bottleneck</b>. Next: E2 pattern-separation/completion testbed, then an E3 two-system replay loop. <a href="./blog-2026-12-24-oracle-memory-neuroscience.html">Read the blog post →</a></p>
@@ -389,7 +395,7 @@
         </div>
       </div>
       <div class="foot-bottom">
-        <span>BioBrain research notebook · last updated 2026-12-24</span>
+        <span>BioBrain research notebook · last updated 2026-12-25</span>
         <span>hand-written static page · no trackers · no build step</span>
       </div>
     </footer>

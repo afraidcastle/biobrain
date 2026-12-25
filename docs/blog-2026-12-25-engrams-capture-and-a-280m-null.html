@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioBrain blog — engrams, capture windows, and a 280M-token null</title>
+  <meta name="description" content="BioBrain research note (2026-12-25): E2 separation/completion, E3 sparse engram delivery vs replay consolidation, E3b detach/freeze trade-off, E4 tag-and-capture 99.98%, and the full 280M-token 6L/8k plastic core pilot — NULL, plus the objective confound behind it.">
+  <meta name="theme-color" content="#f3eddd">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3eddd'/%3E%3Crect x='3' y='3' width='26' height='26' fill='none' stroke='%231c1913' stroke-width='2'/%3E%3Ctext x='7' y='23' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%239e2b25'%3Eb%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap mast-row">
+      <div class="mast-brand">
+        <a class="site-name" href="./index.html">biobrain</a>
+        <span class="site-note">notes toward a smaller mind</span>
+      </div>
+      <nav class="topnav" aria-label="Sections">
+        <a href="./index.html#thesis">thesis</a>
+        <a href="./index.html#architecture">architecture</a>
+        <a href="./index.html#results">results</a>
+        <a href="./index.html#log">log</a>
+        <a href="./blogs.html" aria-current="page">blog</a>
+        <a href="./index.html#limits">limits</a>
+        <a href="./index.html#roadmap">roadmap</a>
+      </nav>
+      <div class="mast-tools">
+        <button class="tiny-btn" id="themeBtn" type="button" aria-label="Toggle paper/ink theme">[dark]</button>
+        <a class="tiny-link" href="https://github.com/afraidcastle/biobrain" target="_blank" rel="noopener">github ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <article class="section blog-post" style="border-top:0; padding-top:34px;">
+      <div class="section-head">
+        <span class="kicker">blog / 2026-12-25 / engrams, capture &amp; a full-scale null</span>
+        <h2>Engrams, capture windows,<br>and a 280M-token null</h2>
+      </div>
+
+      <nav class="blog-pager" id="blogPagerTop" aria-label="Blog paging"><a class="pager-all" href="./blogs.html">all blogs</a></nav>
+
+      <div class="post-meta">
+        <span>2026-12-25</span>
+        <span>·</span>
+        <span>E2 · E3 · E3b · E4</span>
+        <span>·</span>
+        <span>6L/8k full pilot</span>
+        <span>·</span>
+        <span>rented 4090 · destroyed after run</span>
+      </div>
+
+      <p class="prose post-lede">The last note ended with the oracle test: the 2L/8k backbone can
+      use a supplied memory span at <b>94.5–95.7%</b>, so delivery/selectivity became the named
+      bottleneck. Since then we ran four mechanism studies and finished the full 280M-token 6-layer
+      plastic pilot on a rented RTX 4090. The short version: two mechanism wins that are real but
+      synthetic, one clean causal trade-off, and an honest full-scale <b>NULL</b> whose language
+      baseline was confounded by our own loss weighting.</p>
+
+      <div class="stat-strip" aria-label="Key numbers">
+        <div class="stat">
+          <b>99.98%</b>
+          <span>E4 tag-and-capture cascade true top-1 at mid, vs <b>12.16%</b> tag-only and <b>49.66%</b> matched single-timescale.</span>
+        </div>
+        <div class="stat">
+          <b>100% → 12.5%</b>
+          <span>E3b detach restores fast delivery to 100% and returns <code>slow_only</code> to the 12.5% chance floor: replay coupling did both.</span>
+        </div>
+        <div class="stat">
+          <b>+0.43 pp</b>
+          <span>full 280M p1 − p0 on <code>recall_far</code>, CI [−0.86, +1.72], Holm p=1 — a NULL; all arms 11–12/232.</span>
+        </div>
+      </div>
+
+      <div class="callout">
+        <b>Short version.</b> Sparse high-d codes separate where k-WTA64 sits at the overlap floor;
+        a sparse content-addressed engram bank delivers for <b>2.8× fewer added params and 76× fewer
+        added FLOPs/token</b> than the dense fast-weight parent, but naive gradient replay that
+        consolidates it also degrades its fast keys; detaching restores delivery and loses
+        consolidation. A separate three-variable tag-and-capture cascade works dramatically on a
+        conflicting-block task. At 280M tokens the full 6-layer plastic pilot is null — but its BPB is
+        <b>2.09 vs the earlier 8k model's 1.388</b>, so the first thing to fix is the episode-loss
+        weighting, not to declare memory dead.
+      </div>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">E2 · pattern separation / completion</span>
+        <h2>The code geometry was sitting on the overlap floor</h2>
+      </div>
+
+      <p class="prose">The synthetic testbed stores overlapping patterns at controlled ρ, masks/noises
+      a cue, and asks for full-pattern completion. Current bio <code>k-WTA(32/64)</code> keys at ρ=0
+      (distinct contexts) have mean pairwise cosine <b>0.496</b> against a pigeonhole bound of 0.484 —
+      essentially the worst-case overlap — rising to 0.653 at ρ=0.4. Sparse high-d codes separate:
+      <code>d=256,k=16</code> gives 0.070 → 0.229, <code>d=512,k=16</code> gives <b>0.039 → 0.169</b>.
+      At the pre-registered operating point (ρ=0.4, 25% cue mask, N=32), full-pattern completion is
+      <b>0/160 = 0.0%</b> for current k-WTA64, <b>11.2%</b> for d256/k16, <b>41.2%</b> for d512/k16
+      (generic Delta 18.1%; random-code control 0%); K=3 cleanup helps only sparse512 (+13.1 pp).
+      All separation/completion contrasts clear Holm p ≤ 8e-6.</p>
+
+      <p class="prose">The in-model ports were not testable yet. The fast oracle port was the wrong
+      task (the supplied span is in-context; plastic geometry isn’t needed). The 2L/8k natural-language
+      port at 20M tokens stayed at the <code>recall_far</code> floor: d512/k16 <b>0/232</b>, parent
+      <code>2l-p1</code> 0/232, parameter-matched plain control 2/232. A synthetic in-model associative
+      bridge (E2c) was then tried: all arms stayed at chance — <code>CE ≈ 2.777 = ln 16</code>, full 0.41%,
+      top-1 5.86% — at fast and (partially, stopped early for heat) at mid. Task/optimization floor,
+      not a refutation of the geometry. E2 is <b>parked</b> pending an easier learnable task.</p>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">E3 · sparse engram bank + replay</span>
+        <h2>Cheap delivery works; gradient replay consolidates and sabotages</h2>
+      </div>
+
+      <p class="prose">E3 built a sparse content-addressed engram bank — 32 slots, <code>d_k=512,
+      k=16</code> keys, <code>d_v=64</code>, novelty allocation, content-feature gate, K=3 cleanup — on
+      the same learnability-gated synthetic recall task (8 key→value pairs, 241-token cross-boundary
+      gap, chance 12.5%). At the exploratory 20M-token mid:</p>
+
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th>E3 mid (20M tok)</th><th>true</th><th>wrong value</th><th>shuffled</th><th>no write</th><th>slow_only</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>e3-engram-replay</td><td><b>85.52%</b></td><td>14.43%</td><td>15.36%</td><td>11.99%</td><td><b>30.00%</b></td></tr>
+            <tr><td>e3-engram-matched (extra-token control)</td><td><b>100.00%</b></td><td>12.08%</td><td>13.16%</td><td>12.62%</td><td>12.60%</td></tr>
+            <tr><td>2l-p0 / 2l-p1 parents</td><td>12.33 / 12.08%</td><td>~12%</td><td>~12%</td><td>~12%</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="prose">Delivery is real and content-selective (+73 pp over plain/dense parents), and
+      there is a real slow-consolidation signal: <code>slow_only</code> (fast buffer off) is <b>30.00%</b>
+      vs matched-extra-token <b>12.60%</b> (+17.4 pp, CI [16.0, 18.8], above the 25% floor). The
+      efficiency case is strong: added params <b>280K vs 788K</b> (2.8× fewer), added FLOPs/token
+      <b>32.7K vs 2.49M</b> (76× fewer), peak VRAM <b>321 vs 632 MiB</b>, train 233 s vs 275 s. But the primary
+      true-delivery comparison against the matched control is a <b><code>HARM_REGRESSION</code></b>: 85.52% vs
+      100.00% = −14.48 pp. Slow replay gradients are degrading the sparse fast-key separation.</p>
+
+      <p class="prose">E3b tested the obvious fix — detach the slow readout from the query/gate
+      (<code>e3b-replay-detach</code>), freeze more (<code>e3b-replay-frozen-fast</code>), or add a separation loss
+      (<code>e3b-replay-signal</code>). All three restore true delivery to <b>100.00%</b> (vs E3 85.52%, +14.48 pp,
+      Holm p≈0) and restore key separation (write-key pairwise cosine 0.120 / 0.143 / 0.000003 vs E3
+      0.576). <b>But the consolidation gain disappears</b>: <code>slow_only</code> is 12.52% / 12.89% (matched 12.60,
+      not significant) / 14.89% (cleared but below the 25% floor). Reading:
+      <b><code>HARM_REMOVED_CONSOLIDATION_LOST</code></b>. The replay coupling was doing both jobs. A follow-up,
+      <b>E3c</b>, is queued: replace gradient replay with E4-style capture/event-driven writes into an
+      isolated slow learner so delivery stays ~100% and consolidation can be tested on its own.</p>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">E4 · tag-and-capture cascade</span>
+        <h2>A real three-variable synaptic cascade</h2>
+      </div>
+
+      <p class="prose">E4 is the cleanest mechanism win so far. The taskbed writes block A (8 key→value
+      pairs), a capture mark A, a conflicting block B with the same keys and new values, a capture mark
+      B, filler, then probes after a 424–497 token gap (chunks of 256; chance 12.5%). The mechanism is a
+      genuine cascade: fast eligibility trace <code>e</code> (τ=4 tokens, never read out) → intermediate
+      tag <code>τ</code> with a <b>capture window W=24 tokens</b> → slow weight <code>W_slow</code> written
+      <b>only when a capture event arrives</b>, which also consumes the tag.</p>
+
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th>E4 mid (20M tok)</th><th>true</th><th>cap_A</th><th>cap_B</th><th>no_capture</th><th>shuffled</th><th>no_write</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>e4-cascade</td><td><b>99.98%</b></td><td><b>100.00%</b></td><td><b>99.95%</b></td><td>12.60%</td><td>12.62%</td><td>12.60%</td></tr>
+            <tr><td>e4-tag-only</td><td>12.16%</td><td>11.47%</td><td>12.84%</td><td>12.16%</td><td>12.16%</td><td>12.16%</td></tr>
+            <tr><td>e4-single (matched single timescale)</td><td>49.66%</td><td>8.74%</td><td>90.58%</td><td>49.66%</td><td>6.54%</td><td>12.60%</td></tr>
+            <tr><td>2l-p0 / 2l-p1 parents</td><td>12.16%</td><td>11.47%</td><td>12.84%</td><td>12.16%</td><td>12.16%</td><td>12.16%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="plain-list" style="max-width:800px;margin-bottom:18px;">
+        <li>Cascade vs tag-only: <b>+87.8 pp</b> (Holm p≈0). Tag alone does not persist.</li>
+        <li>Cascade vs matched single-timescale: <b>+50.3 pp</b> true and <b>+91.3 pp</b> on cap_A; the
+        single-timescale control is recency-biased (8.7% on capped-A vs 90.6% on B).</li>
+        <li>Capture-lag curve: ~100% through lag 32, 99.3% at 48, 86.2% at 64, 29.6% at 96, 16.1% at 128,
+        12.6% at 192 — the tag window is doing what it says.</li>
+        <li>All controls at chance: no_capture 12.6%, shuffled 12.6%, random_write 12.8%, no_write 12.6%,
+        noisy 12.1%, mask 13.7%.</li>
+      </ul>
+
+      <p class="prose">Costs, honestly: added params 247K (vs 788K dense), analytic added FLOPs/token
+      31.2K (vs 2.49M), VRAM 376 vs 807 MiB — but state is 98,304 floats (<b>3× dense / 59× E3 active</b>)
+      and wall-clock is ~2.4× slower than the dense parent because of tag bookkeeping. And the capture
+      signal is still task-supplied (<code>CAP_MARK</code>); testing a learned surprise/novelty capture signal is
+      the next thing before claiming generality.</p>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">6L/8k full pilot · 280M tokens on a rented 4090</span>
+        <h2>A null — and the confound hiding behind it</h2>
+      </div>
+
+      <p class="prose">We finished the four full 6-layer 8k arms (13.87M / 14.64M / 14.66M / 14.66M
+      params, 68,359 steps × 4,096 tokens = 280M tokens each). <code>p1</code> resumed from its preserved local
+      checkpoint on a rented RTX 4090; <code>p2</code> trained from scratch; all four were evaluated on the frozen
+      8k dev ruler.</p>
+
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th>6L/8k · 280M tokens</th><th>cloze_open</th><th>cloze_mc</th><th>recall_far</th><th>recall_near</th><th>lm_block BPB</th><th>val NLL</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>p0 plain</td><td>1/174</td><td>79/174 (45.4%)</td><td>11/232 (4.7%)</td><td>3/87</td><td>2.0993</td><td>5.2888</td></tr>
+            <tr><td>p0b param-matched</td><td>1/174</td><td>85/174 (48.9%)</td><td>12/232 (5.2%)</td><td>4/87</td><td>2.0926</td><td>5.2789</td></tr>
+            <tr><td>p1 bio plastic</td><td>0/174</td><td>84/174 (48.3%)</td><td>12/232 (5.2%)</td><td>3/87</td><td>2.0914</td><td>5.1322</td></tr>
+            <tr><td>p2 generic fast-weight</td><td>1/174</td><td>88/174 (50.6%)</td><td>12/232 (5.2%)</td><td>7/87</td><td>2.0784</td><td>5.0696</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="prose">Verdict: <b>NULL</b>. p1 vs p0 on <code>recall_far</code> is +0.43 pp, CI [−0.86, +1.72],
+      Holm p=1; neither p2 nor p0b clears either; val NLL and BPB improved a bit in the plastic/generic
+      arms, but all four arms sit at the same 11–12/232 floor. The plugs also don’t help recall and
+      turning state off slightly improves BPB — carried state is not yet carrying language memory.</p>
+
+      <div class="callout blue">
+        <b>The confound we have to fix first.</b> The baseline BPB here is <b>2.09</b>, while the
+        earlier 8k 13.87M <code>rental_8k</code> model reached <b>1.388</b>. Why? In this pilot a step
+        has 8 NTP windows (2,048 tokens) plus 2 episodes (2,048 tokens), so NTP sees ~140M tokens; and
+        the loss is <code>CE_ntp</code> (mean over 2,048 tokens) + <code>1.0·CE_episodes</code> (mean
+        over ≤6 scored tokens per step). The episode gradient is therefore weighted orders of magnitude
+        harder per token than NTP. Until we ablate NTP-only and episode-loss weight (λ), a language null
+        cannot distinguish “memory mechanism fails” from “the objective crushed language learning”.
+        A dedicated <b>6L/8k objective-repair</b> card is queued.
+      </div>
+
+      <p class="prose">Ops note, in the interest of honesty: the first rented 4090 had flaky SSH/network
+      (its own logs showed “Network is unreachable”; it was destroyed and the checkpoint upload was
+      resumed in verified chunks), and the replacement instance finished p1, p2 and E3b’s mid for about
+      a dollar of compute before being destroyed. No rental is running now.</p>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">what&rsquo;s next</span>
+        <h2>Separate the systems; fix the objective; lose the hand cue</h2>
+      </div>
+
+      <ol class="plain-list" style="max-width:800px;margin-bottom:18px;">
+        <li><b>E3c — capture-gated engram consolidation</b> (queued): fast engram delivery stays ~100%;
+        slow consolidation is written only by capture/event-driven transfer into an isolated slow
+        learner, with no replay gradient flowing into fast engram keys/readout. Co-primary: keep fast
+        true delivery and beat matched 12.60% on <code>slow_only</code> (≥25% floor).</li>
+        <li><b>6L/8k objective repair</b> (queued): NTP-only control and episode-loss-weight sweep
+        (λ 0, 0.01, 0.1 vs parent 1.0), plus episode-learning diagnostics. Adopt whichever objective
+        restores language health (BPB toward ~1.4–1.5) without killing episode learning.</li>
+        <li><b>E4 with a learned capture signal</b>: replace the task-supplied capture marker with
+        surprise/novelty or prediction error; test whether capture still selects the right block.</li>
+        <li><b>Then</b> — only after 1–3 — integrate the fast engram/capture system into the 6L/8k
+        language model from step 0 with the corrected objective and matched controls, full 280M, and
+        the frozen 8k ruler; then consider 16k/33.7M.</li>
+      </ol>
+
+      <div class="callout">
+        <b>What we know now that we didn’t a week ago:</b> the backbone can use a supplied memory span;
+        scalar learned gates don’t become selective; k-WTA64 keys sit on the overlap floor while sparse
+        high-d keys separate and complete; a sparse engram bank delivers far more cheaply than dense
+        fast weights; gradient replay consolidates but damages the fast store, while detaching restores
+        the store and loses consolidation; a tag-and-capture cascade solves conflicting-block long-gap
+        recall where a single timescale fails; and the full 6L/8k plastic pilot is null on a confounded
+        objective that we now know how to repair.
+      </div>
+
+      <p class="fineprint">Sources: <a href="https://github.com/afraidcastle/biobrain">afraidcastle/biobrain</a> —
+      commits <code>6244b73</code> (E2), <code>9b083bd</code> (E2b), <code>d66b848</code> (E2c), <code>1fa89f1</code> (E3),
+      <code>4c30ba2</code>/<code>dcad941</code> (E3b), <code>63efa46</code> (E4), plus the 6L/8k core pilot results
+      (<code>plastic_8k_results.md</code>, archived under <code>_archive/remote_plastic_8k_20261225/</code>);
+      files <code>pattern_separation_completion_results.md</code>, <code>plastic_8k_2l_e3_results_mid.md</code>,
+      <code>plastic_8k_2l_e3b_results_mid.md</code>, <code>plastic_8k_2l_e4_results_mid.md</code>. All mechanism runs are
+      single-seed synthetic 2L/8k tasks, mid budgets exploratory and not pre-registered; the 6L full pilot is single-seed
+      280M; frozen 16k v1/v2 suites were never opened for this work. Full detail: <a href="https://github.com/afraidcastle/biobrain/blob/main/README.md">README.md</a>.</p>
+
+      <nav class="blog-pager" id="blogPagerBottom" aria-label="Blog paging"><a class="pager-all" href="./blogs.html">all blogs</a></nav>
+      <p class="prose" style="margin-top:16px;"><a class="arrow-link" href="./index.html">← back to biobrain</a></p>
+    </article>
+
+    <footer class="site-footer">
+      <div class="foot-grid">
+        <div>
+          <a class="site-name" href="./index.html">biobrain</a>
+          <p>Independent research notes on compressed, biologically inspired memory for small transformers. Corpus: public-domain Project Gutenberg. Code and notes on GitHub; checkpoints and raw corpora stay local.</p>
+        </div>
+        <div class="foot-links">
+          <a href="https://github.com/afraidcastle/biobrain" target="_blank" rel="noopener">repository ↗</a>
+          <a href="https://github.com/afraidcastle/biobrain/blob/main/README.md" target="_blank" rel="noopener">full README ↗</a>
+          <a href="https://github.com/afraidcastle/biobrain/blob/main/runs/INDEX.md" target="_blank" rel="noopener">run index ↗</a>
+          <a href="https://github.com/afraidcastle" target="_blank" rel="noopener">@afraidcastle ↗</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>BioBrain research notebook · blog post 2026-12-25</span>
+        <span>hand-written static page · no trackers · no build step</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./blogs.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

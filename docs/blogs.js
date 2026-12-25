@@ -6,6 +6,12 @@
  */
 window.BIOBRAIN_BLOGS = [
   {
+    file: 'blog-2026-12-25-engrams-capture-and-a-280m-null.html',
+    date: '2026-12-25',
+    title: 'Engrams, capture windows, and a 280M-token null',
+    summary: 'E2 separation/completion, E3 sparse engram delivery 85.5% vs 12% parents with 2.8× fewer params and 76× fewer added FLOPs/token, E3b detach/freeze trade-off, E4 tag-and-capture 99.98% vs 49.66% single-timescale, and the full 280M 6L/8k plastic pilot: NULL with a loss-weighting confound.'
+  },
+  {
     file: 'blog-2026-12-24-oracle-memory-neuroscience.html',
     date: '2026-12-24',
     title: 'The oracle test: the backbone can use memory — delivery is the problem',
