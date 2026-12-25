@@ -1,0 +1,119 @@
+{
+ "schema": "plastic_8k_2l_e3_config_v1",
+ "card": "t_ae000ebd",
+ "parent_card_2l": "t_247094ac",
+ "e2_card": "t_dfc29030",
+ "e2b_card": "t_f70a94e0",
+ "e2c_card": "t_7da4e6d9",
+ "protocol": "engram_replay_consolidation_protocol.md",
+ "module": "plastic_8k_2l_e3.py",
+ "question": "Does a two-system engram loop — a sparse, slot-based, content-addressed fast engram buffer (d_k=512, top-k=16 sparse keys, d_v=64 values, novelty-gated slot allocation, content-feature retrieval gate, K=3 cleanup readout) plus a slow learner consolidated by utility-weighted replay of stored engrams — improve held-out associative recall over plain/dense-parent and matched-extra-token controls with lower parameter/FLOP/state cost than the dense parent fast-weight layer?",
+ "taskbed": {
+  "ep_len": 512, "ep_chunks": 2, "ctx": 256, "episodes_per_step": 8,
+  "tokens_per_step": 4096, "n_pairs": 8, "pair_len": 2, "q_per_ep": 8, "q_len": 3,
+  "key_symbols": 8, "value_symbols": 8,
+  "key_ids": [6000, 6007], "value_ids": [6100, 6107], "fill_id": 6200,
+  "write_mark": 6300, "cue_mark": 6301, "ask_mark": 6302, "mask_partial": 6303,
+  "sentinel": 6304,
+  "write_mark_pos": 0, "write_start": 1, "write_end": 16, "cue_start": 256, "cue_end": 279,
+  "filler_gap_tokens": 239, "gap_distance": 241,
+  "loss_global": [257, 260, 263, 266, 269, 272, 275, 278],
+  "loss_local": [1, 4, 7, 10, 13, 16, 19, 22],
+  "cue_train_probs": [0.7, 0.15, 0.15], "cue_modes": ["true", "noisy_key", "mask_key"],
+  "dev_conditions": ["true", "noisy_key", "mask_key", "shuffled_memory", "random_write", "no_write", "wrong_value"],
+  "plug_conditions": ["slow_only", "fast_only", "gateoff"],
+  "dev_episodes": 512, "train_seed": 20261224, "dev_seed": 20261225,
+  "split_tags": {"train": 101, "dev": 201},
+  "chance_top1": 0.125, "supervised_tokens_per_step": 64
+ },
+ "engram": {
+  "geometry": "E2 synthetic winner sparse high-d: d_k 512, k-WTA 16 (support fraction 0.03125), d_v 64",
+  "key_ids": [6000, 6007], "value_ids": [6100, 6107],
+  "write_rule": "content-triggered: write at value token t preceded by a key token t-1 (key code from tok_emb[t-1], value code from tok_emb[t])",
+  "key_code": "LN(384) -> Linear(384->512) -> softplus -> top-k(16) -> L2",
+  "value_code": "LN(384) -> Linear(384->64) -> L2",
+  "allocation": "sparse novelty rule: max cosine to occupied slots < tau_alloc 0.5 -> allocate first free slot (else lowest-utility slot); else overwrite most similar slot; N slots 32; allocation/overwrite/novelty stats recorded",
+  "utility": "novelty at write = clamp(1 - max_sim_before_write, 0.05, 1.0); priority-weighted replay",
+  "read": "query key code at key-token positions; top-2 cosine similarity + temperature softmax (temp 0.1); K=3 cleanup/pattern-completion readout steps (q <- normalize(q + W_c(r))); content-feature gate MLP on [s_max, margin, s_max*occupancy]; readout gated and injected via W_out (64->384)",
+  "cleanup_k": 3, "topk_read": 2, "temp": 0.1, "gate_hidden": 8,
+  "slow_system": "utility-weighted replay of stored engram (key,value) pairs via MSE; R=2 inner SGD steps lr=1.0 on per-episode low-rank W2 (rank 16) over fixed random basis W1 (512x16, std 0.1); consolidated state 16x64=1024 floats/episode; slow readout = gate * slow_scale * (q W1 W2)",
+  "slow_rank": 16, "replay_steps": 2, "replay_lr": 1.0, "slow_w1_std": 0.1,
+  "tau_alloc": 0.5, "tau_overwrite": 0.5, "slow_scale_init": 0.1,
+  "matched_extra_token_control": "fixed random key->value mapping (same alphabet, 8 pairs, same replay steps/shapes/compute); no content replay",
+  "d_k": 512, "kwta": 16, "d_v": 64, "n_slots": 32
+ },
+ "arms": {
+  "2l-p0": {"status": "REUSED_PARENT_DEF", "layout": "plain", "kind": "none", "d_ff": 1536, "params": 6786816, "added": 0},
+  "2l-p1": {"status": "REUSED_PARENT_DEF", "layout": "fill", "kind": "bio", "d_ff": 1536, "dk": 64, "kwta": 32, "params": 7574800, "added": 787984},
+  "e3-engram-replay": {"status": "NEW_E3_ARM", "layout": "engram", "kind": "engram", "d_ff": 1536, "dk": 512, "kwta": 16, "dv": 64, "replay_mode": "engram", "params": 7066922, "added": 280106},
+  "e3-engram-matched": {"status": "NEW_E3_ARM", "layout": "engram", "kind": "engram", "d_ff": 1536, "dk": 512, "kwta": 16, "dv": 64, "replay_mode": "random", "params": 7066922, "added": 280106}
+ },
+ "efficiency_claim_pre_registered": {
+  "claim": "equal-or-better held-out recall at lower added parameters (280,106 vs 787,984, 2.8x fewer), lower added FLOPs/token (32,712 amortized vs 2,490,368 dense parent plastic, 76x fewer), and smaller active fast/slow state (640+1,024 floats vs 32,768) than the dense parent fast-weight layer; honest reporting required if wall-clock/Python overhead cancels the gain (measured step time and peak VRAM reported)",
+  "engram_added_params": 280106, "dense_parent_added_params": 787984,
+  "engram_added_flops_per_token_amortized": 32712,
+  "dense_parent_plastic_flops_per_token": 2490368,
+  "engram_total_flops_per_token": 13796808, "dense_parent_total_flops_per_token": 16254464,
+  "active_position_fraction": 0.03125, "key_support_fraction": 0.03125,
+  "fast_bank_state_floats_active": 640, "slow_state_floats": 1024, "dense_parent_fast_state_floats": 32768
+ },
+ "codes_learned_end_to_end": true,
+ "budgets": {
+  "fast": {"steps": 300, "tokens_per_step": 4096, "tokens_total": 1228800, "warmup": 30, "log_every": 25, "ckpt_every": 100, "pre_registered": true, "label": "FAST_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE", "arms": ["2l-p0", "2l-p1", "e3-engram-replay", "e3-engram-matched"]},
+  "mid": {"steps": 4883, "tokens_per_step": 4096, "tokens_total": 20000768, "warmup": 300, "log_every": 50, "ckpt_every": 250, "pre_registered": false, "exploratory": true, "isolated_snapshot": true, "label": "EXPLORATORY_MID_NOT_PREREGISTERED", "arms": ["2l-p0", "2l-p1", "e3-engram-replay", "e3-engram-matched"], "chunk_seconds": 150}
+ },
+ "training": {
+  "loss": "mean CE over 64 supervised answer tokens per step (8 episodes x 8 queries x 1 value token); no text NTP",
+  "optimizer": "AdamW lr 5e-4 -> 5e-5 cosine, warmup, betas (0.9, 0.95), wd 0.1, grad clip 1.0, bf16 autocast CUDA, fp32 engram/plastic math",
+  "seed": 20261224, "from_scratch": true, "same_data_order_all_arms": true,
+  "text_data_used": false, "frozen_ruler_used": false
+ },
+ "primary_endpoint": {
+  "metric": "held-out dev top-1 associative recall (4,096 queries / 512 episodes, single value token, chance 12.5%)",
+  "holm_m": 4,
+  "comparisons": [
+   ["e3-engram-replay", "2l-p0", "true"],
+   ["e3-engram-replay", "2l-p1", "true"],
+   ["e3-engram-replay", "e3-engram-matched", "slow_only"],
+   ["e3-engram-replay", "e3-engram-matched", "true"]
+  ],
+  "cleared": "diff>0 AND 512-episode cluster bootstrap 95% CI excludes 0 AND query paired bootstrap 95% CI excludes 0 AND exact two-sided McNemar Holm-adjusted p<.05 (Holm m=4)",
+  "retention_guard": "no significant harm of slow path vs fast_only on true; no_write and mask_key <= 25%; true > shuffled_memory McNemar p<.05; non-target conditions reported",
+  "no_harm_note": "no text NTP in the mix -> frozen-ruler no-harm not applicable (frozen suites untouched, not opened)"
+ },
+ "fast_learnability_gate": {
+  "crit_i": "dev true top-1 >= 40% OR final logged train answer CE (mean last two logged steps) <= 1.60 nats (ln 8 = 2.079 baseline)",
+  "crit_ii": "dev true top-1 exceeds shuffled_memory on the same arm by >0 with exact McNemar p<.05",
+  "crit_iii": "dev no_write top-1 <= 25% (gate selectivity; no hallucinated memory)",
+  "crit_iv_sanity": "plain no-state reference 2l-p0 true top-1 <= 20% (task requires memory)",
+  "if_pass": "run exploratory mid for all 4 arms in isolated snapshot",
+  "if_fail": "stop at fast, verdict TASK_NOT_LEARNED_AT_FAST; do not call it evidence against engrams"
+ },
+ "controls": {
+  "shuffled_memory": "same dev true episodes, write values cyclically deranged among 8 pairs",
+  "random_write": "same dev true episodes, written values re-drawn uniformly at random",
+  "no_write": "same dev true episodes, chunk-0 write phase removed (no engram writes)",
+  "wrong_value": "same true forward pass, predictions scored against cyclically permuted query gold",
+  "noisy_key": "cue key replaced by another key symbol (retrieves another pair's value -> selectivity)",
+  "mask_key": "cue key replaced by MASK_PARTIAL (not a key token -> no query code -> chance)",
+  "plugs": ["slow_only (fast readout off, slow consolidated readout on)", "fast_only (slow readout off)", "gateoff (content gate forced 0)"],
+  "no_state_probe": "chunk 1 has zero value tokens; mapping fresh random per episode; cue lookup, chunk-1 order-2 Markov and marginal predictors at chance"
+ },
+ "decision_rule": {
+  "ENGRAM_REPLAY_CONSOLIDATION_PRIMARY_SUPPORTED": "all 4 primary comparisons cleared + retention guard healthy",
+  "ENGRAM_DELIVERY_AND_CONSOLIDATION_SUPPORTED_FAST_MATCHED_TIE": "delivery + consolidation cleared; replay vs matched-extra-token tie on fast-on true",
+  "ENGRAM_DELIVERY_SUPPORTED_REPLAY_NOT_CLEARED": "delivery cleared vs plain and dense parent; consolidation vs matched not cleared",
+  "CONSOLIDATION_ONLY_DELIVERY_NOT_CLEARED": "consolidation cleared; delivery not",
+  "NO_ENGRAM_GAIN_CLEARED": "task learned and no primary gain cleared",
+  "HARM_REGRESSION": "significant loss on a primary comparison",
+  "TASK_NOT_LEARNED_AT_FAST": "fast learnability gate failed -> no mid run",
+  "TASK_NOT_LEARNED_AT_MID": "no arm meets learnability thresholds at mid (optimization/taskbed issue, not evidence against engrams)"
+ },
+ "isolated_outputs": {
+  "artifacts": "runs/plastic_8k_2l_e3/",
+  "mid_snapshot": "runs/plastic_8k_2l_e3/exploratory_mid_snapshot/",
+  "results": ["plastic_8k_2l_e3_results_fast.{json,md}", "plastic_8k_2l_e3_results_mid.{json,md}"],
+  "parents_and_frozen_untouched": ["plastic_8k.py", "plastic_8k_2l.py", "plastic_8k_2l_e2.py", "plastic_8k_2l_e2c.py", "runs/plastic_8k_2l/**", "runs/plastic_8k_2l_e2/**", "runs/plastic_8k_2l_e2c/**", "general_semantics_8k_dev_tasks.jsonl"]
+ },
+ "constraints": {"local_only": true, "no_rent": true, "no_push": true, "no_subagents": true, "frozen_suites_untouched": true, "no_full_budget": true, "no_website_or_docs_edits": true, "chunk_seconds": 150, "cool_seconds": "20-30"}
+}
