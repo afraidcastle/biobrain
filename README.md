@@ -130,14 +130,20 @@ Copyright (C) 2026 afraidcastle and contributors. No warranty.
   explicit query-memory cos/L2 gate features, a gate-only AdamW group (5×/10× LR, warmup 0,
   wd 0), and in-batch wrong-book/shuffled negatives (gate BCE + readout InfoNCE); fast rerun
   in progress.
-- **Roadmap status (evidence-based)**: #1 Backbone v2 done at 33.7M (GELU full-MHA best
-  BPB 1.291), ctx512/60M deferred by the DO NOT SCALE decision; #2/#4 active via integrated
-  8k plastic + 2L + gate-selectivity probes; #3 LoRA bank/router prototype done, MoE-60M
-  deferred; #5 STaR/task + verifier v3 readout done, meta-MAML null. Non-parameter #3
-  measurement done, #7 compression closed, #5 efficiency engineering-only, #6 continual
-  paused, #2 data/training budget gated (T3/T4). Closed/eliminated: post-hoc frozen-cortex
-  bolt-ons, dream/neuromod/hypnagogic controllers, prototype-compression follow-ups, MoE-60M
-  pre-scale, meta-routing, synthetic early-fact showpieces. Full details below.
+- **Roadmap status (2026-12-25; evidence-based)**: #1 Backbone v2 done at 33.7M (GELU full-MHA
+  best BPB 1.291), ctx512/60M deferred by the DO NOT SCALE decision; #2/#4 active — full 6L/8k
+  280M plastic pilot NULL was an episode-loss objective confound; objective repair restored
+  BPB 2.10→1.42–1.58 and frozen 8k ruler gains (cloze_mc +20.7–27.6 pp, recall_far +3.5–5.6 pp);
+  from-scratch synthetic E3c capture-gated engram separation passes (99.93% fast / 91.21%
+  slow-only vs matched 12.60%), E4 cascade 99.98%, E5 cross-episode schema 90.58% vs 12.50%,
+  while E2d attractor, E3d signal specificity, E3b replay-detach, E5 sleep replay, E6
+  bidir/replay-capture/metaplasticity and E7 gated-state mechanism are honest negatives; E8
+  2L/8k language test (E3c recipe + λ_ep=0.01, full 140M) is the active next test, no 6L port yet;
+  #3 LoRA bank/router prototype done, MoE-60M deferred; #5 STaR/task + verifier v3 readout done,
+  meta-MAML null. Non-parameter #3 measurement done, #7 compression closed, #5 efficiency
+  engineering-only, #6 continual paused, #2 data/training budget gated (T3/T4). Closed/eliminated:
+  post-hoc frozen-cortex bolt-ons, dream/neuromod/hypnagogic controllers, prototype-compression
+  follow-ups, MoE-60M pre-scale, meta-routing, synthetic early-fact showpieces. Full details below.
 
 **Latest additions (2026-12-22):**
 - **10× memory root + SpanStore**: 318,680 raw eps / 22.32 MB, 160,864 surprise-50 / 11.44 MB, 40 docs,
@@ -540,17 +546,36 @@ Priority order:
 Not doing: fine-grained spiking, unstructured pruning, averaging independent runs, more memory compression before the
 attention-level read path, 60M training without retention and memory re-encoding.
 
-**Roadmap status (2026-12-24; evidence-based):**
+**Roadmap status (2026-12-25; evidence-based):**
 - **#1 Backbone v2 — done at 33.7M** (GELU full-MHA + RoPE + RMSNorm best: BPB 1.291 / top-1 33.89%); ctx512 and
   60M parked by the DO NOT SCALE decision (T1–T4 triggers).
-- **#2 Memory as attention module — not achieved via frozen-cortex bolt-ons (closed)**; the active route is the
-  integrated from-scratch plastic pathway (8k core + extensions built; 2L minimal-cortex and gate-selectivity probes).
-  Full 280M/140M runs have not been executed; no positive on the frozen rulers yet.
+- **#2 Memory as attention module — frozen-cortex bolt-ons closed; active route is integrated from-scratch
+  engram/capture on the 2L/8k minimal-cortex testbed → E8 language test.** Evidence this cycle: E1 oracle ceiling
+  94.5–95.7% vs 0% wrong-book/none (backbone can use supplied memory; delivery/selectivity is the bottleneck);
+  E2 synthetic sparse separation/completion win (cos 0.039 vs 0.496; completion 41.2% vs 0%), language ports at
+  floor/parked; **full 6L/8k 280M plastic pilot NULL** (p0/p0b/p1/p2 all 11–12/232 recall_far; p1−p0 +0.43 pp,
+  CI [−0.86,+1.72], Holm p=1) **but the parent objective was confounded** (`CE_ntp + 1.0·CE_ep` ≈341× per-token
+  episode weight; BPB 2.09 vs 1.39 earlier); **objective repair** (`obj-ntp-only` 1.419, `obj-ep-0.0` 1.472,
+  `obj-ep-0.01` 1.475, `obj-ep-0.1` 1.581 BPB; cloze_mc +20.7–27.6 pp, recall_far +3.5–5.6 pp, recall_near
+  +8.1–17.2 pp, episodes learned) confirms the confound and gives the repaired objective; **E3c engram capture
+  separation SUPPORTED** (boundary capture-slow true 99.93% / slow_only 91.21% vs matched 12.60%; novelty capture
+  99.68% / 93.26%; capture-off 100% / 12.43%; 0 new params, 280K added params vs 788K dense, 31,982 vs 2.49M
+  added FLOPs/token, 316 vs 632 MiB); E4 tag-and-capture cascade 99.98% vs 49.66% single-timescale / 12.16%
+  tag-only; E5 cross-episode persistent slow store + schema consistency **supported** (90.58% vs 12.50%
+  slow_only_prior; early assimilation 100% vs 33.5%), explicit sleep replay **neutral/negative**; E3d capture
+  signal specificity **negative** (PE/utility/random; boundary/novelty best); E6 bidirectional feedback,
+  capture-on-replay and metaplasticity **all negative** vs E3c boundary; E7 working-memory state
+  **capacity-not-state-mechanism** (gated = param-matched wide +0.00 pp; gateoff still 100%; state carries gap).
+  **Next: E8 2L/8k language test of E3c capture + repaired objective (λ_ep=0.01), full 140M arms on cheaper GPU;
+  no 6L/8k port until E8 reads.** No positive on the frozen v1/v2 semantics suites yet (only frozen 8k dev ruler).
 - **#3 Sparse conditional compute — LoRA expert bank/router prototype positive and wired in chat**; MoE-60M deferred
   until scaling reopens.
-- **#4 Working memory + consolidation — external buffer + KV cache done; learned in-model >256 state still unsolved.**
-  The 8k from-scratch plastic pathway is the active bet (2L fast/mid exploratory runs at floor on `recall_far`; gates
-  content-insensitive); consolidation gain is weak, sleep/guard plumbing kept.
+- **#4 Working memory + consolidation — external buffer + KV cache done; learned in-model >256 state still unsolved
+  in language.** E3c capture-gated slow readout is the first clean fast-delivery/slow-consolidation separation
+  (91.21% slow_only, zero replay gradient into fast keys); E5 shows cross-episode persistent schema consolidation
+  (90.58% vs 12.50%) without needing sleep replay; E7 finds state capacity (100% near/far vs ~12% parents) but no
+  support for the gated low-rank state rule (param-matched wide ties; gateoff still 100%). Language/6L validation
+  is the open next step (E8).
 - **#5 System-2 control — retention-safe STaR/task experts done; verifier v3 representation readout gave a first
   v1-clearing readout gain** (16/144 open, replicated untuned v2 25/432, but v2 MC regression); meta-MAML readout
   null; full propose→verify loop not wired.
@@ -561,7 +586,12 @@ attention-level read path, 60M training without retention and memory re-encoding
 - **Eliminated / do not re-open without new evidence**: post-hoc frozen-cortex memory/readout bolt-ons (verifier
   remains a diagnostic/readout, not a memory module); dream/neuromod/hypnagogic/cortisol/subject-head/
   divided-attention controllers; prototype/summary compression; MoE-60M pre-scale; meta-learned routing/plasticity;
-  synthetic early-fact/share-vocab showpieces as headline evidence.
+  synthetic early-fact/share-vocab showpieces as headline evidence; **iterative attractor completion readout
+  (E2d negative)**; **capture-signal specificity (PE/utility) as a driver over boundary/novelty (E3d)**;
+  **replay-gradient consolidation into the fast store (E3/E3b)**; **explicit sleep replay/homeostasis as a
+  retention booster (E5 neutral/negative)**; **bidirectional slow→fast feedback, capture-on-replay and
+  metaplasticity (E6 negative)**; **gated low-rank working-memory state as a mechanism (E7 capacity-not-state;
+  generic state capacity works, the gate rule does not)**.
 - **Proposed exploratory data-axis probes (not run)**: orthographic/glyph-shape token side information (render the 8k
   vocab across fonts → tiny CNN → fuse embedding; morphology/rare-token/context-use hypothesis) and a
   text-diversity mixture; both need pre-registration and 0-leakage audits.
