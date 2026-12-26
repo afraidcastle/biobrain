@@ -1,0 +1,507 @@
+{
+ "schema": "plastic_8k_2l_e8_config_v1",
+ "card_e8": "t_9baf70e6",
+ "parent_e3_card": "t_ae000ebd",
+ "parent_e3c_card": "t_c4f1e540",
+ "parent_2l_card": "t_247094ac",
+ "protocol": "plastic_8k_2l_e8_protocol.md",
+ "module": "plastic_8k_2l_e8.py",
+ "status": "PRE_REGISTERED_BEFORE_ANY_RUN",
+ "question": "2L/8k LANGUAGE test of the E3c capture-gated engram (sparse 32-slot bank, boundary capture-gated slow readout) under the repaired objective lambda_ep = 0.01, before any 6L/8k port: does e8-capture improve recall_far / lm_block BPB over e8-capture-off, plain e8-p0-obj001 and the dense plastic parent e8-p1-obj001 without hurting language?",
+ "objective": {
+  "loss_formula": "CE_ntp(8 frozen windows x 256 targets = 2,048 NTP targets) + 0.01 * CE_episodes(<= 6 scored literal gold tokens per step)",
+  "lam_ep": 0.01,
+  "ntp_windows_per_step": 8,
+  "ntp_targets_per_step": 2048,
+  "episode_stream_tokens_per_step": 2048,
+  "tokens_per_step": 4096,
+  "episode_stream": "frozen parent literal-only masked-recall plan (runs/gs8k_dev/episodes.npz)",
+  "episode_units": "CE_episodes = pooled mean CE over the scored gold tokens of the 2 episodes of the step (parent convention, plastic_8k.train_step_loss)",
+  "parent_lambda_ref": 1.0,
+  "note": "same repaired objective convention as the 6L objective repair (card t_14581379: obj-ep-0.01, lambda_ep = 0.01 restored 6L p0 BPB 2.099 -> 1.475); all 4 E8 arms use lambda_ep = 0.01; no lambda_ep = 1.0 arm is newly trained."
+ },
+ "mapping_spec": {
+  "kind": "dense language bigram-engram mapping (E3 key/value symbol classes -> full vocab)",
+  "placement": "side-path after both transformer blocks, before ln_f (exact E3/E3c placement)",
+  "key_encoder": "E3 encode_key unchanged: ln_k(emb(ids)) -> w_k -> softplus -> k-WTA 16 over d_k 512 -> L2 (token-embedding content address)",
+  "value_encoder": "E3 encode_value unchanged: ln_v(emb(ids)) -> w_v -> L2 over d_v 64",
+  "read_positions": "every token position t = 0..T-1 of every chunk",
+  "read_query": "q_t = encode_key(ids_t)",
+  "write_event": "every local position t = 1..T-1 of each 256-token chunk (255 writes per chunk, 1,020 per 1,024-token episode; no write at local pos 0, no cross-chunk wrap): stored key = encode_key(ids_{t-1}), stored value = encode_value(ids_t); exact E3 'value token preceded by key token' rule with key/value content class = the full vocabulary",
+  "write_read_order": "read strictly before write at the same position (the read at position t sees the bank after writes at positions < t; strictly causal online streaming)",
+  "bank": {
+   "n_slots": 32,
+   "dk": 512,
+   "kwta": 16,
+   "dv": 64,
+   "topk_read": 2,
+   "temp": 0.1,
+   "cleanup_k": 3,
+   "content_gate": "gate_mlp(3->8->1) sigmoid on (s_max, margin, s_max*occ_frac) x occ_has",
+   "tau_alloc": 0.5,
+   "alloc_rule": "novel key (max_sim < tau_alloc) -> first free slot; repeated key (max_sim >= tau_alloc) -> overwrite the most similar slot",
+   "overflow_branch": "novel key with no free slot -> write DROPPED (no eviction; n_dropped counted). Pre-registered dense-stream adaptation of the E3 low-utility-eviction branch, which never fired in E3's 8-write episodes; under dense streaming the E3 write-time-novelty utility would evict repeated keys, so the unexercised branch is fixed to drop.",
+   "keys_stop_gradient": "bank keys written from detached key codes (E3 rule)",
+   "values_gradient": "bank values keep the write graph (E3/E3c rule: ln_v/w_v receive gradient through fast reads; optional flags['write_detach'] detaches for audit/diagnostics)"
+  },
+  "capture": {
+   "mode": "boundary (E3c primary)",
+   "event": "first forward call after a chunk with writes = first token of the next chunk of the same 1,024-token episode (global pos 256, 512, 768; 3 captures per episode; dense writes end at local pos 255 -> boundary lag 1 token, tag decay exp(-1/256) = 0.9961)",
+   "signal": "S_t = 1 at the boundary event",
+   "cascade": "E4 rule, E3c constants unchanged: write event updates eligibility e <- e*exp(-dt/4) + (k@W1 outer v) and soft-threshold tag tau <- tau*exp(-dt/256) + g_ind, g_ind = e*sigmoid(4*(|e|-0.25)); at capture w2 <- w2*exp(-dt/4096) + 1.0*tau_now, tau <- 0",
+   "all_detached": true,
+   "replay_used": false
+  },
+  "slow_readout": "E3c unchanged: r_slow = gate.detach() * normalize((q.detach() @ W1) @ w2.detach()) * 1.0; out = w_out(r_fast) + w_out.detach()(r_slow); zero CE parameter gradient from the slow term",
+  "capture_off_control": "identical bank/cascade/readout plumbing, boundary transfer ablated (S_t = 0) -> w2 stays bitwise zero; slow readout zero"
+ },
+ "engram_spec": {
+  "dk": 512,
+  "kwta": 16,
+  "dv": 64,
+  "n_slots": 32,
+  "topk_read": 2,
+  "temp": 0.1,
+  "cleanup_k": 3,
+  "gate_hidden": 8,
+  "slow_rank": 16,
+  "replay_steps": 2,
+  "replay_lr": 1.0,
+  "slow_w1_std": 0.1,
+  "tau_alloc": 0.5,
+  "tau_overwrite": 0.5,
+  "slow_scale_init": 0.1,
+  "slow_consolidation": "capture-gated boundary transfer (E3c primary); E3 replay NOT used",
+  "slow_readout_amp": 1.0,
+  "capture": {
+   "primary": "boundary",
+   "tau_e": 4.0,
+   "window": 256.0,
+   "tau_slow": 4096.0,
+   "ind_kappa": 4.0,
+   "ind_theta": 0.25,
+   "eta_e": 1.0,
+   "eta_capture": 1.0,
+   "nov_threshold": 0.5,
+   "slow_read_amp": 1.0,
+   "boundary_positions": [
+    256,
+    512,
+    768
+   ],
+   "capture_signal": "S_t = 1 at the first token of a chunk after a chunk with writes",
+   "capture_off": "S_t = 0 everywhere -> w2 bitwise zero",
+   "tag_rule": "write event: f = k @ W1 (rank 16); e <- e*exp(-dt/4) + (f outer v); g_ind = e*sigmoid(4*(|e|-0.25)); tau <- tau*exp(-dt/256) + g_ind",
+   "capture_transfer": "w2 <- w2*exp(-dt/4096) + 1.0*S_t*tau_now; capture consumes the tag (tau <- 0); bank keys/vals/occ/util untouched; all detached"
+  }
+ },
+ "efficiency_spec": {
+  "engram_added_params": 280106,
+  "engram_total_params": 7066922,
+  "plain_total_params": 6786816,
+  "dense_parent_added_params": 787984,
+  "dense_parent_total_params": 7574800,
+  "bank_added_params_vs_dense_ratio": 0.3555,
+  "dense_added_params_over_bank_ratio": 2.8132,
+  "base_plain_flops_per_token": 13764096,
+  "dense_parent_total_flops_per_token": 16254464,
+  "dense_parent_plastic_flops_per_token": 2490368,
+  "engram_added_flops_per_token": 853151,
+  "engram_flops_breakdown_per_token": {
+   "encode_key": 393216,
+   "encode_value": 48960.0,
+   "read_cleanup": 229633,
+   "read_gate": 82,
+   "read_fast_out": 49152,
+   "read_slow": 67584,
+   "write_bank": 34935.0,
+   "capture_cascade": 29580.0,
+   "capture_transfer": 9.0
+  },
+  "engram_total_flops_per_token": 14617247,
+  "engram_added_flops_ratio_vs_plain": 0.062,
+  "engram_added_flops_ratio_vs_dense_plastic": 0.3426,
+  "fast_bank_state_floats_capacity": 2624,
+  "fast_bank_state_floats_full_keys": 18496,
+  "slow_state_floats_per_episode": 3076,
+  "fixed_basis_floats": 8192,
+  "total_state_floats_episode": 21572,
+  "dense_parent_fast_state_floats": 32768,
+  "write_positions_per_chunk": 255,
+  "read_positions_per_chunk": 256,
+  "captures_per_episode": 3,
+  "active_position_fraction_read": 1.0,
+  "active_position_fraction_write": 0.99609,
+  "key_support_fraction": 0.03125,
+  "note": "analytic matmul counts (2 x MACs/FLOPs) per token under the dense language mapping; Python sequential event-loop overhead is not in FLOPs (measured wall-clock reported in smoke/results)."
+ },
+ "arms": {
+  "e8-capture": {
+   "spec": {
+    "kind": "engram",
+    "variant": "capture_slow",
+    "capture_mode": "boundary",
+    "d_ff": 1536,
+    "base": "2l-p0",
+    "role": "PRIMARY confirmatory candidate",
+    "params": 7066922,
+    "added_params": 280106
+   },
+   "param_breakdown": {
+    "total": 7066922,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2360832,
+    "plastic": 0,
+    "engram": 280106,
+    "n_attn_layers": 2,
+    "n_plastic_layers": 0,
+    "d_ff": 1536,
+    "layout": "engram_language",
+    "dk": 512,
+    "kwta": 16,
+    "dv": 64,
+    "engram_parts": {
+     "ln_k": 768,
+     "w_k": 196608,
+     "ln_v": 768,
+     "w_v": 24576,
+     "cleanup": 32768,
+     "w_out": 24576,
+     "gate_mlp": 41,
+     "slow_scale": 1
+    },
+    "arm": "e8-capture",
+    "variant": "capture_slow",
+    "capture_mode": "boundary"
+   },
+   "flops_per_token": {
+    "total": 14617247,
+    "lm_head": 6291456,
+    "attn_proj": 2359296,
+    "attn_bilinear": 394752,
+    "mlp": 4718592,
+    "plastic_proj": 0,
+    "plastic_read": 0,
+    "plastic_state": 0,
+    "keys_eff": 128.5,
+    "T": 256,
+    "n_attn_layers": 2,
+    "n_plastic_layers": 0,
+    "engram": 853151,
+    "arm": "e8-capture"
+   }
+  },
+  "e8-capture-off": {
+   "spec": {
+    "kind": "engram",
+    "variant": "capture_off",
+    "capture_mode": "off",
+    "d_ff": 1536,
+    "base": "2l-p0",
+    "role": "CONTROL (capture-transfer ablation)",
+    "params": 7066922,
+    "added_params": 280106
+   },
+   "param_breakdown": {
+    "total": 7066922,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2360832,
+    "plastic": 0,
+    "engram": 280106,
+    "n_attn_layers": 2,
+    "n_plastic_layers": 0,
+    "d_ff": 1536,
+    "layout": "engram_language",
+    "dk": 512,
+    "kwta": 16,
+    "dv": 64,
+    "engram_parts": {
+     "ln_k": 768,
+     "w_k": 196608,
+     "ln_v": 768,
+     "w_v": 24576,
+     "cleanup": 32768,
+     "w_out": 24576,
+     "gate_mlp": 41,
+     "slow_scale": 1
+    },
+    "arm": "e8-capture-off",
+    "variant": "capture_off",
+    "capture_mode": "off"
+   },
+   "flops_per_token": {
+    "total": 14617247,
+    "lm_head": 6291456,
+    "attn_proj": 2359296,
+    "attn_bilinear": 394752,
+    "mlp": 4718592,
+    "plastic_proj": 0,
+    "plastic_read": 0,
+    "plastic_state": 0,
+    "keys_eff": 128.5,
+    "T": 256,
+    "n_attn_layers": 2,
+    "n_plastic_layers": 0,
+    "engram": 853151,
+    "arm": "e8-capture-off"
+   }
+  },
+  "e8-p0-obj001": {
+   "spec": {
+    "kind": "none",
+    "variant": null,
+    "capture_mode": null,
+    "d_ff": 1536,
+    "base": "2l-p0",
+    "role": "PLAIN language baseline (required)",
+    "params": 6786816,
+    "added_params": 0
+   },
+   "param_breakdown": {
+    "total": 6786816,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2360832,
+    "plastic": 0,
+    "n_attn_layers": 2,
+    "n_plastic_layers": 0,
+    "d_ff": 1536,
+    "layout": "plain",
+    "arm": "e8-p0-obj001",
+    "variant": null,
+    "capture_mode": null
+   },
+   "flops_per_token": {
+    "total": 13764096,
+    "lm_head": 6291456,
+    "attn_proj": 2359296,
+    "attn_bilinear": 394752,
+    "mlp": 4718592,
+    "plastic_proj": 0,
+    "plastic_read": 0,
+    "plastic_state": 0,
+    "keys_eff": 128.5,
+    "T": 256,
+    "n_attn_layers": 2,
+    "n_plastic_layers": 0,
+    "engram": 0,
+    "arm": "e8-p0-obj001"
+   }
+  },
+  "e8-p1-obj001": {
+   "spec": {
+    "kind": "bio",
+    "variant": null,
+    "capture_mode": null,
+    "d_ff": 1536,
+    "base": "2l-p1",
+    "role": "DENSE plastic parent / conservative parameter-match upper bound for the bank's +280,106 added params",
+    "params": 7574800,
+    "added_params": 787984
+   },
+   "param_breakdown": {
+    "total": 7574800,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2360832,
+    "plastic": 787984,
+    "n_attn_layers": 2,
+    "n_plastic_layers": 2,
+    "d_ff": 1536,
+    "layout": "fill",
+    "arm": "e8-p1-obj001",
+    "variant": null,
+    "capture_mode": null
+   },
+   "flops_per_token": {
+    "total": 16254464,
+    "lm_head": 6291456,
+    "attn_proj": 2359296,
+    "attn_bilinear": 394752,
+    "mlp": 4718592,
+    "plastic_proj": 1572864,
+    "plastic_read": 786432,
+    "plastic_state": 131072,
+    "keys_eff": 128.5,
+    "T": 256,
+    "n_attn_layers": 2,
+    "n_plastic_layers": 2,
+    "engram": 0,
+    "arm": "e8-p1-obj001"
+   }
+  }
+ },
+ "budgets": {
+  "fast": {
+   "steps": 300,
+   "warmup": 30,
+   "val_every": 0,
+   "ckpt_every": 300,
+   "log_every": 25,
+   "tokens_total": 1228800,
+   "budget": "fast",
+   "tokens_per_step": 4096,
+   "seed": 20261224,
+   "lam_ep": 0.01,
+   "pre_registered": true,
+   "tokens_per_param": {
+    "e8-capture": 0.174,
+    "e8-capture-off": 0.174,
+    "e8-p0-obj001": 0.181,
+    "e8-p1-obj001": 0.162
+   },
+   "evidence_label": "FAST_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE \u2014 300 steps x 4,096 = 1,228,800 tokens (0.16-0.18 tok/param, far below Chinchilla); pre-registered fast gate only; NOT semantic evidence about the capture-gated engram recipe in language."
+  },
+  "full": {
+   "steps": 34179,
+   "warmup": 500,
+   "val_every": 2000,
+   "ckpt_every": 250,
+   "log_every": 25,
+   "tokens_total": 139997184,
+   "budget": "full",
+   "tokens_per_step": 4096,
+   "seed": 20261224,
+   "lam_ep": 0.01,
+   "pre_registered": true,
+   "tokens_per_param": {
+    "e8-capture": 19.81,
+    "e8-capture-off": 19.81,
+    "e8-p0-obj001": 20.628,
+    "e8-p1-obj001": 18.482
+   },
+   "evidence_label": "SINGLE-SEED PILOT at the pre-registered ~140M-token budget (34,179 steps x 4,096 = 139,997,184 tokens; 18.5-20.6 tok/param): any positive is PILOT_POSITIVE_PENDING_REPLICATION and must replicate at seed 20261225 before any claim; honest negative accepted."
+  }
+ },
+ "endpoints": {
+  "primary_families": [
+   "recall_far span-exact top-1 (232)",
+   "lm_block BPB (29 blocks)"
+  ],
+  "recall_family": {
+   "holm_m": 4,
+   "floor": 0.05,
+   "comparisons": [
+    [
+     "e8-capture",
+     "e8-capture-off",
+     "R-A capture vs capture-off (slow-path ablation)"
+    ],
+    [
+     "e8-capture",
+     "e8-p0-obj001",
+     "R-B capture vs plain e8-p0-obj001"
+    ],
+    [
+     "e8-capture",
+     "e8-p1-obj001",
+     "R-C capture vs dense plastic parent e8-p1-obj001 (conservative param upper bound)"
+    ],
+    [
+     "e8-capture-off",
+     "e8-p0-obj001",
+     "R-D capture-off vs plain e8-p0-obj001 (fast-bank-only effect)"
+    ]
+   ]
+  },
+  "lm_family": {
+   "holm_m": 3,
+   "ni_margin_bpb": 0.02,
+   "comparisons": [
+    [
+     "e8-capture",
+     "e8-capture-off",
+     "L-A capture vs capture-off"
+    ],
+    [
+     "e8-capture",
+     "e8-p0-obj001",
+     "L-B capture vs plain e8-p0-obj001"
+    ],
+    [
+     "e8-capture",
+     "e8-p1-obj001",
+     "L-C capture vs dense plastic parent e8-p1-obj001"
+    ]
+   ]
+  },
+  "no_harm_families_vs_plain": [
+   "cloze_open",
+   "cloze_mc",
+   "recall_near"
+  ],
+  "holm_m_harm": 3,
+  "recovery_floor_bpb": 2.09935,
+  "stats": "exact two-sided McNemar; 29-book cluster bootstrap pooled 95% CI; query/task paired bootstrap 95% CI; N_BOOT=4000 seed 1234; block bootstrap 95% CI on lm_block BPB"
+ },
+ "fast_gate": {
+  "i": "all 4 arms complete 300 steps, finite loss, tail ce_ntp < first ce_ntp",
+  "ii": "e8-capture engaged: capture slow_w2_norm > 0, bank_active >= 1, read_gate in (0.05, 0.95); e8-capture-off slow_w2_norm == 0 bitwise",
+  "iii": "e8-p0-obj001 lm_block BPB <= old 2l-p0 lambda=1.0 fast ref + 0.03",
+  "iv": "audit all_ok"
+ },
+ "readings": [
+  "CAPTURE_LANGUAGE_CANDIDATE_RECIPE",
+  "CAPTURE_GAIN_VS_OFF_ONLY",
+  "BANK_ONLY_GAIN_NO_SLOW",
+  "CAPTURE_ABLATION_NULL_NEGATIVE",
+  "CAPTURE_HARM_LANGUAGE",
+  "LANGUAGE_OBJECTIVE_DID_NOT_RECOVER",
+  "CAPTURE_PARTIAL_UNCLEARED"
+ ],
+ "parent_sha256": {
+  "plastic_8k.py": "953948d33ec0c3cd2af506b88b6f46dbd8e999241f7cc9e4fcbdf42392fd7f5d",
+  "plastic_8k_2l.py": "83a9afb26cf677b41fe39b6e4615b528f1cd96097c8d6f8251d85a3c62cdba4d",
+  "plastic_8k_2l_e2.py": "f54d41bb0c0fef317dc58ae57f3416e6c29ad8f511eb77cd31dbd1406da7f87b",
+  "plastic_8k_2l_e2c.py": "f93609e60e409584b7095b12bd176783a5abb8e5d91ae5dae05a21cce8253b89",
+  "plastic_8k_2l_e3.py": "8b9b8994c8ca6fba909fe8cd2d4c4549541c83e16405795b2f679c3d103d0bea",
+  "plastic_8k_2l_e3b.py": "a8b5cec06436fd070ac43174d3b32dd2d3a75a55ff4cba7a71d36c2890156774",
+  "plastic_8k_2l_e3c.py": "145decf0443e76c4e303adcdb1d0d362f6b1218fed643ea0bb1247adcf06a5cb",
+  "plastic_8k_2l_e3d.py": "1c393d9188b4820e7a8ebbacb61275d096af8788a01375767dcfa1842ac052ee",
+  "plastic_8k_2l_e4.py": "2081558649cf78879e2cc3262b802da80353c8e381831f3d304ccd81c50f32e5",
+  "plastic_8k_2l_e5.py": "1c878442cdc5303d4252f342115ed9fa5dd87ccdf46b968ea746eb9aaaa56368",
+  "plastic_8k_2l_e6.py": "b58a493269ffcec442c932f4fb8599f4fd06ce9c29e563d3ddb4eb3760af0ee1",
+  "plastic_8k_2l_e7.py": "50412c86908c10d3a0796a278d4f76c371cdac51e107930352e6be3eed89a562",
+  "stats_conventions.py": "13e9de137c933ed6cfbcdc2011154c698dd67bb9093ffca523a717eadae901cc",
+  "general_semantics.py": "c09fdc3fdd79b2cfb91b70ba889a862f79d81a707b041d5da186ea8f53deeeac",
+  "train_cortex.py": "7d7caf249b322eeb819a0713e1c17aa9a6b93599c2da89ec79b29e94dc5884a6",
+  "configs/plastic_8k_2l.json": "4f38f6db9dfa9d72e8b3cd65c109ac291f273493b78961ffe5eb6d9efefe1023",
+  "configs/plastic_8k_2l_e3.json": "1bf3184caa65c3bae901848d6d733f1ffcd8b5a3d7be14bea29c9eb4fd01571b",
+  "configs/plastic_8k_2l_e3b.json": "dc15e2f9188cf46151a4ef78b97d32cb639390e13b88cc1e379fdc12cd5f6c51",
+  "configs/plastic_8k_2l_e3c.json": "f93bc27b832cde7d7f352bb6e6583cd1bf29dec1f154cfefbf1c94ee64a9b806",
+  "configs/plastic_8k_2l_e7.json": "0b35694f5942cfb52c98a03aebfcc64076b19c0d999d713a019e4aff26a586d0",
+  "plastic_8k_2l_protocol.md": "65e183147fba916be3ef05a491056da06d06d1de43f5e08edaa4d036b4f9b078",
+  "plastic_8k_2l_e3c_protocol.md": "b515f01ff7986225d52f7c19f623836a9878d7b8105e687c6017dbe8fd4acbe6",
+  "plastic_8k_2l_e7_protocol.md": "61654d8531c0694a51316f47d418c1d5acea53d1d4d32016226cc0f339e52f9e"
+ },
+ "frozen_sha256": {
+  "corpus_v2/v2_8k/train.bin": "e53f54f0a191d613ac806053e10dc1f43237997fab4c77cbceeb2af608ccf8b6",
+  "corpus_v2/v2_8k/val.bin": "10b27dbcebdc475838ba850a5b61c97d08a443c8b64cc3a961c3cce0680a58c3",
+  "runs/gs8k_dev/windows.json": "52f47a5723260feac67c383f82c1d1f021517107d0f2e714784d3358c4ac24b5",
+  "runs/gs8k_dev/episodes.npz": "13b1574cd976305830d6717c714b767195ca15608c83ea669c4ef224350927b3",
+  "general_semantics_8k_dev_tasks.jsonl": "013f9f75d411f01fb5218759ef5675bc351937d7bbd8359751aa841fc98c408c",
+  "general_semantics_8k_dev_tasks.meta.json": "d83f9afd71c7b9fe05d1b94cbe8bd61a8bd5c759f06761ae1fcb8b03327de507",
+  "runs/plastic_8k_2l/leakage_2l.json": "f11827954965af909890b272596a26c7112162c665901cdcdcc9ca525238fbc5"
+ },
+ "old_ref_files_sha256": {
+  "evals/eval_2l-p0.json": "f75c540910065c9e3d8ed97671e13900a644b8172b1fbdb2974d43c34352a746",
+  "evals/eval_2l-p1.json": "9b8ce5ada2e1129fd0944765e11d0bb8ee381ff21087595757abe44041695012",
+  "val/val_2l-p0.json": "e2c3222316811a43821263be1bce37e304d355128998f2162e4158b8fd5ed5bb",
+  "val/val_2l-p1.json": "79d0b604901ba28d9afec206f33cf7c118a59b9bd8e237eb5ec5f5908d2344c8"
+ },
+ "old_ref_expected": {
+  "2l-p0:recall_far_acc": 0.0,
+  "2l-p1:recall_far_acc": 0.0,
+  "2l-p0:lm_block_bpb": 2.63107,
+  "2l-p1:lm_block_bpb": 2.62736,
+  "2l-p0:val_nll": 6.725136,
+  "2l-p1:val_nll": 6.715586
+ },
+ "probe": {
+  "probe_ep_start": 68358,
+  "probe_ep_n": 512
+ },
+ "policy": "local: CPU tests + fast 300-step gate only (slices <= 150 s, no local full run); full 140M arms only on a rented cheaper (8 GB) GPU operated by the user via rental_e8_run.sh + dist/e8_rental_bundle.tgz; no 6L/8k port work; worker never rents/pushes; no subagents"
+}
