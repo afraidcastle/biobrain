@@ -1,0 +1,73 @@
+{
+  "schema": "plastic_8k_2l_e8b_config_v1",
+  "card": "t_25452719",
+  "parent_e8_card": "t_9baf70e6",
+  "protocol": "plastic_8k_2l_e8b_protocol.md",
+  "module": "plastic_8k_2l_e8b.py",
+  "status": "PRE_REGISTERED_BEFORE_ANY_E8B_RUN",
+  "question": "E8 language-integration autopsy: why did the active E8 engram bank readout harm language (+0.053 BPB vs plain) while gateoff/stateoff restored plain? Full-artifact decomposition + fast-checkpoint readout alpha/plug diagnostics + minimal integration-only intervention pre-registration; no new mechanism, no 6L/8k port.",
+  "evidence_labels": {
+    "full": "SINGLE-SEED PILOT at the pre-registered ~140M-token budget (E8 full, retrospective decomposition; not new confirmatory evidence)",
+    "fast": "FAST_DIAGNOSTIC_NOT_SEMANTIC_EVIDENCE — local 300-step fast checkpoints (1,228,800 tokens, far below Chinchilla); read-only forward autopsy only"
+  },
+  "frozen_inputs_sha256": {
+    "plastic_8k_2l_e8.py": "339694996121089d15e0100def59c6446408b30df4bc83048ae172f5ffc860dd",
+    "plastic_8k_2l_e8_protocol.md": "35e2346be1e2895bf874cb2aa684018197309a8393647bb9af943e834ba8e801",
+    "plastic_8k_2l_e8_results_full.json": "107342f8fea413a0b54c866f81ca0b25d2ef50980ad19f8f054674bf810c7315",
+    "plastic_8k_2l_e8_results_full.md": "bd925d38703d03bf1438b7eaf71b3724ad3130d03487fe7d9daee1fb47ad412b",
+    "plastic_8k_2l_e8_results_fast.json": "a248d6e421704caa51400078a1c7c0f24cb943f94707c48529d327bc6b76874b",
+    "plastic_8k_2l_e8_results_fast.md": "a6d3fe3fd52352c73262f6895f0ff9eca69aa4b1e74f21ea7a6a4627690cf103",
+    "configs/plastic_8k_2l_e8.json": "7946f7bc44dd44a807511186eb18777c9393904a463b5f079a3a06c652cf78a7",
+    "tests/test_plastic_8k_2l_e8.py": "d8ff4432cdcaae5760a9f9bc638533c969b1305635c8cc75a30949b663b0eea9",
+    "_archive/remote_e8_20261226/e8_results.tgz": "3cab2dd4548ced9c2d05373166fe1e294d3f453e3b64b93f751f418939464960",
+    "_archive/remote_e8_20261226/runs/plastic_8k_2l_e8/full_snapshot/snapshot_manifest.json": "efbd75c7f17c33d97069ff2dd6623e99f54df2a8be1e392b0fd26f2d371f9a8a",
+    "runs/plastic_8k_2l_e8/fast/e8-capture/ckpt.pt": "2f325bc48dd1522e2ea83e8a210ff7684ef9ff6f65c8aa1128206b6537c2effe",
+    "runs/plastic_8k_2l_e8/fast/e8-capture-off/ckpt.pt": "6a97c60f4256e8262e200ac4891d972501d136daa0d991f15882f53485f533f3",
+    "runs/plastic_8k_2l_e8/fast/e8-p0-obj001/ckpt.pt": "0ee78cc70c1e8de8dac875051a662911e83f65ac051e5b901a177905d8394445",
+    "runs/plastic_8k_2l_e8/fast/e8-p1-obj001/ckpt.pt": "d44ca8bc43f35bf4a8849ff41d09b9aa3f2c346c71950371f2ada27bb4edb0c2"
+  },
+  "decomposition": {
+    "bpt": 3.705,
+    "n_boot": 4000,
+    "boot_seed": 1234,
+    "ni_margin_bpb": 0.02,
+    "lm_block_n_blocks": 29,
+    "lm_block_tokens_per_block": 8192,
+    "granularity_note": "saved full evals have 29 per-book 8192-token lm_block rows and per-task rows for cloze_open(174)/cloze_mc(174)/recall_far(232)/recall_near(87); no per-token or per-position NLL",
+    "train_log_anchor_steps": [1, 250, 500, 1000, 2500, 5000, 10000, 15000, 20000, 25000, 30000, 34179],
+    "gap_onset_threshold_bpb": 0.01,
+    "tail_frac": 0.25
+  },
+  "fast_autopsy": {
+    "arms": ["e8-capture", "e8-capture-off", "e8-p0-obj001"],
+    "checkpoint_steps": 300,
+    "alpha_total_grid": [0.0, 0.01, 0.03, 0.1, 0.3, 1.0],
+    "alpha_slow_grid": [0.0, 0.1, 0.3, 1.0],
+    "alpha_fast_grid": [0.0, 0.01, 0.03, 0.1, 0.3, 1.0],
+    "alpha_slow_arms": ["e8-capture"],
+    "alpha_fast_arms": ["e8-capture", "e8-capture-off"],
+    "lm_block_subset_blocks": 10,
+    "lm_block_subset_rule": "first 10 blocks of frozen family order (by_fam['lm_block'][:10])",
+    "lm_block_anchor": "all 29 blocks at total alpha=1 (learned) and total alpha=0 (gateoff-equivalent)",
+    "recall_far_tasks": "all 232",
+    "cloze_mc_tasks": "all 174 (alpha-invariant: max prompt+candidate seq length < ctx 256 -> empty-bank readout = 0)",
+    "diag_lm_block_blocks": "first 2 blocks",
+    "diag_recall_near": "all 87 (all single-chunk < 256, gate identically 0)",
+    "logit_decomp_lm_block": "block 0 (8192 tokens)",
+    "logit_decomp_recall_far_tasks": 20,
+    "ratio_thresholds": [0.05, 0.1, 0.25],
+    "gate_thresholds": [0.5, 0.9]
+  },
+  "decision": {
+    "success_requires": [
+      "full 140M budget: intervention capture lm_block BPB non-inferior to plain e8-p0-obj001 at +0.02 margin (point <= +0.02 and paired block-bootstrap CI upper <= +0.02) and no cloze_open/cloze_mc/recall_near harm vs plain",
+      "full 140M budget: capture-vs-capture-off recall_far gain (diff > 0, both CIs exclude 0, exact McNemar Holm p < .05, candidate accuracy >= 5%)"
+    ],
+    "honest_negatives": ["INTEGRATION_HARM_NO_CHEAP_FIX", "INTEGRATION_HARM_REMOVED_NO_UTILITY"],
+    "local_fast_smoke_meaningful": false,
+    "local_fast_smoke_reason": "300-step fast arms tie at 8/232 recall_far (no recall signal) and language harm is +0.0023 BPB vs +0.0534 full; fast gate cannot test the success criterion",
+    "max_new_arms": 3,
+    "one_changed_factor_per_arm": true,
+    "candidate_factors_closed_list": ["I-a constant readout output scale alpha0<1", "I-b readout warmup schedule 0->1", "I-c zero-init w_out", "I-d write/capture gating on chunk boundaries/tags"]
+  }
+}
