@@ -1,0 +1,533 @@
+{
+ "schema": "plastic_8k_2l_e10_config_v1",
+ "card_e10": "t_5651a6d6",
+ "parent_e8_card": "t_9baf70e6",
+ "parent_e8b_card": "t_25452719",
+ "parent_2l_card": "t_247094ac",
+ "protocol": "plastic_8k_2l_e10_protocol.md",
+ "module": "plastic_8k_2l_e10.py",
+ "status": "PRE_REGISTERED_BEFORE_ANY_RUN",
+ "question": "E10: does an attention-read memory-token bank (writer -> K=8 memory tokens prepended for the LM's self-attention; no additive residual readout) avoid E8's additive-readout language harm and gain on a controlled early-fact/carry taskbed on 2L/8k language?",
+ "objective": {
+  "loss_formula": "CE_ntp(8 frozen windows x 256 targets = 2,048 NTP targets; mem arms: each window preceded by K=8 memory tokens written from the up-to-768 preceding stream tokens) + 0.01 * CE_fact(2 frozen early-fact tasks per step, 4-way candidate CE)",
+  "lam_fact": 0.01,
+  "ntp_windows_per_step": 8,
+  "ntp_targets_per_step": 2048,
+  "tokens_per_step": 4096,
+  "earlyfact_tasks_per_step": 2,
+  "earlyfact_task_kinds": [
+   "synthetic carry (possessive template, TRAIN_NAMES/TRAIN_OBJECTS)",
+   "natural early-fact (real sentence from frozen train.bin)"
+  ],
+  "early_fact_units": "CE_fact = mean over the 2 tasks of the 4-way candidate cross-entropy of the 4 single-token place candidates at the last query token (original memory_tokens.py training objective)",
+  "episodes_used": false,
+  "note": "E10 uses the pre-registered EARLY-FACT objective (card text option: 'or pre-registered early-fact objective identical across arms'); the frozen masked-recall episodes.npz are not used; the repaired-objective convention is preserved by the small memory-term weight lambda_fact = 0.01 (AdamW is scale-invariant for the writer-only parameters; measured gradient ratio ||0.01*grad CE_fact|| / ||grad CE_ntp|| ~ 0.12 at step 0). All 4 arms share the identical data/order/seed/steps/objective; only the interface differs."
+ },
+ "interface_spec": {
+  "kind": "attention-read memory-token bank (frozen memory_tokens.MemoryTokenBank)",
+  "writer": {
+   "class": "memory_tokens.MemoryTokenBank(d_model=384, n_tokens=8, rank=64, max_pos=64)",
+   "params": 227840,
+   "input": "tok_emb(early segment A).detach() (detached token embeddings; no gradient into tok_emb through the write path)",
+   "write_rule": "learned attention pool over A token embeddings (pool_query + pool_pos[:T] when T <= 64) -> down(384->64) -> tanh -> up(64->K*d) + summary * token_gain + token_bias -> K=8 memory vectors [B,K,384]",
+   "no_vocab_head": true
+  },
+  "reader": {
+   "how": "memory tokens are prepended to the query chunk's input embeddings: x = [m_0..m_{K-1}, tok_emb(Q)] with position embeddings [pos_emb(0..K-1) for the K memory tokens, pos_emb(0..|Q|-1) for the query tokens]; the LM's own causal self-attention reads them; logits = head(ln_f(transformer(x)))",
+   "no_additive_residual": "no additive residual output path, no learned readout head, no logits bias: memory tokens enter only as input embeddings in the attention context (audited)",
+   "position_convention": "query tokens keep their exact plain positions 0..T-1 (aliased with the K memory position slots 0..K-1); no query token is dropped; forward length = K + T <= 264",
+   "pre_registered_deviation_from_memory_tokens_py": "the frozen 16k helper forward_query_with_memory(left-truncates the query chunk to ctx-K and shifts query positions by +K) is NOT used: the 2L/8k model has ctx 256 with learned absolute positions and the frozen ruler scores every chunk token, so the query chunk keeps all tokens and its plain positions; only the K memory tokens are added at slots 0..K-1"
+  },
+  "training_interface": {
+   "ntp_windows": "for mem arms, each of the 8 frozen NTP windows (256 tokens) is preceded by K=8 memory tokens written from the up-to-768 tokens immediately preceding the window in the same train book (mm[max(book_tok_start, off-768):off]); if that prefix is empty the window is a plain forward; CE_ntp targets unchanged",
+   "early_fact_tasks": "A = early fact sentence/fact ids; Q = query template ids; memory written from A; candidate logits = logits at the last query token gathered at the 4 single-token place candidates; CE_fact = 4-way candidate CE (original memory_tokens training objective)",
+   "shuffled_control": "e10-memtoken-shuffled: identical bank/params/compute; memory for window j is written from window (j+1) mod 8's preceding 768 tokens (NTP) and for task i from the other task's A (early-fact batch, roll by 1); labels are the task's own"
+  },
+  "inference_interface_ruler": {
+   "chunking": "identical end-aligned <=256-token chunks as p8.StreamScorer / p8.eval_family lm_block (chunk ci = [a, a+256))",
+   "memory_source": "tokens [max(0, a-768), a) of the same task sequence (the up to 768 tokens immediately preceding the chunk); chunk with a == 0 is a plain forward (no memory tokens)",
+   "shuffled_arm": "memory from the next sequence of the same family (lm_block: block (i+1) mod 29 at the same chunk offset; other families: next task)",
+   "val_nll": "trunk-only: fresh single-chunk plain forward on the fixed 960-window val grid for every arm (memory off), same as E8; plus an extra diagnostic val_nll_mem for mem arms (memory from the preceding 768 val.bin tokens, or the next grid window for the shuffled arm)"
+  }
+ },
+ "efficiency_spec": {
+  "bank_added_params": 227840,
+  "memtoken_total_params": 7014656,
+  "param_plain_total_params": 7014144,
+  "plain_total_params": 6786816,
+  "param_match_added_vs_bank": -512,
+  "param_match_ratio": 0.99775,
+  "base_flops_per_token_T256": 13764096,
+  "flops_per_token_position": 53766.0,
+  "writer_flops_per_step_2tasks": 976896,
+  "memory_token_forward_flops_per_step": 4301280,
+  "added_flops_per_step": 5278176,
+  "added_flops_per_nominal_token": 1288.6,
+  "added_flops_ratio_vs_base": 9.4e-05,
+  "model_forward_tokens_per_step": 2188,
+  "added_flops_ratio_vs_model_forward_tokens": 0.03656,
+  "ntp_forward_tokens_per_step_mem": 2112,
+  "e8_reference": {
+   "engram_added_params": 280106,
+   "engram_added_flops_per_token": 853151,
+   "engram_added_flops_ratio_vs_plain": 0.061999
+  },
+  "note": "analytic matmul FLOPs (2 x MACs). Memory cost = writer on the early segment plus the K=8 extra attention positions in every memory-conditioned forward (8 NTP windows + 2 fact queries per step). Nominal budget unit remains 4,096 tokens/step (2,048 NTP targets + 2 early-fact tasks x (256-token gap + <=60-token fact + query))."
+ },
+ "arms": {
+  "e10-memtoken": {
+   "spec": {
+    "kind": "memtoken",
+    "mode": "mem",
+    "d_ff": 1536,
+    "base": "2l-p0",
+    "role": "PRIMARY attention-read memory-token bank (writer + prepended memory tokens)",
+    "params": 7014656,
+    "added_params": 227840,
+    "desc": "2L/8k + MemoryTokenBank(384, K=8, rank=64, max_pos=64) written from the early segment A; memory tokens prepended to the query chunk (attention-read)"
+   },
+   "param_breakdown": {
+    "total": 7014656,
+    "added_vs_plain": 227840,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2360832,
+    "bank": 227840,
+    "n_attn_layers": 2,
+    "d_ff": 1536,
+    "layout": "plain_2l_e10",
+    "k_tokens": 8,
+    "bank_rank": 64
+   },
+   "flops_per_token": {
+    "total": 13765385,
+    "lm_head": 6291456,
+    "attn_proj": 2359296,
+    "attn_bilinear": 394752,
+    "mlp": 4718592,
+    "keys_eff": 128.5,
+    "T": 256,
+    "n_attn_layers": 2,
+    "memory_interface": 1289,
+    "arm": "e10-memtoken"
+   },
+   "ruler_plugs": [
+    "memoff",
+    "shuffled_mem"
+   ],
+   "fact_modes": [
+    "memory",
+    "memoff",
+    "shuffled_eval"
+   ]
+  },
+  "e10-memtoken-shuffled": {
+   "spec": {
+    "kind": "memtoken",
+    "mode": "shuffled",
+    "d_ff": 1536,
+    "base": "2l-p0",
+    "role": "CONTROL (shuffled-memory): same bank/params/compute, memory written from a different example (batch roll by 1; next sequence at eval)",
+    "params": 7014656,
+    "added_params": 227840,
+    "desc": "identical to e10-memtoken except memory content comes from another example"
+   },
+   "param_breakdown": {
+    "total": 7014656,
+    "added_vs_plain": 227840,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2360832,
+    "bank": 227840,
+    "n_attn_layers": 2,
+    "d_ff": 1536,
+    "layout": "plain_2l_e10",
+    "k_tokens": 8,
+    "bank_rank": 64
+   },
+   "flops_per_token": {
+    "total": 13765385,
+    "lm_head": 6291456,
+    "attn_proj": 2359296,
+    "attn_bilinear": 394752,
+    "mlp": 4718592,
+    "keys_eff": 128.5,
+    "T": 256,
+    "n_attn_layers": 2,
+    "memory_interface": 1289,
+    "arm": "e10-memtoken-shuffled"
+   },
+   "ruler_plugs": [
+    "memoff"
+   ],
+   "fact_modes": [
+    "learned",
+    "memoff"
+   ]
+  },
+  "e10-param-plain": {
+   "spec": {
+    "kind": "plain",
+    "mode": "plain",
+    "d_ff": 1684,
+    "base": "2l-p0",
+    "role": "CONTROL (param-matched plain): d_ff 1684 (+227,328 params vs +227,840 bank params; -512 relative = 99.993% match)",
+    "params": 7014144,
+    "added_params": 227328,
+    "desc": "plain 2L/8k with widened MLP d_ff 1684, same objective/data/seed"
+   },
+   "param_breakdown": {
+    "total": 7014144,
+    "added_vs_plain": 227328,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2588160,
+    "bank": 0,
+    "n_attn_layers": 2,
+    "d_ff": 1684,
+    "layout": "plain_2l_e10",
+    "k_tokens": 0,
+    "bank_rank": 0
+   },
+   "flops_per_token": {
+    "total": 14218752,
+    "lm_head": 6291456,
+    "attn_proj": 2359296,
+    "attn_bilinear": 394752,
+    "mlp": 5173248,
+    "keys_eff": 128.5,
+    "T": 256,
+    "n_attn_layers": 2,
+    "memory_interface": 0,
+    "arm": "e10-param-plain"
+   },
+   "ruler_plugs": [],
+   "fact_modes": [
+    "truncated",
+    "note"
+   ]
+  },
+  "e10-plain": {
+   "spec": {
+    "kind": "plain",
+    "mode": "plain",
+    "d_ff": 1536,
+    "base": "2l-p0",
+    "role": "PLAIN 2L/8k baseline under the same objective/stream",
+    "params": 6786816,
+    "added_params": 0,
+    "desc": "plain 2L/8k d_ff 1536 baseline"
+   },
+   "param_breakdown": {
+    "total": 6786816,
+    "added_vs_plain": 0,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2360832,
+    "bank": 0,
+    "n_attn_layers": 2,
+    "d_ff": 1536,
+    "layout": "plain_2l_e10",
+    "k_tokens": 0,
+    "bank_rank": 0
+   },
+   "flops_per_token": {
+    "total": 13764096,
+    "lm_head": 6291456,
+    "attn_proj": 2359296,
+    "attn_bilinear": 394752,
+    "mlp": 4718592,
+    "keys_eff": 128.5,
+    "T": 256,
+    "n_attn_layers": 2,
+    "memory_interface": 0,
+    "arm": "e10-plain"
+   },
+   "ruler_plugs": [],
+   "fact_modes": [
+    "truncated",
+    "note"
+   ]
+  }
+ },
+ "budgets": {
+  "fast": {
+   "steps": 300,
+   "warmup": 30,
+   "val_every": 0,
+   "ckpt_every": 300,
+   "log_every": 25,
+   "tokens_total": 1228800,
+   "budget": "fast",
+   "tokens_per_step": 4096,
+   "seed": 20261224,
+   "lam_fact": 0.01,
+   "pre_registered": true,
+   "tokens_per_param": {
+    "e10-memtoken": 0.175,
+    "e10-memtoken-shuffled": 0.175,
+    "e10-param-plain": 0.175,
+    "e10-plain": 0.181
+   },
+   "evidence_label": "FAST_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE \u2014 300 steps x 4,096 = 1,228,800 tokens (0.17-0.18 tok/param, far below Chinchilla); pre-registered fast gate only; NOT semantic evidence about the attention-read memory-token interface."
+  },
+  "full": {
+   "steps": 34179,
+   "warmup": 500,
+   "val_every": 2000,
+   "ckpt_every": 250,
+   "log_every": 25,
+   "tokens_total": 139997184,
+   "budget": "full",
+   "tokens_per_step": 4096,
+   "seed": 20261224,
+   "lam_fact": 0.01,
+   "pre_registered": true,
+   "tokens_per_param": {
+    "e10-memtoken": 19.958,
+    "e10-memtoken-shuffled": 19.958,
+    "e10-param-plain": 19.959,
+    "e10-plain": 20.628
+   },
+   "evidence_label": "SINGLE-SEED PILOT at the pre-registered ~140M-token budget (34,179 steps x 4,096 = 139,997,184 tokens; 19.9-20.6 tok/param): any positive is PILOT_POSITIVE_PENDING_REPLICATION and must replicate at seed 20261225 before any claim; honest negative accepted."
+  }
+ },
+ "endpoints": {
+  "primary_family": {
+   "name": "early-fact test suite pooled top-1",
+   "n": 600,
+   "holm_m": 5,
+   "floor": 0.3,
+   "comparisons": [
+    [
+     "e10-memtoken",
+     "memory",
+     "e10-memtoken-shuffled",
+     "learned",
+     "F-A memtoken vs shuffled-memory arm (memory-content control)"
+    ],
+    [
+     "e10-memtoken",
+     "memory",
+     "e10-param-plain",
+     "truncated",
+     "F-B memtoken vs param-matched plain (parameter/optimization control)"
+    ],
+    [
+     "e10-memtoken",
+     "memory",
+     "e10-plain",
+     "truncated",
+     "F-C memtoken vs plain 2L/8k baseline (truncated LM)"
+    ],
+    [
+     "e10-memtoken",
+     "memory",
+     "e10-plain",
+     "note",
+     "F-D memtoken vs external-note prompt baseline"
+    ],
+    [
+     "e10-memtoken",
+     "memory",
+     "e10-memtoken",
+     "memoff",
+     "F-E memtoken learned vs own memory-off plug (same-backbone memory readout effect)"
+    ]
+   ]
+  },
+  "language_health": {
+   "name": "lm_block BPB NI +0.02",
+   "holm_m": 4,
+   "ni_margin_bpb": 0.02,
+   "comparisons": [
+    [
+     "e10-memtoken",
+     "e10-plain",
+     "L-A memtoken vs plain e10-plain (same objective/data)"
+    ],
+    [
+     "e10-memtoken",
+     "e8-p0-obj001",
+     "L-B memtoken vs read-only E8 plain e8-p0-obj001"
+    ],
+    [
+     "e10-memtoken",
+     "e10-param-plain",
+     "L-C memtoken vs param-matched plain e10-param-plain"
+    ],
+    [
+     "e10-memtoken-shuffled",
+     "e10-plain",
+     "L-D shuffled-memory vs plain e10-plain"
+    ]
+   ]
+  },
+  "no_harm_families": [
+   "cloze_open",
+   "cloze_mc",
+   "recall_near"
+  ],
+  "no_harm_comparator": "e10-plain",
+  "no_harm_holm_m": 2,
+  "recall_far_secondary": {
+   "holm_m": 3,
+   "floor": 0.05,
+   "comparisons": [
+    [
+     "e10-memtoken",
+     "e10-plain",
+     "R-A memtoken vs plain e10-plain"
+    ],
+    [
+     "e10-memtoken",
+     "e10-param-plain",
+     "R-B memtoken vs param-matched plain e10-param-plain"
+    ],
+    [
+     "e10-memtoken",
+     "e8-p0-obj001",
+     "R-C memtoken vs read-only E8 plain e8-p0-obj001"
+    ]
+   ]
+  },
+  "diagnostics": {
+   "attn_unused_mass": 0.02,
+   "lang_recovery_bpb_max": 1.76955
+  }
+ },
+ "earlyfact_taskbed": {
+  "place_pool": [
+   "chest",
+   "box",
+   "bag",
+   "room",
+   "gate",
+   "door",
+   "wall",
+   "road",
+   "river",
+   "mountain",
+   "village",
+   "castle",
+   "bridge",
+   "garden",
+   "market",
+   "island",
+   "house",
+   "church",
+   "school",
+   "table",
+   "chair",
+   "window"
+  ],
+  "train_names": [
+   "Mira",
+   "John",
+   "Mary",
+   "Alice",
+   "Henry",
+   "Clara",
+   "Peter",
+   "Ellen",
+   "David",
+   "Sarah"
+  ],
+  "test_names": [
+   "Anna",
+   "James",
+   "Robert",
+   "Edith",
+   "Frank",
+   "Grace"
+  ],
+  "train_objects": [
+   "key",
+   "map",
+   "book",
+   "ring",
+   "coin",
+   "cup",
+   "hat",
+   "coat",
+   "letter"
+  ],
+  "test_objects": [
+   "stone",
+   "clock",
+   "lamp",
+   "glass",
+   "ship"
+  ],
+  "templates": {
+   "possessive": [
+    "{name}'s {obj} is kept in the {gold}.",
+    "{name}'s {obj} is kept in the"
+   ],
+   "for": [
+    "For {name}, the {obj} is kept in the {gold}.",
+    "For {name}, the {obj} is kept in the"
+   ]
+  },
+  "nat_query": "The place mentioned in the earlier passage was",
+  "early_gap_tokens": 256,
+  "cluster_span": 8192,
+  "suite_spec": {
+   "val": {
+    "syn": 200,
+    "nat": 100
+   },
+   "test": {
+    "syn": 400,
+    "nat": 200
+   }
+  },
+  "suite_n": {
+   "val": 300,
+   "test": 600
+  },
+  "train_plan_sha256": "f4ff470b86d333f042b7e70bcfcdc4a3f13af269ba6333ace4cb3f8b041e73ba",
+  "suite_val_sha256": "c31ac803476eec63e5d1d80216f984fb6da3a038e7c642d369c5c899d11417da",
+  "suite_test_sha256": "4e1c6ce9c94f667cfe5b807dae68c77303384b933946c87f548e1fde3006c90d"
+ },
+ "parent_sha256": {
+  "plastic_8k.py": "953948d33ec0c3cd2af506b88b6f46dbd8e999241f7cc9e4fcbdf42392fd7f5d",
+  "plastic_8k_2l.py": "83a9afb26cf677b41fe39b6e4615b528f1cd96097c8d6f8251d85a3c62cdba4d",
+  "memory_tokens.py": "6a4455b99452e3d3506146182b3b0db9564ee326cbd1ca280b2a89f2275a1b88",
+  "working_memory_memory_token_bank.py": "a412ab389c398a527e4bf4a6352e588124b55200752e959570072eec42dbb203",
+  "plastic_8k_2l_e8.py": "339694996121089d15e0100def59c6446408b30df4bc83048ae172f5ffc860dd",
+  "plastic_8k_2l_e8b.py": "ffc526d46391458024280d9133c35020f93a26a79cd2ab426d22c67ae7784712",
+  "plastic_8k_2l_e8_protocol.md": "35e2346be1e2895bf874cb2aa684018197309a8393647bb9af943e834ba8e801",
+  "plastic_8k_2l_e8b_protocol.md": "478ae276ddb5f5af643f5f80964ab979ab145c3608878bfa5f697de866abbad1",
+  "configs/plastic_8k_2l_e8.json": "7946f7bc44dd44a807511186eb18777c9393904a463b5f079a3a06c652cf78a7",
+  "plastic_8k_2l_e8_results_full.json": "107342f8fea413a0b54c866f81ca0b25d2ef50980ad19f8f054674bf810c7315",
+  "stats_conventions.py": "13e9de137c933ed6cfbcdc2011154c698dd67bb9093ffca523a717eadae901cc",
+  "general_semantics.py": "c09fdc3fdd79b2cfb91b70ba889a862f79d81a707b041d5da186ea8f53deeeac",
+  "train_cortex.py": "7d7caf249b322eeb819a0713e1c17aa9a6b93599c2da89ec79b29e94dc5884a6"
+ },
+ "frozen_sha256": {
+  "corpus_v2/v2_8k/train.bin": "e53f54f0a191d613ac806053e10dc1f43237997fab4c77cbceeb2af608ccf8b6",
+  "corpus_v2/v2_8k/val.bin": "10b27dbcebdc475838ba850a5b61c97d08a443c8b64cc3a961c3cce0680a58c3",
+  "runs/gs8k_dev/windows.json": "52f47a5723260feac67c383f82c1d1f021517107d0f2e714784d3358c4ac24b5",
+  "runs/gs8k_dev/episodes.npz": "13b1574cd976305830d6717c714b767195ca15608c83ea669c4ef224350927b3",
+  "general_semantics_8k_dev_tasks.jsonl": "013f9f75d411f01fb5218759ef5675bc351937d7bbd8359751aa841fc98c408c",
+  "general_semantics_8k_dev_tasks.meta.json": "d83f9afd71c7b9fe05d1b94cbe8bd61a8bd5c759f06761ae1fcb8b03327de507",
+  "runs/plastic_8k_2l/leakage_2l.json": "f11827954965af909890b272596a26c7112162c665901cdcdcc9ca525238fbc5"
+ },
+ "readonly_e8_refs": {
+  "e8_p0_obj001_full_lm_block_bpb": 1.56955,
+  "e8_p0_obj001_fast_lm_block_bpb": 2.27627,
+  "e8_fast_eval": "runs/plastic_8k_2l_e8/fast/evals/eval_e8-p0-obj001.json",
+  "e8_fast_eval_sha256": "b70dc503cc4dc18e6d1663fc33c82e8e7ece7f632b3902af8ef4aa8a064bdd62",
+  "e8_full_results": "plastic_8k_2l_e8_results_full.json",
+  "e8_full_results_sha256": "107342f8fea413a0b54c866f81ca0b25d2ef50980ad19f8f054674bf810c7315"
+ },
+ "fast_gate": [
+  "i_all_completed_finite_loss_decreased",
+  "ii_mechanism_engaged",
+  "iii_objective_language_sanity",
+  "iv_audit_ok"
+ ],
+ "fast_gate_note": "E8-convention criteria; the draft train-batch ce_fact learnability check is recorded as an informational diagnostic only (amendment after the fast run, before any full-budget run; protocol \u00a710)",
+ "ready": true
+}
