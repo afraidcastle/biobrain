@@ -1,0 +1,592 @@
+{
+ "schema": "plastic_8k_2l_e10c_config_v1",
+ "card_e10c": "t_1609c630",
+ "parent_e10b_card": "t_93285871",
+ "parent_e10_card": "t_5651a6d6",
+ "parent_e8_card": "t_9baf70e6",
+ "parent_e8b_card": "t_25452719",
+ "parent_2l_card": "t_247094ac",
+ "protocol": "plastic_8k_2l_e10c_protocol.md",
+ "module": "plastic_8k_2l_e10c.py",
+ "status": "PRE_REGISTERED_BEFORE_ANY_RUN",
+ "question": "E10c: independent-seed replication (seed 20261225) of the E10b SELECTIVE_MEMTOKEN_LANGUAGE_CANDIDATE pilot (seed 20261224): same 4 arms, architecture, objective, data order rules, 140M-token budget, frozen suites/plan/ruler and pre-registered endpoints; does e10b-cond-mem again clear all early-fact controls with >= 90% pooled test top-1 AND show clean standard plain-path language health (lm_block BPB NI +0.02 vs read-only E10 refs, no cloze_open/cloze_mc/recall_near harm, retention healthy, @memoff parity) with forced-memory stress reported honestly?",
+ "replication": {
+  "replication_seed": 20261225,
+  "parent_seed": 20261224,
+  "parent_card": "t_93285871",
+  "parent_reading": "SELECTIVE_MEMTOKEN_LANGUAGE_CANDIDATE",
+  "parent_commit": "4d55f31",
+  "only_changes": "SEED 20261224 -> 20261225 (model initialization via p8.seed_all; e10b-dropout mask RNG numpy default_rng([SEED, step])); DATA_SEED stays 20261224; frozen windows/plan/suites/ruler unchanged",
+  "seed_verification": {
+   "e10b_init_digest_20261224": "3cda1169ed179276f96c02b15429ce5a4277d82cb6e502e6af8c854295c79b7b",
+   "e10c_init_digest_20261225": "8a46c643dd9496904d254f2e1945d852c02b679831fe5c792b0cac80c1401f06",
+   "e10c_at_20261224_equals_e10b": true,
+   "m2_plain_digest_20261224": "80c111ea4dd73d1e5193ef5d59e4e44312ca917da36f2ca11059255fa15ff6a2",
+   "m2_plain_digest_20261225": "32dd1d5ef1c0aea12d09c7df1447dc8d6e580772236f410c8f710a69f8019d8c"
+  },
+  "readings": {
+   "success": "SELECTIVE_MEMTOKEN_LANGUAGE_CANDIDATE_REPLICATED",
+   "failed_fact": "SELECTIVE_MEMTOKEN_REPLICATION_FAILED_FACT",
+   "failed_language_harm": "SELECTIVE_MEMTOKEN_REPLICATION_FAILED_LANGUAGE_HARM",
+   "failed_uncleared": "SELECTIVE_MEMTOKEN_REPLICATION_FAILED_UNCLEARED",
+   "audit_suffix": "_AUDIT_NOT_OK"
+  },
+  "e10b_side_by_side": "descriptive only; NOT a verdict input"
+ },
+ "objective": {
+  "loss_formula": "CE_ntp(8 frozen windows x 256 targets = 2,048 NTP targets) + 0.01 * CE_fact(2 frozen early-fact tasks per step, 4-way candidate CE). e10b-cond-mem / e10b-cond-mem-shuffled: CE_ntp is a PLAIN forward (no memory tokens) and ONLY CE_fact uses the memory path (A -> K=8 memory tokens at dedicated positions -> Q); e10b-dropout / e10b-posfix: CE_ntp also uses the memory path (each NTP window preceded by K=8 memory tokens written from the up-to-768 preceding stream tokens); dropout nulls p=0.5 of the 8 NTP windows per step (K zero vectors) deterministically",
+  "lam_fact": 0.01,
+  "ntp_windows_per_step": 8,
+  "ntp_targets_per_step": 2048,
+  "tokens_per_step": 4096,
+  "earlyfact_tasks_per_step": 2,
+  "earlyfact_task_kinds": [
+   "synthetic carry (possessive template, TRAIN_NAMES/TRAIN_OBJECTS)",
+   "natural early-fact (real sentence from frozen train.bin)"
+  ],
+  "early_fact_units": "CE_fact = mean over the 2 tasks of the 4-way candidate cross-entropy of the 4 single-token place candidates at the last query token",
+  "episodes_used": false,
+  "memory_dropout": {
+   "arm": "e10b-dropout",
+   "p": 0.5,
+   "rng": "numpy default_rng([SEED, step]) .random(8) < p, per NTP slot; independent across the 8 windows; deterministic given (SEED, step)",
+   "applies_to": "NTP windows only; fact-path memory always on; OFF at eval"
+  },
+  "note": "identical data/order/seed/steps/objective across the 4 new arms; the frozen early-fact plan/suites and NTP windows are the hash-verified E10 assets; the plain NTP path of the conditional arms is trained from scratch (not frozen/wrapped)."
+ },
+ "interface_spec": {
+  "kind": "selective, position-safe attention-read memory-token bank (frozen memory_tokens.MemoryTokenBank + dedicated learned memory positions)",
+  "position_fix": {
+   "memory_positions": "dedicated learned mem_pos embedding [K=8, d=384] (3,072 params, N(0, 0.02^2) init, part of the model state dict / checkpoint); memory token k input = mem_k + mem_pos[k], k = 0..K-1",
+   "query_positions": "query tokens keep their exact plain positions: x_q[t] = tok_emb(q_t) + pos_emb[t], t = 0..T-1 (pos_emb rows 0..CTX-1, unchanged plain 2L/8k path); no query token is shifted or dropped",
+   "disjointness": "memory tokens NEVER use pos_emb rows 0..K-1 and query tokens NEVER use mem_pos; query position numbering is identical to the plain path (audited: perturbing pos_emb rows 0..K-1 leaves memory-token forwards unchanged; perturbing mem_pos does not affect the plain path)",
+   "forward_length": "K + T <= 264 (K=8, T<=256); end-aligned <=256-token chunking identical to p8.StreamScorer / p8.eval_family lm_block",
+   "why": "E10 aliased memory positions with query positions 0..K-1 (pos_emb rows 0..7 used twice); the dedicated memory embedding removes the duplicate absolute positions"
+  },
+  "writer": {
+   "class": "memory_tokens.MemoryTokenBank(d_model=384, n_tokens=8, rank=64, max_pos=64)",
+   "params": 227840,
+   "input": "tok_emb(early segment A).detach() (detached token embeddings; no gradient into tok_emb through the write path)",
+   "write_rule": "learned attention pool over A token embeddings (pool_query + pool_pos[:T] when T <= 64) -> down(384->64) -> tanh -> up(64->K*d) + summary * token_gain + token_bias -> K=8 memory vectors [B,K,384]",
+   "no_vocab_head": true
+  },
+  "reader": {
+   "how": "memory tokens are prepended to the query chunk's input embeddings: x = [m_0 + mem_pos[0] .. m_{K-1} + mem_pos[K-1], tok_emb(Q) + pos_emb(0..|Q|-1)]; the LM's own causal self-attention reads them; logits = head(ln_f(blocks(x)))",
+   "no_additive_residual": "no additive residual output path, no learned readout head, no logits bias: memory tokens enter only as input embeddings in the attention context (audited: zero qkv -> memory effect <= 1e-6 bitwise)",
+   "output_slice": "query logits = logits[K : K+T]"
+  },
+  "conditional_routing": {
+   "primary": "e10b-cond-mem: memory tokens are prepended ONLY on the early-fact / retrieval-query path (A -> K memory tokens -> Q). Ordinary NTP windows and the standard frozen-ruler language evaluation run the PLAIN LM path with no memory tokens (model.forward_chunk).",
+   "training": "the plain NTP path is TRAINED jointly from scratch: loss = CE_ntp_plain(8 frozen windows, 2,048 targets) + 0.01 * CE_fact_memory(2 frozen early-fact tasks); no memory tokens in CE_ntp; writer + mem_pos receive CE_fact gradient only; no memory gradient through the detached writer input; no additive residual readout/head/logits bias",
+   "shuffled_control": "e10b-cond-mem-shuffled: identical routing/params/compute; memory on the query path written from a different example (early-fact batch roll by 1; next task at eval); labels are the task's own"
+  },
+  "memory_dropout": {
+   "arm": "e10b-dropout",
+   "rule": "memory available on every NTP window as in the always-on arms, but each of the 8 NTP windows is independently nulled with p=0.5: mask = numpy.random.default_rng([SEED, step]).random(8) < 0.5 (deterministic given (SEED, step), independent of device/adam state); a nulled window's memory is K zero vectors at the dedicated memory positions (slots present, no content)",
+   "fact_path": "the early-fact query path memory is ALWAYS on (dropout applies to NTP windows only)",
+   "eval": "dropout is OFF at evaluation (memory always on for the arm's learned interface)"
+  },
+  "inference_interface_ruler": {
+   "standard_cond": "e10b-cond-mem / e10b-cond-mem-shuffled: mode 'plain' \u2014 every chunk a plain forward, NO memory tokens on ruler language tasks",
+   "standard_always_on": "e10b-dropout / e10b-posfix: mode 'mem' \u2014 chunk [a, a+256) with a > 0 preceded by K memory tokens written from ids[max(0,a-768):a] at the dedicated memory positions; chunk a == 0 is plain",
+   "memoff_plug": "any arm @memoff: plain forward of the same checkpoint",
+   "forced_mem_plug": "e10b-cond-mem @forced_mem: FORCED-memory stress diagnostic \u2014 memory tokens written from ids[max(0,a-768):a] are force-prepended to every ruler chunk a>0 (descriptive only)",
+   "val_nll": "trunk-only plain single-chunk forward on the fixed 960-window val grid for every arm; plus a with-memory val diagnostic for the always-on arms"
+  }
+ },
+ "efficiency_spec": {
+  "bank_added_params": 227840,
+  "mem_pos_added_params": 3072,
+  "added_params_total": 230912,
+  "e10b_total_params": 7017728,
+  "plain_total_params": 6786816,
+  "e10_param_plain_total_params": 7014144,
+  "e10_param_plain_vs_e10b_delta": -3584,
+  "e10_param_plain_ratio_of_e10b": 0.99949,
+  "base_flops_per_token_T256": 13764096,
+  "flops_per_token_position": 53766.0,
+  "writer_flops_per_step_2tasks": 976896,
+  "memory_token_forward_flops_per_step_always_on": 4301280,
+  "memory_token_forward_flops_per_step_cond": 860256,
+  "added_flops_per_nominal_token_cond": 448.5,
+  "added_flops_per_nominal_token_always_on": 1288.6,
+  "added_flops_ratio_vs_base_cond": 3.3e-05,
+  "added_flops_ratio_vs_base_always_on": 9.4e-05,
+  "ntp_forward_tokens_per_step_cond": 2048,
+  "ntp_forward_tokens_per_step_always_on": 2112,
+  "e8_reference": {
+   "engram_added_params": 280106,
+   "engram_added_flops_per_token": 853151,
+   "engram_added_flops_ratio_vs_plain": 0.061999
+  },
+  "note": "analytic matmul FLOPs (2 x MACs). Cond arms: writer on the 2 early-fact segments + K=8 memory positions on the 2 fact queries only (NTP and ruler language forwards are plain). Always-on arms: additionally K=8 memory positions in every one of the 8 NTP windows. Nominal budget unit remains 4,096 tokens/step (2,048 NTP targets + 2 early-fact tasks x (256-token gap + <=60-token fact + query)). mem_pos is an elementwise add (no extra MACs)."
+ },
+ "arms": {
+  "e10b-cond-mem": {
+   "spec": {
+    "kind": "cond",
+    "mode": "mem",
+    "ntp_memory": false,
+    "dropout_p": 0.0,
+    "d_ff": 1536,
+    "base": "2l-p0",
+    "role": "PRIMARY selective conditional on-demand memory (dedicated memory positions; NTP + standard ruler eval run the plain path)",
+    "params": 7017728,
+    "added_params": 230912,
+    "desc": "2L/8k + MemoryTokenBank(384, K=8, rank=64, max_pos=64) + dedicated mem_pos [8,384]; memory tokens prepended ONLY on the early-fact query path; NTP and ruler language eval use the plain LM path (trained)"
+   },
+   "param_breakdown": {
+    "total": 7017728,
+    "added_vs_plain": 230912,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2360832,
+    "bank": 227840,
+    "mem_pos": 3072,
+    "n_attn_layers": 2,
+    "d_ff": 1536,
+    "layout": "plain_2l_e10b",
+    "k_tokens": 8,
+    "bank_rank": 64
+   },
+   "flops_per_token": {
+    "total": 13764544,
+    "lm_head": 6291456,
+    "attn_proj": 2359296,
+    "attn_bilinear": 394752,
+    "mlp": 4718592,
+    "keys_eff": 128.5,
+    "T": 256,
+    "n_attn_layers": 2,
+    "memory_interface": 448,
+    "arm": "e10b-cond-mem"
+   },
+   "ruler_standard_mode": "plain",
+   "ruler_plugs": [
+    "memoff",
+    "forced_mem"
+   ],
+   "fact_modes": [
+    "memory",
+    "memoff",
+    "shuffled_eval"
+   ]
+  },
+  "e10b-cond-mem-shuffled": {
+   "spec": {
+    "kind": "cond",
+    "mode": "shuffled",
+    "ntp_memory": false,
+    "dropout_p": 0.0,
+    "d_ff": 1536,
+    "base": "2l-p0",
+    "role": "CONTROL (shuffled-memory, conditional): same bank/params/compute, memory on the query path written from a different example",
+    "params": 7017728,
+    "added_params": 230912,
+    "desc": "identical to e10b-cond-mem except memory comes from another example (early-fact batch roll by 1; next task at eval)"
+   },
+   "param_breakdown": {
+    "total": 7017728,
+    "added_vs_plain": 230912,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2360832,
+    "bank": 227840,
+    "mem_pos": 3072,
+    "n_attn_layers": 2,
+    "d_ff": 1536,
+    "layout": "plain_2l_e10b",
+    "k_tokens": 8,
+    "bank_rank": 64
+   },
+   "flops_per_token": {
+    "total": 13764544,
+    "lm_head": 6291456,
+    "attn_proj": 2359296,
+    "attn_bilinear": 394752,
+    "mlp": 4718592,
+    "keys_eff": 128.5,
+    "T": 256,
+    "n_attn_layers": 2,
+    "memory_interface": 448,
+    "arm": "e10b-cond-mem-shuffled"
+   },
+   "ruler_standard_mode": "plain",
+   "ruler_plugs": [
+    "memoff"
+   ],
+   "fact_modes": [
+    "learned",
+    "memoff"
+   ]
+  },
+  "e10b-dropout": {
+   "spec": {
+    "kind": "memtoken",
+    "mode": "mem",
+    "ntp_memory": true,
+    "dropout_p": 0.5,
+    "d_ff": 1536,
+    "base": "2l-p0",
+    "role": "CONTROL (memory dropout): always-on memory on every NTP window + dedicated memory positions, 50% of NTP windows get null (zero) memory",
+    "params": 7017728,
+    "added_params": 230912,
+    "desc": "memory read path always available; per-NTP-window null-memory dropout p=0.5 (deterministic mask) tests learned use/ignore + position fix without explicit conditional routing"
+   },
+   "param_breakdown": {
+    "total": 7017728,
+    "added_vs_plain": 230912,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2360832,
+    "bank": 227840,
+    "mem_pos": 3072,
+    "n_attn_layers": 2,
+    "d_ff": 1536,
+    "layout": "plain_2l_e10b",
+    "k_tokens": 8,
+    "bank_rank": 64
+   },
+   "flops_per_token": {
+    "total": 13765385,
+    "lm_head": 6291456,
+    "attn_proj": 2359296,
+    "attn_bilinear": 394752,
+    "mlp": 4718592,
+    "keys_eff": 128.5,
+    "T": 256,
+    "n_attn_layers": 2,
+    "memory_interface": 1289,
+    "arm": "e10b-dropout"
+   },
+   "ruler_standard_mode": "mem",
+   "ruler_plugs": [
+    "memoff"
+   ],
+   "fact_modes": [
+    "memory",
+    "memoff",
+    "shuffled_eval"
+   ]
+  },
+  "e10b-posfix": {
+   "spec": {
+    "kind": "memtoken",
+    "mode": "mem",
+    "ntp_memory": true,
+    "dropout_p": 0.0,
+    "d_ff": 1536,
+    "base": "2l-p0",
+    "role": "CONTROL (posfix): E10 always-on memory on NTP and ruler chunks with dedicated memory positions only (no dropout, no routing)",
+    "params": 7017728,
+    "added_params": 230912,
+    "desc": "isolates the duplicate-position factor (E10 memtoken + dedicated mem_pos)"
+   },
+   "param_breakdown": {
+    "total": 7017728,
+    "added_vs_plain": 230912,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2360832,
+    "bank": 227840,
+    "mem_pos": 3072,
+    "n_attn_layers": 2,
+    "d_ff": 1536,
+    "layout": "plain_2l_e10b",
+    "k_tokens": 8,
+    "bank_rank": 64
+   },
+   "flops_per_token": {
+    "total": 13765385,
+    "lm_head": 6291456,
+    "attn_proj": 2359296,
+    "attn_bilinear": 394752,
+    "mlp": 4718592,
+    "keys_eff": 128.5,
+    "T": 256,
+    "n_attn_layers": 2,
+    "memory_interface": 1289,
+    "arm": "e10b-posfix"
+   },
+   "ruler_standard_mode": "mem",
+   "ruler_plugs": [
+    "memoff"
+   ],
+   "fact_modes": [
+    "memory",
+    "memoff",
+    "shuffled_eval"
+   ]
+  }
+ },
+ "budgets": {
+  "fast": {
+   "steps": 300,
+   "warmup": 30,
+   "val_every": 0,
+   "ckpt_every": 300,
+   "log_every": 25,
+   "tokens_total": 1228800,
+   "budget": "fast",
+   "tokens_per_step": 4096,
+   "seed": 20261225,
+   "lam_fact": 0.01,
+   "pre_registered": true,
+   "tokens_per_param": {
+    "e10b-cond-mem": 0.175,
+    "e10b-cond-mem-shuffled": 0.175,
+    "e10b-dropout": 0.175,
+    "e10b-posfix": 0.175
+   },
+   "evidence_label": "FAST_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE \u2014 300 steps x 4,096 = 1,228,800 tokens (0.17-0.18 tok/param, far below Chinchilla); pre-registered fast gate only; NOT semantic evidence about the selective position-safe memory-token interface."
+  },
+  "full": {
+   "steps": 34179,
+   "warmup": 500,
+   "val_every": 2000,
+   "ckpt_every": 250,
+   "log_every": 25,
+   "tokens_total": 139997184,
+   "budget": "full",
+   "tokens_per_step": 4096,
+   "seed": 20261225,
+   "lam_fact": 0.01,
+   "pre_registered": true,
+   "tokens_per_param": {
+    "e10b-cond-mem": 19.949,
+    "e10b-cond-mem-shuffled": 19.949,
+    "e10b-dropout": 19.949,
+    "e10b-posfix": 19.949
+   },
+   "evidence_label": "INDEPENDENT-SEED REPLICATION at the pre-registered seed 20261225 (E10b parent used seed 20261224) of the E10b SELECTIVE_MEMTOKEN_LANGUAGE_CANDIDATE pilot: same 4 arms / architecture / objective / data order rules / ~140M-token budget (34,179 steps x 4,096 = 139,997,184 tokens; 19.9 tok/param) / frozen endpoints; pre-registered replication rule; honest negative accepted; no 6L/8k port."
+  }
+ },
+ "endpoints": {
+  "primary_family": {
+   "name": "early-fact test suite pooled top-1",
+   "n": 600,
+   "holm_m": 5,
+   "floor": 0.3,
+   "primary_top1_min": 0.9,
+   "comparisons": [
+    [
+     "e10b-cond-mem",
+     "memory",
+     "e10b-cond-mem-shuffled",
+     "learned",
+     "F-A cond-mem vs shuffled-memory conditional arm (memory-content control)",
+     "paired"
+    ],
+    [
+     "e10b-cond-mem",
+     "memory",
+     "e10-param-plain",
+     "truncated",
+     "F-B cond-mem vs read-only E10 param-matched plain e10-param-plain (parameter/optimization control)",
+     "e10ref"
+    ],
+    [
+     "e10b-cond-mem",
+     "memory",
+     "e10-plain",
+     "truncated",
+     "F-C cond-mem vs read-only E10 plain 2L/8k baseline e10-plain (truncated LM)",
+     "e10ref"
+    ],
+    [
+     "e10b-cond-mem",
+     "memory",
+     "e10-plain",
+     "note",
+     "F-D cond-mem vs read-only E10 external-note prompt baseline e10-plain[note]",
+     "e10ref"
+    ],
+    [
+     "e10b-cond-mem",
+     "memory",
+     "e10b-cond-mem",
+     "memoff",
+     "F-E cond-mem learned vs own memory-off plug (same-backbone memory readout effect)",
+     "paired"
+    ]
+   ]
+  },
+  "language_health": {
+   "name": "lm_block BPB NI +0.02 vs read-only E10 refs",
+   "holm_m": 4,
+   "ni_margin_bpb": 0.02,
+   "comparisons": [
+    [
+     "e10b-cond-mem",
+     "e10-plain",
+     "L-A cond-mem (standard plain path) vs read-only e10-plain"
+    ],
+    [
+     "e10b-cond-mem",
+     "e10-param-plain",
+     "L-B cond-mem (standard plain path) vs read-only e10-param-plain"
+    ],
+    [
+     "e10b-dropout",
+     "e10-plain",
+     "L-C dropout (always-on memory) vs read-only e10-plain"
+    ],
+    [
+     "e10b-posfix",
+     "e10-plain",
+     "L-D posfix (always-on memory, dedicated positions) vs read-only e10-plain"
+    ]
+   ],
+   "within_bundle_paired": [
+    [
+     "e10b-cond-mem",
+     "e10b-dropout",
+     "W-A cond-mem vs dropout (paired in-bundle arm contrast)"
+    ],
+    [
+     "e10b-cond-mem",
+     "e10b-posfix",
+     "W-B cond-mem vs posfix (paired in-bundle arm contrast)"
+    ],
+    [
+     "e10b-cond-mem",
+     "e10b-cond-mem-shuffled",
+     "W-C cond-mem vs cond-mem-shuffled (paired in-bundle arm contrast)"
+    ]
+   ]
+  },
+  "no_harm_families": [
+   "cloze_open",
+   "cloze_mc",
+   "recall_near"
+  ],
+  "no_harm_comparator": "e10-plain",
+  "no_harm_holm_m": 4,
+  "forced_memory_stress": {
+   "arm": "e10b-cond-mem",
+   "plug": "forced_mem",
+   "holm_m": 3,
+   "descriptive": true
+  },
+  "recall_far_secondary": {
+   "holm_m": 3,
+   "floor": 0.05,
+   "comparisons": [
+    [
+     "e10b-cond-mem",
+     "e10-plain",
+     "R-A cond-mem vs read-only e10-plain"
+    ],
+    [
+     "e10b-cond-mem",
+     "e10-param-plain",
+     "R-B cond-mem vs read-only e10-param-plain"
+    ],
+    [
+     "e10b-cond-mem",
+     "e8-p0-obj001",
+     "R-C cond-mem vs read-only E8 plain e8-p0-obj001 (point only)"
+    ]
+   ]
+  },
+  "diagnostics": {
+   "attn_unused_mass": 0.02,
+   "mem_norm_min": 0.01,
+   "lang_recovery_bpb_max": 1.76955
+  }
+ },
+ "earlyfact_taskbed": {
+  "frozen_assets_from": "runs/plastic_8k_2l_e10/ (identical E10 plan/suites)",
+  "suite_n": {
+   "val": 300,
+   "test": 600
+  },
+  "early_gap_tokens": 256,
+  "cluster_span": 8192,
+  "train_plan_sha256": "f4ff470b86d333f042b7e70bcfcdc4a3f13af269ba6333ace4cb3f8b041e73ba",
+  "suite_val_sha256": "c31ac803476eec63e5d1d80216f984fb6da3a038e7c642d369c5c899d11417da",
+  "suite_test_sha256": "4e1c6ce9c94f667cfe5b807dae68c77303384b933946c87f548e1fde3006c90d"
+ },
+ "parent_sha256": {
+  "plastic_8k.py": "953948d33ec0c3cd2af506b88b6f46dbd8e999241f7cc9e4fcbdf42392fd7f5d",
+  "plastic_8k_2l.py": "83a9afb26cf677b41fe39b6e4615b528f1cd96097c8d6f8251d85a3c62cdba4d",
+  "memory_tokens.py": "6a4455b99452e3d3506146182b3b0db9564ee326cbd1ca280b2a89f2275a1b88",
+  "working_memory_memory_token_bank.py": "a412ab389c398a527e4bf4a6352e588124b55200752e959570072eec42dbb203",
+  "plastic_8k_2l_e8.py": "339694996121089d15e0100def59c6446408b30df4bc83048ae172f5ffc860dd",
+  "plastic_8k_2l_e8b.py": "ffc526d46391458024280d9133c35020f93a26a79cd2ab426d22c67ae7784712",
+  "plastic_8k_2l_e8_protocol.md": "35e2346be1e2895bf874cb2aa684018197309a8393647bb9af943e834ba8e801",
+  "plastic_8k_2l_e8b_protocol.md": "478ae276ddb5f5af643f5f80964ab979ab145c3608878bfa5f697de866abbad1",
+  "configs/plastic_8k_2l_e8.json": "7946f7bc44dd44a807511186eb18777c9393904a463b5f079a3a06c652cf78a7",
+  "plastic_8k_2l_e8_results_full.json": "107342f8fea413a0b54c866f81ca0b25d2ef50980ad19f8f054674bf810c7315",
+  "stats_conventions.py": "13e9de137c933ed6cfbcdc2011154c698dd67bb9093ffca523a717eadae901cc",
+  "general_semantics.py": "c09fdc3fdd79b2cfb91b70ba889a862f79d81a707b041d5da186ea8f53deeeac",
+  "train_cortex.py": "7d7caf249b322eeb819a0713e1c17aa9a6b93599c2da89ec79b29e94dc5884a6",
+  "plastic_8k_2l_e10.py": "198f9890c50333a0d1a624db2e7d35f493458841fbce3f6c7afa15512f678bbd",
+  "plastic_8k_2l_e10_protocol.md": "a8d82fda8b3bcf7c5c4b81a0b7afd11803ef2c2ba859b88b3d95b702ac0dfa14",
+  "configs/plastic_8k_2l_e10.json": "f1f38b11574eb919f0ba4dbc8f5c6f9bd2ad2f59627c63aee93d64ea9077f91a",
+  "plastic_8k_2l_e10_results_full.json": "7327f9ae366f5db55572a6db9fc823c0f3318e6e2a8a9def9f4abcb235eeb1d1",
+  "plastic_8k_2l_e10_results_full.md": "cf7aa23112e177fc46028dc3eb2478ec82a6dcac7a9bc299171d740ecece110b",
+  "plastic_8k_2l_e10_results_fast.json": "64562d7163c49c651bcbcb9072c8da22a8425c839c6b6c8f237ca8f8003e3e37",
+  "runs/plastic_8k_2l_e10/plan_meta.json": "0e56bcd5106df8932cf986c0a431e4b46f350a054e66b30259bb185f0e45110e",
+  "runs/plastic_8k_2l_e10/earlyfact_plan_train.npz": "f4ff470b86d333f042b7e70bcfcdc4a3f13af269ba6333ace4cb3f8b041e73ba",
+  "runs/plastic_8k_2l_e10/earlyfact_suite_val.jsonl": "c31ac803476eec63e5d1d80216f984fb6da3a038e7c642d369c5c899d11417da",
+  "runs/plastic_8k_2l_e10/earlyfact_suite_test.jsonl": "4e1c6ce9c94f667cfe5b807dae68c77303384b933946c87f548e1fde3006c90d",
+  "runs/plastic_8k_2l_e10/leakage_e10.json": "b6754ab7d57f6bbe903fb34df2a2b1e9fffbd8de098120e116106f27924c110e",
+  "runs/plastic_8k_2l_e10/fast/evals/eval_e10-plain.json": "7e7800edb45327a8f7ff79d007fe91b7bddb2443d9f4cf7851dc8522b883b4a3",
+  "runs/plastic_8k_2l_e10/fast/evals/eval_e10-param-plain.json": "ec4a2ac5db7dded42be200069a8b1597f7e00870e697a27d91422cf31f43bbd2",
+  "runs/plastic_8k_2l_e10/fast/fact_evals/fact_e10-plain_truncated.json": "7daf170e711f6b8a46d1cf8293e22718c3d0044107db594c33c220f5c1f5b9f7",
+  "runs/plastic_8k_2l_e10/fast/fact_evals/fact_e10-plain_note.json": "de64b71fca216baad3a2b5c4193504d821611ea38b28e047a0a0dc93f8240d19",
+  "runs/plastic_8k_2l_e10/fast/fact_evals/fact_e10-param-plain_truncated.json": "63626ecaa7c4825072477470dc2c0d0cfbf2fd2e86cf76a8c94ea643658efa05",
+  "plastic_8k_2l_e10b.py": "e6e425891042c09ee764aaeeeadedee15b48517b56b742e8b2d7ffefc5881c7f",
+  "plastic_8k_2l_e10b_protocol.md": "7e5cf6d8d6e92e761a29a0f2bf1bb66881e2cd3a8fa07f4a0b01694ed01f23eb",
+  "configs/plastic_8k_2l_e10b.json": "4466f664be63048ed9120b855581da84fa3ffb87f255c2da9952f38374b83b33",
+  "plastic_8k_2l_e10b_results_fast.json": "886cdf9a366636a6e66deddd1faf0f31052c5003657f40d96ca941beefbb81ec",
+  "plastic_8k_2l_e10b_results_fast.md": "f8adbaa99798ba021ebc505a0dc018df777e67b76578e74298d951c5c071dc82",
+  "plastic_8k_2l_e10b_results_full.json": "5fb9ce347686aac1a3480dbfe002ed62534ba00688d7c78abd9e182ae732dbcc",
+  "plastic_8k_2l_e10b_results_full.md": "5af4aa607cdd2438e799217eef4b1ca13af1d3869b6ba75a7e8c32b0550cfae6",
+  "tests/test_plastic_8k_2l_e10b.py": "acbb2f7b6661554697d529660a3683f7461018976f3a62f3b5ee1b7894cd390f",
+  "local_plastic_8k_2l_e10b_run.sh": "59f29a93d26537be5519586ff50576f7f09a9379617c70408874c06412b89cb4",
+  "rental_e10b_run.sh": "f899ea1af1b6f8d1249c505fd84530a0a33c09c916bffbce952cc2fbf6ffeabf",
+  "build_e10b_rental_bundle.sh": "00f76397ddf624adfb3558ffee5418edce35f1de049abe574187bbbb4a71d357",
+  "runs/plastic_8k_2l_e10b/leakage_e10b.json": "8d96f9e0e67764c6618cd9a32f2c9e258fe2a4ae162db2c6e6b5a3e76131c632",
+  "runs/plastic_8k_2l_e10b/audit_2l_e10b.json": "59f1b1e497e43b8fc58d97e453fb9d39ccc30ae91b7d41e5ac0c73b78e91fa90",
+  "runs/plastic_8k_2l_e10b/sanity.json": "7f9b9328788b640a2211fe76d6e90f7c04f370c6d01bbda56acd9d6e6218711a"
+ },
+ "frozen_sha256": {
+  "corpus_v2/v2_8k/train.bin": "e53f54f0a191d613ac806053e10dc1f43237997fab4c77cbceeb2af608ccf8b6",
+  "corpus_v2/v2_8k/val.bin": "10b27dbcebdc475838ba850a5b61c97d08a443c8b64cc3a961c3cce0680a58c3",
+  "runs/gs8k_dev/windows.json": "52f47a5723260feac67c383f82c1d1f021517107d0f2e714784d3358c4ac24b5",
+  "runs/gs8k_dev/episodes.npz": "13b1574cd976305830d6717c714b767195ca15608c83ea669c4ef224350927b3",
+  "general_semantics_8k_dev_tasks.jsonl": "013f9f75d411f01fb5218759ef5675bc351937d7bbd8359751aa841fc98c408c",
+  "general_semantics_8k_dev_tasks.meta.json": "d83f9afd71c7b9fe05d1b94cbe8bd61a8bd5c759f06761ae1fcb8b03327de507",
+  "runs/plastic_8k_2l/leakage_2l.json": "f11827954965af909890b272596a26c7112162c665901cdcdcc9ca525238fbc5"
+ },
+ "readonly_e10_refs": {
+  "e10_full_results": "plastic_8k_2l_e10_results_full.json",
+  "e10_full_results_sha256": "7327f9ae366f5db55572a6db9fc823c0f3318e6e2a8a9def9f4abcb235eeb1d1",
+  "e10_plain_lm_block_bpb_full": 1.56778,
+  "e10_param_plain_lm_block_bpb_full": 1.56431,
+  "e10_plain_lm_block_bpb_fast": 2.27801,
+  "e8_plain_full_bpb": 1.56955,
+  "e8_plain_fast_bpb": 2.27627,
+  "plain_path_identity": "the E10c plain NTP path is code-identical to E10's plain arm path and to E10b's plain path (same frozen windows/objective/data order; audited: E10c cond CE_ntp == e10.e10_step_loss kind='plain' CE_ntp bitwise on the same weights; plain forward parity with m2.TwoLLM); init seed differs by design (replication at 20261225); at full the E10 ref artifacts expose per-book aggregates only -> cluster bootstrap CI + exact Fisher; at fast E10 per-task rows exist -> paired McNemar + cluster/task CIs"
+ },
+ "readonly_e10b_refs": {
+  "e10b_full_results": "plastic_8k_2l_e10b_results_full.json",
+  "e10b_full_results_sha256": "5fb9ce347686aac1a3480dbfe002ed62534ba00688d7c78abd9e182ae732dbcc",
+  "e10b_fast_results": "plastic_8k_2l_e10b_results_fast.json",
+  "e10b_fast_results_sha256": "886cdf9a366636a6e66deddd1faf0f31052c5003657f40d96ca941beefbb81ec",
+  "e10b_reading": "SELECTIVE_MEMTOKEN_LANGUAGE_CANDIDATE",
+  "e10b_primary_test_top1_reported": 0.9983,
+  "e10b_primary_lm_block_bpb": 1.56588,
+  "note": "read-only replication parent; E10b seed-20261224 artifacts hash-pinned"
+ },
+ "fast_gate": [
+  "i_all_completed_finite_loss_decreased",
+  "ii_mechanism_engaged",
+  "iii_objective_language_sanity",
+  "iv_audit_ok"
+ ],
+ "fast_gate_note": "E8/E10-convention criteria; draft train-batch ce_fact learnability recorded as an informational diagnostic only",
+ "ready": true
+}
