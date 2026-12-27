@@ -38,7 +38,7 @@
 
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
-      <p class="meta-line">last updated 2026-12-25 · independent research · windows laptop · 4 GB gpu</p>
+      <p class="meta-line">last updated 2026-12-27 · independent research · windows laptop · 4 GB gpu</p>
       <div class="hero-grid">
         <div>
           <h1 id="hero-title">A small cortex<br><span>with a long memory.</span></h1>
@@ -62,6 +62,8 @@
             <div><dt>working memory</dt><dd>buffer + reward/neuromod wired: .717/.750 top-1 vs .217/.25 truncated (60 tasks); learned state still missing</dd></div>
             <div><dt>oracle test</dt><dd><b>94.5–95.7%</b> <span>supplied-span copy, 0% wrong-book / none; delivery &amp; selectivity are the bottleneck (E1, exploratory 20M)</span></dd></div>
             <div><dt>E4 capture</dt><dd><b>99.98%</b> <span>tag-and-capture true vs 12.16% tag-only / 49.66% matched single-timescale (synthetic mid)</span></dd></div>
+            <div><dt>memory tokens</dt><dd><b>99.8%</b> <span>early-fact, two seeds; language clean (E10b/E10c; 2L/7M)</span></dd></div>
+            <div><dt>memory limit</dt><dd>templates/gaps/natural queries ✓; multi-fact K=2 47%, K=4/8 22–25% (E11)</dd></div>
             <div><dt>gate probe</dt><dd>Δ(true−wrong_book) ≤0.0013; learned gates stay a near-constant bias</dd></div>
           </dl>
           <p class="stamp">hand-written html · no trackers · no build step</p>
@@ -230,6 +232,11 @@
 
       <div class="log-list">
         <article class="log-entry">
+          <div class="log-meta"><span class="date">2026-12-27</span><span class="tag">blog · memory tokens · replication · generalization</span></div>
+          <h3>New blog post: a readout that finally works, and where it breaks</h3>
+          <p>E8/E8b closed the synthetic engram-bank language branch: the trunk was intact (readout off restored plain BPB 1.5693 vs 1.5696), and all the harm was the additive readout at inference. E10 replaced it with K=8 attention-read memory tokens: early-fact <b>99.0%</b> vs 34–47% controls, but unconditional memory hurt <code>cloze_mc</code> (−13.79 pp) and <code>recall_near</code> (−8.05 pp). E10b fixed it with <b>query-gated conditional routing</b> + dedicated memory positions + a trained plain path: early-fact <b>99.83%</b>, language clean (BPB 1.56588 vs 1.56778, <code>cloze_mc</code> 67.82% vs 67.24%, <code>recall_near</code> no harm), reading <code>SELECTIVE_MEMTOKEN_LANGUAGE_CANDIDATE</code>. E10c replicated at seed 20261225 (<b>99.50%</b>, BPB 1.56651, local RTX 3050, $0) — <code>SELECTIVE_MEMTOKEN_LANGUAGE_CANDIDATE_REPLICATED</code>; a Linux rental was stopped before training by Windows-specific init-digest pins (1–4 float32 ULP), then the local run reproduced the pins bitwise. E11 tested 3,520 frozen generalization tasks: anchor <b>99.83%</b>, held-out templates <b>100%</b>, gaps 0–704 <b>100→72.5%</b>, natural prose queries <b>100%</b>, language clean; but multi-fact recall fell <b>K=1 100% → K=2 47% → K=4 25% → K=8 22%</b> (collisions 88–100% of errors) and same-entity/same-object distractors were 44/42.5% — <code>MEMTOKEN_MULTIFACT_FAILED</code>. E12 (multi-fact slot binding) is paused for now; no 6L/8k port; frozen general-semantics suites untouched. <a href="./blog-2026-12-27-selective-memory-tokens.html">Read the blog post →</a></p>
+        </article>
+        <article class="log-entry">
           <div class="log-meta"><span class="date">2026-12-25</span><span class="tag">blog · engram · capture · full 6L null</span></div>
           <h3>New blog post: engrams, capture windows, and a 280M-token null</h3>
           <p>Four mechanism studies and the full 6-layer 8k pilot. E2 synthetic: current k-WTA64 sits on the overlap floor (cos 0.496) and completes 0% full patterns vs sparse <code>d=512,k=16</code> at 0.039 / 41.2%; in-model ports stayed floor/not-learnable (E2 parked). E3 sparse engram bank delivers <b>85.5%</b> vs ~12% parents for 2.8× fewer added params and 76× fewer added FLOPs/token, with real slow consolidation (30.0% vs matched 12.6%) — but replay gradients damage fast keys (true 85.5% vs matched 100%, HARM_REGRESSION); E3b detach restores 100% delivery and loses consolidation (12.5%). E4 tag-and-capture cascade: <b>99.98%</b> true (cap_A 100%, cap_B 99.95%) vs tag-only 12.16% and matched single-timescale 49.66%, all Holm p≈0. And the full 280M 6L/8k plastic pilot is <b>NULL</b>: recall_far 11–12/232 for p0/p0b/p1/p2 (p1−p0 +0.43 pp, CI [−0.86, +1.72]), with a BPB 2.09 vs 1.39 episode-loss confound now queued for repair. <a href="./blog-2026-12-25-engrams-capture-and-a-280m-null.html">Read the blog post →</a></p>
@@ -397,7 +404,7 @@
         </div>
       </div>
       <div class="foot-bottom">
-        <span>BioBrain research notebook · last updated 2026-12-25</span>
+        <span>BioBrain research notebook · last updated 2026-12-27</span>
         <span>hand-written static page · no trackers · no build step</span>
       </div>
     </footer>

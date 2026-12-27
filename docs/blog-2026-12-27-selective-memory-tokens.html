@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioBrain blog — a readout that finally works, and where it breaks</title>
+  <meta name="description" content="BioBrain research note (2026-12-27): E8/E8b isolate the engram-bank language harm to the additive readout; E10/E10b replace it with selective attention-read memory tokens; E10c replicates 99.5% early-fact with clean language health; E11 shows strong single-fact generalization but a multi-fact binding collision limit.">
+  <meta name="theme-color" content="#f3eddd">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3eddd'/%3E%3Crect x='3' y='3' width='26' height='26' fill='none' stroke='%231c1913' stroke-width='2'/%3E%3Ctext x='7' y='23' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%239e2b25'%3Eb%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap mast-row">
+      <div class="mast-brand">
+        <a class="site-name" href="./index.html">biobrain</a>
+        <span class="site-note">notes toward a smaller mind</span>
+      </div>
+      <nav class="topnav" aria-label="Sections">
+        <a href="./index.html#thesis">thesis</a>
+        <a href="./index.html#architecture">architecture</a>
+        <a href="./index.html#results">results</a>
+        <a href="./index.html#log">log</a>
+        <a href="./blogs.html" aria-current="page">blog</a>
+        <a href="./index.html#limits">limits</a>
+        <a href="./index.html#roadmap">roadmap</a>
+      </nav>
+      <div class="mast-tools">
+        <button class="tiny-btn" id="themeBtn" type="button" aria-label="Toggle paper/ink theme">[dark]</button>
+        <a class="tiny-link" href="https://github.com/afraidcastle/biobrain" target="_blank" rel="noopener">github ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <article class="section blog-post" style="border-top:0; padding-top:34px;">
+      <div class="section-head">
+        <span class="kicker">blog / 2026-12-27 / memory tokens &amp; multi-fact limits</span>
+        <h2>A readout that finally works,<br>and where it breaks</h2>
+      </div>
+
+      <nav class="blog-pager" id="blogPagerTop" aria-label="Blog paging"><a class="pager-all" href="./blogs.html">all blogs</a></nav>
+
+      <div class="post-meta">
+        <span>2026-12-27</span>
+        <span>·</span>
+        <span>E8 · E8b · E10 · E10b · E10c · E11</span>
+        <span>·</span>
+        <span>2L/8k · 7M params · 1.1 GB VRAM</span>
+      </div>
+
+      <p class="prose post-lede">The previous page ended with a capture-gated engram bank that worked on
+      synthetic episodes, a repaired 6L/8k objective, and a plan to test whether that biological memory
+      transfers to language. Since then the language test came back negative, we found out exactly why,
+      replaced the failing readout with a small attention-read memory-token bank, replicated the fix on a
+      second seed, and ran a generalization stress test that passed on single-fact memory and failed on
+      multi-fact binding. The short version: <b>we now have a memory readout that pays for itself in
+      language without hurting the language model — but only for one fact at a time.</b></p>
+
+      <div class="stat-strip" aria-label="Key numbers">
+        <div class="stat">
+          <b>99.5–99.8%</b>
+          <span>attention-read memory tokens on the frozen early-fact suite across two seeds, vs 33–47% for shuffled, plain, param-matched and note controls.</span>
+        </div>
+        <div class="stat">
+          <b>−0.0003 BPB</b>
+          <span>E8 with the engram readout switched off vs plain — the trunk was intact; the harm was 100% the additive readout at inference.</span>
+        </div>
+        <div class="stat">
+          <b>47% → 22%</b>
+          <span>E11 multi-fact recall falls from K=1 100% to K=2 47%, K=4 25% and K=8 22%; 88–100% of errors are wrong-fact collisions.</span>
+        </div>
+      </div>
+
+      <div class="callout">
+        <b>Short version.</b> The synthetic engram bank failed in language because its additive readout was
+        noise; turning it off restored plain BPB and even raised far recall. A different interface — K=8
+        memory vectors written from an early chunk and prepended so the LM’s own attention reads them —
+        first hurt language too. Making the memory <b>query-gated</b> (plain LM path for ordinary text,
+        memory only on explicit retrieval queries) plus dedicated memory positions and a trained plain
+        path removed the harm. It replicated at a second seed. It then passed held-out query templates,
+        long gaps and natural-prose queries at 100%/72–100%/100%, but collided when two or more facts shared
+        the same 8 pooled memory vectors.
+      </div>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">01 / the engram branch closes</span>
+        <h2>E8: the biological bank hurt language — and it wasn’t the trunk</h2>
+      </div>
+
+      <p class="prose">E8 ran the full 140M-token 2L/8k test of the capture-gated engram bank with the repaired
+      objective (<code>CE_ntp + 0.01·CE_episodes</code>), four arms, on a rented RTX 3060. The capture arm did
+      not beat controls on <code>recall_far</code> (17/232 vs 15/232 capture-off and 19/232 plain) and its
+      language was worse: <code>lm_block</code> BPB <b>1.6229</b> vs plain <b>1.5696</b> (+0.053, outside the
+      +0.02 non-inferiority margin). Capture-off was also +0.050 worse than plain. Honest reading:
+      <code>CAPTURE_HARM_LANGUAGE</code>. No recall gain, a language cost, and no 6L port.</p>
+
+      <p class="prose">E8b was the autopsy. Decomposing the saved full artifacts and evaluating plug-in
+      switches showed the harm was <b>entirely the additive engram readout at inference</b>: with the readout
+      off, capture’s BPB was <b>1.5693</b> vs plain <b>1.5696</b>, capture-off <b>1.5682</b>; the trunk’s val
+      NLL stayed within ±0.008 of plain for the whole run; every one of the 29 language blocks was worse with
+      the readout active; and turning the readout off <i>raised</i> <code>recall_far</code> from 17 to 21/232.
+      The diagnostics matched noise, not a broken backbone: readout direction cosine with the hidden state
+      ~0.19–0.21, gate stuck near a constant 0.47–0.51, <code>w_out</code> never zero-initialised. A fast-checkpoint
+      alpha sweep confirmed the harm was monotone in readout amplitude and removable at α≤0.3, with no recall
+      signal to rescue. The pre-registered fallback was recorded:
+      <b><code>INTEGRATION_HARM_NO_CHEAP_FIX</code></b>; the E3c-language branch closed.</p>
+
+      <div class="callout blue">
+        <b>The useful negative.</b> The trunk was not damaged; the readout was injecting a
+        near-constant, near-orthogonal perturbation into every token’s residual stream. That diagnosis named
+        the next interface: let the LM’s <i>own attention</i> read a small set of memory vectors instead of
+        adding a separate readout head into the logits.
+      </div>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">02 / the new interface</span>
+        <h2>E10 → E10b: attention-read memory tokens, then query-gated</h2>
+      </div>
+
+      <p class="prose">E10 replaced the engram readout with a true memory-token bank:
+      <code>MemoryTokenBank(d_model=384, K=8, rank=64, max_pos=64)</code>, 227,840 params, writing K=8 memory
+      vectors from the detached token embeddings of an early chunk A and prepending them to the query chunk Q
+      so the LM’s causal self-attention reads them. No additive logits path, no readout head. Trained jointly
+      with <code>CE_ntp + 0.01·CE_fact</code>. It did the memory job immediately: early-fact test top-1
+      <b>99.0%</b> vs 34.0% shuffled, 35.8% param-matched, 35.3% plain, 47.5% external-note. But memory was
+      prepended to every NTP window and every ruler chunk; language suffered: <code>cloze_mc</code>
+      <b>53.45% vs 67.24%</b> (−13.79 pp), <code>recall_near</code> 9.20% vs 17.24% (−8.05 pp), and
+      <code>e10-memtoken@memoff</code> BPB 1.9996 vs plain 1.5678 — the backbone had co-adapted to always having
+      memory. Reading: <code>ATTENTION_INTERFACE_STILL_HARMS_LANGUAGE</code>.</p>
+
+      <p class="prose">E10b fixed three things at once and separated them with controls. Memory tokens got
+      <b>dedicated learned positions</b> (query tokens keep exact positions 0..T−1; no duplicate rows); the
+      plain path is trained with ordinary NTP and standard ruler evaluation, while memory is attached
+      <b>only on the early-fact/query path</b> (<code>cond-mem</code>); controls were shuffled memory,
+      50%-dropout always-on memory, and always-on-with-dedicated-positions only (<code>posfix</code>). The
+      result at seed 20261224: early-fact <b>99.83%</b> vs 32.83/35.83/35.33/47.50%; language health clean —
+      <code>lm_block</code> BPB <b>1.56588</b> vs plain 1.56778 (and 1.56431 param-plain), <code>cloze_mc</code>
+      67.82% vs 67.24% (+0.57 pp, no harm), <code>recall_near</code> 16.09% vs 17.24% (ns), retention good,
+      <code>@memoff</code> parity exact. Reading:
+      <b><code>SELECTIVE_MEMTOKEN_LANGUAGE_CANDIDATE</code></b> — single-seed pending replication.</p>
+
+      <p class="prose">Two controls were as informative as the win. <code>posfix</code> still harmed
+      <code>cloze_mc</code> (<b>48.85% vs 67.24%</b>, −18.39 pp) despite 98.83% early-fact, so duplicate
+      positions were not the whole story; <code>dropout</code> at 50% looked clean (98.83% early-fact,
+      BPB 1.56617, no cloze/recall_near harm). And forcing memory onto ruler language
+      (<code>@forced_mem</code>) still hurt BPB (+0.272), so the interface is safe only when query-gated.
+      The fix is the routing + trained plain path, not merely a positional patch.</p>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">03 / replication</span>
+        <h2>E10c: the same result on a second seed, for $0 locally</h2>
+      </div>
+
+      <p class="prose">E10c reran the same four arms at seed <b>20261225</b> with the data seed fixed at
+      20261224. The first attempt on a Linux rental was blocked before training: the pre-registered init
+      digests are Windows-torch specific, and Linux differed by 1–4 float32 ULP (max abs 1.1e-8) on
+      <code>uniform_</code>/<code>normal_</code> init transforms, so sanity refused to start. The instance was
+      destroyed (≈$0.11, mostly a wheel download). Rather than edit pre-registered pins, we ran the full
+      four-arm 140M-token budget on the laptop’s RTX 3050 4 GB in chunked, resumable 150-second slices, $0.
+      It reproduced both pinned digests bitwise.</p>
+
+      <p class="prose">Replication result: early-fact test <b>99.50%</b> (597/600) vs shuffled 32.83%,
+      param-plain 35.83%, plain 35.33%, note 47.50%; synthetic 99.75%, natural 99.00%; all F-A…F-E cleared.
+      Language on the plain path: <code>lm_block</code> BPB <b>1.56651</b> vs e10-plain 1.56778 (and 1.56431
+      param-plain), <code>cloze_mc</code> <b>68.97%</b>, <code>recall_near</code> 17.24%, no harm, retention
+      healthy, <code>@memoff</code> parity. Reading:
+      <b><code>SELECTIVE_MEMTOKEN_LANGUAGE_CANDIDATE_REPLICATED</code></b>. The controlled result now rests on
+      two independent seeds. It is still a 2L/7M model and still does not move frozen
+      <code>recall_far</code> (17/232 vs 18/232 plain).</p>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">04 / generalization stress test</span>
+        <h2>E11: perfect single-fact transfer — and a multi-fact collision wall</h2>
+      </div>
+
+      <p class="prose">E11 trained three arms at seed 20261226 (conditional memory, shuffled conditional,
+      and plain) on a broader 5-slot mix covering varied templates, multi-fact, natural sentences and gaps,
+      then evaluated on 3,520 frozen tasks built from the val stream only: the E10b anchor, 8 held-out query
+      phrasings, multi-fact K=1/2/4/8, writer gaps 0–704 tokens, same-entity/same-object distractor facts,
+      and 200 natural-prose queries. Audit leakage was 0/170,895 train streams and 0 suite/train shingle
+      matches; the full 3-arm run ran locally on the 4 GB card, $0.</p>
+
+      <table class="data-table">
+        <thead><tr><th>E11 axis</th><th>primary</th><th>result</th></tr></thead>
+        <tbody>
+          <tr><td>E10b early-fact anchor (600)</td><td><b>99.83%</b></td><td>shuffled 37.67%; plain 35.33%; note 47.50%; memoff 29.67% — all cleared</td></tr>
+          <tr><td>Held-out query templates (320)</td><td><b>100.0%</b></td><td>8 novel phrasings; shuffled 24.4%; plain 23.8%</td></tr>
+          <tr><td>Gap g = 0 / 64 / 192 / 448 / 704</td><td><b>100 / 99.2 / 96.7 / 86.7 / 72.5%</b></td><td>all thresholds met; plain 22–27%; note 57–64%</td></tr>
+          <tr><td>Natural-prose query (200)</td><td><b>100.0%</b></td><td>shuffled 23.5%; plain 20.5%; note 25.0%</td></tr>
+          <tr><td>Multi-fact K = 1 / 2 / 4 / 8</td><td><b>100 / 47 / 25 / 22%</b></td><td>thresholds 90/80/60/40%; collision rate 0 / 46.5 / 75 / 78%; collisions are 88–100% of errors</td></tr>
+          <tr><td>Distractor same-entity / same-object</td><td><b>44.0 / 42.5%</b></td><td>threshold 70%; collision 53.5 / 52.0%</td></tr>
+        </tbody>
+      </table>
+
+      <p class="prose">Language health held throughout: <code>lm_block</code> BPB <b>1.56448</b> vs plain
+      1.56778 and param-plain 1.56431; <code>cloze_open</code> 1.72%, <code>cloze_mc</code> 67.24%,
+      <code>recall_near</code> 16.09% — no harm; retention healthy; <code>@memoff</code> parity. The
+      pre-registered reading is <b><code>MEMTOKEN_MULTIFACT_FAILED</code></b>: single-fact memory is robust
+      and generalizes over phrasing, distance and natural prose, but the single pooled writer superposes
+      multiple facts into the same 8 memory vectors; with K=2 half the answers collide, and at K=4/8 every
+      error is another fact’s value. This is a binding/capacity failure, not a language or template failure.</p>
+
+      <div class="callout blue">
+        <b>What we know now that we didn’t a week ago:</b> the engram bank’s language harm was its additive
+        readout, not its trunk; letting the LM attend to 8 memory vectors gives a ~99% memory readout; the
+        interface must be query-gated and must keep training a plain path; it replicates across two seeds
+        with zero language cost; and it generalizes across templates, gaps and natural queries — until two
+        facts share the same memory slots. Multi-fact binding is the next wall, not language harm.
+      </div>
+
+      <div class="section-head" style="margin-top:34px;">
+        <span class="kicker">what&rsquo;s next</span>
+        <h2>E12: multi-fact binding — paused for now</h2>
+      </div>
+
+      <ol class="plain-list" style="max-width:800px;margin-bottom:18px;">
+        <li><b>E12 — multi-fact binding/capacity repair</b> (ready, paused): fact-slot-resolved writer (one
+        dedicated memory slot per fact) vs widening the existing pooled writer to K=16 vs E11 pooled
+        baseline, with shuffled/plain/note/memoff controls on the same E11 suites and language-health guard.
+        It will test whether collisions are a raw-capacity problem or a binding/addressing problem.</li>
+        <li><b>Replication and broader bridge:</b> if E12 passes, replicate on an independent seed; then and
+        only then consider a controlled 16k/6L port decision against the frozen general-semantics suites.
+        No 6L/8k port has been started.</li>
+        <li><b>Still parked:</b> E9 (synthetic grow-and-prune on the engram bank) remains scheduled. The
+        frozen v1/v2 suites and all frozen assets were never opened for this E-series; none of these results
+        is a general-semantics claim.</li>
+      </ol>
+
+      <div class="callout">
+        <b>Cost and scope, plainly.</b> The 2L/8k skeleton is 7.0M params (6.79M backbone + ~231K memory
+        interface) with 1.1 GB peak training VRAM; the full self-contained interface is 230,912 added params
+        (bank 227,840 + 8×384 dedicated memory positions) and +448 FLOPs/token analytic on the conditional
+        path. E8/E8b ran mostly on a rented RTX 3060 (destroyed), E10 and E10b on a rented RTX 3060 for
+        ≈$0.05–$0.17 each, E10c and E11 entirely locally on a 4 GB RTX 3050 for $0. No instances are running.
+        The result is a controlled early-fact/carry mechanism, not general language memory: frozen
+        <code>recall_far</code> is still ~17–21/232 vs plain 18.
+      </div>
+
+      <p class="fineprint">Sources: <a href="https://github.com/afraidcastle/biobrain">afraidcastle/biobrain</a> —
+      commits <code>433b08f</code>/<code>da8e3cb</code> (E8), <code>21d9a4a</code> (E8b),
+      <code>a994c32</code>/<code>0cfbd99</code> (E10), <code>8304b96</code>/<code>4d55f31</code> (E10b),
+      <code>53232cf</code>/<code>04fd6cc</code> (E10c), <code>97fe537</code>/<code>53299bc</code> (E11);
+      files <code>plastic_8k_2l_e8_results_full.md</code>, <code>plastic_8k_2l_e8b_results.md</code>,
+      <code>plastic_8k_2l_e10_results_full.md</code>, <code>plastic_8k_2l_e10b_results_full.md</code>,
+      <code>plastic_8k_2l_e10c_results_full.md</code>, <code>plastic_8k_2l_e11_results_full.md</code>, and
+      their protocols/configs/tests. All E10–E11 runs are single-seed at their stated seeds unless noted;
+      E11’s held-out suites are built only from the frozen val stream with a zero-leakage audit; frozen
+      general-semantics suites v1/v2 were never used for training or selection. Full detail:
+      <a href="https://github.com/afraidcastle/biobrain/blob/main/README.md">README.md</a>.</p>
+
+      <nav class="blog-pager" id="blogPagerBottom" aria-label="Blog paging"><a class="pager-all" href="./blogs.html">all blogs</a></nav>
+      <p class="prose" style="margin-top:16px;"><a class="arrow-link" href="./index.html">← back to biobrain</a></p>
+    </article>
+
+    <footer class="site-footer">
+      <div class="foot-grid">
+        <div>
+          <a class="site-name" href="./index.html">biobrain</a>
+          <p>Independent research notes on compressed, biologically inspired memory for small transformers. Corpus: public-domain Project Gutenberg. Code and notes on GitHub; checkpoints and raw corpora stay local.</p>
+        </div>
+        <div class="foot-links">
+          <a href="https://github.com/afraidcastle/biobrain" target="_blank" rel="noopener">repository ↗</a>
+          <a href="https://github.com/afraidcastle/biobrain/blob/main/README.md" target="_blank" rel="noopener">full README ↗</a>
+          <a href="https://github.com/afraidcastle/biobrain/blob/main/runs/INDEX.md" target="_blank" rel="noopener">run index ↗</a>
+          <a href="https://github.com/afraidcastle" target="_blank" rel="noopener">@afraidcastle ↗</a>
+          <a href="https://github.com/afraidcastle/biobrain/blob/main/LICENSE" target="_blank" rel="noopener">code GPL-3.0-or-later ↗</a>
+          <a href="https://github.com/afraidcastle/biobrain/blob/main/LICENSE-CONTENT" target="_blank" rel="noopener">prose CC BY-SA 4.0 ↗</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>BioBrain research notebook · blog post 2026-12-27</span>
+        <span>hand-written static page · no trackers · no build step</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./blogs.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

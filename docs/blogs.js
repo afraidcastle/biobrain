@@ -6,6 +6,12 @@
  */
 window.BIOBRAIN_BLOGS = [
   {
+    file: 'blog-2026-12-27-selective-memory-tokens.html',
+    date: '2026-12-27',
+    title: 'A readout that finally works, and where it breaks',
+    summary: 'E8/E8b isolate the engram-bank harm to the additive readout; E10/E10b replace it with selective attention-read memory tokens and clean language health; E10c replicates 99.5–99.8% early-fact on a second seed; E11 generalizes across templates, gaps and natural queries but hits a multi-fact binding wall (K=2 47%, K=4/8 ~22–25%).'
+  },
+  {
     file: 'blog-2026-12-25-engrams-capture-and-a-280m-null.html',
     date: '2026-12-25',
     title: 'Engrams, capture windows, and a 280M-token null',
