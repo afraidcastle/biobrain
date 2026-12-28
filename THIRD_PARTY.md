@@ -1,10 +1,10 @@
 # Third-party software, data and licenses
 
-BioBrain's own code is licensed under **GPL-3.0-or-later** (see `LICENSE`); documentation and blog prose are **CC BY-SA 4.0** (see `LICENSE-CONTENT`).
+BioBrain's own code is licensed under **AGPL-3.0-or-later** (see `LICENSE`); documentation and blog prose are **CC BY-SA 4.0** (see `LICENSE-CONTENT`).
 
 ## Runtime dependencies
 
-Dependencies are installed separately and are not vendored in this repository. The main ones are permissively licensed and compatible with GPLv3 when combined:
+Dependencies are installed separately and are not vendored in this repository. The main ones are permissively licensed and compatible with AGPLv3 when combined:
 
 - **PyTorch** — BSD-3-Clause (https://github.com/pytorch/pytorch)
 - **NumPy** — BSD-3-Clause (https://numpy.org)
@@ -22,7 +22,7 @@ Check each package's own license file for exact terms and notices; no third-part
 
 ## Model checkpoints and weights
 
-Checkpoints are **not** committed to git (`runs/`, `_archive/` are local/untracked). If you redistribute a checkpoint or a bundle containing one, license it explicitly; the project's default is **GPL-3.0-or-later** for derived model artifacts unless a file states otherwise. Always include the corresponding source or a written offer/URL to it as required by the license.
+Checkpoints are **not** committed to git (`runs/`, `_archive/` are local/untracked). If you redistribute a checkpoint or a bundle containing one, license it explicitly; the project's default is **AGPL-3.0-or-later** for derived model artifacts unless a file states otherwise. Always include the corresponding source or a written offer/URL to it as required by the license.
 
 ## Citations and research notes
 

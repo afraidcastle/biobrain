@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/afraidcastle/biobrain/security/advisories/new
+    about: Do not open a public issue with exploit details, credentials, or private data. See SECURITY.md.
+  - name: Read the contributing guide
+    url: https://github.com/afraidcastle/biobrain/blob/main/CONTRIBUTING.md
+    about: DCO sign-off, research-integrity norms, and how to prepare a change.
+  - name: Read the code of conduct
+    url: https://github.com/afraidcastle/biobrain/blob/main/CODE_OF_CONDUCT.md
+    about: Community expectations and how to report unacceptable behavior.

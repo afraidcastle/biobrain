@@ -16,12 +16,13 @@ compressing experience into reusable memory without catastrophic forgetting.
 `runs/INDEX.md`. Rental bundles: `dist/`. Superseded checkpoints: `_archive/superseded_runs/`. Static portfolio
 site: `docs/` (GitHub Pages-ready; publish from `main` → `/docs`).
 
-**License.** Code in this repository is licensed under the **GNU General Public License, version 3.0 or later**
-(`GPL-3.0-or-later`; see `LICENSE`). Documentation, research notes and blog prose under `docs/` are licensed under
+**License.** Code in this repository is licensed under the **GNU Affero General Public License, version 3.0 or later**
+(`AGPL-3.0-or-later`; see `LICENSE`). Documentation, research notes and blog prose under `docs/` are licensed under
 **Creative Commons Attribution-ShareAlike 4.0 International** (`CC-BY-SA-4.0`; see `LICENSE-CONTENT`). Project
 Gutenberg source texts and derived tokenized data keep their public-domain/Project Gutenberg provenance
-(`THIRD_PARTY.md`). Model checkpoints are not committed; if redistributed, release them under `GPL-3.0-or-later` unless
-a file states otherwise. Contributions are accepted under the same terms with a DCO sign-off (`CONTRIBUTING.md`).
+(`THIRD_PARTY.md`). Model checkpoints are not committed; if redistributed, release them under `AGPL-3.0-or-later` unless
+a file states otherwise. Contributions are accepted under the same terms with a DCO sign-off (`CONTRIBUTING.md`);
+community expectations are in `CODE_OF_CONDUCT.md` and security reports follow `SECURITY.md`.
 Copyright (C) 2026 afraidcastle and contributors. No warranty.
 
 **Latest additions (2026-12-28):**

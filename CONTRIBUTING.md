@@ -1,6 +1,6 @@
 # Contributing to BioBrain
 
-Thanks for considering a contribution. This repository is licensed under the **GNU General Public License, version 3.0 or later** (`GPL-3.0-or-later`). Documentation, research notes and blog prose are licensed under **CC BY-SA 4.0**. By contributing, you agree that your contributions are provided under the same licenses (inbound = outbound).
+Thanks for considering a contribution. This repository is licensed under the **GNU Affero General Public License, version 3.0 or later** (`AGPL-3.0-or-later`). Documentation, research notes and blog prose are licensed under **CC BY-SA 4.0**. By contributing, you agree that your contributions are provided under the same licenses (inbound = outbound). Participation is covered by `CODE_OF_CONDUCT.md`; report vulnerabilities privately per `SECURITY.md`.
 
 ## Developer Certificate of Origin (DCO)
 
@@ -29,4 +29,4 @@ Use `git commit -s` to add the sign-off automatically. The sign-off certifies th
 
 ## Reporting issues
 
-Open a GitHub issue with a minimal reproduction, the expected versus observed result, and the commit hash. For security reports, do not open a public issue containing exploit details.
+Open a GitHub issue using the issue templates with a minimal reproduction, the expected versus observed result, and the commit hash. Follow `CODE_OF_CONDUCT.md` in all interactions. For security reports, do not open a public issue containing exploit details; use `SECURITY.md` (GitHub private vulnerability reporting or private contact with the maintainer).

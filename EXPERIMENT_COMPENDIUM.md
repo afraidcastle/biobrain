@@ -180,4 +180,4 @@ Verdict: **NULL** (p1−p0 recall_far +0.43 pp, CI [−0.86, +1.72], Holm p=1). 
 - Objective repair: `plastic_8k_obj*`, `dist/obj_rental_bundle.tgz` (sha `3d1a0575…`), results in `_archive/remote_obj_20261225/`.
 - Remote mid results: `_archive/remote_{e3c,e3d,e5,e6,e7,obj}_20261225/`; `_archive/remote_plastic_8k_20261225/plastic_8k_results.md`.
 - E8/E9: `plastic_8k_2l_e8.py` in progress; E9 queued.
-- Licensing: `LICENSE` (GPL-3.0-or-later), `LICENSE-CONTENT` (CC BY-SA 4.0), `CONTRIBUTING.md` (DCO), `THIRD_PARTY.md`.
+- Licensing: `LICENSE` (AGPL-3.0-or-later), `LICENSE-CONTENT` (CC BY-SA 4.0), `CONTRIBUTING.md` (DCO), `CODE_OF_CONDUCT.md`, `SECURITY.md`, `.github/` issue and PR templates, `THIRD_PARTY.md`.
