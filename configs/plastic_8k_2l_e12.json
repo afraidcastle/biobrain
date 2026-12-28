@@ -1,0 +1,742 @@
+{
+ "schema": "plastic_8k_2l_e12_config_v1",
+ "card_e12": "t_6924547d",
+ "parent_e11_card": "t_16d3eebf",
+ "parent_e10c_card": "t_1609c630",
+ "parent_e10b_card": "t_93285871",
+ "parent_e10_card": "t_5651a6d6",
+ "parent_2l_card": "t_247094ac",
+ "protocol": "plastic_8k_2l_e12_protocol.md",
+ "module": "plastic_8k_2l_e12.py",
+ "status": "PRE_REGISTERED_BEFORE_ANY_RUN",
+ "question": "E12: remove the E11 multi-fact / distractor collision failure at 2L/8k (pooled writer superposes facts) with a fact-slot-resolved writer, while keeping E11 single-fact generalization and frozen-8k language health; slot-resolved writer vs widened K=16 pooled writer vs E11 pooled memory; frozen E11 suites read-only; fast gate + validated rental bundle; no 6L/8k port.",
+ "seed": 20261227,
+ "data_seed": 20261224,
+ "plan_seed": 20261228,
+ "suite_seed": 20261229,
+ "objective_spec": {
+  "loss": "CE_ntp + 0.01 * mean_{5 slots} CE_fact",
+  "lam_fact": 0.01,
+  "fact_slots_per_step": 5,
+  "slot_names": [
+   "syn_poss",
+   "nat",
+   "multi",
+   "varied",
+   "gap"
+  ],
+  "slot2_kinds": [
+   "multi_k2",
+   "multi_k4",
+   "multi_k8",
+   "distract_entity",
+   "distract_object"
+  ],
+  "slot_definitions": {
+   "syn_poss": "single synthetic possessive (E10b template), TRAIN names/objects",
+   "nat": "E10b natural early-fact sentence from the frozen train stream",
+   "multi": "kind = s % 5: multi_k2 / multi_k4 / multi_k8 (k simultaneous possessive facts, distinct (name,obj) pairs and places) / distract_entity (2 same-name facts) / distract_object (2 same-object facts)",
+   "varied": "single synthetic with one of 4 training-only varied (fact,query) templates",
+   "gap": "single synthetic possessive, writer input = A + g filler, g in {64,192,448}"
+  }
+ },
+ "interface_spec": {
+  "kind": "selective, position-safe attention-read memory-token bank (frozen memory_tokens.MemoryTokenBank + dedicated learned memory positions)",
+  "position_fix": {
+   "memory_positions": "dedicated learned mem_pos embedding [K=8, d=384] (3,072 params, N(0, 0.02^2) init, part of the model state dict / checkpoint); memory token k input = mem_k + mem_pos[k], k = 0..K-1",
+   "query_positions": "query tokens keep their exact plain positions: x_q[t] = tok_emb(q_t) + pos_emb[t], t = 0..T-1 (pos_emb rows 0..CTX-1, unchanged plain 2L/8k path); no query token is shifted or dropped",
+   "disjointness": "memory tokens NEVER use pos_emb rows 0..K-1 and query tokens NEVER use mem_pos; query position numbering is identical to the plain path (audited: perturbing pos_emb rows 0..K-1 leaves memory-token forwards unchanged; perturbing mem_pos does not affect the plain path)",
+   "forward_length": "K + T <= 264 (K=8, T<=256); end-aligned <=256-token chunking identical to p8.StreamScorer / p8.eval_family lm_block",
+   "why": "E10 aliased memory positions with query positions 0..K-1 (pos_emb rows 0..7 used twice); the dedicated memory embedding removes the duplicate absolute positions"
+  },
+  "writer": {
+   "class": "memory_tokens.MemoryTokenBank(d_model=384, n_tokens=8, rank=64, max_pos=64)",
+   "params": 227840,
+   "input": "tok_emb(early segment A).detach() (detached token embeddings; no gradient into tok_emb through the write path)",
+   "write_rule": "learned attention pool over A token embeddings (pool_query + pool_pos[:T] when T <= 64) -> down(384->64) -> tanh -> up(64->K*d) + summary * token_gain + token_bias -> K=8 memory vectors [B,K,384]",
+   "no_vocab_head": true
+  },
+  "reader": {
+   "how": "memory tokens are prepended to the query chunk's input embeddings: x = [m_0 + mem_pos[0] .. m_{K-1} + mem_pos[K-1], tok_emb(Q) + pos_emb(0..|Q|-1)]; the LM's own causal self-attention reads them; logits = head(ln_f(blocks(x)))",
+   "no_additive_residual": "no additive residual output path, no learned readout head, no logits bias: memory tokens enter only as input embeddings in the attention context (audited: zero qkv -> memory effect <= 1e-6 bitwise)",
+   "output_slice": "query logits = logits[K : K+T]"
+  },
+  "conditional_routing": {
+   "primary": "e10b-cond-mem: memory tokens are prepended ONLY on the early-fact / retrieval-query path (A -> K memory tokens -> Q). Ordinary NTP windows and the standard frozen-ruler language evaluation run the PLAIN LM path with no memory tokens (model.forward_chunk).",
+   "training": "the plain NTP path is TRAINED jointly from scratch: loss = CE_ntp_plain(8 frozen windows, 2,048 targets) + 0.01 * CE_fact_memory(2 frozen early-fact tasks); no memory tokens in CE_ntp; writer + mem_pos receive CE_fact gradient only; no memory gradient through the detached writer input; no additive residual readout/head/logits bias",
+   "shuffled_control": "e10b-cond-mem-shuffled: identical routing/params/compute; memory on the query path written from a different example (early-fact batch roll by 1; next task at eval); labels are the task's own"
+  },
+  "memory_dropout": {
+   "arm": "e10b-dropout",
+   "rule": "memory available on every NTP window as in the always-on arms, but each of the 8 NTP windows is independently nulled with p=0.5: mask = numpy.random.default_rng([SEED, step]).random(8) < 0.5 (deterministic given (SEED, step), independent of device/adam state); a nulled window's memory is K zero vectors at the dedicated memory positions (slots present, no content)",
+   "fact_path": "the early-fact query path memory is ALWAYS on (dropout applies to NTP windows only)",
+   "eval": "dropout is OFF at evaluation (memory always on for the arm's learned interface)"
+  },
+  "inference_interface_ruler": {
+   "standard_cond": "e10b-cond-mem / e10b-cond-mem-shuffled: mode 'plain' \u2014 every chunk a plain forward, NO memory tokens on ruler language tasks",
+   "standard_always_on": "e10b-dropout / e10b-posfix: mode 'mem' \u2014 chunk [a, a+256) with a > 0 preceded by K memory tokens written from ids[max(0,a-768):a] at the dedicated memory positions; chunk a == 0 is plain",
+   "memoff_plug": "any arm @memoff: plain forward of the same checkpoint",
+   "forced_mem_plug": "e10b-cond-mem @forced_mem: FORCED-memory stress diagnostic \u2014 memory tokens written from ids[max(0,a-768):a] are force-prepended to every ruler chunk a>0 (descriptive only)",
+   "val_nll": "trunk-only plain single-chunk forward on the fixed 960-window val grid for every arm; plus a with-memory val diagnostic for the always-on arms"
+  },
+  "e12_note": "E12 is an isolated add-on over the read-only E11/E10c/E10b parents.  The 2L/8k skeleton, dedicated learned memory positions, attention-read K-token memory bank, conditional query-gated routing (memory ONLY on the retrieval-query path; plain NTP and plain standard ruler eval) and the frozen E11 evaluation suites are unchanged. E12 changes ONLY the write rule for multi-fact writer inputs and the training mix (slot 2 = multi K=2/4/8 + same-entity/same-object distractors).",
+  "e12_slot_writer": {
+   "arms": [
+    "e12-slot-mem",
+    "e12-slot-mem-shuffled"
+   ],
+   "segment_definition": "explicit fact boundaries known from the task construction (train plan / frozen E11 suite meta pairs+values): multi-fact / distractor writer inputs are split into their exact fact sentences T_FACT_POSS, each independently BPE-encoded with the frozen bpe_8k (seg_ids, m = K fact segments); single-fact writer inputs (syn_poss/nat/varied/gap/anchor/axis1/axis3_gap/axis4/K=1) are ONE segment equal to the canonical E11 w_ids",
+   "single_fact_rule": "m == 1 -> E11 pooled write UNCHANGED: mem = MemoryTokenBank.write(tok_emb(w_ids).detach()) -> K=8 memory tokens (bitwise E11 path)",
+   "multi_fact_rule": "m >= 2 -> slot-resolved write: for each fact j in 0..m-1 call the same frozen bank on the detached fact-sentence embeddings and take the j-th output token (bank.write(emb(seg_j))[:, j, :]) as memory slot j; slots j >= m are exact zero vectors (absent facts); m <= K=8 asserted.  No extra parameters: the bank's output-token slices (token_gain[j], token_bias[j], up rows of token j) act as per-slot token parameters; slot-0..7 slices are all trained by the single-fact pooled write and by slot-resolved multi writes.",
+   "reader": "unchanged: memory slot j enters as x_mem[j] = mem[j] + mem_pos[j] at the dedicated learned memory positions; the query chunk keeps its exact plain positions; the LM's own causal self-attention reads all K slots (no additive residual path, no readout head, no logits bias)",
+   "content_addressing": "the query (name + object) attends over all K slots; every training task has a random target slot, so slot position is uncorrelated with the answer and the read must be content-addressed",
+   "shuffled_control": "e12-slot-mem-shuffled: same slot-resolved rule, memory written from the NEXT example (fact-batch roll by 1 in training; next task at eval)"
+  },
+  "e12_wide_writer": {
+   "arm": "e12-cond-mem-k16",
+   "rule": "widen the E11 pooled writer bank to K=16 memory tokens with mem_pos [16,384]: MemoryTokenBank(384, n_tokens=16, rank=64, max_pos=64) (430,592 params) + mem_pos (6,144 params); the whole writer input is pooled into 16 memory tokens (NO fact segmentation); same conditional routing",
+   "params": {
+    "total": 7223552,
+    "added": 436736,
+    "bank": 430592,
+    "mem_pos": 6144
+   },
+   "param_delta_vs_k8_arms": 205824,
+   "param_ratio_vs_k8_arms": 1.02933
+  },
+  "e12_conditional_routing": "all cond arms: memory tokens prepended ONLY on the retrieval-query path (any E12 suite / anchor task); ordinary NTP windows and the standard frozen-ruler language evaluation run the PLAIN LM path with no memory tokens.  CE_ntp is bitwise identical to the E10 plain step CE_ntp on the same weights/windows (audited)."
+ },
+ "efficiency_spec": {
+  "bank_added_params": 227840,
+  "mem_pos_added_params": 3072,
+  "added_params_total": 230912,
+  "e12_total_params_k8_arms": 7017728,
+  "wide_bank_added_params": 430592,
+  "wide_mem_pos_added_params": 6144,
+  "wide_added_params_total": 436736,
+  "e12_total_params_wide": 7223552,
+  "plain_total_params": 6786816,
+  "e10_param_plain_total_params": 7014144,
+  "e10_param_plain_vs_e12_k8_delta": -3584,
+  "base_flops_per_token_T256": 13764096,
+  "flops_per_token_position": 53766.0,
+  "fact_slots_per_step": 5,
+  "writer_flops_per_bank_write": 976896,
+  "slot_arm_writer_flops_per_step": 7424410,
+  "wide_writer_flops_per_step": 8816640,
+  "memory_token_forward_flops_per_step": 2150640,
+  "wide_memory_token_forward_flops_per_step": 4301280,
+  "slot_arm_added_flops_per_nominal_token": 2337.7,
+  "wide_added_flops_per_nominal_token": 3202.6,
+  "ntp_forward_tokens_per_step": 2048,
+  "note": "analytic matmul FLOPs (2 x MACs).  Slot arms: up to m bank writes per multi-fact task (slot 2 mean 3.6 segments/step); single-fact slots 1 bank write each; K=8 memory positions on the 5 queries only.  Wide arm: 5 full K=16 bank writes + K=16 memory positions on the 5 queries.  NTP and ruler language forwards are plain for every arm.  Nominal budget unit remains 4,096 tokens/step (2,048 NTP targets + 5 fact tasks)."
+ },
+ "arms": {
+  "e12-slot-mem": {
+   "spec": {
+    "kind": "cond",
+    "mode": "mem",
+    "write": "slot",
+    "k_tokens": 8,
+    "ntp_memory": false,
+    "d_ff": 1536,
+    "base": "2l-p0",
+    "role": "PRIMARY slot-resolved multi-fact memory (E11 pooled single-fact write)",
+    "params": 7017728,
+    "added_params": 230912,
+    "desc": "2L/8k + MemoryTokenBank(384, K=8, rank=64, max_pos=64) + dedicated mem_pos [8,384]; single-fact writer inputs (m=1 segment) keep the E11 pooled write (8 tokens); multi-fact writer inputs (m>=2 fact sentences, explicit facts) write fact j into dedicated slot j (token j of the bank write of fact sentence j; absent slots zero); memory prepended ONLY on the retrieval-query path; NTP and standard ruler eval run the trained plain LM path"
+   },
+   "param_breakdown": {
+    "total": 7017728,
+    "added_vs_plain": 230912,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2360832,
+    "bank": 227840,
+    "mem_pos": 3072,
+    "n_attn_layers": 2,
+    "d_ff": 1536,
+    "layout": "plain_2l_e12",
+    "k_tokens": 8,
+    "bank_rank": 64
+   },
+   "flops_per_token": {
+    "total": 13766434,
+    "lm_head": 6291456,
+    "attn_proj": 2359296,
+    "attn_bilinear": 394752,
+    "mlp": 4718592,
+    "keys_eff": 128.5,
+    "T": 256,
+    "n_attn_layers": 2,
+    "memory_interface": 2338,
+    "arm": "e12-slot-mem"
+   },
+   "ruler_standard_mode": "plain",
+   "ruler_plugs": [
+    "memoff",
+    "forced_mem"
+   ],
+   "fact_modes": [
+    "memory",
+    "memoff",
+    "shuffled_eval",
+    "stale_eval"
+   ]
+  },
+  "e12-slot-mem-shuffled": {
+   "spec": {
+    "kind": "cond",
+    "mode": "shuffled",
+    "write": "slot",
+    "k_tokens": 8,
+    "ntp_memory": false,
+    "d_ff": 1536,
+    "base": "2l-p0",
+    "role": "CONTROL (shuffled-memory content control): same slot writer/params/compute, memory written from another example",
+    "params": 7017728,
+    "added_params": 230912,
+    "desc": "identical to e12-slot-mem except memory comes from another example (fact-batch roll by 1; next task at eval), same slot-resolved rule"
+   },
+   "param_breakdown": {
+    "total": 7017728,
+    "added_vs_plain": 230912,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2360832,
+    "bank": 227840,
+    "mem_pos": 3072,
+    "n_attn_layers": 2,
+    "d_ff": 1536,
+    "layout": "plain_2l_e12",
+    "k_tokens": 8,
+    "bank_rank": 64
+   },
+   "flops_per_token": {
+    "total": 13766434,
+    "lm_head": 6291456,
+    "attn_proj": 2359296,
+    "attn_bilinear": 394752,
+    "mlp": 4718592,
+    "keys_eff": 128.5,
+    "T": 256,
+    "n_attn_layers": 2,
+    "memory_interface": 2338,
+    "arm": "e12-slot-mem-shuffled"
+   },
+   "ruler_standard_mode": "plain",
+   "ruler_plugs": [
+    "memoff"
+   ],
+   "fact_modes": [
+    "learned",
+    "memoff"
+   ]
+  },
+  "e12-cond-mem-k16": {
+   "spec": {
+    "kind": "cond",
+    "mode": "mem",
+    "write": "pooled",
+    "k_tokens": 16,
+    "ntp_memory": false,
+    "d_ff": 1536,
+    "base": "2l-p0",
+    "role": "CONTROL (widened E11 pooled writer K=16, no slot segmentation): raw K capacity vs binding/segmentation",
+    "params": 7223552,
+    "added_params": 436736,
+    "desc": "identical to E11 e11-cond-mem except the pooled writer bank has K=16 memory tokens (MemoryTokenBank(384, n_tokens=16, rank=64, max_pos=64), 430,592 params) + mem_pos [16,384] (6,144); the whole writer input is pooled into 16 memory tokens (no fact segmentation); +205,824 params vs the K=8 arms (1.0293x)"
+   },
+   "param_breakdown": {
+    "total": 7223552,
+    "added_vs_plain": 436736,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2360832,
+    "bank": 430592,
+    "mem_pos": 6144,
+    "n_attn_layers": 2,
+    "d_ff": 1536,
+    "layout": "plain_2l_e12",
+    "k_tokens": 16,
+    "bank_rank": 64
+   },
+   "flops_per_token": {
+    "total": 13767299,
+    "lm_head": 6291456,
+    "attn_proj": 2359296,
+    "attn_bilinear": 394752,
+    "mlp": 4718592,
+    "keys_eff": 128.5,
+    "T": 256,
+    "n_attn_layers": 2,
+    "memory_interface": 3203,
+    "arm": "e12-cond-mem-k16"
+   },
+   "ruler_standard_mode": "plain",
+   "ruler_plugs": [
+    "memoff"
+   ],
+   "fact_modes": [
+    "memory",
+    "memoff",
+    "shuffled_eval",
+    "stale_eval"
+   ]
+  },
+  "e12-plain": {
+   "spec": {
+    "kind": "plain",
+    "mode": "plain",
+    "write": "none",
+    "k_tokens": 0,
+    "ntp_memory": false,
+    "d_ff": 1536,
+    "base": "2l-p0",
+    "role": "CONTROL (matched plain LM under the E12 mix): no memory interface, same plan / objective / steps / seed",
+    "params": 6786816,
+    "added_params": 0,
+    "desc": "plain 2L/8k (m2.TwoLLM, 6,786,816 params, no bank, no mem_pos); trained on the same 5-slot E12 plan with CE_fact via plain query logits"
+   },
+   "param_breakdown": {
+    "total": 6786816,
+    "added_vs_plain": 0,
+    "embedding": 3244800,
+    "attention": 1181184,
+    "mlp": 2360832,
+    "bank": 0,
+    "mem_pos": 0,
+    "n_attn_layers": 2,
+    "d_ff": 1536,
+    "layout": "plain_2l_e12",
+    "k_tokens": 0,
+    "bank_rank": 0
+   },
+   "flops_per_token": {
+    "total": 13764096,
+    "lm_head": 6291456,
+    "attn_proj": 2359296,
+    "attn_bilinear": 394752,
+    "mlp": 4718592,
+    "keys_eff": 128.5,
+    "T": 256,
+    "n_attn_layers": 2,
+    "memory_interface": 0,
+    "arm": "e12-plain"
+   },
+   "ruler_standard_mode": "plain",
+   "ruler_plugs": [
+    "memoff"
+   ],
+   "fact_modes": [
+    "truncated",
+    "note"
+   ]
+  }
+ },
+ "budgets": {
+  "fast": {
+   "steps": 300,
+   "warmup": 30,
+   "val_every": 0,
+   "ckpt_every": 300,
+   "log_every": 25,
+   "tokens_total": 1228800,
+   "budget": "fast",
+   "tokens_per_step": 4096,
+   "seed": 20261227,
+   "lam_fact": 0.01,
+   "pre_registered": true,
+   "tokens_per_param": {
+    "e12-slot-mem": 0.175,
+    "e12-slot-mem-shuffled": 0.175,
+    "e12-cond-mem-k16": 0.17,
+    "e12-plain": 0.181
+   },
+   "evidence_label": "FAST_SMOKE_ONLY_NOT_SEMANTIC_EVIDENCE \u2014 300 steps x 4,096 = 1,228,800 tokens (0.17-0.18 tok/param, far below Chinchilla); pre-registered fast gate only; NOT semantic evidence about the E12 multi-fact repair."
+  },
+  "full": {
+   "steps": 34179,
+   "warmup": 500,
+   "val_every": 2000,
+   "ckpt_every": 250,
+   "log_every": 25,
+   "tokens_total": 139997184,
+   "budget": "full",
+   "tokens_per_step": 4096,
+   "seed": 20261227,
+   "lam_fact": 0.01,
+   "pre_registered": true,
+   "tokens_per_param": {
+    "e12-slot-mem": 19.949,
+    "e12-slot-mem-shuffled": 19.949,
+    "e12-cond-mem-k16": 19.381,
+    "e12-plain": 20.628
+   },
+   "evidence_label": "E12 MULTI-FACT BINDING/CAPACITY REPAIR at the pre-registered seed 20261227: 4 new arms (e12-slot-mem / e12-slot-mem-shuffled / e12-cond-mem-k16 / e12-plain) on the 2L/8k skeleton + frozen E11 evaluation suites (read-only), trained from scratch on the pre-registered 5-slot E12 mix (slot 2 = multi K=2/4/8 + distract_entity + distract_object; 34,179 steps x 4,096 = 139,997,184 tokens/arm) and evaluated on the frozen E10b anchor + the frozen E11 suites (axis1 320 / axis2 800 / axis3_gap 600 / axis3_distract 400 / axis4 200) + the frozen 8k ruler v1 language-health guard; single-seed PILOT; no 6L/8k port; honest negative accepted."
+  }
+ },
+ "templates": {
+  "T_FACT_POSS": "{name}'s {obj} is kept in the {gold}.",
+  "T_QUERY_POSS": "{name}'s {obj} is kept in the",
+  "TRAIN_VARIED": [
+   [
+    "{name} hid the {obj} inside the {gold}.",
+    "Where did {name} hide the {obj}? It was in the"
+   ],
+   [
+    "{name} put the {obj} in the {gold} long ago.",
+    "The {obj} that {name} put away was left in the"
+   ],
+   [
+    "There is a {obj} of {name} in the {gold}.",
+    "Which place has the {obj} of {name}? The"
+   ],
+   [
+    "The {obj} belonging to {name} lies in the {gold}.",
+    "The {obj} belonging to {name} lies in the"
+   ]
+  ],
+  "HELDOUT_QUERY": [
+   "Where was {name}'s {obj} kept? In the",
+   "The {obj} of {name} was kept in the",
+   "{name}'s {obj} was stored inside the",
+   "In which place was {name}'s {obj} kept? The",
+   "You will find {name}'s {obj} in the",
+   "{name} kept the {obj} in the",
+   "The place where {name}'s {obj} was kept is the",
+   "Looking for {name}'s {obj}, you should go to the"
+  ],
+  "NAT_QUERY": "The place mentioned in the earlier passage was"
+ },
+ "taskbed": {
+  "plan_npz": "runs/plastic_8k_2l_e12/e12_plan_train.npz",
+  "suite_files": {
+   "axis1": "runs/plastic_8k_2l_e11/e11_suite_axis1.jsonl",
+   "axis2": "runs/plastic_8k_2l_e11/e11_suite_axis2.jsonl",
+   "axis3_gap": "runs/plastic_8k_2l_e11/e11_suite_axis3_gap.jsonl",
+   "axis3_distract": "runs/plastic_8k_2l_e11/e11_suite_axis3_distract.jsonl",
+   "axis4": "runs/plastic_8k_2l_e11/e11_suite_axis4.jsonl"
+  },
+  "suites_note": "frozen E11 suites READ-ONLY (never rebuilt); plan_npz = E12 plan",
+  "suites_n": {
+   "anchor": 600,
+   "axis1": 320,
+   "axis2": 800,
+   "axis3_gap": 600,
+   "axis3_distract": 400,
+   "axis4": 200
+  },
+  "axis1_per_template": 40,
+  "axis2_ks": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "axis2_per_k": 200,
+  "axis3_gaps": [
+   0,
+   64,
+   192,
+   448,
+   704
+  ],
+  "axis3_per_gap": 120,
+  "axis3_distract_kinds": [
+   "distract_entity",
+   "distract_object"
+  ],
+  "axis3_distract_per_kind": 200,
+  "axis4_n": 200,
+  "writer_span": 768,
+  "cluster_span": 8192,
+  "plan_sha256": "fe710200df27b84e3289a4455cf73718b9e1401e37354af82a40309923132eda",
+  "suite_sha256": {
+   "axis1": "4c87eca5bbd3a3bab4c768bd488115b092d41a49b2672c552351da3bfb400a78",
+   "axis2": "ebb4a8c6ab313eeb4e56a55066e6e832cceca4118ffc3ce5de8f441d189e3a1a",
+   "axis3_gap": "77cdb391ab25463400a29044825cd93491526cfd6d21ce63bf913e200d26510a",
+   "axis3_distract": "5ab5b6149b42ff4e06f0ee4872182dae4c308f03a5e670b881b91ea3b1427442",
+   "axis4": "3dd86395f530d7045f5f3d6439878fe7b8b40a6c16c55bfd32f1fcd5acf85b32"
+  },
+  "max_seg_tokens": 64
+ },
+ "endpoints": {
+  "anchor": {
+   "suite": "frozen E10b/E10 test suite 600",
+   "holm_m": 5,
+   "floor": 0.3,
+   "top1_min": 0.9,
+   "comparisons": [
+    [
+     "e12-slot-mem",
+     "memory",
+     "e12-slot-mem-shuffled",
+     "learned",
+     "F-A slot-mem vs shuffled-memory conditional arm (content control)",
+     "paired"
+    ],
+    [
+     "e12-slot-mem",
+     "memory",
+     "e10-param-plain",
+     "truncated",
+     "F-B slot-mem vs read-only E10 param-matched plain e10-param-plain",
+     "e10ref"
+    ],
+    [
+     "e12-slot-mem",
+     "memory",
+     "e10-plain",
+     "truncated",
+     "F-C slot-mem vs read-only E10 plain 2L/8k baseline e10-plain",
+     "e10ref"
+    ],
+    [
+     "e12-slot-mem",
+     "memory",
+     "e10-plain",
+     "note",
+     "F-D slot-mem vs read-only E10 external-note prompt baseline e10-plain[note]",
+     "e10ref"
+    ],
+    [
+     "e12-slot-mem",
+     "memory",
+     "e12-slot-mem",
+     "memoff",
+     "F-E slot-mem learned vs own memory-off plug (memory readout effect)",
+     "paired"
+    ]
+   ]
+  },
+  "axes": {
+   "axis1_threshold": 0.6,
+   "axis2_thresholds": {
+    "1": 0.9,
+    "2": 0.8,
+    "4": 0.6,
+    "8": 0.4
+   },
+   "axis3_gap_thresholds": {
+    "0": 0.9,
+    "64": 0.8,
+    "192": 0.8,
+    "448": 0.8,
+    "704": 0.6
+   },
+   "axis3_distract_thresholds": {
+    "distract_entity": 0.7,
+    "distract_object": 0.7
+   },
+   "axis4_threshold": 0.6,
+   "collision_max_axis2_k8": 0.2,
+   "collision_max_distract": 0.15,
+   "controls": [
+    "vs_shuffled_arm",
+    "vs_plain_truncated",
+    "vs_own_memoff",
+    "vs_plain_note"
+   ],
+   "wide_controls": [
+    "vs_shuffled_next",
+    "vs_plain_truncated",
+    "vs_own_memoff",
+    "vs_plain_note"
+   ],
+   "holm_m_per_suite": 4,
+   "ci": "paired exact two-sided McNemar + task & book-cluster bootstrap 95% CI (n_boot=4000, seed=1234); gain cleared iff diff>0, both CIs exclude 0, Holm p<.05, acc >= 30% floor"
+  },
+  "language_health": {
+   "lm_block": {
+    "holm_m": 6,
+    "ni_margin_bpb": 0.02,
+    "comparisons": [
+     [
+      "e12-slot-mem",
+      "e10-plain",
+      "L-A slot-mem (standard plain path) vs read-only e10-plain"
+     ],
+     [
+      "e12-slot-mem",
+      "e10-param-plain",
+      "L-B slot-mem (standard plain path) vs read-only e10-param-plain"
+     ],
+     [
+      "e12-slot-mem-shuffled",
+      "e10-plain",
+      "L-C slot-mem-shuffled (standard plain path) vs read-only e10-plain"
+     ],
+     [
+      "e12-cond-mem-k16",
+      "e10-plain",
+      "L-D cond-mem-k16 (standard plain path) vs read-only e10-plain"
+     ],
+     [
+      "e12-cond-mem-k16",
+      "e10-param-plain",
+      "L-E cond-mem-k16 (standard plain path) vs read-only e10-param-plain"
+     ],
+     [
+      "e12-plain",
+      "e10-plain",
+      "L-F e12-plain (matched plain control) vs read-only e10-plain"
+     ]
+    ]
+   },
+   "no_harm_families": [
+    "cloze_open",
+    "cloze_mc",
+    "recall_near"
+   ],
+   "no_harm_comparator": "e10-plain",
+   "no_harm_holm_m": 4,
+   "retention_guard": "per arm",
+   "memoff_parity": "primary",
+   "forced_memory_stress": {
+    "arm": "e12-slot-mem",
+    "plug": "forced_mem",
+    "holm_m": 3,
+    "descriptive": true
+   }
+  },
+  "recall_far_secondary": {
+   "holm_m": 3,
+   "floor": 0.05,
+   "comparisons": [
+    [
+     "e12-slot-mem",
+     "e10-plain",
+     "R-A cond-mem vs read-only e10-plain"
+    ],
+    [
+     "e12-slot-mem",
+     "e10-param-plain",
+     "R-B cond-mem vs read-only e10-param-plain"
+    ],
+    [
+     "e12-slot-mem",
+     "e8-p0-obj001",
+     "R-C cond-mem vs read-only E8 plain e8-p0-obj001 (point only)"
+    ]
+   ]
+  }
+ },
+ "readings": {
+  "success": "MULTIFACT_MEMTOKEN_GENERALIZES_CANDIDATE",
+  "failure_labels": [
+   "MULTIFACT_LANGUAGE_HARM",
+   "MULTIFACT_ANCHOR_FAILED",
+   "MULTIFACT_SINGLEFACT_REGRESSION",
+   "MULTIFACT_K16_ONLY",
+   "MULTIFACT_BINDING_FAILED",
+   "MULTIFACT_SLOT_MEM_FAILED",
+   "MULTIFACT_CONTROLS_UNCLEARED"
+  ],
+  "precedence": [
+   "language_harm",
+   "anchor",
+   "single_fact_regression",
+   "binding_failed",
+   "k16_only",
+   "slot_mem_failed",
+   "controls_uncleared"
+  ],
+  "fast_gate_success": "FAST_GATE_PASSED_RUN_FULL_ON_RENTAL",
+  "fast_gate_fail": "TASK_NOT_LEARNED_AT_FAST_OR_GATE_FAILED",
+  "audit_suffix": "_AUDIT_NOT_OK"
+ },
+ "fast_gate": [
+  "i_all_completed_finite_loss_decreased",
+  "ii_mechanism_engaged",
+  "iii_objective_language_sanity",
+  "iv_audit_ok"
+ ],
+ "parent_sha256": {
+  "plastic_8k.py": "953948d33ec0c3cd2af506b88b6f46dbd8e999241f7cc9e4fcbdf42392fd7f5d",
+  "plastic_8k_2l.py": "83a9afb26cf677b41fe39b6e4615b528f1cd96097c8d6f8251d85a3c62cdba4d",
+  "memory_tokens.py": "6a4455b99452e3d3506146182b3b0db9564ee326cbd1ca280b2a89f2275a1b88",
+  "working_memory_memory_token_bank.py": "a412ab389c398a527e4bf4a6352e588124b55200752e959570072eec42dbb203",
+  "plastic_8k_2l_e8.py": "339694996121089d15e0100def59c6446408b30df4bc83048ae172f5ffc860dd",
+  "plastic_8k_2l_e8b.py": "ffc526d46391458024280d9133c35020f93a26a79cd2ab426d22c67ae7784712",
+  "plastic_8k_2l_e8_protocol.md": "35e2346be1e2895bf874cb2aa684018197309a8393647bb9af943e834ba8e801",
+  "plastic_8k_2l_e8b_protocol.md": "478ae276ddb5f5af643f5f80964ab979ab145c3608878bfa5f697de866abbad1",
+  "configs/plastic_8k_2l_e8.json": "7946f7bc44dd44a807511186eb18777c9393904a463b5f079a3a06c652cf78a7",
+  "plastic_8k_2l_e8_results_full.json": "107342f8fea413a0b54c866f81ca0b25d2ef50980ad19f8f054674bf810c7315",
+  "stats_conventions.py": "13e9de137c933ed6cfbcdc2011154c698dd67bb9093ffca523a717eadae901cc",
+  "general_semantics.py": "c09fdc3fdd79b2cfb91b70ba889a862f79d81a707b041d5da186ea8f53deeeac",
+  "train_cortex.py": "7d7caf249b322eeb819a0713e1c17aa9a6b93599c2da89ec79b29e94dc5884a6",
+  "plastic_8k_2l_e10.py": "198f9890c50333a0d1a624db2e7d35f493458841fbce3f6c7afa15512f678bbd",
+  "plastic_8k_2l_e10_protocol.md": "a8d82fda8b3bcf7c5c4b81a0b7afd11803ef2c2ba859b88b3d95b702ac0dfa14",
+  "configs/plastic_8k_2l_e10.json": "f1f38b11574eb919f0ba4dbc8f5c6f9bd2ad2f59627c63aee93d64ea9077f91a",
+  "plastic_8k_2l_e10_results_full.json": "7327f9ae366f5db55572a6db9fc823c0f3318e6e2a8a9def9f4abcb235eeb1d1",
+  "plastic_8k_2l_e10_results_full.md": "cf7aa23112e177fc46028dc3eb2478ec82a6dcac7a9bc299171d740ecece110b",
+  "plastic_8k_2l_e10_results_fast.json": "64562d7163c49c651bcbcb9072c8da22a8425c839c6b6c8f237ca8f8003e3e37",
+  "runs/plastic_8k_2l_e10/plan_meta.json": "0e56bcd5106df8932cf986c0a431e4b46f350a054e66b30259bb185f0e45110e",
+  "runs/plastic_8k_2l_e10/earlyfact_plan_train.npz": "f4ff470b86d333f042b7e70bcfcdc4a3f13af269ba6333ace4cb3f8b041e73ba",
+  "runs/plastic_8k_2l_e10/earlyfact_suite_val.jsonl": "c31ac803476eec63e5d1d80216f984fb6da3a038e7c642d369c5c899d11417da",
+  "runs/plastic_8k_2l_e10/earlyfact_suite_test.jsonl": "4e1c6ce9c94f667cfe5b807dae68c77303384b933946c87f548e1fde3006c90d",
+  "runs/plastic_8k_2l_e10/leakage_e10.json": "b6754ab7d57f6bbe903fb34df2a2b1e9fffbd8de098120e116106f27924c110e",
+  "runs/plastic_8k_2l_e10/fast/evals/eval_e10-plain.json": "7e7800edb45327a8f7ff79d007fe91b7bddb2443d9f4cf7851dc8522b883b4a3",
+  "runs/plastic_8k_2l_e10/fast/evals/eval_e10-param-plain.json": "ec4a2ac5db7dded42be200069a8b1597f7e00870e697a27d91422cf31f43bbd2",
+  "runs/plastic_8k_2l_e10/fast/fact_evals/fact_e10-plain_truncated.json": "7daf170e711f6b8a46d1cf8293e22718c3d0044107db594c33c220f5c1f5b9f7",
+  "runs/plastic_8k_2l_e10/fast/fact_evals/fact_e10-plain_note.json": "de64b71fca216baad3a2b5c4193504d821611ea38b28e047a0a0dc93f8240d19",
+  "runs/plastic_8k_2l_e10/fast/fact_evals/fact_e10-param-plain_truncated.json": "63626ecaa7c4825072477470dc2c0d0cfbf2fd2e86cf76a8c94ea643658efa05",
+  "plastic_8k_2l_e10c.py": "0a7b8bb71237f38399fbcd5e20803bfed192a3374a732305da65cca3f71709dd",
+  "plastic_8k_2l_e10c_protocol.md": "ba6fb94bac740158330498a6c6e6cc4510782b45b73cbd89e2c3f4048106f72c",
+  "configs/plastic_8k_2l_e10c.json": "e825041bc0a8366f313e760684c1519b474981118547bb438591da32790b8b32",
+  "plastic_8k_2l_e10c_results_full.json": "70e2ce7a4b652090b4f02d1d83433551e708252d6de925a2623a430ebd49fea2",
+  "plastic_8k_2l_e10c_results_full.md": "ecaaffb352572b84731847b8109940471ac9b31fc243d7a0b0c75a83be87d300",
+  "plastic_8k_2l_e10c_results_fast.json": "4f90b8845bb619dae6c46fe624b37bae8c5b73a6e887fc94e3441ba578782431",
+  "plastic_8k_2l_e11.py": "bfdccef6f3fec846e5a5fdc3a6b77822abcfb3ad2759e5939daf5b47efc4f5ec",
+  "plastic_8k_2l_e11_protocol.md": "e5b169d589b10025c9633a6382d047ceda5fd5f69aac3f69212662726aca3ccf",
+  "configs/plastic_8k_2l_e11.json": "a2a38780dd5dbdbd07ac978985e1d4a2a1d8dc660369051122111f1ed2666df5",
+  "plastic_8k_2l_e11_results_fast.json": "38ef5c6cef683bee7a4e52340c1a94c8e34faf8d08d170f305d0d7df882af270",
+  "plastic_8k_2l_e11_results_fast.md": "ae14a488997717080ab1009a30434df172c81b3b3cc7e0bf18a84b48cd069dd2",
+  "plastic_8k_2l_e11_results_full.json": "58310f62d575fbbd8126efeaa3b3a0758a86db6d6030a8f9d21ebadf9826a0b6",
+  "plastic_8k_2l_e11_results_full.md": "9c5c06c7748e10b6156f9365d0800f767a151b6b10a08269e7246c20b3d92f19",
+  "runs/plastic_8k_2l_e11/e11_plan_train.npz": "37eaa2e0db55d3b80b6cd4fbc5472c20d258e14c74701504537b2fd0a03426b3",
+  "runs/plastic_8k_2l_e11/plan_meta.json": "3ad50ffdb16cbcc12aafb82f92595f6e44b7ff047001ffa0dac8ebcdce0f7130",
+  "runs/plastic_8k_2l_e11/e11_suite_axis1.jsonl": "4c87eca5bbd3a3bab4c768bd488115b092d41a49b2672c552351da3bfb400a78",
+  "runs/plastic_8k_2l_e11/e11_suite_axis2.jsonl": "ebb4a8c6ab313eeb4e56a55066e6e832cceca4118ffc3ce5de8f441d189e3a1a",
+  "runs/plastic_8k_2l_e11/e11_suite_axis3_gap.jsonl": "77cdb391ab25463400a29044825cd93491526cfd6d21ce63bf913e200d26510a",
+  "runs/plastic_8k_2l_e11/e11_suite_axis3_distract.jsonl": "5ab5b6149b42ff4e06f0ee4872182dae4c308f03a5e670b881b91ea3b1427442",
+  "runs/plastic_8k_2l_e11/e11_suite_axis4.jsonl": "3dd86395f530d7045f5f3d6439878fe7b8b40a6c16c55bfd32f1fcd5acf85b32",
+  "tests/test_plastic_8k_2l_e11.py": "47b51326b4edc9faa372cbf018540c0cca61f769961e9bdea24c9f1b8455dfd4",
+  "local_plastic_8k_2l_e11_run.sh": "4401a8c2a5b41b2f2ee3e9bb716f42e8720ca859f57feb468ac61b810e63c06d",
+  "rental_e11_run.sh": "d6e190b1ec63744ad481f885f84d50c5af239a75c9fb7dfae58bebbe81e84422",
+  "build_e11_rental_bundle.sh": "c3ef5cd27753f2fcf4cec4515a55f62a6bc3efc24b7d7a8184e0088c09eaaddc"
+ },
+ "frozen_sha256": {
+  "corpus_v2/v2_8k/train.bin": "e53f54f0a191d613ac806053e10dc1f43237997fab4c77cbceeb2af608ccf8b6",
+  "corpus_v2/v2_8k/val.bin": "10b27dbcebdc475838ba850a5b61c97d08a443c8b64cc3a961c3cce0680a58c3",
+  "runs/gs8k_dev/windows.json": "52f47a5723260feac67c383f82c1d1f021517107d0f2e714784d3358c4ac24b5",
+  "runs/gs8k_dev/episodes.npz": "13b1574cd976305830d6717c714b767195ca15608c83ea669c4ef224350927b3",
+  "general_semantics_8k_dev_tasks.jsonl": "013f9f75d411f01fb5218759ef5675bc351937d7bbd8359751aa841fc98c408c",
+  "general_semantics_8k_dev_tasks.meta.json": "d83f9afd71c7b9fe05d1b94cbe8bd61a8bd5c759f06761ae1fcb8b03327de507",
+  "runs/plastic_8k_2l/leakage_2l.json": "f11827954965af909890b272596a26c7112162c665901cdcdcc9ca525238fbc5"
+ },
+ "init_digests": {
+  "e10c_20261225": "8a46c643dd9496904d254f2e1945d852c02b679831fe5c792b0cac80c1401f06",
+  "e11_20261226": "5a28d19814e4dd06175ca1dd05b19137b8989519141dc6478b4ce31bcc326563",
+  "m2_plain_20261226": "f8f3252fea2f1a55a34560579db4d34f7ce554b1843727f7744aa45a6110f295",
+  "e12_20261227": "5f32883dbbad114fa1158d0b6ab70cda3a70e9e23b9b55fcdf2c3f2446e56acd",
+  "e12_wide_20261227": "ac6eed0bf2cac18b74b6a7e0758fe8d492aea98beb8705c81b72e30c7257cacc",
+  "m2_plain_20261227": "3fbb43b847864d60bd8d4f1a5698710b0550f8c638baedee9aed39f4ba2fa3de"
+ },
+ "readonly_e10_refs": {
+  "e10_full_results": "plastic_8k_2l_e10_results_full.json",
+  "e10_full_results_sha256": "7327f9ae366f5db55572a6db9fc823c0f3318e6e2a8a9def9f4abcb235eeb1d1",
+  "e10c_full_results": "plastic_8k_2l_e10c_results_full.json",
+  "e10c_full_results_sha256": "70e2ce7a4b652090b4f02d1d83433551e708252d6de925a2623a430ebd49fea2"
+ },
+ "readonly_e11_refs": {
+  "e11_full_results": "plastic_8k_2l_e11_results_full.json",
+  "e11_full_results_sha256": "58310f62d575fbbd8126efeaa3b3a0758a86db6d6030a8f9d21ebadf9826a0b6",
+  "e11_reading": "MEMTOKEN_MULTIFACT_FAILED"
+ },
+ "ready": true,
+ "no_6l_port": true,
+ "worker_must_not_rent": true,
+ "worker_must_not_push": true
+}
